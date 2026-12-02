@@ -9,15 +9,20 @@
 <script src="nav.js"></script>
 <script src="app.js"></script>
 </head>
-<body data-root="">
+<body class="home" data-root="">
 <header class="topbar" id="topbar"><span class="bar-title">sem 5</span></header>
 <main class="page">
-  <h1>sem 5</h1>
-  <p>Pick a module to continue studying.</p>
+  <div class="h-intro">
+    <h1>Your study dashboard</h1>
+    <p>Short pages with quizzes and labs. Study one at a time and track your progress.</p>
+  </div>
+  <section id="home-hero" aria-label="Your progress"></section>
+  <h2 class="h-label">Modules</h2>
   <div class="grid" id="cards"></div>
   <noscript>
+    <p class="note">JavaScript is off, so progress and XP are hidden. You can still open every module.</p>
     <ul class="list">
-      <li><a href="database-systems/index.html"><span class="grow">Database Systems</span></a></li>
+      <li><a href="database-systems/index.html"><span class="grow">Database Systems</span><span class="sub">Open module →</span></a></li>
     </ul>
   </noscript>
 </main>

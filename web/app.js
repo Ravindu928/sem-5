@@ -25,14 +25,6 @@
   function findMod(slug) { return SITE.modules.filter(function (m) { return m.slug === slug; })[0]; }
   function findLesson(m, slug) { return m && m.lessons.filter(function (l) { return l.slug === slug; })[0]; }
   function lessonDone(m, l) { return l.pages.filter(function (p) { return isDone(m.slug, l.slug, p.slug); }).length; }
-  function firstUnfinished(m) {
-    for (var i = 0; i < m.lessons.length; i++) for (var j = 0; j < m.lessons[i].pages.length; j++) {
-      var p = m.lessons[i].pages[j];
-      if (!isDone(m.slug, m.lessons[i].slug, p.slug)) return ROOT + m.slug + "/" + m.lessons[i].slug + "/" + p.slug + ".html";
-    }
-    return ROOT + m.slug + "/index.html";
-  }
-
   var B, ROOT, MOD, LES, PAGE, M, L, PG, IDX;
   function ctx() {
     B = document.body; ROOT = B.getAttribute("data-root") || "";
@@ -241,11 +233,63 @@
   }
 
   /* ---------- index views ---------- */
+  function pagesOf(m) {
+    var out = [];
+    m.lessons.forEach(function (l) { l.pages.forEach(function (p) { out.push({ m: m, l: l, p: p, done: isDone(m.slug, l.slug, p.slug) }); }); });
+    return out;
+  }
+  function homeUrl(x) { return ROOT + x.m.slug + "/" + x.l.slug + "/" + x.p.slug + ".html"; }
+  function sum(list, f) { return list.reduce(function (t, x) { return t + x.p[f]; }, 0); }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function pct(a, b) { return b ? Math.floor(a / b * 100) : 0; }
+  function bar(a, b, label) { return '<div class="pbar" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + b + '" aria-valuenow="' + a + '"><i style="width:' + (b ? a / b * 100 : 0) + '%"></i></div>'; }
   function buildHome() {
     var g = $("#cards"); if (!g) return;
-    g.innerHTML = SITE.modules.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (m) {
-      var tot = 0, dn = 0; m.lessons.forEach(function (l) { tot += l.pages.length; dn += lessonDone(m, l); });
-      return '<div class="mcard"><h3>' + esc(m.name) + '</h3><span class="sub">' + m.lessons.length + " lesson" + (m.lessons.length === 1 ? "" : "s") + " · " + dn + " / " + tot + ' pages done</span><div class="pbar"><i style="width:' + (tot ? dn / tot * 100 : 0) + '%"></i></div><a class="btn primary" href="' + firstUnfinished(m) + '">Continue →</a> <a href="' + ROOT + m.slug + '/index.html">Module page</a></div>';
+    var mods = SITE.modules.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var all = []; mods.forEach(function (m) { all = all.concat(pagesOf(m)); });
+    var done = all.filter(function (x) { return x.done; }), todo = all.filter(function (x) { return !x.done; });
+    /* up next: stay in the module of the most recently finished page, if it still has pages left */
+    var keys = Object.keys(P.done), last = keys.length ? keys[keys.length - 1].split("/")[0] : "";
+    var next = todo.filter(function (x) { return x.m.slug === last; })[0] || todo[0];
+
+    var hero = $("#home-hero");
+    if (hero && all.length) {
+      var h = '<div class="h-next"><div class="h-main">';
+      if (next) {
+        h += '<div class="h-eyebrow">' + (done.length ? "Up next" : "Start here") + "</div><h2>" + esc(next.p.title) + "</h2>" +
+          '<p class="h-where">' + esc(next.m.name) + " · Ch" + next.l.ch + " " + esc(next.l.title) + "</p>" +
+          '<ul class="h-facts"><li>L' + next.p.n + "</li><li>" + esc(next.p.type) + "</li><li>" + next.p.min + " min</li><li>+" + next.p.xp + " XP</li></ul>" +
+          '<a class="btn primary h-go" href="' + homeUrl(next) + '">' + (done.length ? "Continue" : "Start learning") + " →</a>";
+      } else {
+        h += '<div class="h-eyebrow">All caught up</div><h2>Every page is done</h2><p class="h-where">Open any page below to review it.</p>';
+      }
+      var pc = pct(done.length, all.length);
+      h += '</div><div class="h-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '% of all pages done"><span><b>' + pc + "%</b><small>complete</small></span></div></div>";
+      var labs = all.filter(function (x) { return x.p.type === "LAB"; });
+      h += '<dl class="h-stats">' + [
+        ["Pages done", done.length, "of " + all.length],
+        ["XP earned", P.xp, "of " + sum(all, "xp")],
+        ["Labs done", labs.filter(function (x) { return x.done; }).length, "of " + labs.length],
+        ["Study time left", sum(todo, "min"), "min"]
+      ].map(function (s) { return "<div><dt>" + s[0] + "</dt><dd><b>" + s[1] + "</b> " + s[2] + "</dd></div>"; }).join("") + "</dl>";
+      hero.innerHTML = h;
+    }
+
+    g.innerHTML = mods.map(function (m) {
+      var ps = pagesOf(m), dn = ps.filter(function (x) { return x.done; }).length;
+      var labs = ps.filter(function (x) { return x.p.type === "LAB"; }).length;
+      return '<article class="mcard"><div class="h-mhead"><div><h3>' + esc(m.name) + '</h3><span class="sub">' + plural(m.lessons.length, "chapter") + " · " + plural(ps.length - labs, "lesson") + " · " + plural(labs, "lab") + " · " + sum(ps, "min") + " min</span></div>" +
+        '<a class="btn" href="' + ROOT + m.slug + '/index.html">Module page →</a></div>' +
+        '<div class="h-prog">' + bar(dn, ps.length, m.name + " progress") + '<span class="sub">' + dn + " / " + ps.length + " pages</span></div>" +
+        m.lessons.map(function (l) {
+          var ld = lessonDone(m, l), open = next && next.l === l;
+          return '<details class="h-ch"' + (open ? " open" : "") + '><summary><span class="chip' + (ld === l.pages.length ? " solid" : "") + '">Ch' + l.ch + '</span><span class="h-chname">' + esc(l.title) + '</span><span class="sub">' + ld + " / " + l.pages.length + "</span></summary>" +
+            '<ol class="h-pages">' + pagesOf({ slug: m.slug, lessons: [l] }).map(function (x) {
+              var isNext = next && next.m === m && next.l === l && next.p === x.p;
+              return '<li><a class="' + (x.done ? "done" : isNext ? "next" : "") + '" href="' + ROOT + m.slug + "/" + l.slug + "/" + x.p.slug + '.html"><span class="h-n">' + (x.done ? '<span aria-label="Done">✓</span>' : x.p.n) + '</span><span class="h-t"><span>' + esc(x.p.title) + "</span><small>" + x.p.min + " min · " + x.p.xp + " XP</small></span>" +
+                (isNext ? '<span class="h-flag">Next</span>' : "") + (x.p.type === "LAB" ? '<span class="tag">LAB</span>' : "") + "</a></li>";
+            }).join("") + '</ol><a class="h-over" href="' + ROOT + m.slug + "/" + l.slug + '/index.html">Chapter overview →</a></details>';
+        }).join("") + "</article>";
     }).join("");
   }
   function buildModule() {
