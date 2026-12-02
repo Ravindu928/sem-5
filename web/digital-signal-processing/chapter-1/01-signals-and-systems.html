@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Signals and Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="01-signals-and-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The words "signal" and "system" are used in many ways. This page gives you a simple way to think about both, using an electric circuit.</p>
+
+<h2>A system and its signals</h2>
+<p>One example of a <strong>system</strong> is an electric network. It is made of resistors, capacitors, inductors and energy sources.</p>
+<p><strong>Signals</strong> are the voltages and currents in that network. So signals are functions of time. They are related to each other by a set of equations.</p>
+
+<h2>An example circuit</h2>
+<p>Picture a loop with a voltage source, a resistor <code>R</code> and a capacitor <code>C</code>. The current in the loop is <code>i(t)</code>. The voltage across the capacitor is <code>vC(t)</code>.</p>
+<ul>
+<li>The whole circuit is the system.</li>
+<li><code>i(t)</code> and <code>vC(t)</code> are signals.</li>
+</ul>
+
+<h2>What system analysis is for</h2>
+<p>The goal of <strong>system analysis</strong> is to find out how a system behaves when you give it a specific input. The input is also called the <strong>excitation</strong>.</p>
+<p>It is often handy to draw a system as a simple box. Inputs go in. Outputs come out.</p>
+<pre data-lang="text"><code> input  ──▶ ┌────────┐ ──▶ output
+ input  ──▶ │ System │ ──▶ output
+            └────────┘</code></pre>
+
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"circuit","alt":"Figure 1.1: a voltage source, resistor R along the top, capacitor C on the right, loop current i(t) and capacitor voltage vC(t) with plus at the top"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"block","alt":"Figure 1.2: two input arrows into a box labelled System and two output arrows out of it"}</script></figure>
+</div>
+<p class="caption">A system as a circuit, and a system as a box.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Signal</td><td>A quantity such as a voltage or current, written as a function of time.</td></tr>
+<tr><td>System</td><td>For example, an electric network of resistors, capacitors, inductors and energy sources.</td></tr>
+<tr><td>Excitation</td><td>A specific input given to a system.</td></tr>
+<tr><td>System analysis</td><td>Finding how a system behaves for a given input.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In the electric network example, which of these are the signals?","options":["The resistors and capacitors","The voltages and currents","The wires and the box drawing","The energy sources only"],"answer":1,"why":"Signals are the various voltages and currents in the network. The parts together form the system."},
+{"q":"What is the objective of system analysis?","options":["To find how the system behaves for a specific input","To count the parts in the circuit","To turn every signal into a constant","To remove the energy sources"],"answer":0,"why":"System analysis determines the behaviour of a system subjected to a specific input or excitation."},
+{"q":"What is another word the notes use for the input of a system?","options":["Response","Sample","Period","Excitation"],"answer":3,"why":"The notes speak of a specific \"input or excitation\"."},
+{"q":"How is a system often drawn in a general way?","options":["As a graph of voltage against time","As a list of numbers","As a box with inputs and outputs","As a vertical arrow"],"answer":2,"why":"A box with input and output arrows is a convenient schematic of any system."}
+]</script>
+</body>
+</html>

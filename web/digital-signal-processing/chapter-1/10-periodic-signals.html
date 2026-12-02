@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Periodic Signals · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="10-periodic-signals">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Some signals repeat the same shape forever. These are <strong>periodic signals</strong>, an important class of signals.</p>
+
+<h2>Continuous time</h2>
+<p>A continuous-time signal <code>x(t)</code> is periodic if there is a positive value <code>P</code> for which, for all <code>t</code>:</p>
+<pre data-lang="text"><code>x(t) = x(t + P)                   (1.4)</code></pre>
+<p>So a time shift of <code>P</code> leaves the signal unchanged. We say <code>x(t)</code> is periodic with <strong>period</strong> <code>P</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":170,"x":[-3.7,3.8],"y":[0,1.5],"xt":[[-3,"-3P"],[-2,"-2P"],[-1,"-P"],[0,"0"],[1,"P"],[2,"2P"],[3,"3P"]],"ylabel":"x(t)","xlabel":"t","humps":{"from":-3,"to":3,"half":0.33,"h":1},"dims":[[2,1.13,3,1.13]],"texts":[[2.5,1.24,"Period = P"]],"alt":"A row of identical rounded humps, one centred at every multiple of P, with the period marked between two neighbouring peaks"}</script></figure>
+<p class="note">Note: Figure 1.6 in the PDF has no hump at <code>t = 0</code>, which would break the period. A hump is drawn at 0 here as well.</p>
+
+<h2>Discrete time</h2>
+<p>A discrete-time signal <code>x[n]</code> is periodic with period <code>N</code>, where <code>N</code> is a <strong>positive integer</strong>, if for all <code>n</code>:</p>
+<pre data-lang="text"><code>x[n] = x[n + N]                   (1.5)</code></pre>
+
+<h2>An example sequence</h2>
+<p>This sequence repeats every 3 samples, so <code>N = 3</code>.</p>
+<pre data-lang="text"><code>n    : -3  -2  -1   0   1   2   3   4
+x[n] :  1   1  -1   1   1  -1   1   1</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"h":210,"x":[-4.2,5.2],"y":[-1.3,1.8],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1],"ylabel":"x[n]","stems":[[-3,1],[-2,1],[-1,-1],[0,1],[1,1],[2,-1],[3,1],[4,1]],"bracket":[0,3,1.4,"N = 3 samples"],"ellipsis":0.4,"alt":"Stem plot of the sequence 1, 1, -1 repeating with period 3"}</script></figure>
+<p class="caption">Shift by one period and nothing changes.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Periodic signal</td><td>A signal that is unchanged by a time shift of one period.</td></tr>
+<tr><td>Period <code>P</code></td><td>The positive shift for a continuous-time signal: <code>x(t) = x(t + P)</code>.</td></tr>
+<tr><td>Period <code>N</code></td><td>The positive integer shift for a discrete-time signal: <code>x[n] = x[n + N]</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which equation defines a periodic continuous-time signal with period `P`?","options":["`x(t) = x(t + P)` for all `t`","`x(t) = x(t) + P` for all `t`","`x(t) = x(Pt)` for one value of `t`","`x(t) = -x(t + P)` for all `t`"],"answer":0,"why":"Shifting a periodic signal by `P` leaves it unchanged at every `t`."},
+{"q":"What must the period `N` of a discrete-time signal be?","options":["Any real number","A negative integer","A multiple of `π`","A positive integer"],"answer":3,"why":"`N` counts samples, and the definition requires a positive integer."},
+{"q":"What is the period of the sequence `…, 1, 1, -1, 1, 1, -1, …`?","options":["2 samples","3 samples","4 samples","6 samples is the smallest"],"answer":1,"why":"The block `1, 1, -1` repeats every 3 samples."},
+{"q":"A signal is periodic. What does a time shift of one period do to it?","options":["Flips it","Doubles it","Leaves it unchanged","Makes it zero"],"answer":2,"why":"That is the defining property of a periodic signal."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Derive a High-Pass Filter · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="18-derive-a-high-pass-filter">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L16 and L17.</p>
+<h2>Brief</h2>
+<p>Swap the places of the resistor and the capacitor and you get a <strong>high-pass filter</strong>, also called a <strong>differentiator</strong>. Derive a difference equation that relates its output to its input.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Series loop:  source e(t)  →  capacitor C  →  resistor R  →  back to source
+
+input  : e(t)
+output : vR(t), the voltage across the resistor
+current: i(t), the same through C and R</code></pre>
+<h2>Expected result</h2>
+<p>A difference equation that gives <code>vR[n]</code> from the previous output <code>vR[n-1]</code>, the current input <code>e[n]</code> and the previous input <code>e[n-1]</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write the loop equation linking `e(t)`, the capacitor voltage `vC(t)` and `vR(t)`.","Use `i(t) = C dvC(t)/dt` and `vR(t) = R i(t)` to get a differential equation with only `e(t)` and `vR(t)`.","Replace each derivative with the Backward Euler approximation and write the result using `[n]`.","Solve for `vR[n]`.","(added example) With `RC = 1`, `T = 0.25`, `e[n] = u[n]` and `vR[-1] = 0`, calculate `vR[0]`, `vR[1]` and `vR[2]`."],
+"hints":["The source voltage is shared between the two parts: `e(t) = vC(t) + vR(t)`.","From the two element equations, `dvC(t)/dt = vR(t)/(RC)`. Differentiate the loop equation and put this in. Note that the input has a derivative too, and `e[n-1]` comes from it. Also, `e[-1] = u[-1] = 0`."],
+"solution":{"code":"Loop:          e(t) = vC(t) + vR(t)\nElements:      vR(t) = R C dvC(t)/dt      →   dvC(t)/dt = vR(t)/(RC)\n\nDifferentiate: de(t)/dt = dvC(t)/dt + dvR(t)/dt\n\nSo:            dvR(t)/dt + (1/RC) vR(t) = de(t)/dt\n\nBackward Euler:\n   ( vR[n] - vR[n-1] ) / T + (1/RC) vR[n] = ( e[n] - e[n-1] ) / T\n\nSolve:\n   vR[n] = ( RC/(RC+T) ) ( vR[n-1] + e[n] - e[n-1] )\n\nWith RC = 1, T = 0.25:  vR[n] = 0.8 ( vR[n-1] + e[n] - e[n-1] )\n   vR[0] = 0.8 (0 + 1 - 0)    = 0.8\n   vR[1] = 0.8 (0.8 + 1 - 1)  = 0.64\n   vR[2] = 0.8 (0.64 + 1 - 1) = 0.512","note":"The output jumps when the input jumps, then fades while the input stays constant. Compare this with the low-pass output in the previous lesson, which rose slowly: at each `n`, the two outputs add up to 1, which is the input. The PDF gives no answer to this exercise, so this derivation follows the same method as the low-pass example."}
+}</script>
+</body>
+</html>

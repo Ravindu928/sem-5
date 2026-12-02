@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Digital Frequency · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="11-digital-frequency">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A <strong>sinusoid</strong> is a sine or cosine wave. When you sample one, a new kind of frequency appears: the <strong>digital frequency</strong>.</p>
+
+<h2>The analogue sinusoid</h2>
+<pre data-lang="text"><code>x(t) = A sin(ωa t) = A sin(2π fa t)          (1.6)
+
+A  : amplitude (the peak size of the wave)
+fa : analogue frequency (Hz)
+ωa : analogue frequency in radians, ωa = 2π fa</code></pre>
+
+<h2>Sample it</h2>
+<p>Replace <code>t</code> with <code>nT</code>, and remember that <code>T = 1/fs</code>.</p>
+<pre data-lang="text"><code>x[n] = A sin(n ωa T)
+     = A sin(2π (fa/fs) n)                   (1.7)
+     = A sin(nθ)</code></pre>
+<p>A cosine works the same way:</p>
+<pre data-lang="text"><code>x(t) = A cos(ωa t)
+x[n] = A cos(ωa nT)
+     = A cos(2π fa n (1/fs))
+     = A cos(2π (fa/fs) n)
+     = A cos(nθ)</code></pre>
+
+<h2>Digital frequency</h2>
+<pre data-lang="text"><code>θ = 2π fa/fs = ωa T                          (1.8)</code></pre>
+<p><code>θ</code> is the digital frequency, measured in radians. Its range is <code>-π ≤ θ ≤ π</code>.</p>
+<p>(added example) With <code>fa = 1000</code> Hz and <code>fs = 8000</code> Hz, <code>θ = 2π × 1000/8000 = π/4</code> radians.</p>
+
+<div class="tokens" role="group" aria-label="Parts of x[n] = A sin(n theta)">
+<span class="tok"><b>x[n] =</b></span>
+<span class="tok"><b>A</b><small>amplitude</small></span>
+<span class="tok"><b>sin(</b></span>
+<span class="tok"><b>n</b><small>sample number</small></span>
+<span class="tok hl"><b>θ</b><small>digital frequency, 2π·fa/fs</small></span>
+<span class="tok"><b>)</b></span>
+</div>
+<ol class="steps">
+<li><code>A sin(2π fa t)</code></li>
+<li>put <code>t = nT</code></li>
+<li>put <code>T = 1/fs</code></li>
+<li class="hl"><code>A sin(nθ)</code></li>
+</ol>
+<p class="caption">Digital frequency depends on both fa and fs.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sinusoid</td><td>A sine or cosine wave.</td></tr>
+<tr><td>Analogue frequency <code>fa</code></td><td>The frequency of the continuous-time sinusoid, in Hz.</td></tr>
+<tr><td><code>ωa</code></td><td>Analogue frequency in radians, <code>2π fa</code>.</td></tr>
+<tr><td>Digital frequency <code>θ</code></td><td><code>θ = 2π fa/fs = ωa T</code>, in radians.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula gives the digital frequency?","options":["`θ = 2π fs/fa`","`θ = fa/T`","`θ = 2π fa/fs`","`θ = 2π fa fs`"],"answer":2,"why":"Equation (1.8) divides the analogue frequency by the sampling frequency and multiplies by `2π`."},
+{"q":"Which expression is equal to `θ`?","options":["`ωa T`","`ωa / T`","`ωa fs`","`T / ωa`"],"answer":0,"why":"Since `ωa = 2π fa` and `T = 1/fs`, `ωa T = 2π fa/fs`."},
+{"q":"(added example) `fa = 2000` Hz and `fs = 8000` Hz. What is `θ`?","options":["`π/4`","`π/2`","`π`","`4`"],"answer":1,"why":"`θ = 2π × 2000/8000 = π/2`."},
+{"q":"What range does the notes give for the digital frequency `θ`?","options":["`0 ≤ θ ≤ 1`","`-∞ < θ < ∞`","`0 ≤ θ ≤ 4π`","`-π ≤ θ ≤ π`"],"answer":3,"why":"The notes state `-π ≤ θ ≤ π`."}
+]</script>
+</body>
+</html>

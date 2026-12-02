@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Make a Difference Equation · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="17-make-a-difference-equation">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You can build a discrete-time system from a continuous-time one. Here you do it for a simple RC circuit.</p>
+
+<h2>The circuit</h2>
+<p>This RC circuit is known as a <strong>low-pass filter</strong> or an <strong>integrator</strong>. It has a source <code>e(t)</code>, a resistor <code>R</code> in series, and a capacitor <code>C</code>. The input signal is <code>e(t)</code>. The output signal is the capacitor voltage <code>vC(t)</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"circuit","source":"e(t)","io":true,"alt":"Figure 1.13: source e(t) as input on the left, resistor R on top, capacitor C on the right, output vC(t) across C"}</script></figure>
+<p class="caption">Figure 1.13: The RC low-pass circuit.</p>
+<p>Simple circuit analysis gives:</p>
+<pre data-lang="text"><code>dvC(t)/dt + (1/RC) vC(t) = (1/RC) e(t)                (1.13)</code></pre>
+<p>(added explanation) It comes from <code>e(t) = R i(t) + vC(t)</code> with <code>i(t) = C dvC(t)/dt</code>.</p>
+
+<h2>Approximate the derivative</h2>
+<p>If the sampling period <code>T</code> is small enough, the slope at <code>t = nT</code> is about the change over the last sample, divided by <code>T</code>. This is the <strong>Backward Euler approximation</strong>.</p>
+<pre data-lang="text"><code>dvC(t)/dt |t=nT  ≈  ( vC(nT) - vC(nT - T) ) / T        (1.14)</code></pre>
+<p>(The PDF writes <code>=</code> here, with the condition that <code>T</code> is sufficiently small.)</p>
+<figure class="fig" data-fig><script type="application/json">{"h":260,"left":88,"x":[0,10],"y":[0,6],"axis":"left","xt":[[3.6,"nT-T"],[4.8,"nT"]],"yt":[[2.9,"vc(nT-T)"],[4.1,"vc(nT)"]],"ylabel":"vc(t)","xlabel":"t","smooth":[[[1,1],[1.9,1.5],[2.5,2.3],[3.6,2.9],[4.8,4.1],[5.6,4.7],[6.6,4.1],[7.5,4.2],[8.8,2.4],[9.6,2.8]]],"dash":[[0,2.9,3.6,2.9],[0,4.1,4.8,4.1],[3.6,0,3.6,2.9],[4.8,0,4.8,4.1]],"dims":[[3.6,2.9,4.8,2.9],[3.6,2.9,3.6,4.1]],"marks":[[3.6,2.9],[4.8,4.1]],"texts":[[4.2,2.55,"T"],[3.45,3.45,"vc(nT)-vc(nT-T)","end"],[7.4,1.3,"Backward Euler approximation,"],[7.4,0.85,"assume T is sufficiently small"]],"alt":"Slope sketch: a smooth curve vc(t) with two points at nT - T and nT, horizontal gap T and vertical gap vc(nT) - vc(nT - T)"}</script></figure>
+<p class="caption">Figure 1.14: The slope over one sampling period.</p>
+<p class="note">Note: the PDF labels this slope sketch "Figure 1.34". It should be 1.14.</p>
+
+<h2>Substitute and rearrange</h2>
+<p>Put (1.14) into (1.13) and replace <code>t</code> with <code>nT</code>. Then write samples with square brackets.</p>
+<pre data-lang="text"><code>( vC[n] - vC[n-1] ) / T + (1/RC) vC[n] = (1/RC) e[n]</code></pre>
+<p>Solve for <code>vC[n]</code>:</p>
+<pre data-lang="text"><code>vC[n] = ( RC/(RC+T) ) vC[n-1] + ( T/(RC+T) ) e[n]
+         ^ output     ^ previous output   ^ input</code></pre>
+<div class="tokens" role="group" aria-label="Parts of the difference equation">
+<span class="tok"><b>vC[n]</b><small>output</small></span>
+<span class="tok"><b>=</b></span>
+<span class="tok"><b>RC/(RC+T) · vC[n-1]</b><small>from previous output</small></span>
+<span class="tok"><b>+</b></span>
+<span class="tok hl"><b>T/(RC+T) · e[n]</b><small>from input</small></span>
+</div>
+<p>This is the <strong>difference equation</strong>. Each new output uses the previous output and the current input.</p>
+<p class="note">Note: the PDF numbers this boxed equation (1.10), but (1.10) is already used for the exponential signal. It is a numbering typo.</p>
+<ol class="steps">
+<li>Circuit</li>
+<li>Differential equation</li>
+<li>Approximate the derivative</li>
+<li>Substitute <code>t = nT</code></li>
+<li class="hl">Difference equation</li>
+</ol>
+<p>(added example) Let <code>RC = 1</code>, <code>T = 0.25</code>, <code>e[n] = u[n]</code> and <code>vC[-1] = 0</code>. Then <code>vC[n] = 0.8 vC[n-1] + 0.2 e[n]</code>:</p>
+<pre data-lang="text"><code>n      :  0     1      2       3
+vC[n]  :  0.2   0.36   0.488   0.5904</code></pre>
+
+<h2>Chapter checklist</h2>
+<p>By the end of this chapter you should know:</p>
+<ul>
+<li>The difference between signals and systems.</li>
+<li>The sampling theorem, its limitations (such as aliasing), and the sampling frequency <code>fs</code>.</li>
+<li>How to tell continuous (analogue) signals from discrete-time (digital) signals.</li>
+<li>How to tell differential equations from difference equations.</li>
+<li>Continuous and discrete periodic signals and their definitions.</li>
+<li>The link between analogue and digital frequency: <code>θ = 2π fa/fs</code>.</li>
+<li>The number of samples in a period: <code>N = 2πk/θ = fs k/fa</code>.</li>
+<li>How to manipulate discrete-time signals.</li>
+<li>The unit impulse and its properties.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Low-pass filter (integrator)</td><td>The RC circuit with the output taken across the capacitor.</td></tr>
+<tr><td>Backward Euler approximation</td><td>Replacing a derivative with <code>(current sample - previous sample) / T</code>.</td></tr>
+<tr><td>Previous output</td><td>The output one sample earlier, <code>vC[n-1]</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In the low-pass RC circuit, which signal is the output?","options":["`e(t)`","`i(t)`","`R`","`vC(t)`"],"answer":3,"why":"`e(t)` is regarded as the input and the capacitor voltage `vC(t)` as the output."},
+{"q":"What replaces `dvC(t)/dt` at `t = nT`?","options":["`(vC(nT) - vC(nT - T)) / T`","`(vC(nT) + vC(nT - T)) / T`","`(vC(nT) - vC(nT - T)) · T`","`vC(nT) / T`"],"answer":0,"why":"It is the change over one sampling period divided by that period."},
+{"q":"When is this approximation reasonable?","options":["When `R` is zero","When the input is a unit step only","When the sampling period `T` is sufficiently small","When `T` is larger than `RC`"],"answer":2,"why":"The notes require `T` to be sufficiently small."},
+{"q":"In the difference equation, what multiplies the input `e[n]`?","options":["`RC/(RC+T)`","`T/(RC+T)`","`1/RC`","`T/RC`"],"answer":1,"why":"Solving for `vC[n]` gives coefficient `T/(RC+T)` on the input and `RC/(RC+T)` on the previous output."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Period of a Sinusoid · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="12-period-of-a-sinusoid">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>How many samples does it take for a sampled sinusoid to repeat? You can work it out from the digital frequency.</p>
+
+<h2>The condition</h2>
+<p>A discrete-time signal is periodic with period length <code>N</code> if <code>N</code> is the <strong>smallest</strong> (positive) integer for which <code>x[n + N] = x[n]</code>. For a sinusoid:</p>
+<pre data-lang="text"><code>A sin((n + N)θ) = A sin(nθ)</code></pre>
+<p>This holds for all <code>n</code> only if:</p>
+<pre data-lang="text"><code>Nθ = 2πk            (k is an integer)</code></pre>
+
+<h2>The formula</h2>
+<pre data-lang="text"><code>N = 2πk / θ = 2πk / (2π fa/fs)
+
+N = (fs / fa) k                              (1.9)</code></pre>
+<p>Pick the smallest positive integer <code>k</code> that you can, usually <code>k = 1</code>. <code>N</code> must come out as an integer.</p>
+<p>(added example) With <code>fa = 3000</code> Hz and <code>fs = 8000</code> Hz, <code>N = (8/3)k</code>. <code>k = 1</code> does not give an integer. The smallest <code>k</code> that works is 3, so <code>N = 8</code> samples.</p>
+
+<h2>Worked examples</h2>
+<p><strong>A.</strong> <code>fa = 1000</code> Hz, <code>fs = 8000</code> Hz, <code>k = 1</code>:</p>
+<pre data-lang="text"><code>N = fs / fa = 8000 / 1000 = 8 samples</code></pre>
+<p class="note">Note: the PDF prints <code>N = fa / fs = 8</code>. The fraction is upside down. The correct form, from equation (1.9), is <code>fs / fa</code>.</p>
+<p><strong>B.</strong> Find the fundamental period of <code>x[n] = 10 cos((2π/15)n + π/3)</code>. The <strong>fundamental period</strong> is the smallest period.</p>
+<pre data-lang="text"><code>θ = 2π/15
+N = 2πk/θ = (2π · 1) / (2π/15) = 15 samples</code></pre>
+<p>The extra <code>+ π/3</code> (a phase) does not change the period.</p>
+<p><strong>C.</strong> A sinusoid has fundamental period <code>N = 10</code>. Find the smallest <code>θ</code>.</p>
+<pre data-lang="text"><code>θ = 2πk/N = (2π/10) k
+smallest at k = 1:   θ = 2π/10 = π/5</code></pre>
+
+<h2>See it</h2>
+<p>The wave <code>x[n] = cos(2πn/12)</code> has period <code>N = 12</code> samples.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":250,"x":[-18,18],"y":[-1.15,1.6],"xt":[-15,-12,-9,-6,-3,0,3,6,9,12,15],"yt":[-1,1],"ylabel":"x[n]","stemwave":{"amp":1,"per":12,"kind":"cos","from":-15,"to":15},"bracket":[0,12,1.28,"Period N = 12 samples"],"ellipsis":0.4,"alt":"Figure 1.7: stem plot of cos(2 pi n / 12) for n from -15 to 15, with the period of 12 samples marked from n = 0 to n = 12"}</script></figure>
+<p class="caption">Nθ = 2πk: after N samples the angle has gone round a whole number of times.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Period length <code>N</code></td><td>The smallest positive integer with <code>x[n + N] = x[n]</code>.</td></tr>
+<tr><td>Fundamental period</td><td>The smallest period of a signal.</td></tr>
+<tr><td><code>k</code></td><td>An integer; the smallest positive one that makes <code>N</code> an integer.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which condition makes `A sin(nθ)` repeat every `N` samples?","options":["`N + θ = 2πk`","`Nθ = 2πk`","`Nθ = k`","`N = θk`"],"answer":1,"why":"The angle added over `N` samples must be a whole number of full turns."},
+{"q":"`fa = 500` Hz and `fs = 8000` Hz (added example). With `k = 1`, what is `N`?","options":["8","4","32","16"],"answer":3,"why":"`N = fs/fa = 8000/500 = 16` samples."},
+{"q":"What is the fundamental period of `10 cos((2π/15)n + π/3)`?","options":["15 samples","3 samples","10 samples","30 samples"],"answer":0,"why":"`θ = 2π/15`, so `N = 2π/θ = 15`."},
+{"q":"A sinusoid has fundamental period `N = 10`. What is the smallest digital frequency?","options":["`π/10`","`2π`","`π/5`","`10/(2π)`"],"answer":2,"why":"`θ = 2πk/N` with `k = 1` gives `2π/10 = π/5`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Shift a Signal · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="07-shift-a-signal">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You can move a signal left or right in time. This is the simplest way to change a signal. You will need it right away to combine unit steps.</p>
+
+<h2>The shift rule</h2>
+<p>Shift <code>x[n]</code> in time by replacing <code>n</code> with <code>n - k</code>, where <code>k</code> is an integer.</p>
+<pre data-lang="text"><code>x[n]  →  x[n - k]
+
+k &gt; 0 : delay by k samples    (shift right)
+k &lt; 0 : advance by |k| samples (shift left)</code></pre>
+<p>So <code>x[n - 2]</code> is a delay of 2 samples. <code>x[n + 1]</code> is an advance of 1 sample (here <code>k = -1</code>).</p>
+
+<h2>A worked picture</h2>
+<p>Take this signal. All values outside the list are 0.</p>
+<pre data-lang="text"><code>n     : -3    -2   -1    0    1    2    3
+x[n]  : 1.5    1   1.5   2   1.5   1   1.5</code></pre>
+<p>Advance it by 1 sample:</p>
+<pre data-lang="text"><code>n       : -4    -3   -2   -1    0    1    2
+x[n+1]  : 1.5    1   1.5   2   1.5   1   1.5</code></pre>
+<p>Delay it by 2 samples:</p>
+<pre data-lang="text"><code>n       : -1    0    1    2    3    4    5
+x[n-2]  : 1.5   1   1.5   2   1.5   1   1.5</code></pre>
+<p>(The values are read from Figure 1.10.) The shape does not change. Only its position does.</p>
+
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[-4.5,5.6],"y":[0,2.4],"xt":[-4,-3,-2,-1,0,1,2,3,4,5],"yt":[1,2],"ylabel":"x[n]","stems":[[-4,0],[-3,1.5],[-2,1],[-1,1.5],[0,2],[1,1.5],[2,1],[3,1.5],[4,0],[5,0]],"hl":[0],"alt":"Stem plot of x[n] with its peak of 2 at n = 0"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[-4.5,5.6],"y":[0,2.4],"xt":[-4,-3,-2,-1,0,1,2,3,4,5],"yt":[1,2],"ylabel":"x[n+1]","stems":[[-4,1.5],[-3,1],[-2,1.5],[-1,2],[0,1.5],[1,1],[2,1.5],[3,0],[4,0],[5,0]],"hl":[-1],"alt":"Stem plot of x[n+1] with its peak of 2 at n = -1"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[-4.5,5.6],"y":[0,2.4],"xt":[-4,-3,-2,-1,0,1,2,3,4,5],"yt":[1,2],"ylabel":"x[n-2]","stems":[[-4,0],[-3,0],[-2,0],[-1,1.5],[0,1],[1,1.5],[2,2],[3,1.5],[4,1],[5,1.5]],"hl":[2],"alt":"Stem plot of x[n-2] with its peak of 2 at n = 2"}</script></figure>
+<p class="caption">Minus moves right (delay). Plus moves left (advance).</p>
+
+<p>Try it: move the slider to choose <code>k</code> and watch the peak.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":170,"x":[-8,8],"y":[0,2.4],"xt":[-6,-4,-2,0,2,4,6],"yt":[1,2],"alt":"Interactive stem plot of x[n - k]","slider":{"kind":"shift","label":"shift k","min":-4,"max":4,"step":1,"value":0,"base":[[-3,1.5],[-2,1],[-1,1.5],[0,2],[1,1.5],[2,1],[3,1.5]]}}</script></figure>
+
+<h2>Continuous time works the same way</h2>
+<p>(added explanation) You use the same idea for <code>x(t)</code>. For example, <code>u(t - 2)</code> is the unit step moved 2 to the right, so it switches on at <code>t = 2</code>. <code>u(t + 1)</code> is moved 1 to the left, so it switches on at <code>t = -1</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Time shift</td><td>Replacing <code>n</code> with <code>n - k</code>.</td></tr>
+<tr><td>Delay</td><td>A shift to the right, <code>k &gt; 0</code>.</td></tr>
+<tr><td>Advance</td><td>A shift to the left, <code>k &lt; 0</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `x[n - 3]` do to `x[n]`?","options":["Advances it by 3 samples","Lowers every value by 3","Delays it by 3 samples","Removes 3 samples"],"answer":2,"why":"`k = 3` is positive, so the signal is delayed, which is a shift to the right."},
+{"q":"Which expression advances `x[n]` by 1 sample?","options":["`x[n + 1]`","`x[n - 1]`","`x[n] + 1`","`x[n] - 1`"],"answer":0,"why":"`k = -1` gives `x[n + 1]`, a shift to the left."},
+{"q":"`x[n]` has its peak at `n = 0`. Where is the peak of `x[n - 2]`?","options":["`n = -2`","`n = 0`","`n = 1`","`n = 2`"],"answer":3,"why":"A delay of 2 moves the peak 2 samples to the right."},
+{"q":"(added example) At which time does `u(t - 2)` switch on?","options":["`t = -2`","`t = 2`","`t = 0`","`t = 1`"],"answer":1,"why":"`u(t - 2)` is 1 when `t - 2 ≥ 0`, so from `t = 2`."}
+]</script>
+</body>
+</html>

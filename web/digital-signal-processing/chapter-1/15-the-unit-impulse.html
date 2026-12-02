@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 The Unit Impulse · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="15-the-unit-impulse">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The <strong>unit impulse</strong> is an important idea in the theory of linear systems. It is a signal concentrated at a single moment.</p>
+
+<h2>Continuous-time impulse</h2>
+<p>The continuous-time unit impulse is also called the <strong>Dirac delta function</strong>. It is written <code>δ(t)</code> and drawn as a vertical arrow at <code>t = 0</code>, marked 1.</p>
+<p>In the frequency domain (a plot against frequency), its magnitude is 1 at every frequency: a flat line.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":170,"x":[-2,2.2],"y":[0,1.4],"xt":[0],"yt":[1],"ylabel":"δ(t)","xlabel":"time (t)","arrows":[[0,1]],"alt":"Figure 1.9a: an upward arrow of height 1 at t = 0"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":170,"x":[-2,2.2],"y":[0,1.4],"yt":[1],"ylabel":"Magnitude","xlabel":"Frequency (f)","lines":[[[-1.9,1],[1.9,1]]],"alt":"Figure 1.9b: a horizontal line at magnitude 1 across all frequencies"}</script></figure>
+</div>
+<p class="caption">Figure 1.9: The impulse (a) in the time domain and (b) in the frequency domain.</p>
+
+<h2>Impulse and step</h2>
+<p>The impulse is the <strong>derivative</strong> (rate of change) of the unit step.</p>
+<pre data-lang="text"><code>δ(t) = du(t) / dt                 (1.11)</code></pre>
+<p>The step is flat everywhere except for its jump at <code>t = 0</code>. That is exactly where the impulse sits.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"h":130,"x":[-3,3.4],"y":[0,1.4],"xt":[0],"yt":[1],"ylabel":"u(t)","xlabel":"t","lines":[[[-2.9,0],[0,0],[0,1],[2.9,1]]],"alt":"The unit step u(t) with its jump at t = 0"}</script></figure>
+<div class="arrow">↓ derivative</div>
+<figure class="fig" data-fig><script type="application/json">{"h":130,"x":[-3,3.4],"y":[0,1.4],"xt":[0],"yt":[1],"ylabel":"δ(t)","xlabel":"t","lines":[[[-2.9,0],[2.9,0]]],"arrows":[[0,1]],"alt":"The unit impulse, an arrow of height 1 at t = 0"}</script></figure>
+</div>
+
+<h2>Discrete-time impulse</h2>
+<p>The discrete-time version <code>δ[n]</code> is also called the <strong>unit sample</strong>.</p>
+<pre data-lang="text"><code>δ[n] = 1   for n = 0
+δ[n] = 0   for n ≠ 0              (1.12)</code></pre>
+<p>(added explanation) You have seen this before. <code>y[n] = u[n] - u[n - 1]</code> was 1 only at <code>n = 0</code>, so it matches <code>δ[n]</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":140,"x":[-3.5,4.6],"y":[0,1.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"δ[n]","stems":[[-3,0],[-2,0],[-1,0],[0,1],[1,0],[2,0],[3,0],[4,0]],"hl":[0],"alt":"Stem plot of the unit sample: 1 at n = 0 and 0 elsewhere"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Unit impulse <code>δ(t)</code></td><td>The Dirac delta function, drawn as a vertical arrow.</td></tr>
+<tr><td>Unit sample <code>δ[n]</code></td><td>1 at <code>n = 0</code>, 0 for all other <code>n</code>.</td></tr>
+<tr><td>Time domain</td><td>Looking at a signal against time.</td></tr>
+<tr><td>Frequency domain</td><td>Looking at a signal against frequency.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is another name for the continuous-time unit impulse?","options":["Unit step function","Backward Euler function","Dirac delta function","Unit ramp function"],"answer":2,"why":"`δ(t)` is also known as the Dirac delta function."},
+{"q":"How is `δ(t)` related to `u(t)`?","options":["`δ(t)` is the derivative of `u(t)`","`δ(t)` is the square of `u(t)`","`δ(t) = u(t) + 1`","`δ(t) = u(2t)`"],"answer":0,"why":"Equation (1.11) says `δ(t) = du(t)/dt`."},
+{"q":"What is `δ[3]`?","options":["1","3","Undefined","0"],"answer":3,"why":"`δ[n]` is 0 for every `n` other than 0."},
+{"q":"What does the magnitude of the impulse look like in the frequency domain?","options":["A single spike at zero frequency","A flat line at 1 for all frequencies","A sine wave","A decaying exponential"],"answer":1,"why":"Figure 1.9(b) shows a constant magnitude of 1 across frequency."}
+]</script>
+</body>
+</html>

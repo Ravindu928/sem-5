@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 The Sampling Theorem · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="04-the-sampling-theorem">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>How fast do you need to sample so that you lose nothing? The sampling theorem answers this.</p>
+
+<h2>The theorem</h2>
+<p>Let <code>fmax</code> be the highest frequency in an analogue signal <code>x(t)</code>. Sample it at a rate <code>fs</code> where:</p>
+<pre data-lang="text"><code>fs ≥ 2·fmax</code></pre>
+<p>Then <code>x(t)</code> can be recovered <strong>exactly</strong> from its sample values, using an <strong>interpolation function</strong> (a function that rebuilds the values between samples).</p>
+
+<h2>Audio CDs</h2>
+<p>Audio CDs use <code>fs = 44.1 kHz</code>. The generally accepted upper limit of human hearing for music is <code>fmax = 20 kHz</code>.</p>
+<pre data-lang="text"><code>2 × fmax = 2 × 20 kHz = 40 kHz
+fs = 44.1 kHz  is slightly more than 40 kHz</code></pre>
+
+<h2>Aliasing</h2>
+<p>Sampling too slowly causes a problem called <strong>aliasing</strong>. The chapter does not explain aliasing further. For now, remember that the sampling rate must be high enough to avoid it.</p>
+<p>(added example) A signal with <code>fmax = 4 kHz</code> needs <code>fs ≥ 8 kHz</code>.</p>
+
+<h2>Reading a spectrum</h2>
+<p>A <strong>spectrum</strong> is a plot of magnitude against frequency. To use the theorem, find the highest frequency where the signal still has content. That is <code>fmax</code>. Then double it.</p>
+<ol class="steps">
+<li>Find the highest frequency <code>fmax</code></li>
+<li>Multiply by 2</li>
+<li>Sample at that rate or faster</li>
+</ol>
+<table class="tbl">
+<thead><tr><th>Quantity</th><th>Audio CD value</th></tr></thead>
+<tbody>
+<tr><td>Highest frequency</td><td><code>20 kHz</code></td></tr>
+<tr><td>Minimum rate</td><td><code>40 kHz</code></td></tr>
+<tr><td>Rate used</td><td><code>44.1 kHz</code></td></tr>
+</tbody>
+</table>
+<p class="caption"><code>fs ≥ 2·fmax</code></p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>fmax</code></td><td>The highest frequency contained in the analogue signal.</td></tr>
+<tr><td>Sampling theorem</td><td>If <code>fs ≥ 2·fmax</code>, the signal can be exactly recovered from its samples.</td></tr>
+<tr><td>Interpolation function</td><td>The function used to recover <code>x(t)</code> from its samples.</td></tr>
+<tr><td>Aliasing</td><td>A limitation that appears when sampling is not fast enough.</td></tr>
+<tr><td>Spectrum</td><td>A plot of magnitude against frequency.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A signal has highest frequency `fmax`. Which condition lets you recover it exactly?","options":["`fs ≥ fmax`","`fs ≤ 2·fmax`","`fs ≥ 2·fmax`","`fs = fmax/2`"],"answer":2,"why":"The sampling theorem requires the sampling rate to be at least twice the highest frequency."},
+{"q":"What sampling rate do audio CDs use?","options":["44.1 kHz","20 kHz","40 kHz","22.05 kHz"],"answer":0,"why":"CDs use 44.1 kHz, slightly more than twice the 20 kHz limit of hearing."},
+{"q":"(added example) The highest frequency in a signal is 5 kHz. What is the minimum sampling frequency?","options":["2.5 kHz","5 kHz","7.5 kHz","10 kHz"],"answer":3,"why":"The minimum is `2 × 5 kHz = 10 kHz`."},
+{"q":"What is used to recover `x(t)` from its sample values?","options":["A derivative","An interpolation function","A unit impulse count","A longer sampling period"],"answer":1,"why":"The theorem says `x(t)` can be exactly recovered using an interpolation function."}
+]</script>
+</body>
+</html>

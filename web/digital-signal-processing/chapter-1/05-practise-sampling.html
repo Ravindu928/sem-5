@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Practise Sampling · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="05-practise-sampling">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L3 and L4.</p>
+<h2>Brief</h2>
+<p>You will use the sampling rule and the sampling theorem on small problems. Write your answers before you open the solution.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>A) Sequence
+   x[n] = { 3.5, 4, 3.25, 2, 2.5, 3.0 }     first value is at n = -1
+
+B) Formula
+   x(t) = 10e^(-t) - 5e^(-0.5t)
+
+C) Spectrum of a signal (magnitude against f in kHz)
+   The shape is symmetric. It has content from -30 kHz to +30 kHz
+   and falls to zero at ±30 kHz. The axis is marked at -30, 0, 15, 30, 45.
+
+D) Sampling period (added example)
+   T = 0.125 ms</code></pre>
+<h2>Expected result</h2>
+<p>Four values for task 1 (one of them is not a number), a formula in <code>n</code> and <code>T</code> with its value at <code>n = 0</code>, one letter with a reason, and two frequencies.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["From A, write `x[0]`, `x[1]`, `x[3]` and `x[1.5]`.","From B, write `x[n]` for a sampling period `T`. Then find `x[0]`.","From C, choose the minimum sampling frequency needed to avoid aliasing: (a) 30 kHz, (b) 60 kHz, (c) 45 kHz, (d) none of the above.","From D, find the sampling frequency `fs`. Then find the highest signal frequency you can sample safely at this rate."],
+"hints":["For A, count along from `n = -1`. For B, replace `t` with `nT`.","For C, `fmax` is where the spectrum ends, not where the axis ends. For D, use `fs = 1/T`, then `fs ≥ 2·fmax`."],
+"solution":{"code":"1)  x[0] = 4,  x[1] = 3.25,  x[3] = 2.5,  x[1.5] = undefined\n\n2)  x[n] = 10e^(-nT) - 5e^(-0.5nT)\n    x[0] = 10 - 5 = 5\n\n3)  (b) 60 kHz\n    fmax = 30 kHz,  so fs ≥ 2 × 30 = 60 kHz\n\n4)  fs = 1 / 0.000125 s = 8000 Hz = 8 kHz\n    fmax ≤ fs/2 = 4 kHz","note":"`x[1.5]` is undefined because `n` must be an integer. In the spectrum, only the highest frequency with content matters. The 45 kHz mark is just part of the axis. The PDF asks the spectrum question but prints no answer, so 60 kHz is worked out from the sampling theorem."}
+}</script>
+</body>
+</html>

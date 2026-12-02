@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Sample a Signal · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="03-sample-a-signal">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A discrete-time signal is often made by <strong>sampling</strong> a continuous-time signal. Sampling means taking the value of <code>x(t)</code> at chosen moments.</p>
+
+<h2>The sampling rule</h2>
+<p>If the samples are equally spaced in time, you replace <code>t</code> with <code>nT</code>.</p>
+<pre data-lang="text"><code>x[n] = x(t) |t=nT = x(nT)                         (1.1)
+
+T      : sampling interval, or sampling period
+fs=1/T : sampling frequency (Hz)
+n      : sample number</code></pre>
+<p>Remember the brackets:</p>
+<ul>
+<li>Square brackets <code>[ ]</code> mean a discrete-time signal.</li>
+<li>Round brackets <code>( )</code> mean a continuous-time signal.</li>
+</ul>
+<p>(added example) If <code>T = 0.1</code> s, then <code>fs = 1/0.1 = 10</code> Hz. Sample number <code>n = 3</code> is taken at <code>t = 0.3</code> s.</p>
+
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[0,8.6],"y":[-1.2,1.2],"title":"analogue signal x(t)","xlabel":"t - time","wave":{"amp":1,"per":8,"kind":"sin","from":0,"to":8},"alt":"Analogue signal x(t), a sine wave"}</script></figure>
+<div class="arrow">↓</div>
+<div class="box sys" style="text-align:center">Switch that closes <code>fs = 1/T</code> times per second</div>
+<div class="arrow">↓</div>
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[0,8.6],"y":[-1.2,1.2],"xt":[0,1,7],"title":"samples x(nT) = x[n]","xlabel":"n - sample number","stemwave":{"amp":1,"per":8,"kind":"sin","from":0,"to":7},"alt":"Stem plot of the samples of the sine wave for n = 0 to 7"}</script></figure>
+</div>
+<p class="caption">Figure 1.4: Getting a discrete-time signal by sampling.</p>
+
+<h2>Reading a sampled sequence</h2>
+<p>Sampling the curve in the picture at <code>t = -T, 0, T, 2T, 3T, 4T</code> gives this sequence:</p>
+<figure class="fig" data-fig><script type="application/json">{"axis":"left","x":[-1.35,4.35],"y":[0,4.6],"xt":[[-1,"-T"],[0,"0"],[1,"T"],[2,"2T"],[3,"3T"],[4,"4T"]],"yt":[1,2,3,4],"title":"T: sampling period","ylabel":"x(t)","smooth":[[[-1,3.5],[0,4],[1,3.25],[2,2],[3,2.5],[4,3]]],"marks":[[-1,3.5],[0,4],[1,3.25],[2,2],[3,2.5],[4,3]],"alt":"Smooth curve x(t) through the points (-T, 3.5), (0, 4), (T, 3.25), (2T, 2), (3T, 2.5) and (4T, 3.0)"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"axis":"left","x":[-1.35,4.35],"y":[0,4.6],"xt":[-1,0,1,2,3,4],"yt":[1,2,3,4],"ylabel":"x[n]","xlabel":"sample number (n)","stems":[[-1,3.5],[0,4],[1,3.25],[2,2],[3,2.5],[4,3]],"alt":"Stem plot of x[n] for n = -1 to 4 with values 3.5, 4, 3.25, 2, 2.5, 3.0"}</script></figure>
+<p class="caption">Sampling keeps the values at t = nT and nothing in between.</p>
+<pre data-lang="text"><code>x[n] = { 3.5,  4,  3.25,  2,  2.5,  3.0 }
+n    =   -1    0    1     2    3     4</code></pre>
+<p>So <code>x[-1] = 3.5</code>, <code>x[0] = 4</code>, <code>x[2] = 2</code> and <code>x[4] = 3.0</code>.</p>
+
+<h2>Undefined is not zero</h2>
+<p><code>x[n]</code> is defined only for integer values of <code>n</code>. It is wrong to think that <code>x[1.5]</code> is zero. <code>x[1.5]</code> is simply <strong>undefined</strong>.</p>
+
+<h2>Sampling formulas</h2>
+<p>To sample a formula, write <code>nT</code> wherever you see <code>t</code>.</p>
+<pre data-lang="text"><code>1)  x(t) = e^(at)                    x[n] = e^(anT)
+2)  x(t) = 10e^(-t) - 5e^(-0.5t)     x[n] = 10e^(-nT) - 5e^(-0.5nT)</code></pre>
+<p class="note">Note: the PDF prints the second answer as <code>10^(-nT) - 5e^(-0.5nT)</code>. The <code>e</code> after <code>10</code> is missing. It is fixed above.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sampling</td><td>Forming <code>x[n]</code> by taking values of <code>x(t)</code> at chosen times.</td></tr>
+<tr><td>Sampling period <code>T</code></td><td>The time between two equally spaced samples.</td></tr>
+<tr><td>Sampling frequency <code>fs</code></td><td><code>fs = 1/T</code>, the sampling rate.</td></tr>
+<tr><td>Sample number <code>n</code></td><td>The integer index of a sample.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"With equally spaced samples, what is `x[n]`?","options":["`x(n + T)`","`x(nT)`","`x(T/n)`","`n·x(T)`"],"answer":1,"why":"Equation (1.1) says `x[n] = x(t)` evaluated at `t = nT`."},
+{"q":"If the sampling period is `T`, what is the sampling frequency?","options":["`fs = T`","`fs = 2T`","`fs = nT`","`fs = 1/T`"],"answer":3,"why":"The sampling frequency is the reciprocal of the sampling period."},
+{"q":"What is `x[1.5]` for a discrete-time signal `x[n]`?","options":["Undefined","Zero","The average of `x[1]` and `x[2]`","Equal to `x[1]`"],"answer":0,"why":"`x[n]` is defined only for integer `n`. It is not zero in between, it is undefined."},
+{"q":"You sample `x(t) = e^(at)` with period `T`. What is `x[n]`?","options":["`e^(an/T)`","`e^(a+nT)`","`e^(anT)`","`n·e^(aT)`"],"answer":2,"why":"Replace `t` with `nT`, which gives `e^(anT)`."}
+]</script>
+</body>
+</html>

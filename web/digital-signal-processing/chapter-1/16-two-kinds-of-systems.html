@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Two Kinds of Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="16-two-kinds-of-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You now know many signals. A system takes a signal in and gives a signal out, following a rule. Systems also come in two kinds.</p>
+
+<h2>Continuous-time systems</h2>
+<p>In a <strong>continuous-time system</strong>, the input <code>x(t)</code> and the output <code>y(t)</code> are continuous-time functions related by a rule.</p>
+<pre data-lang="text"><code>x(t) ──▶ [ Continuous-Time System ] ──▶ y(t)</code></pre>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-3,4.4],"y":[-1,1.5],"ylabel":"x(t)","xlabel":"t","smooth":[[[-2.5,0],[-1,0.8],[0,1.1],[0.7,0.4],[1.4,-0.6],[2.4,0.3],[3.1,0]]],"alt":"A smooth input curve x(t)"}</script></figure>
+<div class="arrow">↓</div>
+<div class="box sys" style="text-align:center">Continuous-Time System</div>
+<div class="arrow">↓</div>
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-3,4.4],"y":[-1,1.5],"ylabel":"y(t)","xlabel":"t","smooth":[[[-2.5,0],[-1,-0.2],[0,0],[1.3,0.55],[2.5,-0.05],[3.3,-0.15]]],"alt":"A smooth output curve y(t)"}</script></figure>
+</div>
+<p class="caption">Figure 1.11: A continuous-time system.</p>
+
+<h2>Discrete-time systems</h2>
+<p>In a <strong>discrete-time system</strong>, the input <code>x[n]</code> and the output <code>y[n]</code> are discrete-time functions related by a rule.</p>
+<pre data-lang="text"><code>x[n] ──▶ [ Discrete-Time System ] ──▶ y[n]</code></pre>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-3,4.4],"y":[-1.3,1.5],"ylabel":"x[n]","xlabel":"n","stems":[[-1,-1],[0,0.6],[1,1],[2,-0.7],[3,-1]],"alt":"A stem plot input x[n]"}</script></figure>
+<div class="arrow">↓</div>
+<div class="box sys" style="text-align:center">Discrete-Time System</div>
+<div class="arrow">↓</div>
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-3,4.4],"y":[-1.3,1.5],"ylabel":"y[n]","xlabel":"n","stems":[[-1,-0.3],[0,1.1],[1,0.3],[2,-0.8],[3,0.8]],"alt":"A stem plot output y[n]"}</script></figure>
+</div>
+<p class="caption">Figure 1.12: A discrete-time system.</p>
+
+<h2>Differential or difference</h2>
+<p>This is an important mathematical difference:</p>
+<ul>
+<li>Continuous-time systems are described by <strong>differential equations</strong>. These use derivatives, such as <code>dy(t)/dt</code>.</li>
+<li>Discrete-time systems are described by <strong>difference equations</strong>. These use values at different sample numbers, such as <code>y[n]</code> and <code>y[n-1]</code>.</li>
+</ul>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th></th><th>Continuous-time system</th><th>Discrete-time system</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td>analogue, <code>x(t)</code></td><td>digital, <code>x[n]</code></td></tr>
+<tr><td>Output</td><td>analogue, <code>y(t)</code></td><td>digital, <code>y[n]</code></td></tr>
+<tr><td>Described by</td><td>differential equations</td><td>difference equations</td></tr>
+</tbody>
+</table>
+</div>
+<p class="caption">differen<strong>TIAL</strong> for continuous, differen<strong>CE</strong> for discrete.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Continuous-time system</td><td>Input and output are continuous-time functions.</td></tr>
+<tr><td>Discrete-time system</td><td>Input and output are discrete-time functions.</td></tr>
+<tr><td>Differential equation</td><td>An equation with derivatives; describes continuous-time systems.</td></tr>
+<tr><td>Difference equation</td><td>An equation linking samples; describes discrete-time systems.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What describes a discrete-time system?","options":["A differential equation","A difference equation","Only a circuit diagram","The sampling theorem"],"answer":1,"why":"Discrete-time systems are characterised by difference equations."},
+{"q":"What describes a continuous-time system?","options":["A difference equation","A table of samples","A differential equation","A stem plot"],"answer":2,"why":"Continuous-time systems are characterised by differential equations."},
+{"q":"What are the input and output of a discrete-time system?","options":["`x[n]` and `y[n]`","`x(t)` and `y(t)`","`x(t)` and `y[n]`","`T` and `fs`"],"answer":0,"why":"Both are discrete-time functions, written with square brackets."},
+{"q":"Which equation is a difference equation? (added example)","options":["`dy(t)/dt + y(t) = x(t)`","`y(t) = du(t)/dt`","`d²y(t)/dt² = x(t)`","`y[n] = 0.5 y[n-1] + x[n]`"],"answer":3,"why":"It links samples at different values of `n` and has no derivatives."}
+]</script>
+</body>
+</html>

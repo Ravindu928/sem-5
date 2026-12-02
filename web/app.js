@@ -306,6 +306,109 @@
     }).join("");
   }
 
+  /* ---------- figures: SVG plots and circuits, drawn from JSON inside figure[data-fig] ---------- */
+  function seq(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
+  function waveAt(w, x) { return (w.off || 0) + w.amp * (w.kind === "cos" ? Math.cos : Math.sin)(2 * Math.PI * x / w.per); }
+  function svgOpen(w, h, alt) { return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(alt || "diagram").replace(/"/g, "&quot;") + '">'; }
+  function sLine(x1, y1, x2, y2, cls) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + (cls || "ax") + '"/>'; }
+  function sText(x, y, t, cls, anchor) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || "lbl") + '" text-anchor="' + (anchor || "middle") + '">' + esc(t) + "</text>"; }
+  function sDot(x, y, cls, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + (r || 3.5) + '" class="' + (cls || "pt") + '"/>'; }
+  function sPath(d, cls) { return '<path d="' + d + '" class="' + cls + '"/>'; }
+  function sHead(x1, y1, x2, y2, cls) {
+    var a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+    return sPath("M" + x2 + " " + y2 + "L" + (x2 - s * Math.cos(a - .42)) + " " + (y2 - s * Math.sin(a - .42)) + "L" + (x2 - s * Math.cos(a + .42)) + " " + (y2 - s * Math.sin(a + .42)) + "Z", cls || "head");
+  }
+  function sArrow(x1, y1, x2, y2, cls, head) { return sLine(x1, y1, x2, y2, cls) + sHead(x1, y1, x2, y2, head); }
+  function poly(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(""); }
+  function smoothPath(p) {
+    var d = "M" + p[0][0] + " " + p[0][1];
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+      d += "C" + (b[0] + (c[0] - a[0]) / 6) + " " + (b[1] + (c[1] - a[1]) / 6) + " " + (c[0] - (e[0] - b[0]) / 6) + " " + (c[1] - (e[1] - b[1]) / 6) + " " + c[0] + " " + c[1];
+    }
+    return d;
+  }
+  function plotSvg(c) {
+    var W = c.w || 560, H = c.h || 180, l = c.left || 36, r = 22, t = c.title || c.ylabel ? 28 : 14, b = c.xlabel ? 40 : 24;
+    var x0 = c.x[0], x1 = c.x[1], y0 = c.y[0], y1 = c.y[1];
+    function X(v) { return l + (v - x0) / (x1 - x0) * (W - l - r); }
+    function Y(v) { return t + (y1 - v) / (y1 - y0) * (H - t - b); }
+    function map(pts) { return pts.map(function (p) { return [X(p[0]), Y(p[1])]; }); }
+    var base = Math.min(Math.max(0, y0), y1), ax = c.axis !== "left" && x0 < 0 && x1 > 0 ? X(0) : l;
+    var s = svgOpen(W, H, c.alt) + sArrow(l, Y(base), W - 6, Y(base)) + sArrow(ax, H - b, ax, t - 8);
+    (c.xt || []).forEach(function (v) { var a = Array.isArray(v) ? v : [v, String(v)]; s += sLine(X(a[0]), Y(base) - 3, X(a[0]), Y(base) + 3) + sText(X(a[0]), H - b + 15, a[1], "tick"); });
+    (c.yt || []).forEach(function (v) { var a = Array.isArray(v) ? v : [v, String(v)]; s += sLine(ax - 3, Y(a[0]), ax + 3, Y(a[0])) + sText(ax - 7, Y(a[0]) + 4, a[1], "tick", "end"); });
+    (c.dash || []).forEach(function (d) { s += sLine(X(d[0]), Y(d[1]), X(d[2]), Y(d[3]), "dash"); });
+    if (c.wave) { var wp = [], from = c.wave.from, to = c.wave.to; for (var i = 0; i <= 160; i++) { var v = from + (to - from) * i / 160; wp.push([v, waveAt(c.wave, v)]); } s += sPath(poly(map(wp)), "sig"); }
+    if (c.humps) { var hu = c.humps; seq(hu.from, hu.to).forEach(function (n) { var hp = []; for (var j = 0; j <= 30; j++) { var u = -1 + j / 15; hp.push([n + u * hu.half, hu.h * Math.sqrt(Math.max(0, 1 - u * u))]); } s += sPath(poly(map(hp)), "sig") + sLine(X(n), Y(0), X(n), Y(hu.h), "dash"); }); }
+    (c.lines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig"); });
+    (c.smooth || []).forEach(function (p) { s += sPath(smoothPath(map(p)), "sig"); });
+    var stems = (c.stems || []).slice();
+    if (c.stemwave) seq(c.stemwave.from, c.stemwave.to).forEach(function (n) { stems.push([n, waveAt(c.stemwave, n)]); });
+    stems.forEach(function (p) { var hl = (c.hl || []).indexOf(p[0]) >= 0; s += sLine(X(p[0]), Y(base), X(p[0]), Y(p[1]), hl ? "stem hl" : "stem") + sDot(X(p[0]), Y(p[1]), hl ? "pt hl" : "pt", hl ? 5 : 3.5); });
+    (c.arrows || []).forEach(function (p) { s += sArrow(X(p[0]), Y(0), X(p[0]), Y(p[1]), "stem hl", "head hl"); });
+    (c.marks || []).forEach(function (p) { s += sDot(X(p[0]), Y(p[1])); });
+    (c.dims || []).forEach(function (d) { var a = [X(d[0]), Y(d[1]), X(d[2]), Y(d[3])]; s += sLine(a[0], a[1], a[2], a[3], "dim") + sHead(a[0], a[1], a[2], a[3]) + sHead(a[2], a[3], a[0], a[1]); });
+    if (c.bracket) { var k0 = X(c.bracket[0]), k1 = X(c.bracket[1]), ky = Y(c.bracket[2]); s += sPath("M" + k0 + " " + (ky + 6) + "V" + ky + "H" + k1 + "V" + (ky + 6), "brk") + sText((k0 + k1) / 2, ky - 5, c.bracket[3], "acc"); }
+    if (c.ellipsis !== undefined) s += sText(l + 8, Y(c.ellipsis), "…", "lbl") + sText(W - r - 4, Y(c.ellipsis), "…", "lbl");
+    (c.texts || []).forEach(function (a) { s += sText(X(a[0]), Y(a[1]), a[2], "lbl", a[3]); });
+    if (c.ylabel) s += sText(ax + 8, t - 12, c.ylabel, "acc", "start");
+    if (c.title) s += sText(W - r, 12, c.title, "lbl", "end");
+    if (c.xlabel) s += sText((l + W - r) / 2, H - 5, c.xlabel, "lbl");
+    return s + "</svg>";
+  }
+  /* RC series loop: source on the left, resistor on top, capacitor on the right */
+  function circuitSvg(c) {
+    var s = svgOpen(360, 200, c.alt);
+    s += sPath("M70 80V30H150L156 18L168 42L180 18L192 42L204 18L210 30H270V92M270 108V170H70V132", "wire");
+    s += '<circle cx="70" cy="106" r="26" class="wire"/>' + sText(70, 102, "+", "lbl") + sText(70, 122, "−", "lbl");
+    s += sLine(252, 92, 288, 92, "wire") + sLine(252, 108, 288, 108, "wire");
+    s += sPath("M270 30H300M270 170H300", "wire") + sDot(303, 30, "node") + sDot(303, 170, "node");
+    s += sText(180, 12, "R", "lbl") + sText(244, 104, "C", "lbl");
+    s += sArrow(92, 30, 130, 30, "wire") + sText(112, 48, "i(t)", "acc");
+    s += sPath("M130 126C150 72 220 74 230 106C236 126 212 138 188 146", "brk") + sHead(212, 136, 186, 147, "head hl") + sText(174, 118, "i(t)", "acc");
+    s += sText(312, 62, "+", "lbl") + sText(314, 106, "vC(t)", "acc", "start") + sText(312, 150, "−", "lbl") + sArrow(303, 150, 303, 54, "dim");
+    if (c.source) s += sText(36, 100, c.source, "acc", "end");
+    if (c.io) s += sText(36, 120, "input", "lbl", "end") + sText(314, 124, "output", "lbl", "start");
+    return s + "</svg>";
+  }
+  /* box with two inputs and two outputs */
+  function blockSvg(c) {
+    var s = svgOpen(360, 200, c.alt) + '<rect x="125" y="50" width="110" height="110" rx="12" class="wire"/>' + sText(180, 110, "System", "big");
+    [75, 135].forEach(function (y) { s += sArrow(25, y, 125, y, "wire") + sArrow(235, y, 335, y, "wire"); });
+    return s + sText(72, 110, "Input", "acc") + sText(288, 110, "Output", "acc") + "</svg>";
+  }
+  /* slider figures: shift a sequence by k, or change the base of an exponential */
+  function sliderFig(fig, c) {
+    var sl = c.slider, id = "sl" + Math.random().toString(36).slice(2, 7);
+    fig.innerHTML = '<div class="slider"><label for="' + id + '">' + esc(sl.label) + '</label><input type="range" id="' + id + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '" value="' + sl.value + '"><output for="' + id + '" aria-live="polite"></output></div><div></div>';
+    var input = $("input", fig), out = $("output", fig), view = fig.lastChild;
+    function draw() {
+      var v = +input.value, cfg = JSON.parse(JSON.stringify(c)), text;
+      if (sl.kind === "shift") {
+        var vals = {}; sl.base.forEach(function (p) { vals[p[0] + v] = p[1]; });
+        cfg.stems = seq(c.x[0] + 1, c.x[1] - 1).map(function (n) { return [n, vals[n] || 0]; });
+        cfg.hl = [v];
+        cfg.ylabel = v === 0 ? "x[n]" : "x[n " + (v > 0 ? "- " + v : "+ " + -v) + "]";
+        text = "k = " + v + (v > 0 ? " · delay by " + v : v < 0 ? " · advance by " + -v : " · no shift");
+      } else {
+        cfg.stems = seq(0, 10).map(function (n) { return [n, Math.pow(v, n)]; });
+        var top = Math.max(1, Math.pow(v, 10)), nice = top > 1 ? Math.ceil(top) : 1;
+        cfg.y = [0, nice * 1.15]; cfg.yt = [1]; if (nice > 1) cfg.yt.push(nice);
+        text = "α = " + v.toFixed(2) + (v > 1 ? " · |α| > 1, grows" : v < 1 ? " · |α| < 1, decays" : "");
+      }
+      out.textContent = text; view.innerHTML = plotSvg(cfg);
+    }
+    input.addEventListener("input", draw); draw();
+  }
+  function buildFigures() {
+    Array.prototype.forEach.call(document.querySelectorAll("figure[data-fig]"), function (fig) {
+      var c; try { c = JSON.parse($("script", fig).textContent); } catch (e) { return; }
+      if (c.slider) sliderFig(fig, c);
+      else fig.innerHTML = c.type === "circuit" ? circuitSvg(c) : c.type === "block" ? blockSvg(c) : plotSvg(c);
+    });
+  }
+
   /* ---------- keyboard ---------- */
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -319,6 +422,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     ctx(); renderTop(); buildHome(); buildModule(); buildLesson();
-    if (PG) { buildReading(); buildQuiz(); buildLab(); }
+    if (PG) { buildReading(); buildFigures(); buildQuiz(); buildLab(); }
   });
 })();

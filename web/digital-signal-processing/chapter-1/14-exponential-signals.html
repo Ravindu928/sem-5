@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Exponential Signals · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="14-exponential-signals">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Another basic signal is the <strong>exponential</strong>. Each sample is the one before it multiplied by the same number.</p>
+
+<h2>The form</h2>
+<p>In discrete time, a real exponential signal is usually written:</p>
+<pre data-lang="text"><code>x[n] = c α^n                      (1.10)</code></pre>
+<p><code>c</code> and <code>α</code> are real numbers here.</p>
+
+<h2>Grow or decay</h2>
+<p>Look at the size of <code>α</code>, written <code>|α|</code> (its value without the sign).</p>
+<ul>
+<li>If <code>|α| &gt; 1</code>, the magnitude of the signal <strong>grows</strong> exponentially with <code>n</code>.</li>
+<li>If <code>|α| &lt; 1</code>, you have a <strong>decaying</strong> exponential.</li>
+</ul>
+<p>(added example) With <code>c = 1</code>:</p>
+<pre data-lang="text"><code>n       :  0    1     2      3
+α = 2   :  1    2     4      8
+α = 0.5 :  1    0.5   0.25   0.125</code></pre>
+
+<figure class="fig" data-fig><script type="application/json">{"h":170,"x":[0,10.6],"y":[0,1.15],"xt":[0,1,2,3,4,5,6,7,8,9,10],"yt":[0.5,1],"title":"α > 1, c > 0","ylabel":"x[n]","xlabel":"n","stems":[[0,0.01],[1,0.01],[2,0.02],[3,0.03],[4,0.05],[5,0.08],[6,0.14],[7,0.22],[8,0.37],[9,0.61],[10,1]],"alt":"Stem plot of a growing exponential rising to 1 at n = 10"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":170,"x":[0,10.6],"y":[0,1.15],"xt":[0,1,2,3,4,5,6,7,8,9,10],"yt":[0.5,1],"title":"0 < α < 1, c > 0","ylabel":"x[n]","xlabel":"n","stems":[[0,1],[1,0.61],[2,0.37],[3,0.22],[4,0.14],[5,0.08],[6,0.05],[7,0.03],[8,0.02],[9,0.01],[10,0.01]],"alt":"Stem plot of a decaying exponential falling from 1 at n = 0"}</script></figure>
+<p class="caption">Figure 1.8: Examples of discrete-time exponential signals.</p>
+
+<p>Try it: move the slider to change <code>α</code> (with <code>c = 1</code>). The vertical scale adjusts to fit.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":180,"left":48,"x":[0,10.6],"y":[0,1.15],"xt":[0,1,2,3,4,5,6,7,8,9,10],"ylabel":"x[n]","xlabel":"n","alt":"Interactive stem plot of alpha to the power n","slider":{"kind":"alpha","label":"α","min":0.2,"max":1.8,"step":0.05,"value":0.6}}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Discrete-time exponential</td><td><code>x[n] = c α^n</code>.</td></tr>
+<tr><td>Growing exponential</td><td><code>|α| &gt; 1</code>: the magnitude increases with <code>n</code>.</td></tr>
+<tr><td>Decaying exponential</td><td><code>|α| &lt; 1</code>: the magnitude shrinks with <code>n</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is the usual form of a real discrete-time exponential?","options":["`x[n] = c n^α`","`x[n] = c + αn`","`x[n] = α sin(cn)`","`x[n] = c α^n`"],"answer":3,"why":"Equation (1.10) puts the sample number `n` in the exponent."},
+{"q":"Which value of `α` gives a decaying exponential?","options":["0.8","1.2","2","-3"],"answer":0,"why":"Only 0.8 has `|α| < 1`."},
+{"q":"What happens to the magnitude when `|α| > 1`?","options":["It stays constant","It decays to zero","It grows exponentially with `n`","It repeats with period `α`"],"answer":2,"why":"Each step multiplies the size by more than 1."},
+{"q":"(added example) For `x[n] = 3 · 2^n`, what is `x[2]`?","options":["36","12","7","6"],"answer":1,"why":"`3 · 2^2 = 3 · 4 = 12`."}
+]</script>
+</body>
+</html>

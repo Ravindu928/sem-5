@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Build Signals From Steps · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="08-build-signals-from-steps">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You can build new shapes by combining unit steps. Each step can be shifted, scaled, added or subtracted.</p>
+
+<h2>Example 1, a single pulse</h2>
+<p>Sketch <code>y[n] = u[n] - u[n - 1]</code>.</p>
+<p><code>u[n - 1]</code> is <code>u[n]</code> delayed by 1 sample, so it starts at <code>n = 1</code>. Subtract point by point.</p>
+<pre data-lang="text"><code>n        : -2  -1   0   1   2   3
+u[n]     :  0   0   1   1   1   1
+u[n-1]   :  0   0   0   1   1   1
+y[n]     :  0   0   1   0   0   0</code></pre>
+<p>Only one sample is left, at <code>n = 0</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-2.5,3.6],"y":[0,1.4],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"u[n]","stems":[[-2,0],[-1,0],[0,1],[1,1],[2,1],[3,1]],"alt":"Stem plot of u[n] for n = -2 to 3"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-2.5,3.6],"y":[0,1.4],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"u[n-1]","stems":[[-2,0],[-1,0],[0,0],[1,1],[2,1],[3,1]],"alt":"Stem plot of u[n-1] for n = -2 to 3"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":120,"x":[-2.5,3.6],"y":[0,1.4],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"y[n]","stems":[[-2,0],[-1,0],[0,1],[1,0],[2,0],[3,0]],"hl":[0],"alt":"Stem plot of y[n], equal to 1 only at n = 0"}</script></figure>
+
+<h2>Example 2, a staircase</h2>
+<p>Sketch <code>y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)</code>.</p>
+<p>Draw each part first:</p>
+<ul>
+<li><code>u(t + 1)</code>: height 1, starts at <code>t = -1</code>.</li>
+<li><code>2u(t)</code>: height 2, starts at <code>t = 0</code>. It is subtracted.</li>
+<li><code>0.5u(t - 2)</code>: height 0.5, starts at <code>t = 2</code>.</li>
+</ul>
+<p>Then add them in each time range:</p>
+<pre data-lang="text"><code>range           u(t+1)   -2u(t)   0.5u(t-2)     y(t)
+t &lt; -1             0        0         0           0
+-1 ≤ t &lt; 0         1        0         0           1
+0 ≤ t &lt; 2          1       -2         0          -1
+t ≥ 2              1       -2        0.5        -0.5</code></pre>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[-3.3,4.7],"y":[-1.4,2.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1,2],"ylabel":"u(t+1)","lines":[[[-3,0],[-1,0],[-1,1],[4,1]]],"alt":"u(t+1): a step of height 1 starting at t = -1"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[-3.3,4.7],"y":[-1.4,2.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1,2],"ylabel":"2u(t)","lines":[[[-3,0],[0,0],[0,2],[4,2]]],"alt":"2u(t): a step of height 2 starting at t = 0"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[-3.3,4.7],"y":[-1.4,2.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1,2],"ylabel":"0.5u(t-2)","lines":[[[-3,0],[2,0],[2,0.5],[4,0.5]]],"alt":"0.5u(t-2): a step of height 0.5 starting at t = 2"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[-3.3,4.7],"y":[-1.4,2.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1,2],"ylabel":"y(t)","lines":[[[-3,0],[-1,0],[-1,1],[0,1],[0,-1],[2,-1],[2,-0.5],[4,-0.5]]],"alt":"y(t): 0, then 1 from -1 to 0, then -1 from 0 to 2, then -0.5 from 2"}</script></figure>
+</div>
+
+<h2>A method that always works</h2>
+<ol>
+<li>Find the times where each step switches on.</li>
+<li>Split the time axis at those times.</li>
+<li>In each range, add up the parts.</li>
+<li>Draw the result.</li>
+</ol>
+<ol class="steps">
+<li>Find switch times</li>
+<li>Split the axis</li>
+<li>Add per range</li>
+<li>Draw</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Scaled step</td><td>A unit step multiplied by a number, such as <code>2u(t)</code>.</td></tr>
+<tr><td>Shifted step</td><td>A unit step that switches on at another time, such as <code>u(t - 2)</code>.</td></tr>
+<tr><td>Point-by-point</td><td>Combining signals by working out each time separately.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"For `y[n] = u[n] - u[n - 1]`, which samples equal 1?","options":["All samples with `n ≥ 0`","Only `n = 0`","Only `n = 1`","`n = 0` and `n = 1`"],"answer":1,"why":"The two steps cancel from `n = 1` onward, leaving only the sample at `n = 0`."},
+{"q":"In `y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)`, what is `y(1)`?","options":["1","-0.5","-2","-1"],"answer":3,"why":"At `t = 1`, the sum is `1 - 2 + 0 = -1`."},
+{"q":"For the same `y(t)`, what is the value for `t ≥ 2`?","options":["-0.5","0.5","0","-1.5"],"answer":0,"why":"`1 - 2 + 0.5 = -0.5`."},
+{"q":"When does the term `u(t + 1)` switch on?","options":["`t = 1`","`t = 0`","`t = -1`","`t = 2`"],"answer":2,"why":"It is 1 when `t + 1 ≥ 0`, so from `t = -1`."}
+]</script>
+</body>
+</html>

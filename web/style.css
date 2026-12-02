@@ -189,6 +189,41 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 .list .grow { flex: 1; }
 .list .sub { font: 500 12px var(--mono); color: var(--muted); }
 
+/* ---------- figures (SVG plots, circuits) ---------- */
+.fig { margin: 12px 0; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.fig svg { display: block; width: 100%; height: auto; font-family: var(--mono); }
+.fig .ax { stroke: var(--dim); stroke-width: 1; }
+.fig .head { fill: var(--dim); }
+.fig .head.hl { fill: var(--accent); }
+.fig .sig { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.fig .stem { stroke: var(--muted); stroke-width: 1.5; }
+.fig .stem.hl { stroke: var(--accent); stroke-width: 2.5; }
+.fig .pt { fill: var(--text); }
+.fig .pt.hl { fill: var(--accent); }
+.fig .dash { stroke: var(--dim); stroke-width: 1; stroke-dasharray: 4 3; }
+.fig .dim { stroke: var(--muted); stroke-width: 1; }
+.fig .brk { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.fig .wire { fill: none; stroke: var(--text); stroke-width: 1.6; }
+.fig .node { fill: var(--text); }
+.fig text { fill: var(--muted); font-size: 12px; }
+.fig text.tick { font-size: 11px; }
+.fig text.acc { fill: var(--accent); }
+.fig text.big { fill: var(--text); font-size: 15px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.pair .fig { margin: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.flow { display: flex; flex-direction: column; align-items: stretch; gap: 6px; margin: 12px 0; }
+.flow .fig { margin: 0; }
+.slider { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font: 500 12px var(--mono); color: var(--muted); }
+.slider input { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.slider output { color: var(--accent); min-width: 190px; }
+.tokens { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 16px 0; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.tok { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tok b { font: 500 14px var(--mono); color: var(--text); padding: 3px 6px; border: 1px solid transparent; border-bottom-color: var(--dim); white-space: nowrap; }
+.tok small { font-size: 11px; color: var(--muted); text-align: center; max-width: 140px; line-height: 1.35; }
+.tok.hl b { border-color: var(--accent); border-radius: 6px; }
+.tok.hl small { color: var(--accent); }
+.scroll { overflow-x: auto; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .lesson-grid { grid-template-columns: 1fr; }
@@ -202,6 +237,7 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
   .dd-menu { min-width: 0; width: 100%; left: 0; right: auto; }
   .spacer { display: none; }
   .row { flex-direction: column; }
+  .pair { grid-template-columns: 1fr; }
 }
 
 /* ---------- landing page only (body.home) ---------- */

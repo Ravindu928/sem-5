@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Continuous and Discrete Time · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="02-continuous-and-discrete-time">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>There are two types of signals: continuous-time signals and discrete-time signals. The difference is in the time variable.</p>
+
+<h2>Continuous-time signals</h2>
+<p>A continuous-time signal is written <code>x(t)</code>. The <strong>independent variable</strong> <code>t</code> is the thing you choose freely, here time. It is continuous, so <code>x(t)</code> is defined for all <code>t</code>.</p>
+<pre data-lang="text"><code>t : continuous time,  -∞ &lt; t &lt; ∞</code></pre>
+
+<h2>Discrete-time signals</h2>
+<p>A discrete-time signal is defined only at separate (discrete) times. So its independent variable takes only a discrete set of values. A discrete-time signal is a <strong>sequence of numbers</strong>. It is written <code>x[n]</code>.</p>
+<pre data-lang="text"><code>n : discrete time,  n = … -2, -1, 0, 1, 2, …</code></pre>
+
+<h2>Examples</h2>
+<ul>
+<li>A person's body temperature is a continuous-time signal.</li>
+<li>Stock prices printed in the daily newspaper are a discrete-time signal.</li>
+<li>Voltages and currents are usually shown as continuous-time signals. They can also be discrete-time signals if they are given only at a discrete set of values of <code>t</code>.</li>
+</ul>
+
+<figure class="fig" data-fig><script type="application/json">{"x":[0,21],"y":[0,3.4],"xt":[0,5,10,15,20],"yt":[1,2,3],"title":"Continuous-time signal","xlabel":"time (t)","wave":{"off":2,"amp":1,"per":20,"kind":"sin","from":0,"to":20},"alt":"Smooth curve y = 2 + sin(2 pi t / 20) for t from 0 to 20"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"x":[0,21],"y":[0,3.4],"xt":[0,5,10,15,20],"yt":[1,2,3],"title":"Discrete-time signal","xlabel":"sample number (n)","stemwave":{"off":2,"amp":1,"per":20,"kind":"sin","from":0,"to":20},"alt":"Stem plot of the same values at n = 0 to 20"}</script></figure>
+<p class="caption">Same shape. One is defined everywhere, one only at whole sample numbers.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Independent variable</td><td>The variable the signal depends on, such as <code>t</code> or <code>n</code>.</td></tr>
+<tr><td>Continuous-time signal</td><td>A signal <code>x(t)</code> defined for all values of <code>t</code>.</td></tr>
+<tr><td>Discrete-time signal</td><td>A signal <code>x[n]</code> defined only at discrete times; a sequence of numbers.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which statement about a continuous-time signal `x(t)` is correct?","options":["It is defined only for whole numbers `t`","It is a list of exactly 20 numbers","It is defined for all values of `t`","It is defined only for positive `t`"],"answer":2,"why":"`t` is continuous and ranges from minus infinity to infinity, so `x(t)` is defined for all `t`."},
+{"q":"Which of these is a discrete-time signal?","options":["Stock prices printed in the daily newspaper","A person's body temperature","A smooth voltage that exists at every instant","A current known at all values of `t`"],"answer":0,"why":"The newspaper gives one value per day, so the values exist only at discrete times."},
+{"q":"What values can `n` take?","options":["Any real number","Only positive integers","Only numbers between 0 and 1","Integers such as -2, -1, 0, 1, 2"],"answer":3,"why":"`n` is discrete time and takes integer values, including negative ones."},
+{"q":"When can a voltage be treated as a discrete-time signal?","options":["Never, voltages are always continuous","When it is specified only at a discrete set of values of `t`","When it is larger than 1 volt","When it never changes"],"answer":1,"why":"If you only specify the voltage at separate times, you have a discrete-time signal."}
+]</script>
+</body>
+</html>

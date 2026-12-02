@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 The Unit Step · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-1" data-page="06-the-unit-step">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The <strong>unit step</strong> is a signal that is off before time zero and on from time zero. It is one of the basic building blocks.</p>
+
+<h2>Continuous-time unit step</h2>
+<pre data-lang="text"><code>u(t) = 1   for t ≥ 0
+u(t) = 0   for t &lt; 0              (1.2)</code></pre>
+<p>The unit step is <strong>discontinuous</strong> at <code>t = 0</code>. That means it jumps there.</p>
+
+<h2>Discrete-time unit step</h2>
+<p>Sample the unit step, <code>u[n] = u(t)|t=nT</code>, and you get:</p>
+<pre data-lang="text"><code>u[n] = 1   for n ≥ 0
+u[n] = 0   for n &lt; 0              (1.3)</code></pre>
+<p>(added example) <code>u[-2] = 0</code>, <code>u[0] = 1</code>, <code>u[5] = 1</code>.</p>
+
+<h2>Look at the boundary</h2>
+<p>The value at zero belongs to the "on" side. Both definitions use <code>≥ 0</code>. So <code>u(0) = 1</code> and <code>u[0] = 1</code>.</p>
+
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":160,"x":[-3.3,4.6],"y":[0,1.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"u(t)","lines":[[[-3,0],[0,0],[0,1],[4,1]]],"alt":"u(t): zero from t = -3 to 0, a jump at 0, then 1 up to t = 4"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":160,"x":[-3.5,4.6],"y":[0,1.4],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"u[n]","stems":[[-3,0],[-2,0],[-1,0],[0,1],[1,1],[2,1],[3,1],[4,1]],"alt":"Stem plot of u[n]: 0 at n = -3 to -1 and 1 at n = 0 to 4"}</script></figure>
+</div>
+<p class="caption">Off for negative time, on from zero.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Unit step <code>u(t)</code></td><td>1 for <code>t ≥ 0</code>, 0 for <code>t &lt; 0</code>.</td></tr>
+<tr><td>Unit step sequence <code>u[n]</code></td><td>1 for <code>n ≥ 0</code>, 0 for <code>n &lt; 0</code>.</td></tr>
+<tr><td>Discontinuous</td><td>Has a sudden jump.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `u[0]`?","options":["0","1","0.5","Undefined"],"answer":1,"why":"The definition gives 1 for `n ≥ 0`, and this includes `n = 0`."},
+{"q":"What is `u(t)` for `t < 0`?","options":["1","-1","0","`t`"],"answer":2,"why":"Before time zero the unit step is 0."},
+{"q":"Where is the continuous-time unit step discontinuous?","options":["At `t = 0`","At `t = 1`","At every integer `t`","Nowhere"],"answer":0,"why":"It jumps from 0 to 1 at `t = 0`."},
+{"q":"How is `u[n]` obtained from `u(t)`?","options":["By differentiating `u(t)`","By delaying `u(t)` by one second","By doubling `u(t)`","By sampling `u(t)` at `t = nT`"],"answer":3,"why":"`u[n] = u(t)` evaluated at `t = nT`."}
+]</script>
+</body>
+</html>
