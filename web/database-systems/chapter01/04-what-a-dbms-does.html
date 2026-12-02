@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 What a DBMS Does · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="04-what-a-dbms-does">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A DBMS is more than storage. It has a set of jobs. Some are typical (almost every DBMS does them). Others are extras.</p>
+
+<h2>Typical DBMS functions</h2>
+<ul>
+<li><strong>Define</strong> a database: its data types, structures and constraints.</li>
+<li><strong>Construct</strong> (load) the initial contents onto a secondary storage medium.</li>
+<li><strong>Manipulate</strong> the database:
+<ul>
+<li>Retrieval: querying and generating reports.</li>
+<li>Modification: insertions, deletions and updates.</li>
+<li>Access through web applications.</li>
+</ul></li>
+<li><strong>Process and share</strong> the data among many concurrent users and programs, while keeping all data valid and consistent.</li>
+</ul>
+
+<h2>How applications use a database</h2>
+<p>Applications interact with a database by generating:</p>
+<ul>
+<li><strong>Queries</strong>: they access different parts of the data and build the result of a request.</li>
+<li><strong>Transactions</strong>: they may read some data and update values, or create new data and store it in the database.</li>
+</ul>
+<p>Applications must also:</p>
+<ul>
+<li>Not allow unauthorized users to access data.</li>
+<li>Keep up with changing user requirements.</li>
+</ul>
+
+<h2>Additional DBMS functions</h2>
+<p>A DBMS may also provide:</p>
+<ul>
+<li>Protection or security to prevent unauthorized access.</li>
+<li>"Active" processing that takes internal actions on data.</li>
+<li>Presentation and visualization of data.</li>
+<li>Maintenance of the database and its programs over the life of the application. This is called database, software and system maintenance.</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th>Group</th><th>Functions</th></tr></thead>
+<tbody>
+<tr><td>Typical</td><td>define, construct, manipulate, process and share</td></tr>
+<tr><td>Additional</td><td>security, active processing, presentation and visualization, maintenance</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Define</td><td>Specify data types, structures and constraints</td></tr>
+<tr><td>Construct</td><td>Load the initial data onto storage</td></tr>
+<tr><td>Query</td><td>A request that reads parts of the data and forms a result</td></tr>
+<tr><td>Transaction</td><td>An action that may read data and update or add data</td></tr>
+<tr><td>Constraint</td><td>A rule the data must obey (used when defining a database)</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which DBMS function means loading the initial data onto storage?","options":["Define","Construct","Retrieve","Share"],"answer":1,"why":"\"Construct or load the initial database contents on a secondary storage medium.\""},
+{"q":"Inserting, deleting and updating data are examples of:","options":["Retrieval","Defining","Modification","Visualization"],"answer":2,"why":"The slide lists insertions, deletions and updates under modification."},
+{"q":"What is the difference between a query and a transaction?","options":["A query only reads and builds a result; a transaction may also update or add data","A query changes the structure; a transaction never changes anything","They are the same thing","A query is only for administrators"],"answer":0,"why":"Queries access data and form the result of a request. Transactions may read data and also update values or store new data."},
+{"q":"Which is an additional (not typical) DBMS function?","options":["Defining data types","Loading the initial data","Security to prevent unauthorized access","Retrieving data with queries"],"answer":2,"why":"Protection and security is listed under \"Additional DBMS functionality\"."}
+]</script>
+</body>
+</html>

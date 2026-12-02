@@ -29,8 +29,8 @@ Then:
 
 ## 2. Permissions (strict)
 
-- The project root is the `sem 4` folder. `class material/`, `planner/` and `web/` all sit there, side by side
-  (`sem 4/web/`). All paths in this file are relative to `sem 4/`.
+- The project root is the `sem 5` folder. `class material/`, `planner/` and `web/` all sit there, side by side
+  (`sem 5/web/`). All paths in this file are relative to `sem 5/`.
 - You may **create and edit files only inside `web/`**.
 - You may **read** `planner/` and the given PDF, but never edit anything in `planner/` or `class material/`.
 - Bash is only for `mkdir -p "web/..."` and read-only checks (`ls`, `grep`, `find`).

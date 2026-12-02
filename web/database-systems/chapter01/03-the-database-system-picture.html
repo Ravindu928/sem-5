@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 The Database System Picture · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="03-the-database-system-picture">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Figure 1.1 shows a simplified database system. Read it from top to bottom.</p>
+
+<h2>The flow of a request</h2>
+<ol>
+<li><strong>Users or programmers</strong> send requests through <strong>application programs or queries</strong>.</li>
+<li>The <strong>DBMS software</strong> handles them. First, "software to process queries/programs".</li>
+<li>Then "software to access stored data" reads or writes the data.</li>
+<li>The data lives in two stores: the <strong>stored database</strong> and the <strong>stored database definition (meta-data)</strong>.</li>
+</ol>
+<p>Everything inside the outer box is the <strong>database system</strong>. The grey inner box is the <strong>DBMS software</strong>.</p>
+
+<div class="diagram" role="img" aria-label="Figure 1.1 simplified database system environment">
+<div class="node box" style="text-align:center">Users / Programmers</div>
+<div class="arrow">↓</div>
+<div class="box sys">
+<span class="label">Database system</span>
+<div class="node">Application programs / Queries</div>
+<div class="arrow">↓</div>
+<div class="box dbms">
+<span class="label">DBMS software</span>
+<div class="node">Software to process queries / programs</div>
+<div class="arrow">↓</div>
+<div class="node">Software to access stored data</div>
+</div>
+<div class="arrow">↓</div>
+<div class="row">
+<div class="node">Stored database definition (meta-data)</div>
+<div class="node">Stored database</div>
+</div>
+</div>
+</div>
+<p class="caption">Figure 1.1: A simplified database system environment.</p>
+
+<h2>Two stores, two jobs</h2>
+<p>The stored database holds the data itself. The stored definition (meta-data) describes that data. You will meet meta-data again in L8.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Meta-data</td><td>The stored definition (description) of the database</td></tr>
+<tr><td>Stored database</td><td>The actual data</td></tr>
+<tr><td>Application program / query</td><td>What users and programmers use to send requests to the DBMS</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In Figure 1.1, who sends requests to the application programs and queries?","options":["The stored database","Users and programmers","The meta-data","The catalog"],"answer":1,"why":"The arrow starts at \"Users/Programmers\" and goes into application programs and queries."},
+{"q":"Which part touches the stored data directly?","options":["Software to access stored data","The users","The application program","The outer box label"],"answer":0,"why":"The DBMS has software to access stored data, which connects to both stores."},
+{"q":"What is the \"stored database definition\" also called?","options":["Query","Transaction","Meta-data","Mini-world"],"answer":2,"why":"The figure labels it \"Stored Database Definition (Meta-Data)\"."},
+{"q":"What does the large outer box in the figure represent?","options":["The database system","Only the users","Only the disk","A single query"],"answer":0,"why":"The outer box is labelled \"Database System\". The grey box inside is the DBMS software."}
+]</script>
+</body>
+</html>

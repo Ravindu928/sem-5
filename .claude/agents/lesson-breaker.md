@@ -38,7 +38,7 @@ planner/<module name>/<lesson name>-planner.md
 
 Example: `planner/softwear construction/lesson1-planner.md`
 
-- The project root is the `sem 4` folder. `planner/` sits there, next to `class material/` (`sem 4/planner/`). All paths in this file are relative to `sem 4/`.
+- The project root is the `sem 5` folder. `planner/` sits there, next to `class material/` (`sem 5/planner/`). All paths in this file are relative to `sem 5/`.
 - If `planner/<module name>/` does not exist, create it first:
   `mkdir -p "planner/<module name>"`. Always quote paths, because names contain spaces.
 - If the planner file already exists, **do not overwrite it**. Stop and report that it exists,

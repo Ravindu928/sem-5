@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Sharing and Transactions · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="10-sharing-and-transactions">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Many people use a database at the same time. A DBMS has to make that safe.</p>
+
+<h2>Concurrent users</h2>
+<p>A database lets a set of <strong>concurrent users</strong> (users at the same time) retrieve from and update it.</p>
+
+<h2>Concurrency control and recovery</h2>
+<ul>
+<li><strong>Concurrency control</strong> inside the DBMS guarantees that each <strong>transaction</strong> is correctly executed or aborted (cancelled).</li>
+<li>The <strong>recovery</strong> subsystem ensures that each completed transaction has its effect permanently recorded in the database.</li>
+</ul>
+
+<ol class="steps">
+<li>Many users</li>
+<li>Transactions</li>
+<li class="hl">Concurrency control (run correctly or abort)</li>
+<li class="hl">Recovery (completed effects are permanent)</li>
+</ol>
+
+<h2>OLTP</h2>
+<p><strong>OLTP</strong> (Online Transaction Processing) is a major part of database applications. It allows hundreds of concurrent transactions to run per second.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Concurrent users</td><td>Users who use the database at the same time</td></tr>
+<tr><td>Concurrency control</td><td>DBMS part that makes sure each transaction runs correctly or is aborted</td></tr>
+<tr><td>Recovery</td><td>DBMS part that makes sure completed transactions are permanently recorded</td></tr>
+<tr><td>OLTP</td><td>Online Transaction Processing: hundreds of concurrent transactions per second</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does concurrency control guarantee?","options":["That every user has the same view","That each transaction is correctly executed or aborted","That the catalog is empty","That data is never read"],"answer":1,"why":"This is the guarantee stated on the slide."},
+{"q":"Which subsystem makes sure a completed transaction is permanently recorded?","options":["Recovery","Presentation","Catalog","Data model"],"answer":0,"why":"The recovery subsystem records the effects of completed transactions permanently."},
+{"q":"What does OLTP stand for?","options":["Open Language Transfer Protocol","Online Transaction Processing","Object Level Table Processing","Offline Transaction Planning"],"answer":1,"why":"The slide gives the expansion directly."},
+{"q":"How many concurrent transactions can OLTP handle?","options":["One per minute","Only one at a time","Hundreds per second","None"],"answer":2,"why":"The slide says hundreds of concurrent transactions per second."}
+]</script>
+</body>
+</html>

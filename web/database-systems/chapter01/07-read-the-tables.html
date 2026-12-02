@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Read the Tables · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="07-read-the-tables">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L6.</p>
+<h2>Brief</h2>
+<p>Data in one table often points to another table through a shared value, like <code>Course_number</code> or <code>Section_identifier</code>. You will answer questions by following those links.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>COURSE:       Course_name | Course_number | Credit_hours | Department
+SECTION:      Section_identifier | Course_number | Semester | Year | Instructor
+GRADE_REPORT: Student_number | Section_identifier | Grade
+PREREQUISITE: Course_number | Prerequisite_number
+(Use the rows shown in L6.)</code></pre>
+<p>Open <a href="06-the-university-mini-world.html">L6</a> to see the rows.</p>
+<h2>Expected result</h2>
+<p>Short answers for all five questions that match the rows in the tables.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["What grade did student 17 get in section 112?","What is the course number and course name of section 112?","Who taught that section, and in which semester and year?","List every grade of student 8 with the course number of each section.","Which courses are prerequisites of `CS3380`, and what are their names?"],
+"hints":["Start in GRADE_REPORT, then jump to SECTION using `Section_identifier`.","To get a course name, jump from SECTION to COURSE using `Course_number`.","For task 5, filter PREREQUISITE on `Course_number = CS3380`, then look the results up in COURSE."],
+"solution":{"code":"1. B\n2. MATH2410, Discrete Mathematics\n3. Chang, Fall 05\n4. Section 85 (MATH2410) = A; 92 (CS1310) = A; 102 (CS3320) = B; 135 (CS3380) = A\n5. CS3320 (Data Structures) and MATH2410 (Discrete Mathematics)","note":"Each answer comes from following a shared column: Section_identifier links GRADE_REPORT to SECTION, and Course_number links SECTION and PREREQUISITE to COURSE. (The scan of the slide shows \"CS3360\" in the last SECTION row. It is read here as CS3380, since that is the Database course.)"}
+}</script>
+</body>
+</html>

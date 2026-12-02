@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 End Users · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="12-end-users">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p><strong>End users</strong> use the data for queries and reports, and some update the database. The slides sort them into four kinds.</p>
+
+<h2>Casual and naive (parametric) users</h2>
+<ul>
+<li><strong>Casual</strong> users access the database occasionally, when needed.</li>
+<li><strong>Naive or parametric</strong> users are a large part of all end users. They use well-defined functions called <strong>canned transactions</strong>. Mobile app users mostly fall in this group. So do bank tellers and reservation clerks, who do this for a whole shift. Social media users who post and read information from websites also fit.</li>
+</ul>
+
+<h2>Sophisticated and stand-alone users</h2>
+<ul>
+<li><strong>Sophisticated</strong> users include business analysts, scientists, engineers and others who know the system capabilities very well. Many use software packages that work closely with the stored database.</li>
+<li><strong>Stand-alone</strong> users mostly maintain personal databases using ready-to-use packaged applications. Examples: a user of a tax program that creates its own internal database, or a user who keeps a database of personal photos and videos.</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th>Type</th><th>How they use the database</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Casual</td><td>occasionally</td><td>(none given)</td></tr>
+<tr><td>Naive / parametric</td><td>canned transactions</td><td>bank teller, reservation clerk, mobile app user</td></tr>
+<tr><td>Sophisticated</td><td>deep knowledge, software tools</td><td>business analyst, scientist, engineer</td></tr>
+<tr><td>Stand-alone</td><td>personal database in packaged app</td><td>tax program, photo collection</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>End user</td><td>A person who uses the data for queries, reports or updates</td></tr>
+<tr><td>Casual user</td><td>Accesses the database occasionally when needed</td></tr>
+<tr><td>Naive (parametric) user</td><td>Uses predefined canned transactions</td></tr>
+<tr><td>Canned transaction</td><td>A previously well-defined function run against the database</td></tr>
+<tr><td>Sophisticated user</td><td>Knows system capabilities thoroughly, often uses tools</td></tr>
+<tr><td>Stand-alone user</td><td>Maintains a personal database with a packaged application</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A bank teller who runs fixed, predefined operations all shift is a:","options":["Casual user","Naive (parametric) user","Sophisticated user","Database designer"],"answer":1,"why":"The slides name bank tellers and reservation clerks as parametric users."},
+{"q":"What is a canned transaction?","options":["A deleted record","A previously well-defined function used against the database","A backup","A type of query written fresh each time"],"answer":1,"why":"Naive users use previously well-defined functions in the form of canned transactions."},
+{"q":"A scientist who uses software packages that work closely with the database is a:","options":["Stand-alone user","Casual user","Sophisticated user","Operator"],"answer":2,"why":"Business analysts, scientists and engineers are the examples given for sophisticated users."},
+{"q":"A person who keeps a database of personal photos using a ready-made app is a:","options":["Stand-alone user","System analyst","Tool developer","Database administrator"],"answer":0,"why":"Stand-alone users maintain personal databases with packaged applications."}
+]</script>
+</body>
+</html>

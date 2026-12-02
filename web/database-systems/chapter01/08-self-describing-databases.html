@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Self-Describing Databases · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="08-self-describing-databases">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A database does not only hold data. It also holds a description of itself. This is one of the main features of the database approach.</p>
+
+<h2>Self-describing: the catalog and meta-data</h2>
+<p>A DBMS <strong>catalog</strong> stores the description of a particular database, such as its data structures, types and constraints. This description is called <strong>meta-data</strong>. Because of the catalog, the same DBMS software can work with many different database applications.</p>
+<div class="note">Some newer systems, such as a few NOSQL systems, need no meta-data. They store the data definition within the data structure itself, which makes them self-describing too.</div>
+
+<h2>A simplified catalog (Figure 1.3)</h2>
+<p>The catalog for the university database has two tables.</p>
+<p><strong>RELATIONS</strong></p>
+<table class="tbl">
+<thead><tr><th>Relation_name</th><th>No_of_columns</th></tr></thead>
+<tbody>
+<tr><td>STUDENT</td><td>4</td></tr>
+<tr><td>COURSE</td><td>4</td></tr>
+<tr><td>SECTION</td><td>5</td></tr>
+<tr><td>GRADE_REPORT</td><td>3</td></tr>
+<tr><td>PREREQUISITE</td><td>2</td></tr>
+</tbody>
+</table>
+<p><strong>COLUMNS</strong></p>
+<table class="tbl">
+<thead><tr><th>Column_name</th><th>Data_type</th><th>Belongs_to_relation</th></tr></thead>
+<tbody>
+<tr><td>Name</td><td><code>Character (30)</code></td><td>STUDENT</td></tr>
+<tr><td>Student_number</td><td><code>Character (4)</code></td><td>STUDENT</td></tr>
+<tr><td>Class</td><td><code>Integer (1)</code></td><td>STUDENT</td></tr>
+<tr><td>Major</td><td><code>Major_type</code></td><td>STUDENT</td></tr>
+<tr><td>Course_name</td><td><code>Character (10)</code></td><td>COURSE</td></tr>
+<tr><td>Course_number</td><td><code>XXXXNNNN</code></td><td>COURSE</td></tr>
+<tr><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>Prerequisite_number</td><td><code>XXXXNNNN</code></td><td>PREREQUISITE</td></tr>
+</tbody>
+</table>
+<p class="caption">The catalog is data about data.</p>
+<p><code>Major_type</code> is an enumerated type with all known majors. <code>XXXXNNNN</code> is a type with four alpha characters followed by four digits.</p>
+
+<h2>Program-data independence</h2>
+<p>Programs and data are kept apart. This insulation is called <strong>program-data independence</strong>. You can change data structures and storage organization without changing the DBMS access programs.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Catalog</td><td>The place where the DBMS stores the description of a database</td></tr>
+<tr><td>Meta-data</td><td>The description of the database: structures, types, constraints</td></tr>
+<tr><td>Self-describing</td><td>The database holds its own description</td></tr>
+<tr><td>Program-data independence</td><td>Changing data structures or storage without changing the access programs</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is meta-data?","options":["The description of a database stored in the catalog","Extra-large data","Data from social networks","A backup copy"],"answer":0,"why":"The slide says the description of the database stored in the catalog is called meta-data."},
+{"q":"What does program-data independence allow?","options":["Programs never need to run","Changing data structures and storage without changing the DBMS access programs","Users to skip passwords","Data to have no types"],"answer":1,"why":"That is exactly how the slide defines it."},
+{"q":"In Figure 1.3, the COLUMNS table says Course_number has the type `XXXXNNNN`. What does that mean?","options":["Eight digits","Eight letters","Four alpha characters followed by four digits","A name up to 10 characters"],"answer":2,"why":"The note under the figure says XXXXNNNN is a type with four alpha characters followed by four digits."},
+{"q":"Why can one DBMS work with many different applications?","options":["Because it stores the description of each database in a catalog","Because it deletes old data","Because all databases have the same tables","Because it has no constraints"],"answer":0,"why":"The catalog meta-data lets the DBMS software work with different database applications."}
+]</script>
+</body>
+</html>

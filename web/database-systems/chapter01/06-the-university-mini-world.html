@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 The University Mini-World · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="06-the-university-mini-world">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The chapter uses one running example: a part of a UNIVERSITY. This is the mini-world. You first describe it in plain terms, then you store it in tables.</p>
+
+<h2>Entities</h2>
+<p><strong>Entities</strong> are the "things" of the mini-world:</p>
+<ul>
+<li>STUDENTs</li>
+<li>COURSEs</li>
+<li>SECTIONs (of COURSEs)</li>
+<li>(academic) DEPARTMENTs</li>
+<li>INSTRUCTORs</li>
+</ul>
+
+<h2>Relationships</h2>
+<p><strong>Relationships</strong> connect entities:</p>
+<ul>
+<li>SECTIONs are of specific COURSEs</li>
+<li>STUDENTs take SECTIONs</li>
+<li>COURSEs have prerequisite COURSEs</li>
+<li>INSTRUCTORs teach SECTIONs</li>
+<li>COURSEs are offered by DEPARTMENTs</li>
+<li>STUDENTs major in DEPARTMENTs</li>
+</ul>
+<p>Entities and relationships like these are usually written in a <strong>conceptual data model</strong>, such as the ENTITY-RELATIONSHIP model (Chapters 3 and 4).</p>
+
+<h2>The simple database (Figure 1.2)</h2>
+<p>The data is stored in tables. Four are shown.</p>
+
+<p><strong>COURSE</strong></p>
+<table class="tbl">
+<thead><tr><th>Course_name</th><th>Course_number</th><th>Credit_hours</th><th>Department</th></tr></thead>
+<tbody>
+<tr><td>Intro to Computer Science</td><td>CS1310</td><td>4</td><td>CS</td></tr>
+<tr><td>Data Structures</td><td>CS3320</td><td>4</td><td>CS</td></tr>
+<tr><td>Discrete Mathematics</td><td>MATH2410</td><td>3</td><td>MATH</td></tr>
+<tr><td>Database</td><td>CS3380</td><td>3</td><td>CS</td></tr>
+</tbody>
+</table>
+
+<p><strong>SECTION</strong></p>
+<table class="tbl">
+<thead><tr><th>Section_identifier</th><th>Course_number</th><th>Semester</th><th>Year</th><th>Instructor</th></tr></thead>
+<tbody>
+<tr><td>85</td><td>MATH2410</td><td>Fall</td><td>04</td><td>King</td></tr>
+<tr><td>92</td><td>CS1310</td><td>Fall</td><td>04</td><td>Anderson</td></tr>
+<tr><td>102</td><td>CS3320</td><td>Spring</td><td>05</td><td>Knuth</td></tr>
+<tr><td>112</td><td>MATH2410</td><td>Fall</td><td>05</td><td>Chang</td></tr>
+<tr><td>119</td><td>CS1310</td><td>Fall</td><td>05</td><td>Anderson</td></tr>
+<tr><td>135</td><td>CS3380</td><td>Fall</td><td>05</td><td>Stone</td></tr>
+</tbody>
+</table>
+
+<p><strong>GRADE_REPORT</strong></p>
+<table class="tbl">
+<thead><tr><th>Student_number</th><th>Section_identifier</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td>17</td><td>112</td><td>B</td></tr>
+<tr><td>17</td><td>119</td><td>C</td></tr>
+<tr><td>8</td><td>85</td><td>A</td></tr>
+<tr><td>8</td><td>92</td><td>A</td></tr>
+<tr><td>8</td><td>102</td><td>B</td></tr>
+<tr><td>8</td><td>135</td><td>A</td></tr>
+</tbody>
+</table>
+
+<p><strong>PREREQUISITE</strong></p>
+<table class="tbl">
+<thead><tr><th>Course_number</th><th>Prerequisite_number</th></tr></thead>
+<tbody>
+<tr><td>CS3380</td><td>CS3320</td></tr>
+<tr><td>CS3380</td><td>MATH2410</td></tr>
+<tr><td>CS3320</td><td>CS1310</td></tr>
+</tbody>
+</table>
+<p class="caption">Figure 1.2: A simple database. The book also has a STUDENT table, but it is not shown on this slide.</p>
+
+<h2>Entities and their links</h2>
+<table class="tbl">
+<thead><tr><th>Entity</th><th>Relationship links</th></tr></thead>
+<tbody>
+<tr><td>STUDENT</td><td>takes SECTION, majors in DEPARTMENT</td></tr>
+<tr><td>INSTRUCTOR</td><td>teaches SECTION</td></tr>
+<tr><td>SECTION</td><td>is of a specific COURSE</td></tr>
+<tr><td>COURSE</td><td>has prerequisite COURSEs, is offered by DEPARTMENT</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Entity</td><td>A "thing" in the mini-world, such as a student or course</td></tr>
+<tr><td>Relationship</td><td>A link between entities, such as "students take sections"</td></tr>
+<tr><td>Conceptual data model</td><td>A way to describe entities and relationships, such as the Entity-Relationship model</td></tr>
+<tr><td>Prerequisite</td><td>A course you must take before another</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which one is a relationship in the UNIVERSITY example?","options":["INSTRUCTORs","DEPARTMENTs","INSTRUCTORs teach SECTIONs","COURSEs"],"answer":2,"why":"The others are entities. A relationship links entities with a verb."},
+{"q":"Which conceptual data model is named in the slides?","options":["Entity-Relationship model","Spreadsheet model","Flat-file model","Cloud model"],"answer":0,"why":"The slides say entities and relationships are typically expressed in the ENTITY-RELATIONSHIP data model."},
+{"q":"In Figure 1.2, which instructor teaches section 135?","options":["King","Stone","Chang","Knuth"],"answer":1,"why":"The SECTION table lists section 135 with instructor Stone."},
+{"q":"Which table records that CS3380 needs CS3320?","options":["COURSE","SECTION","GRADE_REPORT","PREREQUISITE"],"answer":3,"why":"PREREQUISITE has the row CS3380 | CS3320."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Abstraction and Views · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="09-abstraction-and-views">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Users do not want to know how bytes sit on a disk. A database system hides those details. It also lets each user see only what they need.</p>
+
+<h2>Data abstraction</h2>
+<p>A <strong>data model</strong> is used to hide storage details. It gives users a <strong>conceptual view</strong> of the database. Programs refer to data model constructs, not to storage details.</p>
+
+<h2>Multiple views</h2>
+<p>A database can support <strong>multiple views</strong> of the data. Each user may see a different view, which describes <strong>only</strong> the data of interest to that user.</p>
+<div class="note">Added example: in the university database, an instructor might see only their sections and grades, while a registrar sees courses, sections and all grade reports.</div>
+
+<div class="diagram" role="img" aria-label="One database with three views">
+<div class="box dbms node" style="text-align:center">Database</div>
+<div class="arrow">↓ ↓ ↓</div>
+<div class="row">
+<div class="node">User A view</div>
+<div class="node">User B view</div>
+<div class="node">User C view</div>
+</div>
+</div>
+<p class="caption">One database, many views.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Data model</td><td>A set of concepts used to hide storage details and give a conceptual view</td></tr>
+<tr><td>Data abstraction</td><td>Hiding storage details behind a conceptual view</td></tr>
+<tr><td>View</td><td>The part of the database one user sees, with only the data of interest</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a data model used for here?","options":["To hide storage details and give a conceptual view","To speed up the network","To delete old data","To store passwords"],"answer":0,"why":"The slide says a data model hides storage details and presents a conceptual view."},
+{"q":"Programs refer to:","options":["Disk addresses","Data model constructs rather than storage details","Only meta-data","Only users"],"answer":1,"why":"This is the second point under data abstraction."},
+{"q":"What does \"multiple views\" mean?","options":["Each user may see a different view with only the data they care about","The database is copied many times","Every user sees all data","Many DBMSs run at once"],"answer":0,"why":"Each user may see a different view describing only the data of interest to that user."},
+{"q":"Which approach lets the DBMS present a conceptual view to users?","options":["Data abstraction","Concurrency control","Recovery","Maintenance"],"answer":0,"why":"Data abstraction through a data model gives the conceptual view."}
+]</script>
+</body>
+</html>

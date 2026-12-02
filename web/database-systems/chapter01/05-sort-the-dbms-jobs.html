@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Sort the DBMS Jobs · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter01" data-page="05-sort-the-dbms-jobs">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L4.</p>
+<h2>Brief</h2>
+<p>Each situation below describes one DBMS job. Name the job. This checks that you can tell the functions apart.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>S1. A designer states that Course_number must be four letters followed by four digits.
+S2. An admin copies the first set of student records into the database.
+S3. A clerk looks up the grade of student 17 in section 112.
+S4. A registrar changes a student's major.
+S5. The system blocks a person who has no permission from opening grades.
+S6. 200 students register at the same time and no data gets mixed up.
+S7. The DBMS shows grade counts as a chart.</code></pre>
+<h2>Expected result</h2>
+<p>Seven correct labels, and a Typical/Additional mark for each.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For each of S1 to S7, write the function: Define, Construct, Manipulate (retrieval), Manipulate (modification), Process and share, Security, or Presentation and visualization.","For S3 and S4, say whether it is a query or a transaction that changes data.","Mark each function as Typical or Additional."],
+"hints":["Look for key verbs: states a rule, copies first data, looks up, changes, blocks, many at once, chart.","\"Many users at once while data stays valid\" is the share/consistency function."],
+"solution":{"code":"S1 Define                         (Typical)\nS2 Construct                      (Typical)\nS3 Manipulate - retrieval (query) (Typical)\nS4 Manipulate - modification      (Typical)  (a transaction that updates data)\nS5 Security / protection          (Additional)\nS6 Process and share              (Typical)\nS7 Presentation and visualization (Additional)","note":"S1 sets a constraint, which belongs to defining. S2 loads initial contents. S3 only reads, so it is retrieval. S4 updates data. S5 is protection. S6 is sharing among concurrent users while keeping data consistent. S7 is presentation of data. (The situations are added examples.)"}
+}</script>
+</body>
+</html>
