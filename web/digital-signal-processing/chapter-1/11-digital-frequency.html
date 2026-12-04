@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 8, 10; slides 13</p>
 <p>A <strong>sinusoid</strong> is a sine or cosine wave. When you sample one, a new kind of frequency appears: the <strong>digital frequency</strong>.</p>
 
 <h2>The analogue sinusoid</h2>
@@ -36,7 +37,7 @@ x[n] = A cos(ωa nT)
 
 <h2>Digital frequency</h2>
 <pre data-lang="text"><code>θ = 2π fa/fs = ωa T                          (1.8)</code></pre>
-<p><code>θ</code> is the digital frequency, measured in radians. Its range is <code>-π ≤ θ ≤ π</code>.</p>
+<p><code>θ</code> is the digital frequency, measured in radians per sample. Its range is <code>-π ≤ θ ≤ π</code>.</p>
 <p>(added example) With <code>fa = 1000</code> Hz and <code>fs = 8000</code> Hz, <code>θ = 2π × 1000/8000 = π/4</code> radians.</p>
 
 <div class="tokens" role="group" aria-label="Parts of x[n] = A sin(n theta)">
@@ -62,7 +63,7 @@ x[n] = A cos(ωa nT)
 <tr><td>Sinusoid</td><td>A sine or cosine wave.</td></tr>
 <tr><td>Analogue frequency <code>fa</code></td><td>The frequency of the continuous-time sinusoid, in Hz.</td></tr>
 <tr><td><code>ωa</code></td><td>Analogue frequency in radians, <code>2π fa</code>.</td></tr>
-<tr><td>Digital frequency <code>θ</code></td><td><code>θ = 2π fa/fs = ωa T</code>, in radians.</td></tr>
+<tr><td>Digital frequency <code>θ</code></td><td><code>θ = 2π fa/fs = ωa T</code>, in radians per sample.</td></tr>
 </tbody>
 </table>
 </article>

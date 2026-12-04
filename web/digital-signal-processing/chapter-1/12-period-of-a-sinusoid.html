@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 11–12; slides 13–14</p>
 <p>How many samples does it take for a sampled sinusoid to repeat? You can work it out from the digital frequency.</p>
 
 <h2>The condition</h2>
@@ -31,14 +32,15 @@ N = (fs / fa) k                              (1.9)</code></pre>
 <h2>Worked examples</h2>
 <p><strong>A.</strong> <code>fa = 1000</code> Hz, <code>fs = 8000</code> Hz, <code>k = 1</code>:</p>
 <pre data-lang="text"><code>N = fs / fa = 8000 / 1000 = 8 samples</code></pre>
-<p class="note">Note: the PDF prints <code>N = fa / fs = 8</code>. The fraction is upside down. The correct form, from equation (1.9), is <code>fs / fa</code>.</p>
+<p class="note">Note: the lecture notes print <code>N = fa / fs = 8</code>. The fraction is upside down. The correct form, from equation (1.9), is <code>fs / fa</code>.</p>
 <p><strong>B.</strong> Find the fundamental period of <code>x[n] = 10 cos((2π/15)n + π/3)</code>. The <strong>fundamental period</strong> is the smallest period.</p>
 <pre data-lang="text"><code>θ = 2π/15
 N = 2πk/θ = (2π · 1) / (2π/15) = 15 samples</code></pre>
 <p>The extra <code>+ π/3</code> (a phase) does not change the period.</p>
 <p><strong>C.</strong> A sinusoid has fundamental period <code>N = 10</code>. Find the smallest <code>θ</code>.</p>
 <pre data-lang="text"><code>θ = 2πk/N = (2π/10) k
-smallest at k = 1:   θ = 2π/10 = π/5</code></pre>
+smallest at k = 1:   θ = 2π/10 = π/5 radians per sample</code></pre>
+<p class="note">Note: both sources label this answer "radians/cycle". Digital frequency is measured in radians per sample, so that unit is used here.</p>
 
 <h2>See it</h2>
 <p>The wave <code>x[n] = cos(2πn/12)</code> has period <code>N = 12</code> samples.</p>

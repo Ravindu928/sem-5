@@ -13,13 +13,14 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 4–5, 8; slides 9–10</p>
 <p>A discrete-time signal is often made by <strong>sampling</strong> a continuous-time signal. Sampling means taking the value of <code>x(t)</code> at chosen moments.</p>
 
 <h2>The sampling rule</h2>
 <p>If the samples are equally spaced in time, you replace <code>t</code> with <code>nT</code>.</p>
 <pre data-lang="text"><code>x[n] = x(t) |t=nT = x(nT)                         (1.1)
 
-T      : sampling interval, or sampling period
+T      : sampling interval, or sampling period (seconds)
 fs=1/T : sampling frequency (Hz)
 n      : sample number</code></pre>
 <p>Remember the brackets:</p>
@@ -37,6 +38,8 @@ n      : sample number</code></pre>
 <figure class="fig" data-fig><script type="application/json">{"h":150,"x":[0,8.6],"y":[-1.2,1.2],"xt":[0,1,7],"title":"samples x(nT) = x[n]","xlabel":"n - sample number","stemwave":{"amp":1,"per":8,"kind":"sin","from":0,"to":7},"alt":"Stem plot of the samples of the sine wave for n = 0 to 7"}</script></figure>
 </div>
 <p class="caption">Figure 1.4: Getting a discrete-time signal by sampling.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":190,"x":[0,8.6],"y":[-1.2,1.3],"xt":[[1,"T"],[2,"2T"],[3,"3T"],[4,"4T"],[5,"5T"],[6,"6T"],[7,"7T"],[8,"8T"]],"ylabel":"Amplitude","xlabel":"t, nT","wave":{"amp":1,"per":8,"kind":"sin","from":0,"to":8,"dashed":true},"stemwave":{"amp":1,"per":8,"kind":"sin","from":0,"to":8},"alt":"A dashed smooth curve x(t) with stems on top of it at equal spacing T"}</script></figure>
+<p class="caption">Dashed: continuous x(t). Stems: sampled x[n] = x(nT).</p>
 
 <h2>Reading a sampled sequence</h2>
 <p>Sampling the curve in the picture at <code>t = -T, 0, T, 2T, 3T, 4T</code> gives this sequence:</p>
@@ -54,7 +57,7 @@ n    =   -1    0    1     2    3     4</code></pre>
 <p>To sample a formula, write <code>nT</code> wherever you see <code>t</code>.</p>
 <pre data-lang="text"><code>1)  x(t) = e^(at)                    x[n] = e^(anT)
 2)  x(t) = 10e^(-t) - 5e^(-0.5t)     x[n] = 10e^(-nT) - 5e^(-0.5nT)</code></pre>
-<p class="note">Note: the PDF prints the second answer as <code>10^(-nT) - 5e^(-0.5nT)</code>. The <code>e</code> after <code>10</code> is missing. It is fixed above.</p>
+<p class="note">Note: the lecture notes print the second answer as <code>10^(-nT) - 5e^(-0.5nT)</code>. The <code>e</code> after <code>10</code> is missing. It is fixed above.</p>
 
 <h2>Key terms</h2>
 <table class="tbl">

@@ -93,6 +93,7 @@ code, pre, .mono { font-family: var(--mono); }
 .reading h2 { font-size: 22px; margin: 36px 0 12px; padding-top: 24px; border-top: 1px solid var(--border); }
 .reading p, .reading li { color: var(--muted); line-height: 1.75; }
 .reading strong { color: var(--text); }
+.reading p.src { margin: -12px 0 20px; font: 500 12px var(--mono); color: var(--muted); }
 .reading ul, .reading ol { padding-left: 22px; }
 code { background: var(--card); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-size: .86em; color: var(--text); }
 .code { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 16px 0; background: var(--code-bg); }
@@ -196,6 +197,7 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 .fig .head { fill: var(--dim); }
 .fig .head.hl { fill: var(--accent); }
 .fig .sig { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.fig .sig.dashed { stroke-width: 1.5; stroke-dasharray: 6 4; }
 .fig .stem { stroke: var(--muted); stroke-width: 1.5; }
 .fig .stem.hl { stroke: var(--accent); stroke-width: 2.5; }
 .fig .pt { fill: var(--text); }

@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 14; slides 17</p>
 <p>You can move a signal left or right in time. This is the simplest way to change a signal. You will need it right away to combine unit steps.</p>
 
 <h2>The shift rule</h2>
@@ -22,6 +23,10 @@
 k &gt; 0 : delay by k samples    (shift right)
 k &lt; 0 : advance by |k| samples (shift left)</code></pre>
 <p>So <code>x[n - 2]</code> is a delay of 2 samples. <code>x[n + 1]</code> is an advance of 1 sample (here <code>k = -1</code>).</p>
+<ul>
+<li>With a <strong>delay</strong>, every feature of the signal happens <code>k</code> samples <strong>later</strong>.</li>
+<li>With an <strong>advance</strong>, written <code>x[n + |k|]</code>, every feature happens <code>|k|</code> samples <strong>earlier</strong>.</li>
+</ul>
 
 <h2>A worked picture</h2>
 <p>Take this signal. All values outside the list are 0.</p>

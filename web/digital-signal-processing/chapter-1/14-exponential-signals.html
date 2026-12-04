@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 12–13; slides 15</p>
 <p>Another basic signal is the <strong>exponential</strong>. Each sample is the one before it multiplied by the same number.</p>
 
 <h2>The form</h2>
@@ -23,8 +24,8 @@
 <h2>Grow or decay</h2>
 <p>Look at the size of <code>α</code>, written <code>|α|</code> (its value without the sign).</p>
 <ul>
-<li>If <code>|α| &gt; 1</code>, the magnitude of the signal <strong>grows</strong> exponentially with <code>n</code>.</li>
-<li>If <code>|α| &lt; 1</code>, you have a <strong>decaying</strong> exponential.</li>
+<li>If <code>|α| &gt; 1</code>, the magnitude of the signal <strong>grows</strong> exponentially, without limit, as <code>n</code> increases.</li>
+<li>If <code>0 &lt; |α| &lt; 1</code>, you have a <strong>decaying</strong> exponential. Its magnitude shrinks toward zero as <code>n</code> gets large.</li>
 </ul>
 <p>(added example) With <code>c = 1</code>:</p>
 <pre data-lang="text"><code>n       :  0    1     2      3
@@ -44,7 +45,7 @@
 <tbody>
 <tr><td>Discrete-time exponential</td><td><code>x[n] = c α^n</code>.</td></tr>
 <tr><td>Growing exponential</td><td><code>|α| &gt; 1</code>: the magnitude increases with <code>n</code>.</td></tr>
-<tr><td>Decaying exponential</td><td><code>|α| &lt; 1</code>: the magnitude shrinks with <code>n</code>.</td></tr>
+<tr><td>Decaying exponential</td><td><code>0 &lt; |α| &lt; 1</code>: the magnitude shrinks toward zero as <code>n</code> grows.</td></tr>
 </tbody>
 </table>
 </article>

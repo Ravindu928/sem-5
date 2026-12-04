@@ -13,12 +13,14 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 5–6; slides 11</p>
 <p>How fast do you need to sample so that you lose nothing? The sampling theorem answers this.</p>
 
 <h2>The theorem</h2>
+<p>This rule is also called the <strong>Nyquist–Shannon sampling criterion</strong>.</p>
 <p>Let <code>fmax</code> be the highest frequency in an analogue signal <code>x(t)</code>. Sample it at a rate <code>fs</code> where:</p>
 <pre data-lang="text"><code>fs ≥ 2·fmax</code></pre>
-<p>Then <code>x(t)</code> can be recovered <strong>exactly</strong> from its sample values, using an <strong>interpolation function</strong> (a function that rebuilds the values between samples).</p>
+<p>Then <code>x(t)</code> can be recovered <strong>exactly</strong> from its sample values, using an ideal <strong>interpolation function</strong> (a function that rebuilds the values between samples).</p>
 
 <h2>Audio CDs</h2>
 <p>Audio CDs use <code>fs = 44.1 kHz</code>. The generally accepted upper limit of human hearing for music is <code>fmax = 20 kHz</code>.</p>
@@ -26,7 +28,7 @@
 fs = 44.1 kHz  is slightly more than 40 kHz</code></pre>
 
 <h2>Aliasing</h2>
-<p>Sampling too slowly causes a problem called <strong>aliasing</strong>. The chapter does not explain aliasing further. For now, remember that the sampling rate must be high enough to avoid it.</p>
+<p>Sampling too slowly causes a problem called <strong>aliasing</strong>. The notes list it as a limitation to know about, and neither source explains it further. For now, remember that the sampling rate must be at least <code>2·fmax</code> to avoid it.</p>
 <p>(added example) A signal with <code>fmax = 4 kHz</code> needs <code>fs ≥ 8 kHz</code>.</p>
 
 <h2>Reading a spectrum</h2>
@@ -51,7 +53,7 @@ fs = 44.1 kHz  is slightly more than 40 kHz</code></pre>
 <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>fmax</code></td><td>The highest frequency contained in the analogue signal.</td></tr>
-<tr><td>Sampling theorem</td><td>If <code>fs ≥ 2·fmax</code>, the signal can be exactly recovered from its samples.</td></tr>
+<tr><td>Sampling theorem</td><td>Also called the Nyquist–Shannon criterion. If<code>fs ≥ 2·fmax</code>, the signal can be exactly recovered from its samples.</td></tr>
 <tr><td>Interpolation function</td><td>The function used to recover <code>x(t)</code> from its samples.</td></tr>
 <tr><td>Aliasing</td><td>A limitation that appears when sampling is not fast enough.</td></tr>
 <tr><td>Spectrum</td><td>A plot of magnitude against frequency.</td></tr>

@@ -13,22 +13,36 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 3–4; slides 8–9</p>
 <p>There are two types of signals: continuous-time signals and discrete-time signals. The difference is in the time variable.</p>
 
 <h2>Continuous-time signals</h2>
-<p>A continuous-time signal is written <code>x(t)</code>. The <strong>independent variable</strong> <code>t</code> is the thing you choose freely, here time. It is continuous, so <code>x(t)</code> is defined for all <code>t</code>.</p>
+<p>A continuous-time signal is written <code>x(t)</code>, with round brackets. The <strong>independent variable</strong> <code>t</code> is the thing you choose freely, here time. It is continuous, so <code>x(t)</code> is defined for all real values of <code>t</code>.</p>
 <pre data-lang="text"><code>t : continuous time,  -∞ &lt; t &lt; ∞</code></pre>
 
 <h2>Discrete-time signals</h2>
-<p>A discrete-time signal is defined only at separate (discrete) times. So its independent variable takes only a discrete set of values. A discrete-time signal is a <strong>sequence of numbers</strong>. It is written <code>x[n]</code>.</p>
+<p>A discrete-time signal is defined only at separate (discrete) times. So its independent variable <code>n</code> takes only a discrete set of values: the integers. A discrete-time signal is a <strong>sequence of numbers</strong>. It is written <code>x[n]</code>, with square brackets.</p>
 <pre data-lang="text"><code>n : discrete time,  n = … -2, -1, 0, 1, 2, …</code></pre>
 
 <h2>Examples</h2>
 <ul>
 <li>A person's body temperature is a continuous-time signal.</li>
 <li>Stock prices printed in the daily newspaper are a discrete-time signal.</li>
-<li>Voltages and currents are usually shown as continuous-time signals. They can also be discrete-time signals if they are given only at a discrete set of values of <code>t</code>.</li>
+<li>Voltages and currents, such as those in an analogue circuit, are usually shown as continuous-time signals. They can also be discrete-time signals if they are given only at a discrete set of values of <code>t</code>.</li>
 </ul>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th></th><th>Continuous time</th><th>Discrete time</th></tr></thead>
+<tbody>
+<tr><td>Written</td><td><code>x(t)</code></td><td><code>x[n]</code></td></tr>
+<tr><td>Brackets</td><td>round</td><td>square</td></tr>
+<tr><td>Variable</td><td><code>t</code>, any real value</td><td><code>n</code>, integers only</td></tr>
+<tr><td>Defined</td><td>for all <code>t</code></td><td>only at integer <code>n</code></td></tr>
+<tr><td>Example</td><td>body temperature</td><td>daily newspaper stock prices</td></tr>
+</tbody>
+</table>
+</div>
 
 <figure class="fig" data-fig><script type="application/json">{"x":[0,21],"y":[0,3.4],"xt":[0,5,10,15,20],"yt":[1,2,3],"title":"Continuous-time signal","xlabel":"time (t)","wave":{"off":2,"amp":1,"per":20,"kind":"sin","from":0,"to":20},"alt":"Smooth curve y = 2 + sin(2 pi t / 20) for t from 0 to 20"}</script></figure>
 <figure class="fig" data-fig><script type="application/json">{"x":[0,21],"y":[0,3.4],"xt":[0,5,10,15,20],"yt":[1,2,3],"title":"Discrete-time signal","xlabel":"sample number (n)","stemwave":{"off":2,"amp":1,"per":20,"kind":"sin","from":0,"to":20},"alt":"Stem plot of the same values at n = 0 to 20"}</script></figure>

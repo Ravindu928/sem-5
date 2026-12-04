@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 15; slides 18</p>
 <p>You now know many signals. A system takes a signal in and gives a signal out, following a rule. Systems also come in two kinds.</p>
 
 <h2>Continuous-time systems</h2>
@@ -56,6 +57,14 @@
 </table>
 </div>
 <p class="caption">differen<strong>TIAL</strong> for continuous, differen<strong>CE</strong> for discrete.</p>
+
+<h2>One circuit, both kinds</h2>
+<p>Here is a preview using an RC low-pass filter, a circuit with a resistor and a capacitor. The next lesson shows how to get from the first equation to the second.</p>
+<pre data-lang="text"><code>continuous (differential equation, 1.13):
+   dvC(t)/dt + (1/RC) vC(t) = (1/RC) e(t)
+
+discrete (difference equation):
+   vC[n] = ( RC/(RC+T) ) vC[n-1] + ( T/(RC+T) ) e[n]</code></pre>
 
 <h2>Key terms</h2>
 <table class="tbl">

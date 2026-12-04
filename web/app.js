@@ -339,7 +339,7 @@
     (c.xt || []).forEach(function (v) { var a = Array.isArray(v) ? v : [v, String(v)]; s += sLine(X(a[0]), Y(base) - 3, X(a[0]), Y(base) + 3) + sText(X(a[0]), H - b + 15, a[1], "tick"); });
     (c.yt || []).forEach(function (v) { var a = Array.isArray(v) ? v : [v, String(v)]; s += sLine(ax - 3, Y(a[0]), ax + 3, Y(a[0])) + sText(ax - 7, Y(a[0]) + 4, a[1], "tick", "end"); });
     (c.dash || []).forEach(function (d) { s += sLine(X(d[0]), Y(d[1]), X(d[2]), Y(d[3]), "dash"); });
-    if (c.wave) { var wp = [], from = c.wave.from, to = c.wave.to; for (var i = 0; i <= 160; i++) { var v = from + (to - from) * i / 160; wp.push([v, waveAt(c.wave, v)]); } s += sPath(poly(map(wp)), "sig"); }
+    if (c.wave) { var wp = [], from = c.wave.from, to = c.wave.to; for (var i = 0; i <= 160; i++) { var v = from + (to - from) * i / 160; wp.push([v, waveAt(c.wave, v)]); } s += sPath(poly(map(wp)), c.wave.dashed ? "sig dashed" : "sig"); }
     if (c.humps) { var hu = c.humps; seq(hu.from, hu.to).forEach(function (n) { var hp = []; for (var j = 0; j <= 30; j++) { var u = -1 + j / 15; hp.push([n + u * hu.half, hu.h * Math.sqrt(Math.max(0, 1 - u * u))]); } s += sPath(poly(map(hp)), "sig") + sLine(X(n), Y(0), X(n), Y(hu.h), "dash"); }); }
     (c.lines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig"); });
     (c.smooth || []).forEach(function (p) { s += sPath(smoothPath(map(p)), "sig"); });

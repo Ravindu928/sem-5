@@ -13,9 +13,10 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 7; slides 17</p>
 <p>This lab practises L6, L7 and L8.</p>
 <h2>Brief</h2>
-<p>These are the exercises from the notes. You will use unit steps to cut out part of a signal, and then flip and shift a step sequence.</p>
+<p>These are the practice sketch exercises of the chapter. You will use unit steps to cut out part of a signal (a <strong>windowed</strong> exponential), and then flip (<strong>time-reverse</strong>) and shift a step sequence.</p>
 <h2>Starter</h2>
 <pre data-lang="text"><code>1)  x(t) = e^(-3t) [ u(t) - u(t-2) ]
 
@@ -31,7 +32,7 @@
 <script type="application/json" id="lab-data">{
 "tasks":["Work out `u(t) - u(t - 2)` in the ranges `t < 0`, `0 ≤ t < 2` and `t ≥ 2`.","Sketch `x(t)`. Mark its value at `t = 0` and just before `t = 2`.","Make a table of `p[n]` for `n = -3 … 3`, then sketch it.","Do the same for `q[n]` and `r[n]`."],
 "hints":["`u(t) - u(t - 2)` works like a window: it is 1 inside one range and 0 outside it.","(added explanation) To find `h[-1-n]`, put a value of `n` into `-1-n`, then ask what `h` is there. For example, at `n = 0` you need `h[-1]`, which is 0.","`h[something]` is 1 only when that \"something\" is 0 or more."],
-"solution":{"code":"1)  u(t) - u(t-2) = 0 for t < 0,  1 for 0 ≤ t < 2,  0 for t ≥ 2\n\n    x(t) = e^(-3t)   for 0 ≤ t < 2\n    x(t) = 0         otherwise\n    x(0) = 1,  just before t = 2:  e^(-6) ≈ 0.0025\n\n2)  n     : -3  -2  -1   0   1   2   3\n    p[n]  :  1   1   1   1   0   0   0      (1 for n ≤ 0)\n    q[n]  :  1   1   1   0   0   0   0      (1 for n ≤ -1)\n    r[n]  :  1   1   1   1   1   0   0      (1 for n ≤ 1)","note":"The two steps make a window that keeps the exponential only from 0 to 2. `h[-n]` is the step flipped left to right. Compared with `p[n]`, `q[n]` is moved 1 sample left and `r[n]` is moved 1 sample right. The PDF gives no answers to these exercises, so this solution is worked out from the definitions."}
+"solution":{"code":"1)  u(t) - u(t-2) = 0 for t < 0,  1 for 0 ≤ t < 2,  0 for t ≥ 2\n\n    x(t) = e^(-3t)   for 0 ≤ t < 2\n    x(t) = 0         otherwise\n    x(0) = 1,  just before t = 2:  e^(-6) ≈ 0.0025\n\n2)  n     : -3  -2  -1   0   1   2   3\n    p[n]  :  1   1   1   1   0   0   0      (1 for n ≤ 0)\n    q[n]  :  1   1   1   0   0   0   0      (1 for n ≤ -1)\n    r[n]  :  1   1   1   1   1   0   0      (1 for n ≤ 1)","note":"The two steps make a window that keeps the exponential only from 0 to 2. `h[-n]` is the step flipped left to right. Compared with `p[n]`, `q[n]` is moved 1 sample left and `r[n]` is moved 1 sample right. Neither source gives answers to these exercises, so this solution is worked out from the definitions."}
 }</script>
 </body>
 </html>

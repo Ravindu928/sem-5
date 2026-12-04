@@ -13,11 +13,17 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 2; slides 3–7</p>
 <p>The words "signal" and "system" are used in many ways. This page gives you a simple way to think about both, using an electric circuit.</p>
 
 <h2>A system and its signals</h2>
 <p>One example of a <strong>system</strong> is an electric network. It is made of resistors, capacitors, inductors and energy sources.</p>
 <p><strong>Signals</strong> are the voltages and currents in that network. So signals are functions of time. They are related to each other by a set of equations.</p>
+<p>Said more generally:</p>
+<ul>
+<li>A <strong>signal</strong> is a function of an <strong>independent variable</strong> (such as time) that represents a physical quantity.</li>
+<li>A <strong>system</strong> is a set of connected physical or mathematical parts. It processes input <strong>excitations</strong> to produce output <strong>responses</strong>.</li>
+</ul>
 
 <h2>An example circuit</h2>
 <p>Picture a loop with a voltage source, a resistor <code>R</code> and a capacitor <code>C</code>. The current in the loop is <code>i(t)</code>. The voltage across the capacitor is <code>vC(t)</code>.</p>
@@ -27,8 +33,8 @@
 </ul>
 
 <h2>What system analysis is for</h2>
-<p>The goal of <strong>system analysis</strong> is to find out how a system behaves when you give it a specific input. The input is also called the <strong>excitation</strong>.</p>
-<p>It is often handy to draw a system as a simple box. Inputs go in. Outputs come out.</p>
+<p>The goal of <strong>system analysis</strong> is to find out how a system behaves, and what output response it gives, when you give it a specific input. The input is also called the <strong>excitation</strong>.</p>
+<p>It is often handy to draw a system as a simple box, sometimes called a <strong>black box</strong>. Inputs go in. Outputs come out.</p>
 <pre data-lang="text"><code> input  ──▶ ┌────────┐ ──▶ output
  input  ──▶ │ System │ ──▶ output
             └────────┘</code></pre>
@@ -43,9 +49,10 @@
 <table class="tbl">
 <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td>Signal</td><td>A quantity such as a voltage or current, written as a function of time.</td></tr>
-<tr><td>System</td><td>For example, an electric network of resistors, capacitors, inductors and energy sources.</td></tr>
+<tr><td>Signal</td><td>A function of an independent variable, such as time, that represents a physical quantity like a voltage or current.</td></tr>
+<tr><td>System</td><td>Connected parts that process inputs to produce outputs, for example an electric network of resistors, capacitors, inductors and energy sources.</td></tr>
 <tr><td>Excitation</td><td>A specific input given to a system.</td></tr>
+<tr><td>Response</td><td>The output a system produces.</td></tr>
 <tr><td>System analysis</td><td>Finding how a system behaves for a given input.</td></tr>
 </tbody>
 </table>

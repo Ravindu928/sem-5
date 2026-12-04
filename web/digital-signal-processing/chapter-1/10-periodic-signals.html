@@ -13,6 +13,7 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
+<p class="src">PDF pages · notes 9–10; slides 12</p>
 <p>Some signals repeat the same shape forever. These are <strong>periodic signals</strong>, an important class of signals.</p>
 
 <h2>Continuous time</h2>
@@ -20,7 +21,7 @@
 <pre data-lang="text"><code>x(t) = x(t + P)                   (1.4)</code></pre>
 <p>So a time shift of <code>P</code> leaves the signal unchanged. We say <code>x(t)</code> is periodic with <strong>period</strong> <code>P</code>.</p>
 <figure class="fig" data-fig><script type="application/json">{"h":170,"x":[-3.7,3.8],"y":[0,1.5],"xt":[[-3,"-3P"],[-2,"-2P"],[-1,"-P"],[0,"0"],[1,"P"],[2,"2P"],[3,"3P"]],"ylabel":"x(t)","xlabel":"t","humps":{"from":-3,"to":3,"half":0.33,"h":1},"dims":[[2,1.13,3,1.13]],"texts":[[2.5,1.24,"Period = P"]],"alt":"A row of identical rounded humps, one centred at every multiple of P, with the period marked between two neighbouring peaks"}</script></figure>
-<p class="note">Note: Figure 1.6 in the PDF has no hump at <code>t = 0</code>, which would break the period. A hump is drawn at 0 here as well.</p>
+<p class="note">Note: Figure 1.6 in the lecture notes has no hump at <code>t = 0</code>, which would break the period. A hump is drawn at 0 here as well.</p>
 
 <h2>Discrete time</h2>
 <p>A discrete-time signal <code>x[n]</code> is periodic with period <code>N</code>, where <code>N</code> is a <strong>positive integer</strong>, if for all <code>n</code>:</p>
@@ -31,6 +32,19 @@
 <pre data-lang="text"><code>n    : -3  -2  -1   0   1   2   3   4
 x[n] :  1   1  -1   1   1  -1   1   1</code></pre>
 <figure class="fig" data-fig><script type="application/json">{"h":210,"x":[-4.2,5.2],"y":[-1.3,1.8],"xt":[-3,-2,-1,0,1,2,3,4],"yt":[-1,1],"ylabel":"x[n]","stems":[[-3,1],[-2,1],[-1,-1],[0,1],[1,1],[2,-1],[3,1],[4,1]],"bracket":[0,3,1.4,"N = 3 samples"],"ellipsis":0.4,"alt":"Stem plot of the sequence 1, 1, -1 repeating with period 3"}</script></figure>
+
+<h2>Side by side</h2>
+<p>A periodic signal stays the same under a time shift of one period: <code>P</code> in continuous time, <code>N</code> samples in discrete time. The smallest period is called the <strong>fundamental period</strong>. In discrete time, <code>N</code> usually means this smallest positive integer.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Characteristic</th><th>Continuous-time signal</th><th>Discrete-time signal</th></tr></thead>
+<tbody>
+<tr><td>Defining condition</td><td><code>x(t) = x(t + P)</code> (eq. 1.4)</td><td><code>x[n] = x[n + N]</code> (eq. 1.5)</td></tr>
+<tr><td>Period parameter</td><td>positive real value <code>P</code> (seconds)</td><td>smallest positive integer <code>N</code> (samples)</td></tr>
+<tr><td>Where it holds</td><td>all continuous time <code>t</code> from -∞ to ∞</td><td>all integer sample numbers <code>n</code></td></tr>
+</tbody>
+</table>
+</div>
 <p class="caption">Shift by one period and nothing changes.</p>
 
 <h2>Key terms</h2>
@@ -40,6 +54,7 @@ x[n] :  1   1  -1   1   1  -1   1   1</code></pre>
 <tr><td>Periodic signal</td><td>A signal that is unchanged by a time shift of one period.</td></tr>
 <tr><td>Period <code>P</code></td><td>The positive shift for a continuous-time signal: <code>x(t) = x(t + P)</code>.</td></tr>
 <tr><td>Period <code>N</code></td><td>The positive integer shift for a discrete-time signal: <code>x[n] = x[n + N]</code>.</td></tr>
+<tr><td>Fundamental period</td><td>The smallest period of a signal.</td></tr>
 </tbody>
 </table>
 </article>
