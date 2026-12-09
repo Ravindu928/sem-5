@@ -12,9 +12,47 @@
   var P = load();
 
   /* ---------- theme (before paint) ---------- */
-  function getTheme() { try { return localStorage.getItem("theme") || "dark"; } catch (e) { return "dark"; } }
-  function setTheme(t) { document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("theme", t); } catch (e) {} }
-  document.documentElement.setAttribute("data-theme", getTheme());
+  var HTML = document.documentElement, themeRun = 0;
+  function storedTheme() { try { return localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch (e) { return null; } }
+  function getTheme() { return HTML.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function otherTheme() { return getTheme() === "dark" ? "light" : "dark"; }
+  function labelTheme(b) { var t = "Switch to " + otherTheme() + " theme"; b.setAttribute("aria-label", t); b.title = t; }
+  function showTheme(t) { HTML.setAttribute("data-theme", t); var b = document.querySelector(".theme"); if (b) labelTheme(b); }
+  function setTheme(t) { showTheme(t); try { localStorage.setItem("theme", t); } catch (e) {} }
+  function syncTheme() { var t = storedTheme(); if (t && t !== getTheme()) showTheme(t); }
+  showTheme(storedTheme() || "dark");
+  window.addEventListener("pageshow", syncTheme); /* page restored by Back / Forward */
+  window.addEventListener("storage", syncTheme); /* changed in another tab */
+
+  /* The dark theme is a circle centred on the button: going light it shrinks from the whole page into the button,
+     going dark it grows from the button over the whole page. */
+  function switchTheme(btn) {
+    var next = otherTheme(), run = ++themeRun;
+    function finish() { if (run === themeRun) HTML.removeAttribute("data-theme-anim"); }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setTheme(next); finish(); return; }
+    if (!document.startViewTransition) { /* older browsers: plain colour fade */
+      HTML.setAttribute("data-theme-anim", "fade"); void HTML.offsetWidth; setTheme(next); setTimeout(finish, 450); return;
+    }
+    HTML.setAttribute("data-theme-anim", next === "light" ? "collapse" : "expand");
+    var box = btn.getBoundingClientRect();
+    var vt = document.startViewTransition(function () { setTheme(next); });
+    var anim;
+    vt.ready.then(function () { anim = revealTheme(next, box); }).catch(function () {});
+    function done() { if (anim) anim.cancel(); finish(); } /* a filled animation would otherwise clip the next change */
+    vt.finished.then(done, done);
+  }
+  function revealTheme(next, box) {
+    function group(n) { return getComputedStyle(HTML, "::view-transition-group(" + n + ")"); }
+    /* prefer the browser's snapshot coordinates: on phones they can differ from the viewport (address bar) */
+    var page = group("root"), m = /^matrix\(([^)]+)\)/.exec(group("theme-toggle").transform || ""), at = m && m[1].split(",");
+    var x = (at ? +at[4] : box.left) + box.width / 2, y = (at ? +at[5] : box.top) + box.height / 2;
+    var w = parseFloat(page.width) || window.innerWidth, h = parseFloat(page.height) || window.innerHeight;
+    var r = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y)));
+    var clip = ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"];
+    if (next === "light") clip.reverse();
+    return HTML.animate({ clipPath: clip }, { duration: 650, easing: "cubic-bezier(.65,0,.35,1)", fill: "both",
+      pseudoElement: "::view-transition-" + (next === "light" ? "old" : "new") + "(root)" });
+  }
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -73,9 +111,14 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 
   function themeBtn() {
-    var b = document.createElement("button"); b.type = "button"; b.className = "theme"; b.setAttribute("aria-label", "Toggle theme");
-    function lab() { b.textContent = getTheme() === "dark" ? "☀" : "☾"; }
-    lab(); b.addEventListener("click", function () { setTheme(getTheme() === "dark" ? "light" : "dark"); lab(); });
+    var b = document.createElement("button"); b.type = "button"; b.className = "theme";
+    /* one SVG for both icons: CSS morphs it between sun (dark theme) and moon (light theme) */
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<mask id="theme-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="7.5" fill="#000"/></mask>' +
+      '<g class="icon"><g mask="url(#theme-bite)"><circle class="core" cx="12" cy="12" r="9"/></g>' +
+      '<path class="rays" d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.45 1.45M17.65 17.65l1.45 1.45M4.9 19.1l1.45-1.45M17.65 6.35l1.45-1.45"/></g></svg>';
+    labelTheme(b);
+    b.addEventListener("click", function () { switchTheme(b); });
     return b;
   }
 
