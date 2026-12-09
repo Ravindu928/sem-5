@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Loops · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="15-loops">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A loop repeats code. Java has three loop forms. They differ in when they test the condition.</p>
+
+<h2>while</h2>
+<pre data-lang="java"><code>int i = 10;
+
+while (i &gt; 0) {
+    System.out.print(i + " ");
+    i--;
+}</code></pre>
+<p>Output: <code>10 9 8 7 6 5 4 3 2 1</code></p>
+<p>The <code>while</code> loop tests the condition first. If it is false at the start, the body never runs.</p>
+
+<h2>do-while</h2>
+<pre data-lang="java"><code>int i = 1, sum = 0;
+
+do {
+    sum += i;
+    i += 2;
+} while (i &lt; 10);
+
+System.out.println(sum);</code></pre>
+<p>Output: <code>25</code></p>
+<p>The <code>do-while</code> loop runs the body first and tests the condition after. (added note) So the body runs at least once.</p>
+
+<h2>for</h2>
+<p>The <code>for</code> loop repeats the loop body until the Boolean expression is false or a <code>break</code> occurs.</p>
+<pre data-lang="text"><code>for (initial-action; Boolean-expression; after-action)
+    Statement</code></pre>
+<p>Operation: the initial action runs once, then the Boolean expression is evaluated. If true, the statement runs, then the after-action runs, then the Boolean expression is evaluated again.</p>
+<pre data-lang="java"><code>int sum = 0;
+
+for (int i = 0; i &lt; 10; i++)
+    sum += i;
+
+System.out.println(sum);</code></pre>
+<p>Output: <code>45</code></p>
+
+<ol class="steps">
+<li>initial-action</li>
+<li>evaluate Boolean expression</li>
+<li>(true) statement</li>
+<li>after-action</li>
+<li>back to evaluate</li>
+</ol>
+<p class="caption">When the Boolean expression is false, the loop exits.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Loop</td><td>Code that repeats</td></tr>
+<tr><td><code>while</code></td><td>Tests the condition before each pass</td></tr>
+<tr><td><code>do-while</code></td><td>Runs the body, then tests the condition</td></tr>
+<tr><td><code>for</code></td><td>Has an initial action, a Boolean expression and an after-action</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the `while` example print?","options":["`1 2 3 4 5 6 7 8 9 10`","`10 9 8 7 6 5 4 3 2 1`","`10`","Nothing"],"answer":1,"why":"`i` starts at 10 and goes down by one while `i > 0`."},
+{"q":"What is the output of the `do-while` example?","options":["10","45","25","9"],"answer":2,"why":"`i` is 1, 3, 5, 7, 9, so `sum` is 1 + 3 + 5 + 7 + 9 = 25. Then `i` is 11 and the loop stops."},
+{"q":"In `for (int i=0; i<10; i++)`, what is `i++`?","options":["The initial action","The Boolean expression","The loop body","The after-action"],"answer":3,"why":"The three parts are initial-action, Boolean-expression and after-action. `i++` is the last one."},
+{"q":"What does the `for` example print?","options":["55","10","45","0"],"answer":2,"why":"`i` runs 0 to 9 and `sum` adds them up: 0 + 1 + ... + 9 = 45."}
+]</script>
+</body>
+</html>

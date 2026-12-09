@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Classes and Packages · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="03-classes-and-packages">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Java code lives inside classes. Classes are grouped into packages. Where something sits in this structure matters, so Java names things by their location.</p>
+
+<h2>Package and relative location</h2>
+<p>A <strong>package</strong> groups related Java classes and interfaces. It is like organizing files into folders on a computer.</p>
+<p>Java names a thing by a path. The path goes from left to right, from the largest entity to the smallest. The parts are separated by the <strong>member access operator</strong>, the dot <code>.</code>.</p>
+<p>Syntax (<code>[]</code> means optional or repeat as needed):</p>
+<pre data-lang="text"><code>[package.]classname[.member]</code></pre>
+<p>Examples: <code>java.util.Scanner</code> (packages <code>java</code> and <code>util</code>, then class <code>Scanner</code>) and <code>Math.pow(double, double)</code> (class <code>Math</code>, member method <code>pow</code>).</p>
+
+<h2>Class</h2>
+<p>A <strong>class</strong> is the smallest unit that contains Java code. It can serve as a data type, a library or even a complete program. Every Java program begins with a class definition. The file that holds the class must be named <code>class-name.java</code>.</p>
+<pre data-lang="java"><code>// filename: WaterMain.java
+public class WaterMain {
+    public static void main(String args[]) {
+        System.out.println("The first thing that runs");
+    } //end of main method
+} //end of class</code></pre>
+
+<h2>Class in a package</h2>
+<p>To put a class in a package, start the file with <code>package package-name;</code>. The package name is the folder that holds the class file.</p>
+<pre data-lang="java"><code>// filename: CityStreet/WaterMain.java
+package CityStreet;
+public class WaterMain {
+    public static void main(String args[]) {
+        System.out.println("The first thing that runs");
+    } //end of main method
+} //end of class</code></pre>
+<p>The method <code>main</code> holds the code that runs at the start of a program. (The words <code>public static void</code> are explained later in this chapter.)</p>
+
+<div class="tokens" role="group" aria-label="Parts of a Java file">
+<span class="tok"><b>package example;</b><small>folder that contains the class file</small></span>
+<span class="tok"><b>public class Example</b><small>class identifier</small></span>
+<span class="tok hl"><b>main</b><small>code that runs at the start</small></span>
+<span class="tok"><b>Example.java</b><small>file that holds the class</small></span>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Package</td><td>A group of related classes and interfaces, like a folder</td></tr>
+<tr><td>Member access operator</td><td>The dot <code>.</code> that separates parts of a path</td></tr>
+<tr><td>Class</td><td>The smallest unit that contains Java code</td></tr>
+<tr><td><code>main</code></td><td>The method whose code runs when the program starts</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A class is named `WaterMain`. What must its file be called?","options":["`water.java`","`WaterMain.java`","`Main.java`","`WaterMain.class.java`"],"answer":1,"why":"The file that contains a class definition must be named `class-name.java`."},
+{"q":"In `java.util.Scanner`, what is `Scanner`?","options":["A package","A method","A class","A keyword"],"answer":2,"why":"`java` and `util` are packages. `Scanner` is the class."},
+{"q":"What does the line `package example;` tell you?","options":["The folder that contains the class file","The name of the main method","The data type of the class","A comment for the compiler"],"answer":0,"why":"In the slide, `package example;` points to the folder that contains the class file."},
+{"q":"Where does the code of a program start running?","options":["At the first line of the file","In the method `main`","In the package statement","In the last method"],"answer":1,"why":"Method `main` contains the code executed at the start of a program."}
+]</script>
+</body>
+</html>

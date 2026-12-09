@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Switch and Break · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="14-switch-and-break">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>When one value can match many cases, <code>switch</code> is cleaner than a long chain of <code>if</code> statements.</p>
+
+<h2>break</h2>
+<p>The <code>break</code> statement makes execution pass out of the enclosing control statement. The program continues with the code after it. Syntax: <code>break;</code></p>
+<pre data-lang="java"><code>for (int i = 1; i &lt;= 10; i++) {
+    if (i == 5) {
+        break;
+    }
+    System.out.println(i);
+}</code></pre>
+<p>(added note) This prints 1, 2, 3 and 4, then leaves the loop when <code>i</code> is 5.</p>
+
+<h2>switch syntax</h2>
+<p><code>[]</code> means optional. It is not part of the syntax.</p>
+<pre data-lang="text"><code>switch (atomic-or-string-expression) {
+   case constant_1:
+        [ statement ]
+        [ break; ]
+   case constant_2:
+        [ statement ]
+        [ break; ]
+   ...
+   case constant_n:
+        [ statement ]
+        [ break; ]
+   [ default:
+        [ statement ] ]
+}</code></pre>
+
+<h2>switch example</h2>
+<pre data-lang="java"><code>// a is type int
+switch (a) {
+case 3:
+case 1:
+        b = c;      // executes 1st when a is 1 or 3
+        d = e;      // executes 2nd when a is 1 or 3
+        break;      // ends execution of switch
+case 17:
+        b = e;      // executes 1st when a is 17
+        d = c;      // executes 2nd when a is 17
+        break;      // ends execution of switch
+default:
+        e = 97;     // executes when a is neither 3, 1, nor 17
+}</code></pre>
+<p><code>case 3:</code> has no statements, so it falls through to <code>case 1:</code>. That is how 1 and 3 share code.</p>
+
+<ol class="steps">
+<li>value of <code>a</code></li>
+<li>matches a <code>case</code></li>
+<li>run statements</li>
+<li><code>break</code> leaves the switch</li>
+</ol>
+<p class="caption">No match: <code>default</code> runs.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>switch</code></td><td>Chooses code by matching one value against cases</td></tr>
+<tr><td><code>case</code></td><td>One constant to match</td></tr>
+<tr><td><code>break</code></td><td>Leaves the enclosing control statement</td></tr>
+<tr><td><code>default</code></td><td>Runs when no case matches</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `break;` do inside a `switch`?","options":["Starts the next case","Ends the switch and continues after it","Restarts the switch","Deletes the variable"],"answer":1,"why":"`break` passes execution out of the enclosing control statement to the code that follows."},
+{"q":"In the example, which values of `a` run `b = c;`?","options":["Only 1","Only 3","1 and 3","17"],"answer":2,"why":"`case 3:` has no statements and falls through to `case 1:`, so both 1 and 3 run `b = c;`."},
+{"q":"When does `default:` run?","options":["Always first","When no case matches","Only after `break`","Never"],"answer":1,"why":"The slide says default executes when `a` is neither 3, 1, nor 17."},
+{"q":"What kinds of expression can a `switch` use, according to the syntax slide?","options":["Atomic or string expressions","Only boolean expressions","Only arrays","Any object"],"answer":0,"why":"The syntax is `switch (atomic-or-string-expression)`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L32 Passing References · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="32-passing-references">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You saw an array change inside a method. Objects behave the same way. This page explains why.</p>
+
+<h2>The rule</h2>
+<p>When you pass a reference variable to a method, the address of the object is copied. The object is not copied. So the method works on the same object as the caller.</p>
+<p>This is sometimes wrongly called "passed by reference". It is the reference being passed by value. That means the reference is copied.</p>
+
+<h2>Example</h2>
+<pre data-lang="java"><code>package passingreferences;
+
+public class Bean {
+
+    private int i;
+
+    public Bean() {
+        setI(33);
+    }
+
+    public int getI() {
+        return i;
+    }
+
+    public void setI(int i) {
+        this.i = i;
+    }
+}</code></pre>
+<pre data-lang="java"><code>package passingreferences;
+
+public class PassingReferences {
+
+    static void ChangeBean(Bean cb) {
+        cb.setI(44);
+    }
+
+    public static void main(String[] args) {
+        Bean b = new Bean();       // object is created
+        System.out.println(b.getI());
+        ChangeBean(b);             // address of object is copied to cb in ChangeBean
+        System.out.println(b.getI());
+    }
+}</code></pre>
+<p>Output: <code>33</code> then <code>44</code>.</p>
+
+<div class="tokens" role="group" aria-label="Two references, one object">
+<span class="tok"><b>b</b><small>in main</small></span>
+<span class="tok"><b>cb</b><small>in ChangeBean</small></span>
+<span class="tok"><b>&rarr;</b></span>
+<span class="tok hl"><b>Bean</b><small>one object</small></span>
+</div>
+<p class="caption">Both references hold the address of the same Bean object.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Pass by value</td><td>A copy of the argument is given to the method</td></tr>
+<tr><td>Reference passed by value</td><td>The address is copied; both variables point to the same object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is copied when you pass an object to a method?","options":["The whole object","The address of the object","Only its fields","Nothing"],"answer":1,"why":"The address of the instance object is copied, not the object."},
+{"q":"What does the example print?","options":["`33` and `33`","`44` and `44`","`33` and `44`","`44` and `33`"],"answer":2,"why":"`b` starts with 33. `ChangeBean` changes the same object to 44."},
+{"q":"Why does `b.getI()` change after `ChangeBean(b)`?","options":["`b` and `cb` refer to the same object","`b` is static","`ChangeBean` is a constructor","The method returns a new object"],"answer":0,"why":"Both references hold the address of the one `Bean` object."},
+{"q":"What is the precise way to describe Java's argument passing for objects?","options":["Passed by reference","The object is cloned","The reference is passed by value","The object is moved"],"answer":2,"why":"The slide says \"passed by reference\" is erroneous. The reference is passed by value, i.e. copied."}
+]</script>
+</body>
+</html>

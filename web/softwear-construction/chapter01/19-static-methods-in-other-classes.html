@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 Static Methods in Other Classes · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="19-static-methods-in-other-classes">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Static methods exist from the moment a program starts. That lets a class act as a library of code.</p>
+
+<h2>class-name.method-name</h2>
+<p>Static methods exist at the program's start, so a class can be a library of code. To call a static method of another class, use:</p>
+<pre data-lang="text"><code>class-name.static-method-name(parameter-list)</code></pre>
+<p>The class <code>Math</code> has static methods and fields:</p>
+<pre data-lang="java"><code>double radius = 3.3;
+double area = Math.PI * Math.pow(radius, 2);
+double circumference;
+circumference = 2.0 * Math.PI * radius;</code></pre>
+
+<h2>Random numbers</h2>
+<p><code>Math.random()</code> returns a pseudo-random <code>double</code> between 0.0 and 1.0, excluding 1.0. That is the range <code>[0,1)</code>.</p>
+<pre data-lang="java"><code>double r = Math.random();    // a random double in [0,1)</code></pre>
+<p>To simulate the roll of a 6-sided die:</p>
+<pre data-lang="java"><code>int die;
+die = (int) (Math.random() * 6) + 1;</code></pre>
+<p>(added note) <code>Math.random() * 6</code> is in <code>[0,6)</code>. The cast to <code>int</code> drops the fraction to give 0 to 5. Adding 1 gives 1 to 6.</p>
+
+<ol class="steps">
+<li><code>Math.random()</code></li>
+<li><code>[0,1)</code></li>
+<li><code>* 6</code></li>
+<li><code>[0,6)</code></li>
+<li><code>(int)</code></li>
+<li><code>0..5</code></li>
+<li><code>+ 1</code></li>
+<li><code>1..6</code></li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Library class</td><td>A class whose static methods you reuse, such as <code>Math</code></td></tr>
+<tr><td><code>Math.PI</code></td><td>A static field in class <code>Math</code></td></tr>
+<tr><td><code>Math.pow(x, y)</code></td><td>A static method; x raised to the power y</td></tr>
+<tr><td><code>Math.random()</code></td><td>Returns a pseudo-random double in <code>[0,1)</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How do you call a static method of another class?","options":["`method-name.class-name()`","`new class-name.method-name()`","`class-name.static-method-name(parameter-list)`","`import method-name;`"],"answer":2,"why":"The slide gives `class-name.static-method-name(parameter-list)`."},
+{"q":"What range does `Math.random()` return?","options":["0.0 up to and including 1.0","0.0 up to but excluding 1.0","1 to 6","-1.0 to 1.0"],"answer":1,"why":"It returns a pseudo-random double in `[0,1)`, which excludes 1.0."},
+{"q":"Which expression simulates a 6-sided die?","options":["`(int) (Math.random() * 6) + 1`","`Math.random() * 6`","`(int) Math.random() + 6`","`Math.random() + 1`"],"answer":0,"why":"The slide uses `(int) (Math.random() * 6) + 1`, which gives 1 to 6."},
+{"q":"Why can you call `Math.pow` without creating a `Math` object?","options":["`pow` is a keyword","Static methods exist at the program's start","`Math` is a primitive type","`pow` is a comment"],"answer":1,"why":"Static methods belong to the class and exist at the start of the program, so no object is needed."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L25 Work with Arrays · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="25-work-with-arrays">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="22-array-basics.html">L22</a>, <a href="23-enhanced-for-and-copies.html">L23</a> and <a href="24-arrays-and-methods.html">L24</a>.</p>
+<h2>Brief</h2>
+<p>Write code that builds an array, changes it through a method, and proves that copying a variable shares the array. (The task is an added example.)</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>public class ArrayLab {
+
+    // write doubleAll(int[] a) here
+
+    public static void main(String[] args) {
+        int[] nums = {4, 8, 15, 16};
+        // your code here
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>The loop prints <code>8 16 30 32</code>. After the copy change, <code>nums[0]</code> prints <code>0</code>. The length prints <code>4</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `public static void doubleAll(int[] a)` that doubles every element.","In `main`, call `doubleAll(nums)` and print the elements with an enhanced `for`.","Make `int[] other = nums;`, set `other[0] = 0;`, and print `nums[0]`.","Use `nums.length` to print how many elements the array has."],
+"hints":["Use an index loop in `doubleAll`, because you need to change the elements.","The enhanced `for` is fine for printing, since you only read the values.","`other = nums` copies the address, not the array."],
+"solution":{"code":"public class ArrayLab {\n\n    public static void doubleAll(int[] a) {\n        for (int i = 0; i < a.length; i++)\n            a[i] = a[i] * 2;\n    }\n\n    public static void main(String[] args) {\n        int[] nums = {4, 8, 15, 16};\n\n        doubleAll(nums);\n        for (int n : nums)\n            System.out.print(n + \" \");\n        System.out.println();\n\n        int[] other = nums;\n        other[0] = 0;\n        System.out.println(nums[0]);\n\n        System.out.println(nums.length);\n    }\n}","note":"`doubleAll` gets the address of `nums`, so it changes the real array. `other` is a shallow copy, so changing `other[0]` also changes `nums[0]`. `length` is 4."}
+}</script>
+</body>
+</html>

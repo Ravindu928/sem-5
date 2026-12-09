@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L34 Static and Dynamic Typing · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="34-static-and-dynamic-typing">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Calling a method on the wrong kind of object is a type error. Languages deal with this in two ways: check before the program runs, or check while it runs.</p>
+
+<h2>Type violation</h2>
+<p>A run-time <strong>type violation</strong> happens in a call <code>x.f(arg)</code>, where <code>x</code> is attached to an object <code>OBJ</code>, if either:</p>
+<ul>
+<li><strong>V1.</strong> There is no feature corresponding to <code>f</code> that applies to <code>OBJ</code>.</li>
+<li><strong>V2.</strong> There is such a feature, but <code>arg</code> is not an acceptable argument for it.</li>
+</ul>
+<p>The <strong>typing problem</strong> is the need to avoid such events. The object-oriented typing problem asks: when do we know whether the execution of an object-oriented system may produce a type violation?</p>
+
+<h2>Static typing (Java)</h2>
+<p>A static type is assigned to every expression at compile time. An object-oriented language is <strong>statically typed</strong> if it has a set of consistency rules, enforceable by compilers. If a program follows them, no execution of it can cause a type violation. Java is statically typed.</p>
+<ul>
+<li>Java also checks some arguments while the program runs. But most checking is done statically by the compiler before the program runs.</li>
+<li>A Java compiler enforces a syntactic discipline on program text called static typing.</li>
+<li>The compiler uses type-checking rules to decide whether a program is well-typed. Programs that are not well-typed are rejected with an explanation of which rules were broken.</li>
+</ul>
+<p>Example rules:</p>
+<ol>
+<li>Every program constant has a type specified by the language definition.</li>
+<li>Every program variable (field, parameter or local variable) has the type declared in the program.</li>
+</ol>
+
+<h2>Dynamic typing</h2>
+<p>In a <strong>dynamically typed</strong> language the type of an expression is decided at run time. It is also called an "untyped" language. There are no type declarations. Entities simply become associated with whatever values the program attaches to them. No static type checking is possible. Examples: LISP, Prolog, Python.</p>
+
+<h2>Benefits</h2>
+<table class="tbl">
+<thead><tr><th>Static type</th><th>Dynamic type</th></tr></thead>
+<tbody>
+<tr><td>More reliable</td><td>Results in a more flexible language</td></tr>
+<tr><td>More readable</td><td>Allows for heterogeneous data structures</td></tr>
+<tr><td>More efficient</td><td>Easier to build prototypes</td></tr>
+</tbody>
+</table>
+
+<h2>Weak and strong typing</h2>
+<p>A slide compares how languages treat a mix of types, such as <code>concatenate("8", 6)</code> and <code>add(8, "6")</code>.</p>
+<ul>
+<li><strong>Weakly typed</strong>: no error. The compiler converts types implicitly. The slide lists Perl and C#.</li>
+<li><strong>Strongly typed</strong>: throws an error. You must convert explicitly, such as <code>concatenate("8", str(6))</code> and <code>add(8, int("6"))</code>. The slide lists Java and Python.</li>
+</ul>
+<table class="tbl">
+<thead><tr><th></th><th>Weakly typed</th><th>Strongly typed</th></tr></thead>
+<tbody>
+<tr><td>Mixed types</td><td>no error, implicit conversion</td><td>error, explicit conversion needed</td></tr>
+<tr><td>Examples</td><td>Perl, C#</td><td>Java, Python</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Type violation</td><td>A call to a missing feature, or with an unacceptable argument</td></tr>
+<tr><td>Statically typed</td><td>Types are checked by the compiler before running; Java</td></tr>
+<tr><td>Dynamically typed</td><td>Types are decided at run time; Python</td></tr>
+<tr><td>Well-typed program</td><td>A program that follows the compiler's type rules</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When does a Java compiler check most types?","options":["At run time","After the program ends","Before the program runs","Never"],"answer":2,"why":"Most argument checking in Java is done statically by the compiler before the program executes."},
+{"q":"What happens to a program that is not well-typed?","options":["It runs with warnings","It is rejected with an explanation of the rules it broke","It is converted to Python","It runs slowly"],"answer":1,"why":"The compiler rejects such programs and explains which rules were broken."},
+{"q":"Which is a benefit of dynamic typing listed in the slide?","options":["More reliable","More efficient","More readable","Easier to build prototypes"],"answer":3,"why":"Reliable, readable and efficient are the benefits of static typing. Prototypes come easier with dynamic typing."},
+{"q":"What is a V1 type violation?","options":["There is no feature `f` that applies to the object","The argument has too many digits","The program is too long","The object has no name"],"answer":0,"why":"V1 means there is no feature corresponding to `f` and applicable to the object."}
+]</script>
+</body>
+</html>

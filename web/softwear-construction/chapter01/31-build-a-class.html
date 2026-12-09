@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L31 Build a Class · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="31-build-a-class">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="27-class-header-and-body.html">L27</a>, <a href="28-access-modifiers.html">L28</a>, <a href="29-fields-and-constructors.html">L29</a> and <a href="30-example-class-aboat.html">L30</a>.</p>
+<h2>Brief</h2>
+<p>Model a real-world object as a class, the way <code>ABoat</code> does. Then create objects from it in <code>main</code>. (The <code>Rectangle</code> class is an added example.)</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>public class Rectangle {
+    // fields
+
+    // constructors
+
+    // getters and setter
+}
+
+class RectangleDemo {
+    public static void main(String[] args) {
+        // create objects here
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>The first rectangle prints an area of <code>20.0</code>. The second prints <code>0.0</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Add private `double` fields `width` and `height`.","Write a no-argument constructor that sets both to 0, and a constructor `Rectangle(double w, double h)` that stores the values only if both are greater than 0 (otherwise both are 0).","Write `getWidth()`, `getHeight()` and `setWidth(double w)` that ignores values that are not greater than 0.","Write `getArea()` that returns `width * height`.","In `main`, create `new Rectangle(3, 4)`, change its width to 5, and print the area. Then create `new Rectangle(-1, 2)` and print its area."],
+"hints":["Copy the shape of `ABoat`: private fields, two constructors, getters and setters.","A constructor has the class name and no return type.","For the invalid rectangle, the constructor must leave both values at 0."],
+"solution":{"code":"public class Rectangle {\n    private double width, height;\n\n    public Rectangle() {\n        width = height = 0;\n    }\n\n    public Rectangle(double w, double h) {\n        if (w > 0 && h > 0) {\n            width = w;\n            height = h;\n        } else\n            width = height = 0;\n    }\n\n    public double getWidth()  { return width; }\n    public double getHeight() { return height; }\n\n    public void setWidth(double w) {\n        if (w > 0) width = w;\n    }\n\n    public double getArea() {\n        return width * height;\n    }\n}\n\nclass RectangleDemo {\n    public static void main(String[] args) {\n        Rectangle r1 = new Rectangle(3, 4);\n        r1.setWidth(5);\n        System.out.println(r1.getArea());   // 20.0\n\n        Rectangle r2 = new Rectangle(-1, 2);\n        System.out.println(r2.getArea());   // 0.0\n    }\n}","note":"The fields are private, so code outside uses the public getters and the setter. The constructor and setter check values, as in `ABoat`. `r1` has width 5 and height 4, so the area is 20.0. `r2` fails the check, so both values are 0 and the area is 0.0."}
+}</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Define and Call Methods · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="18-define-and-call-methods">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A method is a named block of code you can run again and again. In Java, every function is a method.</p>
+
+<h2>What a method is</h2>
+<p>A <strong>method</strong> is a function that is a member of a class. It is often called a "method function". In Java, all functions are methods. Examples:</p>
+<ul>
+<li><code>println()</code> is a method of the instance object <code>System.out</code>, which is an instance object of class <code>PrintStream</code>.</li>
+<li><code>length()</code> is a method of the class <code>String</code>.</li>
+<li><code>nextInt()</code> is a method of the class <code>Scanner</code>.</li>
+</ul>
+
+<h2>Define a static method</h2>
+<p>Syntax:</p>
+<pre data-lang="text"><code>modifier-list static return-type identifier(par-list) {
+    // method body
+}</code></pre>
+<p>Names in the parameter list and names defined in the body are <strong>local</strong> in scope. They exist only inside the block where they were created. A local identifier hides a non-local identifier.</p>
+<pre data-lang="java"><code>public static int sum(int a, int b) {
+    int c;
+    c = a + b;
+    return c;
+}</code></pre>
+
+<div class="tokens" role="group" aria-label="Parts of a method">
+<span class="tok"><b>public static</b><small>modifiers</small></span>
+<span class="tok"><b>int</b><small>return type</small></span>
+<span class="tok"><b>sum</b><small>method name</small></span>
+<span class="tok hl"><b>(int a, int b)</b><small>formal parameters</small></span>
+<span class="tok"><b>{ ... }</b><small>method body</small></span>
+<span class="tok"><b>return c;</b><small>returns a copy of a value</small></span>
+</div>
+
+<p>The parts: <code>public static</code> are the modifiers, <code>int</code> is the return value type, <code>sum</code> is the method identifier, <code>a</code> and <code>b</code> are the formal parameters, <code>c</code> is a local variable, and <code>return c;</code> returns a copy of a value.</p>
+<p>(The slide labels this example <code>showSum</code>, and the next slide calls it <code>sum</code>. This page uses <code>sum</code> throughout.)</p>
+
+<h2>Call a static method</h2>
+<p>Calling is also known as <strong>invoking</strong>. In the same class, use:</p>
+<pre data-lang="text"><code>method-identifier(parameter-list)</code></pre>
+<p>The values you pass are the <strong>actual parameters</strong>.</p>
+<ul>
+<li>A call to a <code>void</code> method must be a single statement.</li>
+<li>A call to a method with a return type other than <code>void</code> is an expression, or an operand inside an expression.</li>
+</ul>
+<pre data-lang="java"><code>printLine(7, 8);       // void method: a statement (added example)
+int z;
+z = sum(3, 4) * 2;     // returns a value: used inside an expression</code></pre>
+<p>A complete program:</p>
+<pre data-lang="java"><code>public class FunctionCalls {
+
+    public static int sum(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int x = 3, y = 4;
+        int z = sum(x, y);
+        System.out.println(z);
+        System.out.println(sum(59, -58));
+    }
+};</code></pre>
+<p>Output: <code>7</code> then <code>1</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Method</td><td>A function that is a member of a class</td></tr>
+<tr><td>Formal parameter</td><td>A variable in the method definition that receives a value</td></tr>
+<tr><td>Actual parameter</td><td>The value you pass when you call the method</td></tr>
+<tr><td><code>return</code></td><td>Sends a copy of a value back to the caller</td></tr>
+<tr><td><code>void</code></td><td>The method returns no value</td></tr>
+<tr><td>Local identifier</td><td>A name that exists only in its own block</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In Java, what are all functions called?","options":["Procedures","Methods","Macros","Packages"],"answer":1,"why":"The slide says that in Java, all functions are methods."},
+{"q":"How must you call a `void` method?","options":["As a single statement","Inside an `if` condition","On the right side of `=`","You cannot call it"],"answer":0,"why":"Calls to `void` methods must be made as a single statement."},
+{"q":"What does `System.out.println(sum(59, -58));` print?","options":["117","1","59","-58"],"answer":1,"why":"59 + (-58) is 1."},
+{"q":"What does \"a local identifier hides a non-local identifier\" mean?","options":["The local name is deleted","The non-local name is deleted","Inside the block, the local name is used instead of the outer one","Both names become public"],"answer":2,"why":"A name declared inside a method takes priority over a non-local name that is the same."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Read from the Keyboard · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="10-read-from-the-keyboard">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Programs also need input. <code>System.in</code> gives you the keyboard, but only in a raw form. <code>Scanner</code> makes it easy.</p>
+
+<h2>System.in is not enough</h2>
+<p><code>System.in</code> references an <code>InputStream</code> object that connects to the standard input stream. It accepts characters from the keyboard, but only as byte values. That is hard to use directly.</p>
+
+<h2>Scanner</h2>
+<p>Use the class <code>java.util.Scanner</code> as a data type. Make a reference variable and an object connected to the keyboard by passing <code>System.in</code>:</p>
+<pre data-lang="java"><code>java.util.Scanner input
+    = new java.util.Scanner(System.in);</code></pre>
+<p>Then call the members of <code>Scanner</code>:</p>
+<pre data-lang="java"><code>double radius;
+int year;
+System.out.print("Enter radius: ");
+radius = input.nextDouble();
+System.out.print("Enter year: ");
+year = input.nextInt();</code></pre>
+
+<ol class="steps">
+<li>keyboard</li>
+<li><code>System.in</code> (bytes)</li>
+<li><code>Scanner</code></li>
+<li><code>nextLine()</code> / <code>nextInt()</code> / <code>nextDouble()</code></li>
+<li>your variables</li>
+</ol>
+
+<h2>The import statement</h2>
+<p>An <strong>import</strong> statement brings the name of a class (or classes) into a program for direct use. It is just a typing shortcut. In the syntax, <code>|</code> means one or the other:</p>
+<pre data-lang="text"><code>import pkg1[.pkg2].(class | *);</code></pre>
+<pre data-lang="java"><code>import java.text.*;
+import java.util.Scanner;</code></pre>
+
+<h2>A full program</h2>
+<pre data-lang="java"><code>import java.util.Scanner;
+
+public class StudentInput {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter your name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter your age: ");
+        int age = input.nextInt();
+
+        System.out.print("Enter your GPA: ");
+        double gpa = input.nextDouble();
+
+        System.out.println("\nStudent Details");
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("GPA: " + gpa);
+
+        input.close();
+    }
+}</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>System.in</code></td><td>The standard input stream; gives keyboard input as bytes</td></tr>
+<tr><td><code>Scanner</code></td><td>A class in <code>java.util</code> that reads typed values</td></tr>
+<tr><td><code>nextInt()</code>, <code>nextDouble()</code>, <code>nextLine()</code></td><td><code>Scanner</code> methods that read an int, a double and a line</td></tr>
+<tr><td><code>import</code></td><td>A typing shortcut that brings class names into a program</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why do we use `Scanner` instead of `System.in` alone?","options":["`System.in` only works on Windows","`System.in` gives only byte values","`System.in` cannot read the keyboard","`Scanner` is a keyword"],"answer":1,"why":"`System.in` accepts keyboard characters only as byte values. `Scanner` reads whole values."},
+{"q":"What do you pass to `new Scanner(...)` to read the keyboard?","options":["`System.out`","`System.err`","`System.in`","`Keyboard`"],"answer":2,"why":"The slide connects a `Scanner` to the keyboard by passing it `System.in`."},
+{"q":"Which method reads an `int`?","options":["`nextInt()`","`readInt()`","`getInt()`","`nextNumber()`"],"answer":0,"why":"The slides use `input.nextInt()` to read an integer."},
+{"q":"What does `import java.util.Scanner;` do?","options":["It runs the scanner","It lets you use `Scanner` without typing the full path","It deletes the class","It creates a package"],"answer":1,"why":"An import is just a typing shortcut that brings the class name into the program."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L33 Scope and this · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="33-scope-and-this">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Scope tells you where a name can be used. When two names clash, <code>this</code> helps you pick the right one.</p>
+
+<h2>Scope rules</h2>
+<ul>
+<li>Scope is the range of code where you can access a variable.</li>
+<li>Identifiers declared in a block are visible in that block and in blocks inside it.</li>
+<li>A member of a class is visible throughout the class.</li>
+<li>An identifier declared in a method is local to that method. It is visible only within it.</li>
+<li>A <code>private</code> identifier at class level is visible only in the class.</li>
+<li>A package-access identifier at class level is visible throughout the class's package.</li>
+<li>A <code>public</code> identifier is visible everywhere.</li>
+<li>Instance objects have no identifiers, only addresses, so they have no scope.</li>
+</ul>
+<table class="tbl">
+<thead><tr><th>Where declared</th><th>Visible in</th></tr></thead>
+<tbody>
+<tr><td>inside a block</td><td>that block and blocks inside it</td></tr>
+<tr><td>inside a method</td><td>that method only</td></tr>
+<tr><td>class level, private</td><td>the class</td></tr>
+<tr><td>class level, package</td><td>the package</td></tr>
+<tr><td>class level, public</td><td>everywhere</td></tr>
+</tbody>
+</table>
+<p>Kinds of scope named in the chapter: <strong>method body scope</strong> (local variables and parameters) and <strong>class definition scope</strong> (instance variables).</p>
+
+<h2>Namespaces</h2>
+<p><strong>Namespaces</strong> are named program regions used to limit the scope of variables. They help to avoid conflict with existing definitions. In Java, namespaces are classes and packages.</p>
+
+<h2>The this keyword</h2>
+<p>The keyword <code>this</code> references the current object.</p>
+<ul>
+<li>It can uncover a hidden variable identifier.</li>
+<li>Inside a constructor, it can call another constructor of the same class.</li>
+</ul>
+<pre data-lang="java"><code>public class Bean {
+    private int i;
+    public Bean(int i) {
+        if (i &gt; 0 &amp;&amp; i &lt; 11)
+            this.i = i;
+    }
+    public Bean() {
+        this(1);
+    }
+    ...</code></pre>
+<p>In <code>Bean(int i)</code>, the parameter <code>i</code> hides the field <code>i</code>. Writing <code>this.i</code> reaches the field. In <code>Bean()</code>, <code>this(1);</code> calls the other constructor with the value 1.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Method body scope</td><td>Local variables and parameters; visible in the method only</td></tr>
+<tr><td>Class definition scope</td><td>Instance variables; visible in the whole class</td></tr>
+<tr><td>Namespace</td><td>A named region that limits scope; classes and packages in Java</td></tr>
+<tr><td><code>this</code></td><td>Refers to the current object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where is a local variable of a method visible?","options":["In the whole package","Only inside that method","Everywhere","In every class"],"answer":1,"why":"An identifier declared in a method is visible only within that method."},
+{"q":"Which identifiers are visible everywhere?","options":["`private` ones","Package-access ones","Local ones","`public` ones"],"answer":3,"why":"Identifiers declared with public access are visible everywhere."},
+{"q":"In `Bean(int i)`, what does `this.i` mean?","options":["The parameter `i`","The field `i` of the current object","A new variable","The class `Bean`"],"answer":1,"why":"`this` references the current object, so `this.i` uncovers the field hidden by the parameter."},
+{"q":"What does `this(1);` do inside a constructor?","options":["Deletes the object","Prints 1","Calls another constructor of the same class with the value 1","Returns 1"],"answer":2,"why":"The slide says `this` can be used inside a constructor to call another constructor of the same class."}
+]</script>
+</body>
+</html>

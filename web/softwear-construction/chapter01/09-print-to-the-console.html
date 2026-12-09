@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Print to the Console · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="09-print-to-the-console">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A program needs to show results. In Java you write to the console with the class <code>System</code>.</p>
+
+<h2>print and println</h2>
+<p>The class <code>System</code> has a member <code>out</code>. It is a reference to an object that writes to the console. To reach it, type <code>System.out</code>. The object <code>out</code> has its own members:</p>
+<ul>
+<li><code>print(parameter-expression)</code> prints the result of the expression.</li>
+<li><code>println(parameter-expression)</code> prints the result and then changes lines.</li>
+</ul>
+<p>You call them as <code>System.out.print()</code> and <code>System.out.println()</code>.</p>
+<p>(The slide says <code>out</code> is a <code>PrintWriter</code>. Another slide in the chapter says <code>System.out</code> is an instance of class <code>PrintStream</code>. In Java it is a <code>PrintStream</code>, so this page uses that name.)</p>
+
+<table class="tbl">
+<thead><tr><th>Call</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>print(x)</code></td><td>prints x</td></tr>
+<tr><td><code>println(x)</code></td><td>prints x and starts a new line</td></tr>
+<tr><td><code>printf(fmt, items)</code></td><td>prints using format specifiers</td></tr>
+</tbody>
+</table>
+
+<h2>Formatted output with printf</h2>
+<p>Syntax of the call:</p>
+<pre data-lang="text"><code>System.out.printf(format-string [, item] );</code></pre>
+<p>The format string contains <strong>format specifiers</strong>. Each specifier points to one item.</p>
+<table class="tbl">
+<thead><tr><th>Format specifier</th><th>References an item of</th></tr></thead>
+<tbody>
+<tr><td><code>%d</code></td><td>Decimal/integer</td></tr>
+<tr><td><code>%f</code></td><td>Floating-point</td></tr>
+<tr><td><code>%s</code></td><td>String</td></tr>
+</tbody>
+</table>
+<p>(added example)</p>
+<pre data-lang="java"><code>System.out.printf("%s is %d years old%n", "Nimal", 20);</code></pre>
+
+<h2>A full example</h2>
+<p>The file <code>Circle.java</code> builds a message with <code>+</code>:</p>
+<pre data-lang="java"><code>package circle;
+public class Circle {
+    public static void main(String[] args) {
+        double radius = 1.2;
+        double diameter = radius * 2;
+        double circumference = Math.PI * diameter;
+        System.out.println(
+            "A circle with a radius of " + radius +
+            " has a diameter of " + diameter +
+            ", a circumference of "
+            + circumference + " and an area of " +
+            (Math.PI * Math.pow(radius, 2)));
+    }
+}</code></pre>
+<p>It outputs: <code>A circle with a radius of 1.2 has a diameter of 2.4, a circumference of 7.5398223686155035 and an area of 4.523893421169302</code></p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>System.out</code></td><td>The object that writes to the console</td></tr>
+<tr><td><code>println</code></td><td>Prints and then changes lines</td></tr>
+<tr><td><code>printf</code></td><td>Prints using a format string</td></tr>
+<tr><td>Format specifier</td><td><code>%d</code>, <code>%f</code> or <code>%s</code>, which marks where an item goes</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the difference between `print` and `println`?","options":["`println` changes lines after printing","`print` changes lines after printing","`println` prints only numbers","There is no difference"],"answer":0,"why":"`println` prints the result and changes lines. `print` does not."},
+{"q":"Which format specifier is for an integer?","options":["`%s`","`%f`","`%c`","`%d`"],"answer":3,"why":"The table gives `%d` for decimal/integer, `%f` for floating-point and `%s` for string."},
+{"q":"How do you reach the console output object?","options":["`Console.out`","`System.out`","`Print.system`","`Math.out`"],"answer":1,"why":"The member `out` of class `System` is accessed with `System.out`."},
+{"q":"In the Circle example, what does `Math.PI * Math.pow(radius, 2)` compute?","options":["The diameter","The circumference","The area","The radius"],"answer":2,"why":"Pi times radius squared is the area of a circle. The program prints it as \"an area of\"."}
+]</script>
+</body>
+</html>

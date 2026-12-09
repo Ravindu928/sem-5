@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Strings Are Objects · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="13-strings-are-objects">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p><code>String</code> looks like a simple type, but it is a class. That changes how you compare strings.</p>
+
+<h2>Reference variable and object</h2>
+<p>A class can be used as a data type. A class used this way creates two variables that work together:</p>
+<ul>
+<li>A <strong>reference variable</strong> is a named variable that can hold the address of an object of the class type.</li>
+<li>An <strong>object</strong> is an unnamed variable of the class type. It has only an address.</li>
+</ul>
+<p>This is an example of layers of abstraction. Some classes do not need <code>new</code>: the compiler calls <code>new</code> for you for <code>String</code>, <code>Integer</code> and <code>Double</code>.</p>
+
+<h2>Class String</h2>
+<p><code>String</code> is a Java class with many methods. It is used very often as a data type.</p>
+<pre data-lang="java"><code>String s = "Once";          // initialize String variable
+System.out.println(s);      // prints Once to the screen
+System.out.println(s.length()); // prints the length: 4</code></pre>
+
+<h2>Comparing strings</h2>
+<p><code>String</code> is a class, not a primitive type. Objects cannot be compared with boolean operators. They would only compare the addresses of two objects. Objects are compared with method calls.</p>
+<p>To compare two <code>String</code> objects, call these <code>String</code> methods: <code>compareTo</code>, <code>compareToIgnoreCase</code>, <code>equals</code> or <code>equalsIgnoreCase</code>.</p>
+<pre data-lang="java"><code>String a = "Java";
+String b = "Java";
+String c = new String("Java");
+
+System.out.println(a == b);
+System.out.println(a == c);
+
+System.out.println(a.equals(c));</code></pre>
+<p>(added note) The three lines print <code>true</code>, <code>false</code> and <code>true</code>. <code>a == c</code> is false because <code>c</code> was made with <code>new</code>, so it is a different object at a different address. <code>equals</code> compares the text.</p>
+
+<div class="tokens" role="group" aria-label="References and objects">
+<span class="tok"><b>a</b><small>reference</small></span>
+<span class="tok"><b>&rarr;</b></span>
+<span class="tok hl"><b>"Java"</b><small>object</small></span>
+<span class="tok"><b>c</b><small>reference</small></span>
+<span class="tok"><b>&rarr;</b></span>
+<span class="tok hl"><b>"Java"</b><small>another object</small></span>
+</div>
+<p class="caption"><code>==</code> compares addresses. <code>equals</code> compares content.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Reference variable</td><td>A named variable holding the address of an object</td></tr>
+<tr><td>Object</td><td>An unnamed variable of a class type, known by its address</td></tr>
+<tr><td><code>equals</code></td><td><code>String</code> method that compares the text</td></tr>
+<tr><td><code>compareTo</code></td><td><code>String</code> method that compares two strings</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why is `String` not a primitive type?","options":["It is a class","It has no methods","It cannot hold text","It must end with a semicolon"],"answer":0,"why":"The slide says `String` is a class, not a primitive type."},
+{"q":"What would `==` compare for two `String` objects?","options":["Their length","Their text","Their addresses","Their data types"],"answer":2,"why":"Boolean operators would just compare the addresses of the two objects."},
+{"q":"Which method compares two strings ignoring the case of letters?","options":["`compareTo`","`equals`","`length`","`equalsIgnoreCase`"],"answer":3,"why":"`equalsIgnoreCase` is one of the listed `String` comparison methods and ignores case. `equals` does not."},
+{"q":"What does `s.length()` print when `s` is `\"Once\"`?","options":["3","4","5","Once"],"answer":1,"why":"The slide shows the length of `\"Once\"` is 4."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L36 Heap and Garbage Collection · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="36-heap-and-garbage-collection">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>In Java, objects live on the heap. The heap does not clean itself up the way the stack does, so Java uses a garbage collector.</p>
+
+<h2>Heap space</h2>
+<p>Heap space is used for dynamic memory allocation of Java objects and JRE classes at runtime. New objects are always created in heap space. The references to these objects are stored in stack memory. Heap objects have global access, so you can reach them from anywhere in the application.</p>
+<p>If heap space is full, Java throws <code>java.lang.OutOfMemoryError</code>. Heap memory, unlike the stack, is not deallocated automatically. It needs the <strong>garbage collector</strong> to free unused objects and keep memory use efficient.</p>
+
+<h2>Generations</h2>
+<ul>
+<li><strong>Young Generation</strong>: where all new objects are allocated and aged.</li>
+<li><strong>Old (Tenured) Generation</strong>: where long-surviving objects are stored. A threshold for an object's age is set. When it is reached, the object moves to the old generation.</li>
+<li><strong>Permanent Generation</strong>: JVM metadata for the runtime classes and application methods.</li>
+</ul>
+<p>(The diagram shows the Young Generation split into <code>eden</code>, <code>S0</code> and <code>S1</code>, the survivor space.)</p>
+<p class="caption">Heap generations: Young (eden, S0, S1) | Old (tenured) | Permanent</p>
+
+<h2>Automatic memory management</h2>
+<p>A good object-oriented environment should offer automatic memory management. It detects and reclaims unreachable objects, so developers can focus on application development. Two major approaches exist: reference counting and garbage collection.</p>
+<p><strong>Reference counting</strong>: every object keeps a count of references to it. When the count reaches zero (the slide says "becomes null"), the object may be recycled.</p>
+
+<h2>Garbage collection</h2>
+<p><strong>Garbage collection</strong> is the process of reclaiming unused memory at runtime by destroying unused objects. In C and C++ the programmer must both create and destroy objects. In Java, objects are created on the heap, a portion of memory dedicated to the program. The heap holds two kinds of objects:</p>
+<ul>
+<li><strong>Live</strong>: used and referenced from somewhere else.</li>
+<li><strong>Dead</strong>: no longer used or referenced from anywhere.</li>
+</ul>
+<p>The basic process:</p>
+<ol>
+<li><strong>Marking</strong>: the collector finds which pieces of memory are in use and which are not.</li>
+<li><strong>Normal deletion</strong>: removes unreferenced objects, leaving referenced objects and pointers to free space.</li>
+<li><strong>Deletion with compacting</strong> (instead of normal deletion): also moves the remaining referenced objects together. This makes new allocation easier and faster.</li>
+</ol>
+<ol class="steps">
+<li>mark</li>
+<li>delete (or delete + compact)</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Heap</td><td>Memory for Java objects, created at runtime</td></tr>
+<tr><td>Young / Old / Permanent generation</td><td>Heap regions by age and purpose</td></tr>
+<tr><td>Garbage collector</td><td>Frees objects that are no longer used</td></tr>
+<tr><td>Live object</td><td>An object that is still referenced</td></tr>
+<tr><td>Dead object</td><td>An object that is no longer referenced</td></tr>
+<tr><td>Compacting</td><td>Moving live objects together to make new allocation easier</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where does Java create new objects?","options":["In the heap space","In the stack only","In the permanent generation only","In the compiler"],"answer":0,"why":"New objects are always created in heap space. Their references are stored in stack memory."},
+{"q":"What does Java throw when the heap is full?","options":["`NullPointerException`","`java.lang.OutOfMemoryError`","`StackOverflow`","Nothing"],"answer":1,"why":"The slide says that if heap space is full, Java throws `java.lang.OutOfMemoryError`."},
+{"q":"What is a dead object?","options":["An object with no fields","An object in the young generation","An object that was just created","An object no longer used or referenced from anywhere"],"answer":3,"why":"Dead objects are the ones the garbage collector can reclaim."},
+{"q":"What is the first step of garbage collection?","options":["Compacting","Marking","Deleting","Printing"],"answer":1,"why":"In marking, the collector identifies which memory is in use and which is not. Deletion follows."}
+]</script>
+</body>
+</html>
