@@ -148,12 +148,13 @@
     while (dw.firstChild) bar.appendChild(dw.firstChild);
 
     var sp2 = document.createElement("span"); sp2.className = "spacer"; bar.appendChild(sp2);
-    bar.appendChild(dropdown('<span class="chip">Ch' + L.ch + '</span><span class="t">' + esc(L.title) + "</span>",
+    var ddg = document.createElement("div"); ddg.className = "dd-group"; bar.appendChild(ddg);
+    ddg.appendChild(dropdown('<span class="chip">Ch' + L.ch + '</span><span class="t">' + esc(L.title) + "</span>",
       M.lessons.map(function (l) {
         return { href: ROOT + M.slug + "/" + l.slug + "/index.html", cur: l === L, done: l.pages.length === lessonDone(M, l),
           html: '<span class="chip' + (l === L ? " solid" : "") + '">Ch' + l.ch + '</span><span class="grow">' + esc(l.title) + "</span>" };
       }), "Chapters"));
-    bar.appendChild(dropdown('<span class="lchip">L' + PG.n + '</span><span class="t">' + esc(PG.title) + "</span>",
+    ddg.appendChild(dropdown('<span class="lchip">L' + PG.n + '</span><span class="t">' + esc(PG.title) + "</span>",
       L.pages.map(function (p, i) {
         return { href: pageUrl(p), cur: i === IDX, done: isDone(M.slug, L.slug, p.slug),
           html: '<span class="lchip">L' + p.n + '</span><span class="grow">' + esc(p.title) + "</span>" + (p.type === "LAB" ? '<span class="tag">LAB</span>' : "") };
@@ -163,7 +164,8 @@
     nx.className = "nbtn next"; nx.innerHTML = '<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; nx.setAttribute("aria-label", "Next page");
     if (IDX > 0) pv.href = pageUrl(L.pages[IDX - 1]); else { pv.className += " off"; pv.setAttribute("aria-disabled", "true"); pv.tabIndex = -1; };
     nx.href = nextUrl();
-    bar.appendChild(pv); bar.appendChild(nx); bar.appendChild(themeBtn());
+    var ng = document.createElement("div"); ng.className = "nav-group"; ng.appendChild(pv); ng.appendChild(nx);
+    bar.appendChild(ng); bar.appendChild(themeBtn());
   }
   function nextUrl() { return IDX < L.pages.length - 1 ? pageUrl(L.pages[IDX + 1]) : "index.html"; }
 

@@ -269,12 +269,37 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 @media (max-width: 700px) {
   .topbar { padding: 10px 14px; }
   .dots { display: none; }
-  .dd, .dd-btn { width: 100%; max-width: none; }
-  .dd-menu { min-width: 0; width: 100%; left: 0; right: auto; }
   .spacer { display: none; }
   .row { flex-direction: column; }
   .theme { width: 40px; height: 40px; }
   .pair { grid-template-columns: 1fr; }
+}
+
+/* ---------- fluid toolbar: buttons stack when narrow and fill the full width ---------- */
+.topbar { flex-wrap: wrap; width: 100%; max-width: 100%; box-sizing: border-box; }
+.topbar > * { min-width: 0; }
+.dd-btn .t { min-width: 0; flex: 1; text-align: left; }
+.dd-btn::after { margin-left: auto; }
+/* groups: wrap as one unit, never split their children across rows (NOT positioned, so .dd-menu anchors correctly) */
+.dd-group, .nav-group { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
+.nav-group { margin-left: auto; justify-content: flex-end; }
+@media (max-width: 1100px) {
+  .topbar { gap: 8px 10px; }
+  .spacer, .dots { display: none; }
+  .dd-group { flex: 2 1 340px; }
+  .dd-group .dd { flex: 1 1 0; min-width: 0; position: static; }
+  .nav-group { flex: 1 1 170px; margin-left: auto; justify-content: flex-end; }
+  .nav-group .nbtn { flex: 1 1 0; }
+  .dd-btn { width: 100%; max-width: none; box-sizing: border-box; }
+  .dd-menu { left: 0; right: 0; min-width: 0; width: auto; max-width: none; }
+  .nbtn { flex: 1 1 80px; justify-content: center; box-sizing: border-box; white-space: nowrap; }
+  .back, .theme, .left-count { flex: none; }
+  .level-wrap { flex: none; }
+  .xpbar { width: 40px; }
+}
+@media (max-width: 480px) {
+  .topbar { padding: 8px 10px; }
+  .dd-group { flex-basis: 100%; }
 }
 
 /* ---------- landing page only (body.home) ---------- */
