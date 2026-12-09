@@ -325,8 +325,8 @@
         '<a class="btn" href="' + ROOT + m.slug + '/index.html">Module page →</a></div>' +
         '<div class="h-prog">' + bar(dn, ps.length, m.name + " progress") + '<span class="sub">' + dn + " / " + ps.length + " pages</span></div>" +
         m.lessons.map(function (l) {
-          var ld = lessonDone(m, l), open = next && next.l === l;
-          return '<details class="h-ch"' + (open ? " open" : "") + '><summary><span class="chip' + (ld === l.pages.length ? " solid" : "") + '">Ch' + l.ch + '</span><span class="h-chname">' + esc(l.title) + '</span><span class="sub">' + ld + " / " + l.pages.length + "</span></summary>" +
+          var ld = lessonDone(m, l);
+          return '<details class="h-ch"' + '><summary><span class="chip' + (ld === l.pages.length ? " solid" : "") + '">Ch' + l.ch + '</span><span class="h-chname">' + esc(l.title) + '</span><span class="sub">' + ld + " / " + l.pages.length + "</span></summary>" +
             '<ol class="h-pages">' + pagesOf({ slug: m.slug, lessons: [l] }).map(function (x) {
               var isNext = next && next.m === m && next.l === l && next.p === x.p;
               return '<li><a class="' + (x.done ? "done" : isNext ? "next" : "") + '" href="' + ROOT + m.slug + "/" + l.slug + "/" + x.p.slug + '.html"><span class="h-n">' + (x.done ? '<span aria-label="Done">✓</span>' : x.p.n) + '</span><span class="h-t"><span>' + esc(x.p.title) + "</span><small>" + x.p.min + " min · " + x.p.xp + " XP</small></span>" +
