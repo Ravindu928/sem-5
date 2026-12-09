@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L30 Example Class ABoat · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="30-example-class-aboat">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This page puts the class parts together in one example: a boat with a length, a width and a draft.</p>
+
+<table class="tbl">
+<thead><tr><th>Part</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>private fields</td><td>hold the state</td></tr>
+<tr><td>constructors</td><td>set start values</td></tr>
+<tr><td>setters</td><td>change a value after checking it</td></tr>
+<tr><td>getters</td><td>read a value</td></tr>
+</tbody>
+</table>
+
+<h2>Class ABoat</h2>
+<pre data-lang="java"><code>public class ABoat {
+    private double length, width, draft;
+
+    public ABoat() {
+        length = width = draft = 0;
+    }
+    public ABoat(double l, double w, double d) {
+        if (l &gt; 0 &amp;&amp; w &gt; 0 &amp;&amp; d &gt; 0) {
+            length = l;
+            width = w;
+            draft = d;
+        }
+        else
+            length = width = draft = 0;
+    }</code></pre>
+<p>The fields are <code>private</code>, so only the class can change them. There are two constructors. The first sets all values to 0. The second sets the values only if all three are greater than 0. Otherwise it sets all of them to 0.</p>
+
+<h2>Setters and getters</h2>
+<pre data-lang="java"><code>    public void setLength(double l) {
+        if (l &gt; 0) length = l;
+    }
+    public void setWidth(double w) {
+        if (w &gt; 0) width = w;
+    }
+    public void setDraft(double d) {
+        if (d &gt; 0) draft = d;
+    }
+    public double getLength() {
+        return length;
+    }
+    public double getWidth() {
+        return width;
+    }
+    public double getDraft() {
+        return draft;
+    }
+} // end of class ABoat</code></pre>
+<p>The <code>set</code> methods check the new value before storing it. The <code>get</code> methods return the values. (added note) Outside code uses these public methods to reach the private fields.</p>
+
+<h2>Immutable version</h2>
+<p>An <strong>immutable</strong> class has no setters. Once an object is made, it cannot change. Here the fields start at 0 in their declaration, and the no-argument constructor has an empty body.</p>
+<pre data-lang="java"><code>public class ABoat {
+    private double length = 0, width = 0, draft = 0;
+    public ABoat(){ }
+    public ABoat(double l, double w, double d) {
+        if (l &gt; 0 &amp;&amp; w &gt; 0 &amp;&amp; d &gt; 0) {
+            length = l;
+            width = w;
+            draft = d;
+        }
+    }
+    public double getLength() {
+        return length;
+    }
+    public double getWidth() {
+        return width;
+    }
+    public double getDraft() {
+        return draft;
+    }
+} // end of class ABoat</code></pre>
+<p>(The PDF names one method <code>getwidth</code> with a lowercase <code>w</code>. It is written <code>getWidth</code> here to match the first version.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Getter</td><td>A method that returns a field's value</td></tr>
+<tr><td>Setter</td><td>A method that changes a field's value, often after a check</td></tr>
+<tr><td>Immutable class</td><td>A class whose objects cannot change after they are created</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why are the fields of `ABoat` private?","options":["So code outside the class cannot change them directly","So they run faster","So they are shared by all boats","So they have no type"],"answer":0,"why":"Private members can only be used by code in the class. Outside code must use the public methods."},
+{"q":"What does `new ABoat(10, -2, 3)` give in the first version?","options":["Length 10, width -2, draft 3","An error","Length, width and draft all 0","Length 10 only"],"answer":2,"why":"The constructor only stores the values if all three are greater than 0. Otherwise it sets all of them to 0."},
+{"q":"What does `setLength(-5)` do?","options":["Sets the length to -5","Does nothing, because `l > 0` is false","Sets the length to 0","Throws an error"],"answer":1,"why":"The method has `if (l > 0) length = l;`, so a non-positive value is ignored."},
+{"q":"What makes the second version of `ABoat` immutable?","options":["It has two constructors","The fields are `public`","It has no `set` methods","It has no fields"],"answer":2,"why":"Without setters, nothing can change the values after the constructor has run."}
+]</script>
+</body>
+</html>

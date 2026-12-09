@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Statements and Identifiers · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="02-statements-and-identifiers">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Every Java program is built from statements. Each statement uses names for things. This page covers both, and the words you cannot use as names.</p>
+
+<h2>Statement</h2>
+<p>A <strong>statement</strong> is a complete unit of execution. It is one complete programming instruction, placed in a class or in a method of a class. A statement ends with a semicolon <code>;</code>.</p>
+<pre data-lang="java"><code>// To print the text Hi, Mom! to the screen:
+System.out.println("Hi, Mom!");
+
+// To create a variable called a containing
+// the result of 3 * 4 = 12:
+int a = 3 * 4;</code></pre>
+
+<h2>Identifier</h2>
+<p>An <strong>identifier</strong> is a local name for a thing.</p>
+<ul>
+<li>It may start with a letter, an underscore or a dollar sign.</li>
+<li>It may contain letters, underscores, dollar signs and digits.</li>
+</ul>
+<p>Identifiers have a property called <strong>scope</strong>. Scope is a set of rules that govern where an identifier exists. You will study scope again later in this chapter.</p>
+
+<table class="tbl">
+<thead><tr><th>Rule</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Starts with a letter</td><td><code>total</code></td></tr>
+<tr><td>Starts with underscore</td><td><code>_count</code></td></tr>
+<tr><td>Starts with dollar sign</td><td><code>$price</code></td></tr>
+<tr><td>May contain digits after the first character</td><td><code>item2</code></td></tr>
+</tbody>
+</table>
+
+<h2>Keywords</h2>
+<p><strong>Keywords</strong> are reserved words. You cannot use them as identifiers. Examples you have seen so far: <code>package</code>, <code>public</code>, <code>class</code>, <code>static</code>, <code>void</code>.</p>
+<p>Your editor (IDE) shows keywords in a different colour from other text. This is called <strong>syntax highlighting</strong>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Statement</td><td>A complete instruction that ends with <code>;</code></td></tr>
+<tr><td>Identifier</td><td>A local name for a thing</td></tr>
+<tr><td>Scope</td><td>The rules that say where an identifier exists</td></tr>
+<tr><td>Keyword</td><td>A reserved word that cannot be used as an identifier</td></tr>
+<tr><td>Syntax highlighting</td><td>The IDE shows keywords in a different colour</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does every Java statement end with?","options":["A colon","A period","A semicolon","A closing brace only"],"answer":2,"why":"The slide says a statement ends with a semicolon (`;`)."},
+{"q":"Which is a valid identifier?","options":["`$total`","`2total`","`class`","`my-name`"],"answer":0,"why":"An identifier may start with a letter, underscore or dollar sign. `2total` starts with a digit, `class` is a keyword and `-` is not allowed."},
+{"q":"What is scope?","options":["The data type of a variable","A set of rules that govern where an identifier exists","A kind of comment","The file name of a class"],"answer":1,"why":"The slide defines scope as the set of rules that govern where an identifier exists."},
+{"q":"Why can you not name a variable `static`?","options":["It is too short","It starts with a letter","It is a reserved keyword","It is a data type"],"answer":2,"why":"Keywords are reserved words that cannot be used as identifiers."}
+]</script>
+</body>
+</html>

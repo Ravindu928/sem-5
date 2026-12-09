@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Data Types and Constants · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="05-data-types-and-constants">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Every variable in Java has a data type. This page covers the built-in types, text values, and values that never change.</p>
+
+<h2>Data types</h2>
+<p>A <strong>data type</strong> is a set of rules that say which values are possible and which operations you can do on them. In math you know integer, real, Boolean and imaginary.</p>
+<p>Java has built-in (<strong>primitive</strong>) data types:</p>
+<pre data-lang="text"><code>boolean   /* true or false */
+char      /* single characters */
+int       /* integers */
+float     /* real numbers */
+double    /* real numbers, high precision */</code></pre>
+<p>All Java variables have a data type.</p>
+
+<table class="tbl">
+<thead><tr><th>Type</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>boolean</code></td><td>true or false</td></tr>
+<tr><td><code>char</code></td><td>single characters</td></tr>
+<tr><td><code>int</code></td><td>integers</td></tr>
+<tr><td><code>float</code></td><td>real numbers</td></tr>
+<tr><td><code>double</code></td><td>real numbers, high precision</td></tr>
+</tbody>
+</table>
+
+<h2>String literal</h2>
+<p>A <strong>string literal</strong> is a set of characters inside double quotes, such as <code>"The Year is 2015!"</code>.</p>
+<p>The concatenation operator <code>+</code> joins strings. It also converts other types into strings.</p>
+<pre data-lang="java"><code>// String literal with expression concatenated at the end
+"five times three is " + (5 * 3)
+
+// String literal simplified with the expression's result
+"five times three is 15"</code></pre>
+
+<h2>Literal and named constants</h2>
+<p>A <strong>literal constant</strong> is a literal value in an expression, for example <code>3</code>.</p>
+<p>A <strong>named constant</strong> is an identifier that stands for a permanent literal value. Declare it with <code>final</code>:</p>
+<pre data-lang="java"><code>final int YEAR = 1984;
+final float PI = 3.14f;</code></pre>
+<p>(The PDF writes <code>final float PI = 3.14;</code>. A plain <code>3.14</code> is a <code>double</code> in Java, so the <code>f</code> suffix is added here. This is a fix of a likely slip.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Data type</td><td>Rules for the possible values and operations</td></tr>
+<tr><td>Primitive type</td><td>A built-in type: <code>boolean</code>, <code>char</code>, <code>int</code>, <code>float</code>, <code>double</code></td></tr>
+<tr><td>String literal</td><td>Characters in double quotes</td></tr>
+<tr><td>Concatenation</td><td>Joining strings with <code>+</code></td></tr>
+<tr><td>Named constant</td><td>An identifier for a permanent value, declared with <code>final</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which type holds `true` or `false`?","options":["`char`","`int`","`boolean`","`double`"],"answer":2,"why":"`boolean` is the primitive type for true or false."},
+{"q":"What does `\"five times three is \" + (5 * 3)` give?","options":["`\"five times three is 5 * 3\"`","`\"five times three is 15\"`","An error","`15`"],"answer":1,"why":"The `+` operator joins the string with the result of the expression, so you get `\"five times three is 15\"`."},
+{"q":"Which keyword makes a named constant?","options":["`const`","`static`","`final`","`fixed`"],"answer":2,"why":"The slide declares a named constant with `final type identifier = value;`."},
+{"q":"Which type is for real numbers with high precision?","options":["`float`","`double`","`int`","`char`"],"answer":1,"why":"The slide describes `double` as real numbers, high precision. `float` is plain real numbers."}
+]</script>
+</body>
+</html>

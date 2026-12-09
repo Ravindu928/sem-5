@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L23 Enhanced For and Copies · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="23-enhanced-for-and-copies">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Two things surprise new Java programmers. The loop variable is only a copy. And copying an array variable does not copy the array.</p>
+
+<h2>Enhanced for loop</h2>
+<p>In an enhanced <code>for</code> loop (the slide calls it "augmented for"), each array element is copied into the loop variable, one at a time. The loop variable holds a copy of the element's value. Changing the loop variable does not change the element stored in the array.</p>
+<pre data-lang="java"><code>double[] myArray = {1.2, 3.4, 4.5, 6.7};
+
+for (double d : myArray)
+    d = 3;    // d is just a copy of an element of a primitive type;
+              // no change to the actual element of the array
+
+for (double e : myArray)
+    System.out.print(e + " ");</code></pre>
+<p>Output: <code>1.2  3.4  4.5  6.7</code></p>
+
+<h2>Shallow copy</h2>
+<p>Copying an array variable is a <strong>shallow copy</strong>. You get two array variables that reference the same array object.</p>
+<pre data-lang="java"><code>int[] array1 = {10, 20, 30};
+
+int[] array2 = array1;   // Shallow copy
+
+array2[1] = 99;
+
+System.out.println(array1[1]);
+System.out.println(array2[1]);</code></pre>
+<p>Output: <code>99</code> and <code>99</code></p>
+
+<div class="tokens" role="group" aria-label="Two variables, one array">
+<span class="tok"><b>array1</b><small>reference</small></span>
+<span class="tok"><b>array2</b><small>reference</small></span>
+<span class="tok"><b>&rarr;</b></span>
+<span class="tok hl"><b>10, 99, 30</b><small>one array object</small></span>
+</div>
+<p class="caption">Both variables point to the same array object.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Enhanced <code>for</code></td><td><code>for (type v : array)</code>; copies each element into <code>v</code></td></tr>
+<tr><td>Shallow copy</td><td>Copying only the reference; both variables share one object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In `for (double d : myArray) d = 3;`, what happens to the array?","options":["Every element becomes 3","The first element becomes 3","The array is deleted","Nothing changes"],"answer":3,"why":"`d` is just a copy of the element, so changing it does not change the array."},
+{"q":"After `int[] array2 = array1;`, how many array objects exist?","options":["Two","One","Three","Zero"],"answer":1,"why":"A shallow copy gives two variables that reference the same array object."},
+{"q":"What do the two `println` lines print after `array2[1] = 99;`?","options":["`20` and `99`","`99` and `20`","`20` and `20`","`99` and `99`"],"answer":3,"why":"Both variables point to the same array, so both show 99."},
+{"q":"What does the loop `for (double e : myArray) System.out.print(e + \" \");` do?","options":["Prints each element in turn","Changes each element","Prints only the first element","Sorts the array"],"answer":0,"why":"Each element is copied into `e` and printed."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L26 Classes as Models · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="26-classes-as-models">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>So far your classes were whole programs. A class can also model a real-world thing. This is the start of object-oriented programming.</p>
+
+<h2>What a Java class can be</h2>
+<p>A Java class can be:</p>
+<ul>
+<li>A whole program made only of static methods. Every Java program so far is one.</li>
+<li>A library, which groups static methods. Example: class <code>Math</code>.</li>
+<li>A model of a real-world object. A real-world object is a concrete thing or an abstract concept. Such a class is a data type used to create reference variables and objects.</li>
+</ul>
+
+<h2>The object-oriented programming process</h2>
+<ol>
+<li>Understand the problem.</li>
+<li>Identify all real-world objects needed for the solution.</li>
+<li>Model each real-world object in a class.</li>
+<li>Create instance object variables of the class types and use them to write the solution code.</li>
+</ol>
+
+<h2>Dynamic variables</h2>
+<p><strong>Dynamic variables</strong> are created as needed and disposed of when no longer needed. All objects in Java are dynamic variables, often called <strong>instance objects</strong>. Dynamic variables in Java have only addresses. So they need a named variable: a <strong>reference variable</strong> is a named variable that holds the address of an unnamed dynamic variable.</p>
+
+<h2>Create an object with new</h2>
+<p>To make a variable from a class, you almost always need the operator <code>new</code>. Typical syntax:</p>
+<pre data-lang="text"><code>class reference-variable = new class(parameter-list);</code></pre>
+<ul>
+<li><code>class</code> is the name of the class that is the data type.</li>
+<li><code>reference-variable</code> is the reference variable that references the new dynamic variable.</li>
+<li><code>parameter-list</code> is the list of parameters passed to the chosen constructor of the class.</li>
+</ul>
+
+<div class="tokens" role="group" aria-label="Parts of the new statement">
+<span class="tok hl"><b>class reference-variable</b><small>the reference variable</small></span>
+<span class="tok"><b>=</b></span>
+<span class="tok hl"><b>new class(parameter-list)</b><small>the object</small></span>
+</div>
+<p class="caption">The reference variable stores the address of the object.</p>
+
+<p>The line does two things. It makes a reference variable, and it makes an object. Then it stores the object's address in the reference variable. Variables of class types are called instance object variables, or more often just objects, instance objects or instance variables.</p>
+<p>Some classes do not need <code>new</code>. The Java compiler calls <code>new</code> for them automatically. Java treats them specially. Examples: <code>String</code>, <code>Integer</code> and <code>Double</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Instance object</td><td>An object made from a class; a dynamic variable</td></tr>
+<tr><td>Dynamic variable</td><td>A variable created as needed and disposed of when not needed</td></tr>
+<tr><td>Reference variable</td><td>A named variable that holds the address of an object</td></tr>
+<tr><td><code>new</code></td><td>The operator that creates an object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is the first step of the object-oriented programming process?","options":["Create instance objects","Model each object in a class","Understand the problem","Write the main method"],"answer":2,"why":"The process starts with understanding the problem, then identifying and modelling the real-world objects."},
+{"q":"What does a reference variable hold?","options":["The address of an object","The object itself","A copy of the class","The class name"],"answer":0,"why":"A reference variable is a named variable containing the address of an unnamed dynamic variable."},
+{"q":"Which operator creates an object of a class?","options":["`make`","`new`","`create`","`this`"],"answer":1,"why":"The syntax is `class reference-variable = new class(parameter-list);`."},
+{"q":"Which of these classes does the compiler create objects for without `new`?","options":["`Scanner`","`Math`","`String`","`Bean`"],"answer":2,"why":"The slide lists `String`, `Integer` and `Double` as classes that Java treats specially."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Write Your Own Methods · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="21-write-your-own-methods">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="18-define-and-call-methods.html">L18</a>, <a href="19-static-methods-in-other-classes.html">L19</a> and <a href="20-overloading-methods.html">L20</a>.</p>
+<h2>Brief</h2>
+<p>Write small static methods and call them from <code>main</code>. You will define a method with a return value, a <code>void</code> method, and an overloaded pair. (The task is an added example.)</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>public class MethodLab {
+
+    // 1. write rectArea(int w, int h)
+    // 2. write rectArea(double w, double h)
+    // 3. write printArea(int area) as a void method
+
+    public static void main(String[] args) {
+        // call your methods here
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>The program prints <code>Area: 12</code> and then <code>3.0</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `public static int rectArea(int w, int h)` that returns `w * h`.","Write an overloaded `public static double rectArea(double w, double h)`.","Write `public static void printArea(int area)` that prints `Area: ` and the area.","In `main`, call `printArea(rectArea(3, 4));` and print `rectArea(1.5, 2.0)`."],
+"hints":["A method with a return type must use `return`.","The two `rectArea` methods differ in their parameter types, so they are overloaded.","A `void` method is called as a statement. A method with a return value can be used inside an expression."],
+"solution":{"code":"public class MethodLab {\n\n    public static int rectArea(int w, int h) {\n        return w * h;\n    }\n\n    public static double rectArea(double w, double h) {\n        return w * h;\n    }\n\n    public static void printArea(int area) {\n        System.out.println(\"Area: \" + area);\n    }\n\n    public static void main(String[] args) {\n        printArea(rectArea(3, 4));\n        System.out.println(rectArea(1.5, 2.0));\n    }\n}","note":"`rectArea(3, 4)` uses the `int` version and returns 12. `printArea` is a `void` method, so it is called as a statement. `rectArea(1.5, 2.0)` uses the `double` version and returns 3.0."}
+}</script>
+</body>
+</html>

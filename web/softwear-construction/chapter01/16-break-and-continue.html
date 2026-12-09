@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Break and Continue · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="16-break-and-continue">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Sometimes you need to stop a loop early or skip one pass. Two statements do this.</p>
+
+<table class="tbl">
+<thead><tr><th>Statement</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>break</code></td><td>leaves the loop</td></tr>
+<tr><td><code>continue</code></td><td>skips to the next pass</td></tr>
+</tbody>
+</table>
+
+<h2>break in a loop</h2>
+<p><code>break</code> can be used to exit a loop.</p>
+<pre data-lang="java"><code>java.util.Scanner input
+        = new java.util.Scanner(System.in);
+int sum = 0, value;
+
+while (true) {
+    System.out.print("Enter an integer (-1 quits): ");
+    value = input.nextInt();
+    if (value == -1) break;
+    sum += value;
+}
+System.out.println(sum);</code></pre>
+<p>The example run enters 15, 12, -9 and then -1. The program prints <code>18</code>.</p>
+<p>(The sample run in the PDF shows the prompt text "(0 quits)", but the code quits on -1. The prompt in the code is used here.)</p>
+
+<h2>continue in a loop</h2>
+<p><code>continue</code> short-circuits a loop. It skips the rest of the current pass and goes to the next one.</p>
+<pre data-lang="java"><code>java.util.Scanner input
+        = new java.util.Scanner(System.in);
+int sum = 0, value;
+
+while (true) {
+    System.out.print("Enter an integer (0 quits): ");
+    value = input.nextInt();
+    if (value == 0) break;
+    if (value % 2 == 0) continue;
+    sum += value;
+}
+System.out.println(sum);</code></pre>
+<p>The example run enters 5, 222222, 7 and then 0. Even numbers are skipped, so the sum is 5 + 7 = <code>12</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>break</code></td><td>Exits the loop</td></tr>
+<tr><td><code>continue</code></td><td>Skips the rest of this pass and starts the next</td></tr>
+<tr><td><code>while (true)</code></td><td>A loop that only stops with <code>break</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `break` do inside a loop?","options":["Skips one pass","Exits the loop","Restarts the program","Prints a message"],"answer":1,"why":"The slide says `break` can be used to exit a loop."},
+{"q":"What does `continue` do?","options":["Exits the loop","Ends the program","Short-circuits the current pass and goes on","Declares a variable"],"answer":2,"why":"The slide says `continue` can be used to short circuit a loop."},
+{"q":"In the `continue` example, why is 222222 not added to the sum?","options":["It is too large","It is even, so `continue` skips it","It is negative","It is zero"],"answer":1,"why":"`value % 2 == 0` is true for even numbers, so `continue` skips `sum += value;`."},
+{"q":"What does the `break` example print for inputs 15, 12, -9, -1?","options":["27","18","17","-1"],"answer":1,"why":"15 + 12 - 9 = 18. The value -1 ends the loop and is not added."}
+]</script>
+</body>
+</html>

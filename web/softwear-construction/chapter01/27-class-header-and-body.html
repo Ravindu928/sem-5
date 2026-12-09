@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L27 Class Header and Body · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="27-class-header-and-body">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A class has a header and a body. The header says who can use the class. The body holds its members.</p>
+
+<h2>Class header</h2>
+<pre data-lang="text"><code>[ modifiers ] class class-name [ inheritance-info ]</code></pre>
+<p>Some modifiers for a class:</p>
+<ul>
+<li><code>public</code>: the class can be referenced outside of its package.</li>
+<li>(nothing): package access. Classes whose files are in the same package can reference it. Classes outside the package cannot.</li>
+<li><code>private</code>: the class is private to the class it is created in.</li>
+</ul>
+
+<h2>Class body</h2>
+<p>The body is a pair of braces around the class members:</p>
+<pre data-lang="text"><code>{
+    ... class members ...
+}</code></pre>
+<p>Class members are:</p>
+<ul>
+<li><strong>fields</strong>: data variables or reference identifiers. They hold the state of an instance of the class. They are accessible throughout the class.</li>
+<li><strong>methods</strong>: functions. They hold the executable code of the class.</li>
+<li><strong>constructors</strong>: they have the same name as the class. They create instances of the class and initialize data members. They are method-like, but not callable in the usual way.</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th>Member</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td>field</td><td>state (data)</td></tr>
+<tr><td>method</td><td>executable code</td></tr>
+<tr><td>constructor</td><td>start-up code; same name as the class</td></tr>
+</tbody>
+</table>
+
+<h2>The static modifier</h2>
+<ul>
+<li>On a variable: it is created only once. A static variable is shared between all instance objects of its class type.</li>
+<li>On a method: it belongs to the class, not to an instance object. You can call it without first creating an object.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Class header</td><td>Modifiers, <code>class</code>, the class name and optional inheritance information</td></tr>
+<tr><td>Field</td><td>A variable at class level that holds object state</td></tr>
+<tr><td>Constructor</td><td>Method-like member with the class name; creates and initializes objects</td></tr>
+<tr><td>Static variable</td><td>One copy shared by all instance objects</td></tr>
+<tr><td>Static method</td><td>Belongs to the class; callable without an object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which class modifier lets the class be used outside its package?","options":["`private`","`static`","(nothing)","`public`"],"answer":3,"why":"A `public` class can be referenced outside of its package."},
+{"q":"What are the three kinds of class members?","options":["Fields, methods and constructors","Packages, classes and imports","Comments, blocks and statements","Variables, loops and arrays"],"answer":0,"why":"The slide lists fields, methods and constructors."},
+{"q":"What does a static variable do?","options":["It is created for each object","It cannot be changed","It is created only once and shared by all objects of the class","It is private"],"answer":2,"why":"A static variable is created once and shared between all instance objects of its class type."},
+{"q":"Which statement about a static method is correct?","options":["It needs an object before it can be called","It can be called without first creating an object","It cannot take parameters","It must be private"],"answer":1,"why":"A static method belongs to the class and can be called without creating an instance object first."}
+]</script>
+</body>
+</html>

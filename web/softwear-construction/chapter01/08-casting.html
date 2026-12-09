@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Casting · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="08-casting">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Sometimes you need a value of one type to behave as another type. Java calls this casting.</p>
+
+<h2>What casting is</h2>
+<p><strong>Casting</strong> is the temporary conversion of a value from one type to another type.</p>
+
+<h2>Implicit casting</h2>
+<p><strong>Implicit casting</strong> is automatic. Java converts a simple primitive type to a more complex primitive type on its own. For example, an integer value can become a floating point value by assignment.</p>
+<pre data-lang="java"><code>int a = 3;       // a contains 3
+double d = a;    // d contains 3.0</code></pre>
+<p>(The PDF omits the final semicolon on the second line. It is added here.)</p>
+
+<h2>Explicit casting</h2>
+<p><strong>Explicit casting</strong> is a conversion you ask for. Syntax:</p>
+<pre data-lang="text"><code>(new-type) value
+(new-type) (expression)</code></pre>
+<pre data-lang="java"><code>(double) 1/2    // 1 is cast to 1.0; the expression results in a value of .5
+(int) 1.234     // results in a value of 1</code></pre>
+<p>Casting <code>1.234</code> to <code>int</code> drops the fraction.</p>
+
+<ol class="steps">
+<li><code>int a = 3</code></li>
+<li>implicit</li>
+<li><code>double d = 3.0</code></li>
+</ol>
+<ol class="steps">
+<li><code>1.234</code></li>
+<li>explicit <code>(int)</code></li>
+<li><code>1</code></li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Casting</td><td>Temporary conversion of a value to another type</td></tr>
+<tr><td>Implicit casting</td><td>Automatic conversion, such as <code>int</code> to <code>double</code></td></tr>
+<tr><td>Explicit casting</td><td>A conversion you write as <code>(new-type) value</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which line uses implicit casting?","options":["`double d = a;` where `a` is an `int`","`int x = (int) 1.234;`","`(double) 1/2`","`final int YEAR = 1984;`"],"answer":0,"why":"Java converts the `int` to a `double` automatically on assignment."},
+{"q":"What is `(int) 1.234`?","options":["1.2","2","1","An error"],"answer":2,"why":"The slide says `(int) 1.234` results in a value of 1."},
+{"q":"What is the syntax of an explicit cast?","options":["`value -> new-type`","`(new-type) value`","`new-type(value)`","`cast new-type value`"],"answer":1,"why":"The slide gives `(new-type) value` and `(new-type) (expression)`."},
+{"q":"In `(double) 1/2`, what is the result?","options":["0","1","2","0.5"],"answer":3,"why":"The `1` is cast to `1.0`, so the division gives `.5`."}
+]</script>
+</body>
+</html>

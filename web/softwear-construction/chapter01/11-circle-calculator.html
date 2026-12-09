@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Circle Calculator · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="11-circle-calculator">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="08-casting.html">L8</a>, <a href="09-print-to-the-console.html">L9</a> and <a href="10-read-from-the-keyboard.html">L10</a>.</p>
+<h2>Brief</h2>
+<p>Combine input, expressions and output. Read a radius from the keyboard, then print the diameter, circumference and area. (The task is an added example based on the <code>Circle.java</code> program.)</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>import java.util.Scanner;
+
+public class CircleCalc {
+    public static void main(String[] args) {
+        // 1. create a Scanner
+        // 2. read the radius
+        // 3. calculate and print
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>For input <code>1.2</code>, the program prints a diameter of 2.40, a circumference of 7.54 and an area of 4.52.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Create a `Scanner` connected to `System.in`.","Print a prompt with `print` and read a `double` radius with `nextDouble()`.","Calculate the diameter, the circumference (`Math.PI * diameter`) and the area (`Math.PI * Math.pow(radius, 2)`).","Print the three values with `printf`, using `%.2f`."],
+"hints":["The import line is `import java.util.Scanner;`.","`%.2f` prints a real number with two digits after the point.","Use `%n` at the end of the format string to change lines."],
+"solution":{"code":"import java.util.Scanner;\n\npublic class CircleCalc {\n    public static void main(String[] args) {\n        Scanner input = new Scanner(System.in);\n        System.out.print(\"Enter radius: \");\n        double radius = input.nextDouble();\n\n        double diameter = radius * 2;\n        double circumference = Math.PI * diameter;\n        double area = Math.PI * Math.pow(radius, 2);\n\n        System.out.printf(\"Diameter: %.2f%n\", diameter);\n        System.out.printf(\"Circumference: %.2f%n\", circumference);\n        System.out.printf(\"Area: %.2f%n\", area);\n        input.close();\n    }\n}","note":"The `Scanner` reads the radius. The three formulas match the `Circle.java` example. `printf` with `%.2f` rounds each value to two decimals. (The `%.2f` and `%n` forms are added; the slide shows `%6.2f` in another example.)"}
+}</script>
+</body>
+</html>

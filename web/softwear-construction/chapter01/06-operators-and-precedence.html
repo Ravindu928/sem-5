@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Operators and Precedence · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="06-operators-and-precedence">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Expressions combine values and operators. Java follows a fixed order when it evaluates them.</p>
+
+<h2>Arithmetic operators</h2>
+<ul>
+<li><code>()</code> parentheses</li>
+<li><code>* / %</code> multiplication, division, remainder</li>
+<li><code>+ -</code> addition, subtraction</li>
+</ul>
+<pre data-lang="java"><code>2 + 3 * 4     // results in 14
+(2 + 3) * 4   // results in 20
+7 / 2         // results in 3 (integer division)
+7 % 2         // results in 1
+7.0 / 2       // results in 3.5
+7 / 2.0       // results in 3.5</code></pre>
+<p>If both sides are integers, <code>/</code> does integer division. If one side is a real number, the result is a real number.</p>
+
+<h2>Augmented assignment</h2>
+<p>These operators change a variable using its own value.</p>
+<table class="tbl">
+<thead><tr><th>Operator</th><th>Example</th><th>Equivalent to</th></tr></thead>
+<tbody>
+<tr><td><code>+=</code></td><td><code>a += 3;</code></td><td><code>a = a + 3;</code></td></tr>
+<tr><td><code>-=</code></td><td><code>a -= 3;</code></td><td><code>a = a - 3;</code></td></tr>
+<tr><td><code>*=</code></td><td><code>a *= 3;</code></td><td><code>a = a * 3;</code></td></tr>
+<tr><td><code>/=</code></td><td><code>a /= 3;</code></td><td><code>a = a / 3;</code></td></tr>
+<tr><td><code>%=</code></td><td><code>a %= 3;</code></td><td><code>a = a % 3;</code></td></tr>
+</tbody>
+</table>
+
+<h2>Increment and decrement</h2>
+<p>The unary operators <code>++</code> and <code>--</code> add one to, or subtract one from, the operand. You can use them as a statement or inside an expression.</p>
+<ul>
+<li><code>variable++</code> : the value changes after the variable is evaluated in the expression.</li>
+<li><code>++variable</code> : the value changes before the variable is evaluated in the expression.</li>
+<li><code>variable--</code> and <code>--variable</code> work the same way for subtraction.</li>
+</ul>
+
+<h2>Operator precedence</h2>
+<p>Java evaluates operators in this order, first to last:</p>
+<pre data-lang="text"><code>first:  (expression)            parentheses grouping
+        var++, var--            postfix increment, decrement
+        +, - (unary); ++var, --var   prefix increment, decrement
+        (type)                  type casting
+        ! (boolean)             logical negation
+        *, /, %                 multiplication, division, remainder
+        +, -                    addition, subtraction
+        &lt;, &lt;=, &gt;, &gt;=            comparison inequality
+        ==, !=                  comparison equality
+        ^                       exclusive OR (one or the other, not both)
+        &amp;&amp;                      logical AND
+        ||                      logical OR
+last:   =, +=, -=, *=, /=, %=   assignment and variants</code></pre>
+
+<ol class="steps">
+<li>parentheses</li>
+<li>postfix / prefix <code>++ --</code></li>
+<li>cast and <code>!</code></li>
+<li><code>* / %</code></li>
+<li><code>+ -</code></li>
+<li>comparisons</li>
+<li><code>== !=</code></li>
+<li><code>^</code></li>
+<li><code>&amp;&amp;</code></li>
+<li><code>||</code></li>
+<li>assignment</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Integer division</td><td><code>/</code> on two integers; the fractional part is dropped</td></tr>
+<tr><td><code>%</code></td><td>Remainder operator</td></tr>
+<tr><td>Augmented assignment</td><td>A shortcut such as <code>a += 3;</code></td></tr>
+<tr><td>Postfix <code>++</code></td><td>Value changes after it is used in the expression</td></tr>
+<tr><td>Prefix <code>++</code></td><td>Value changes before it is used in the expression</td></tr>
+<tr><td>Precedence</td><td>The order in which operators are evaluated</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `7 / 2` in Java when both numbers are integers?","options":["3.5","4","3","1"],"answer":2,"why":"Integer division drops the fraction, so the result is 3."},
+{"q":"What is `7 % 2`?","options":["1","3","3.5","0"],"answer":0,"why":"`%` gives the remainder. 7 divided by 2 leaves 1."},
+{"q":"`a += 3;` is the same as which statement?","options":["`a = 3;`","`a = a + 3;`","`a = a - 3;`","`a = a * 3;`"],"answer":1,"why":"The table shows `+=` is equivalent to `a = a + 3;`."},
+{"q":"What does `2 + 3 * 4` evaluate to?","options":["20","24","9","14"],"answer":3,"why":"`*` has higher precedence than `+`, so 3 * 4 = 12 first, then 2 + 12 = 14."}
+]</script>
+</body>
+</html>
