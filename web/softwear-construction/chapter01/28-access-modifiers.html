@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L28 Access Modifiers · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="28-access-modifiers">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Access modifiers control who may use a member. This is how a class hides its inside details.</p>
+
+<h2>The three levels</h2>
+<ul>
+<li><strong><code>public</code></strong>: public members can be accessed from inside and outside of an instance object. Code in the class can use it. Code outside of the class can use it through an instance object.</li>
+<li><strong>(nothing), package access</strong>: members can be accessed from inside the class and from classes in the same package.</li>
+<li><strong><code>private</code></strong>: private members are <strong>encapsulated</strong>. Code in the class can use them. Code outside of the class cannot.</li>
+</ul>
+
+<h2>The summary table</h2>
+<table class="tbl">
+<thead><tr><th>Member modifier</th><th>Accessible in class</th><th>Accessible in package</th><th>Accessible out of package</th></tr></thead>
+<tbody>
+<tr><td>Public</td><td style="color:var(--accent)">Yes</td><td style="color:var(--accent)">Yes</td><td style="color:var(--accent)">Yes</td></tr>
+<tr><td>(Package)</td><td style="color:var(--accent)">Yes</td><td style="color:var(--accent)">Yes</td><td style="color:var(--error,#ff5d5d)">No</td></tr>
+<tr><td>Private</td><td style="color:var(--accent)">Yes</td><td style="color:var(--error,#ff5d5d)">No</td><td style="color:var(--error,#ff5d5d)">No</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>public</code></td><td>Accessible everywhere</td></tr>
+<tr><td>Package access</td><td>No modifier; accessible in the class and its package</td></tr>
+<tr><td><code>private</code></td><td>Accessible only inside the class</td></tr>
+<tr><td>Encapsulated</td><td>Hidden from code outside the class</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Who can use a `private` member?","options":["Only code inside the class","Code in the same package","Everyone","Nobody"],"answer":0,"why":"Code in the class may use a private member. Code outside the class cannot."},
+{"q":"A member has no modifier. Which code can use it?","options":["Any code anywhere","Only code in the class","Code in the class and in the same package","Only subclasses in other packages"],"answer":2,"why":"Package access means the class and the classes in the same package can use it."},
+{"q":"According to the table, is a `public` member accessible out of its package?","options":["No","Yes","Only in main","Only if static"],"answer":1,"why":"The table shows Yes in all three columns for `public`."},
+{"q":"What does \"encapsulated\" describe?","options":["A member that is hidden from code outside the class","A member shared by all objects","A member that cannot change","A member in a package"],"answer":0,"why":"Private members are encapsulated and cannot be accessed outside of an instance object."}
+]</script>
+</body>
+</html>

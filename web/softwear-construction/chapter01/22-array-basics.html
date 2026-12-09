@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Array Basics · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="22-array-basics">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>An array holds many values of the same type under one name. In Java an array is an object, so it has a reference variable too.</p>
+
+<h2>Reference variable and array object</h2>
+<pre data-lang="java"><code>double[] myArray = new double[4];</code></pre>
+<p>This line makes a reference variable <code>myArray</code>. It also makes an array object with 4 elements, numbered 0 to 3. The reference variable holds the address of the array object.</p>
+
+<div class="tokens" role="group" aria-label="The array myArray">
+<span class="tok"><b>myArray</b><small>reference</small></span>
+<span class="tok"><b>&rarr;</b></span>
+<span class="tok"><b>[0]</b><small>index 0</small></span>
+<span class="tok"><b>[1]</b><small>index 1</small></span>
+<span class="tok hl"><b>3.7</b><small>index 2</small></span>
+<span class="tok"><b>[3]</b><small>index 3</small></span>
+</div>
+<p class="caption">The reference points to the array object. The element at index 2 holds <code>3.7</code>.</p>
+
+<h2>Accessing elements</h2>
+<p>Give the array variable an integer subscript (index). Java multiplies the subscript by the size of an element type and adds the result to the address of the first element. This gives the address of the element you want.</p>
+<pre data-lang="text"><code>array-variable[index]</code></pre>
+<pre data-lang="java"><code>myArray[2] = 3.7;</code></pre>
+<p>This stores <code>3.7</code> in the element at index 2, the third box.</p>
+
+<h2>The length property</h2>
+<p>Array objects have a read-only property <code>length</code>. It holds the number of elements.</p>
+<pre data-lang="java"><code>for (int i = 0; i &lt; myArray.length; i++)</code></pre>
+
+<h2>Array initializers</h2>
+<p>An <strong>array initializer</strong> declares the reference variable, creates the array object and sets the elements, all in one statement. Syntax:</p>
+<pre data-lang="text"><code>element-type [ ] arrayReferenceVariable = { value0, value1, value2, ..., valueN };</code></pre>
+<p>(The PDF syntax line leaves out the <code>=</code>. It is added here, as the example has it.)</p>
+<pre data-lang="java"><code>int[] myNumbers = {100, 200, 50, 75};</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Array</td><td>A group of elements of one type, numbered from 0</td></tr>
+<tr><td>Index (subscript)</td><td>The integer that picks one element</td></tr>
+<tr><td><code>length</code></td><td>Read-only property: number of elements</td></tr>
+<tr><td>Array initializer</td><td><code>{ v0, v1, ... }</code> that creates and fills an array</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the index of the first element of an array?","options":["0","1","-1","`length`"],"answer":0,"why":"In the diagram, the elements of a 4-element array are numbered 0 to 3."},
+{"q":"What does `double[] myArray = new double[4];` create?","options":["Only a reference variable","Only an array object","Four reference variables","A reference variable and an array object with 4 elements"],"answer":3,"why":"It makes the reference variable `myArray` and the array object it points to."},
+{"q":"Which loop header visits every element of `myArray`?","options":["`for (int i=0; i<=myArray.length; i++)`","`for (int i=0; i<myArray.length; i++)`","`for (int i=1; i<myArray.length; i++)`","`for (int i=0; i<myArray; i++)`"],"answer":1,"why":"Indexes run from 0 to `length - 1`, so the condition is `i < myArray.length`."},
+{"q":"What does `int[] myNumbers = {100, 200, 50, 75};` do?","options":["Creates an array with 4 elements and fills them","Creates an array with 75 elements","Creates four arrays","Causes an error"],"answer":0,"why":"An array initializer creates the reference variable and the array object and sets the values."}
+]</script>
+</body>
+</html>

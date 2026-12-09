@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L37 Clean Up Resources · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="37-clean-up-resources">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Memory is not the only thing a program must release. Files and connections also need closing. This page shows the old way and the modern way.</p>
+
+<h2>System.gc and finalize</h2>
+<p>You can request garbage collection with <code>System.gc();</code>. But the request is not guaranteed to be carried out by the garbage collector.</p>
+<p>The class <code>Object</code> has a <code>finalize()</code> method. The slide says it runs once and only once before the garbage collector deletes an object.</p>
+<pre data-lang="java"><code>class Student {
+
+    @Override
+    protected void finalize() {
+        System.out.println("Object is being garbage collected");
+    }
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+
+        s1 = null;
+
+        System.gc();
+    }
+}</code></pre>
+
+<h2>Recommended approach</h2>
+<p><code>finalize()</code> was traditionally used for cleanup before an object was garbage collected. But the JVM does not guarantee that it runs. Since Java 9, finalization is <strong>deprecated</strong> and is not recommended for modern Java applications.</p>
+<p>(The two slides disagree. One says <code>finalize()</code> is guaranteed to run once. The next says its execution is not guaranteed. Follow the later and more careful statement: do not rely on it.)</p>
+<p>Instead, Java provides <code>AutoCloseable</code> and <strong>try-with-resources</strong> for reliable resource management.</p>
+<pre data-lang="java"><code>class MyResource implements AutoCloseable {
+
+    public void close() {
+        System.out.println("Resource closed");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try (MyResource r = new MyResource()) {
+            System.out.println("Using resource");
+        }
+    }
+}</code></pre>
+<p>(added note) This prints <code>Using resource</code> and then <code>Resource closed</code>. Java calls <code>close()</code> automatically when the <code>try</code> block ends.</p>
+
+<ol class="steps">
+<li>open resource in <code>try (...)</code></li>
+<li>run the block</li>
+<li><code>close()</code> is called automatically</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>System.gc()</code></td><td>Requests garbage collection; not guaranteed</td></tr>
+<tr><td><code>finalize()</code></td><td>Old cleanup hook; deprecated since Java 9</td></tr>
+<tr><td>Deprecated</td><td>Still exists, but not recommended</td></tr>
+<tr><td><code>AutoCloseable</code></td><td>An interface for resources that can be closed</td></tr>
+<tr><td>try-with-resources</td><td>A <code>try (...)</code> block that closes the resource automatically</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Does `System.gc();` force garbage collection?","options":["Yes, always","No, it only requests it","Yes, but only for arrays","It deletes every object"],"answer":1,"why":"The slide says garbage collection requested by `System.gc()` is not guaranteed to be executed."},
+{"q":"Why is `finalize()` not recommended?","options":["It is too fast","It cannot print","Its execution is not guaranteed and it is deprecated since Java 9","It is a keyword"],"answer":2,"why":"The JVM does not guarantee it will run, and finalization has been deprecated since Java 9."},
+{"q":"What does Java recommend for reliable resource management?","options":["`System.gc()`","`AutoCloseable` and try-with-resources","`finalize()`","`null`"],"answer":1,"why":"The slide names `AutoCloseable` and try-with-resources."},
+{"q":"In the try-with-resources example, which method does Java call when the block ends?","options":["`finalize()`","`main()`","`open()`","`close()`"],"answer":3,"why":"`MyResource` implements `AutoCloseable`, and Java calls its `close()` method automatically at the end of the `try` block."}
+]</script>
+</body>
+</html>

@@ -53,6 +53,55 @@ window.SITE = {
           ]
         }
       ]
+    },
+    {
+      name: "Softwear Construction",
+      slug: "softwear-construction",
+      lessons: [
+        {
+          ch: 1, title: "Introduction of Features of a Selected Language", slug: "chapter01",
+          pages: [
+            { n: 1,  title: "What Is Java",                    slug: "01-what-is-java",                    type: "LESSON", min: 4,  xp: 10 },
+            { n: 2,  title: "Statements and Identifiers",      slug: "02-statements-and-identifiers",      type: "LESSON", min: 6,  xp: 15 },
+            { n: 3,  title: "Classes and Packages",            slug: "03-classes-and-packages",            type: "LESSON", min: 7,  xp: 15 },
+            { n: 4,  title: "Blocks and Comments",             slug: "04-blocks-and-comments",             type: "LESSON", min: 5,  xp: 12 },
+            { n: 5,  title: "Data Types and Constants",        slug: "05-data-types-and-constants",        type: "LESSON", min: 6,  xp: 15 },
+            { n: 6,  title: "Operators and Precedence",        slug: "06-operators-and-precedence",        type: "LESSON", min: 7,  xp: 15 },
+            { n: 7,  title: "Evaluate Expressions",            slug: "07-evaluate-expressions",            type: "LAB",    min: 6,  xp: 20 },
+            { n: 8,  title: "Casting",                         slug: "08-casting",                         type: "LESSON", min: 5,  xp: 12 },
+            { n: 9,  title: "Print to the Console",            slug: "09-print-to-the-console",            type: "LESSON", min: 6,  xp: 15 },
+            { n: 10, title: "Read from the Keyboard",          slug: "10-read-from-the-keyboard",          type: "LESSON", min: 6,  xp: 15 },
+            { n: 11, title: "Circle Calculator",               slug: "11-circle-calculator",               type: "LAB",    min: 8,  xp: 25 },
+            { n: 12, title: "Logic and Decisions",             slug: "12-logic-and-decisions",             type: "LESSON", min: 8,  xp: 18 },
+            { n: 13, title: "Strings Are Objects",             slug: "13-strings-are-objects",             type: "LESSON", min: 7,  xp: 15 },
+            { n: 14, title: "Switch and Break",                slug: "14-switch-and-break",                type: "LESSON", min: 6,  xp: 15 },
+            { n: 15, title: "Loops",                           slug: "15-loops",                           type: "LESSON", min: 7,  xp: 15 },
+            { n: 16, title: "Break and Continue",              slug: "16-break-and-continue",              type: "LESSON", min: 5,  xp: 12 },
+            { n: 17, title: "Trace the Control Flow",          slug: "17-trace-the-control-flow",          type: "LAB",    min: 9,  xp: 25 },
+            { n: 18, title: "Define and Call Methods",         slug: "18-define-and-call-methods",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 19, title: "Static Methods in Other Classes", slug: "19-static-methods-in-other-classes", type: "LESSON", min: 5,  xp: 12 },
+            { n: 20, title: "Overloading Methods",             slug: "20-overloading-methods",             type: "LESSON", min: 5,  xp: 12 },
+            { n: 21, title: "Write Your Own Methods",          slug: "21-write-your-own-methods",          type: "LAB",    min: 8,  xp: 25 },
+            { n: 22, title: "Array Basics",                    slug: "22-array-basics",                    type: "LESSON", min: 7,  xp: 15 },
+            { n: 23, title: "Enhanced For and Copies",         slug: "23-enhanced-for-and-copies",         type: "LESSON", min: 5,  xp: 12 },
+            { n: 24, title: "Arrays and Methods",              slug: "24-arrays-and-methods",              type: "LESSON", min: 6,  xp: 15 },
+            { n: 25, title: "Work with Arrays",                slug: "25-work-with-arrays",                type: "LAB",    min: 8,  xp: 25 },
+            { n: 26, title: "Classes as Models",               slug: "26-classes-as-models",               type: "LESSON", min: 7,  xp: 15 },
+            { n: 27, title: "Class Header and Body",           slug: "27-class-header-and-body",           type: "LESSON", min: 6,  xp: 15 },
+            { n: 28, title: "Access Modifiers",                slug: "28-access-modifiers",                type: "LESSON", min: 5,  xp: 12 },
+            { n: 29, title: "Fields and Constructors",         slug: "29-fields-and-constructors",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 30, title: "Example Class ABoat",             slug: "30-example-class-aboat",             type: "LESSON", min: 7,  xp: 15 },
+            { n: 31, title: "Build a Class",                   slug: "31-build-a-class",                   type: "LAB",    min: 10, xp: 30 },
+            { n: 32, title: "Passing References",              slug: "32-passing-references",              type: "LESSON", min: 6,  xp: 15 },
+            { n: 33, title: "Scope and this",                  slug: "33-scope-and-this",                  type: "LESSON", min: 7,  xp: 15 },
+            { n: 34, title: "Static and Dynamic Typing",       slug: "34-static-and-dynamic-typing",       type: "LESSON", min: 8,  xp: 18 },
+            { n: 35, title: "Memory Modes",                    slug: "35-memory-modes",                    type: "LESSON", min: 7,  xp: 15 },
+            { n: 36, title: "Heap and Garbage Collection",     slug: "36-heap-and-garbage-collection",     type: "LESSON", min: 8,  xp: 18 },
+            { n: 37, title: "Clean Up Resources",              slug: "37-clean-up-resources",              type: "LESSON", min: 6,  xp: 15 },
+            { n: 38, title: "Trace the Memory",                slug: "38-trace-the-memory",                type: "LAB",    min: 7,  xp: 25 }
+          ]
+        }
+      ]
     }
   ]
 };

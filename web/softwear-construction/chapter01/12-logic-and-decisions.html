@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Logic and Decisions · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="12-logic-and-decisions">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A program must choose between actions. Java uses true or false conditions. You build conditions with logical operators.</p>
+
+<h2>Logical operators</h2>
+<table class="tbl">
+<thead><tr><th>Operator</th><th>Name</th><th>Examples</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>!</code></td><td>Not</td><td><code>!(3 &gt; 4)</code> / <code>!(3 &lt; 4)</code></td><td>True / False</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>And</td><td><code>3 &gt; 4 &amp;&amp; 3 &lt; 5</code> / <code>5 &gt; 4 &amp;&amp; 3 &lt; 5</code></td><td>False / True</td></tr>
+<tr><td><code>||</code></td><td>Or</td><td><code>3 &gt; 4 || 3 &lt; 5</code> / <code>5 &lt; 4 || 3 &gt; 5</code></td><td>True / False</td></tr>
+<tr><td><code>^</code></td><td>Exclusive or</td><td><code>3 &gt; 4 ^ 3 &lt; 5</code> / <code>5 &gt; 4 ^ 3 &lt; 5</code></td><td>True / False</td></tr>
+</tbody>
+</table>
+
+<p>All four combinations of two Boolean values (added example):</p>
+<table class="tbl">
+<thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th><th>A ^ B</th></tr></thead>
+<tbody>
+<tr><td><code>true</code></td><td><code>true</code></td><td><code>true</code></td><td><code>true</code></td><td><code>false</code></td></tr>
+<tr><td><code>true</code></td><td><code>false</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr>
+<tr><td><code>false</code></td><td><code>true</code></td><td><code>false</code></td><td><code>true</code></td><td><code>true</code></td></tr>
+<tr><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td><td><code>false</code></td></tr>
+</tbody>
+</table>
+
+<h2>Control constructs</h2>
+<p>The body of a method is a block with a sequence of statements: declarations, expression statements, return statements and block statements. All of them run once per call, in the order given.</p>
+<p>Statements that support repetition and conditional execution are called control statements, also called control structures. (The slide text omits the word "control" in the first name.)</p>
+
+<h2>if, else if, else</h2>
+<p>There are three shapes:</p>
+<pre data-lang="text"><code>if ( Expression ) {                if ( Expression ) {               if ( Expression1 ) {
+   Statement1                         Statement1a                       ...
+   ...                             } else {                          } else if ( Expression2 ) {
+}                                     Statement2a                       ...
+                                   }                                 } else {
+                                                                        ...
+                                                                     }</code></pre>
+<p>Ifs can be nested:</p>
+<pre data-lang="java"><code>if (a &gt; b) {
+    if (b &gt; c)
+        b = a;
+    else
+        b = c;
+} else if (b &gt; c) {
+    if (c &gt; d) {
+        d = c;
+        e = 88;
+    } else
+        e = a;
+} else
+    e = 35;</code></pre>
+
+<h2>Conditional expression</h2>
+<p>A <strong>conditional expression</strong> (also called a <strong>ternary expression</strong>) uses a boolean expression to choose which of two expressions gives the value.</p>
+<pre data-lang="text"><code>boolean-expression ? expression_1 : expression_2</code></pre>
+<pre data-lang="java"><code>// simple if
+if (a &gt; b)
+    e = d * 3;
+else
+    e = d * 4;
+
+// the same, as a conditional expression
+e = (a &gt; b) ? d * 3 : d * 4;</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>!</code></td><td>Logical not</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Logical and; true only if both sides are true</td></tr>
+<tr><td><code>||</code></td><td>Logical or; true if at least one side is true</td></tr>
+<tr><td><code>^</code></td><td>Exclusive or; true if exactly one side is true</td></tr>
+<tr><td>Conditional (ternary) expression</td><td><code>condition ? value1 : value2</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `5 > 4 && 3 < 5`?","options":["False","True","An error","5"],"answer":1,"why":"Both `5 > 4` and `3 < 5` are true, so `&&` gives true."},
+{"q":"What is `3 > 4 ^ 3 < 5`?","options":["False","An error","True","0"],"answer":2,"why":"`3 > 4` is false and `3 < 5` is true. Exclusive or is true when exactly one side is true."},
+{"q":"What does `e = (a > b) ? d * 3 : d * 4;` do when `a > b` is true?","options":["`e` gets `d * 4`","`e` gets `d * 3`","`e` gets `true`","Nothing happens"],"answer":1,"why":"When the boolean expression is true, the first expression after `?` gives the value."},
+{"q":"In a conditional expression, what comes before the `?`","options":["A statement","A comment","A boolean expression","A data type"],"answer":2,"why":"The syntax is `boolean-expression ? expression_1 : expression_2`."}
+]</script>
+</body>
+</html>

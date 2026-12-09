@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Overloading Methods · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="20-overloading-methods">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You can give several methods the same name if their parameter lists differ.</p>
+
+<h2>Method signature</h2>
+<p>The <strong>method signature</strong> is the identifier and the parameter list of a method. You can make unique methods with the same identifier by changing the parameter list. This is called <strong>overloading</strong>.</p>
+
+<h2>Ambiguous calls</h2>
+<p>If Java cannot decide which overloaded method fits a call, you get a compile error.</p>
+<pre data-lang="java"><code>public class FunctionCalls {
+
+    public static double sum(int a, double b) {
+        return a + b;
+    }
+
+    public static double sum(double a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum(1, .25));
+        System.out.println(sum(1.3, 2));
+        System.out.println(sum(5, 6));   // compile time error
+    }
+}</code></pre>
+<p><code>sum(1, .25)</code> matches <code>(int, double)</code>. <code>sum(1.3, 2)</code> matches <code>(double, int)</code>. <code>sum(5, 6)</code> has two ints. (added note) Each int could be converted to a double, so both methods fit and Java cannot choose. That is an ambiguous call.</p>
+
+<table class="tbl">
+<thead><tr><th>Call</th><th>Matches</th></tr></thead>
+<tbody>
+<tr><td><code>sum(1, .25)</code></td><td><code>(int, double)</code></td></tr>
+<tr><td><code>sum(1.3, 2)</code></td><td><code>(double, int)</code></td></tr>
+<tr><td><code>sum(5, 6)</code></td><td>both, so compile-time error</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Method signature</td><td>The identifier and parameter list of a method</td></tr>
+<tr><td>Overloading</td><td>Methods with the same name but different parameter lists</td></tr>
+<tr><td>Ambiguous call</td><td>A call that fits more than one method equally well; a compile error</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a method signature?","options":["The return type only","The identifier and the parameter list","The method body","The class name"],"answer":1,"why":"The slide defines the signature as the identifier and parameter list of a method."},
+{"q":"What is overloading?","options":["Calling a method too many times","Using a method before defining it","Two classes with one name","Methods with the same name and different parameter lists"],"answer":3,"why":"Unique methods with identical identifiers can be created by changing the parameter list."},
+{"q":"Which call causes a compile-time error in the example?","options":["`sum(1, .25)`","`sum(1.3, 2)`","`sum(5, 6)`","None of them"],"answer":2,"why":"With two int arguments, both `sum` methods fit, so the call is ambiguous."},
+{"q":"When is an ambiguous call reported?","options":["At compile time","While the program runs","Never","After the program ends"],"answer":0,"why":"The slide marks it as a compile time error."}
+]</script>
+</body>
+</html>

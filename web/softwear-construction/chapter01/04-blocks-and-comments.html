@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Blocks and Comments · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="04-blocks-and-comments">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Braces group code. Comments explain it. Both are everywhere in Java.</p>
+
+<h2>Block of code</h2>
+<p>A <strong>block of code</strong> is a container for code. It starts with an open brace <code>{</code> and ends with a closing brace <code>}</code>. It is also called a <strong>compound statement</strong>.</p>
+<p>A block is the basic unit of scope of identifiers. Scope is where an identifier exists.</p>
+<p>A block serves the same purpose as indentation in Python. In Java, indentation is only "pretty-printing". Indents have no effect on the logic of a Java program.</p>
+
+<h2>Comments</h2>
+<p>The compiler ignores comments. Java has three kinds:</p>
+<ul>
+<li>Anything to the right of <code>//</code> on a line is a comment.</li>
+<li>Anything between <code>/*</code> and <code>*/</code> is a comment, even over many lines.</li>
+<li>Anything between <code>/**</code> and <code>*/</code> is also ignored by the compiler, even over many lines. But the Java documentation utility uses it.</li>
+</ul>
+<pre data-lang="java"><code>public class Main {
+    /** This method will be run first */
+    public static void main(String args[]) {
+        /* ... more code goes here */
+    } //end of main method
+} //end of class</code></pre>
+
+<table class="tbl">
+<thead><tr><th>Start</th><th>End</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td><code>//</code></td><td>end of line</td><td>one line</td></tr>
+<tr><td><code>/*</code></td><td><code>*/</code></td><td>many lines</td></tr>
+<tr><td><code>/**</code></td><td><code>*/</code></td><td>many lines, used by the documentation utility</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Block</td><td>Code between <code>{</code> and <code>}</code>; the basic unit of scope</td></tr>
+<tr><td>Compound statement</td><td>Another name for a block</td></tr>
+<tr><td>Comment</td><td>Text the compiler ignores</td></tr>
+<tr><td>Documentation comment</td><td>A <code>/** ... */</code> comment used by the Java documentation utility</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What marks the start and end of a block in Java?","options":["Indentation","Parentheses `( )`","Braces `{ }`","Square brackets `[ ]`"],"answer":2,"why":"A block starts with `{` and ends with `}`. Indentation is only pretty-printing in Java."},
+{"q":"Does indentation change how a Java program works?","options":["Yes, like in Python","Yes, but only inside methods","Only inside classes","No, it has no effect on the logic"],"answer":3,"why":"The slide says indents have no effect on Java programming logic."},
+{"q":"Which comment is also used by the Java documentation utility?","options":["`// text`","`/* text */`","`/** text */`","`# text`"],"answer":2,"why":"Comments between `/**` and `*/` are used by the documentation utility."},
+{"q":"What does the compiler do with a `//` comment?","options":["Ignores it","Runs it","Prints it","Reports an error"],"answer":0,"why":"Anything to the right of `//` on a line is ignored by the compiler."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L24 Arrays and Methods · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="24-arrays-and-methods">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Arrays and methods work together. Because an array variable holds an address, the method can change the original array.</p>
+
+<h2>Passing an array to a method</h2>
+<pre data-lang="java"><code>public static void changeArray(double[] a) {
+    for (int i = 0; i &lt; a.length; i++)
+        a[i]++;
+}
+
+public static void main(String[] args) {
+    double[] myArray = {1.2, 3.4, 4.5, 6.7};
+    for (double d : myArray)
+        System.out.printf("%6.2f", d);
+    System.out.println();
+
+    changeArray(myArray);
+
+    for (double d : myArray)
+        System.out.printf("%6.2f", d);
+    System.out.println();
+}</code></pre>
+<p>Output:</p>
+<pre data-lang="text"><code>1.20 3.40 4.50 6.70
+2.20 4.40 5.50 7.70</code></pre>
+<p>The method received the address of the array, so it changed the same array.</p>
+
+<h2>Returning an array</h2>
+<p>Returning an array variable returns a copy of the address of the array. The array itself is not copied.</p>
+<pre data-lang="java"><code>public static double[] makeArray() {
+    double[] anArray = {1.2, 3.4, 4.5, 6.7};
+    return anArray;
+}
+
+public static void main(String[] args) {
+    double[] myArray = {-9, -9};
+    myArray = makeArray();
+    for (double d : myArray)
+        System.out.printf("%6.2f", d);
+}</code></pre>
+<p>Output: <code>1.20 3.40 4.50 6.70</code></p>
+
+<h2>Class java.util.Arrays</h2>
+<p>This class has many methods for working with arrays:</p>
+<table class="tbl">
+<thead><tr><th>Method</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>binarySearch</code></td><td>searches a sorted array for a value with the binary search algorithm</td></tr>
+<tr><td><code>copyOf</code></td><td>creates a new copy of an array with the specified length</td></tr>
+<tr><td><code>copyOfRange</code></td><td>copies a specific range of elements from an array</td></tr>
+<tr><td><code>fill</code></td><td>assigns the same value to every element</td></tr>
+<tr><td><code>sort</code></td><td>sorts the elements into ascending order</td></tr>
+</tbody>
+</table>
+<p>(The slide writes "binary search" and "Sort". The Java method names are <code>binarySearch</code> and <code>sort</code>.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Pass an array</td><td>The method gets a copy of the address, so it sees the same array</td></tr>
+<tr><td>Return an array</td><td>A copy of the address comes back; the array is not copied</td></tr>
+<tr><td><code>java.util.Arrays</code></td><td>A class of ready-made array methods</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"After `changeArray(myArray);`, what is the first element printed?","options":["1.20","2.20","0.20","3.40"],"answer":1,"why":"The method added 1 to each element of the same array, so 1.2 becomes 2.2."},
+{"q":"When a method returns an array variable, what is returned?","options":["A full copy of the array","Nothing","A copy of the address of the array","The array length"],"answer":2,"why":"The slide says the address is copied and the array is not."},
+{"q":"Which `Arrays` method sorts an array into ascending order?","options":["`fill`","`copyOf`","`binarySearch`","`sort`"],"answer":3,"why":"`sort` sorts the elements of an array into ascending order."},
+{"q":"Which `Arrays` method gives every element the same value?","options":["`fill`","`sort`","`copyOfRange`","`copyOf`"],"answer":0,"why":"`fill` assigns the same value to every element of an array."}
+]</script>
+</body>
+</html>

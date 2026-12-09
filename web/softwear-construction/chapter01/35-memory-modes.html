@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L35 Memory Modes · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter01" data-page="35-memory-modes">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Memory management covers three steps: creating objects, storing them in memory, and releasing memory when objects are no longer needed.</p>
+
+<h2>Creating an object</h2>
+<p>Creating an object is threefold:</p>
+<ol>
+<li>create a new object</li>
+<li>attach it to the reference <code>x</code></li>
+<li>initialize its fields</li>
+</ol>
+
+<h2>1. The static mode</h2>
+<p>An entity may become attached to at most one run-time object during the entire run of the software.</p>
+<ul>
+<li>Memory is allocated once.</li>
+<li>The object stays available throughout the program run.</li>
+<li>The same object is used whenever the entity is accessed.</li>
+<li>It is not repeatedly created and destroyed.</li>
+</ul>
+
+<h2>2. The stack-based mode</h2>
+<p>An entity may become attached to several objects in succession. The run-time system allocates and deallocates them in last-in, first-out order.</p>
+<ul>
+<li>Objects are created when a function or method is called.</li>
+<li>Memory is allocated automatically when entering a function.</li>
+<li>Memory is released automatically when the function returns.</li>
+<li>The most recently created object is removed first.</li>
+</ul>
+
+<h2>3. The free (heap-based) mode</h2>
+<p>This is the fully dynamic mode. Objects are created dynamically through explicit requests. An entity may be attached to any number of objects in turn. The pattern of creations is usually not predictable at compile time. Objects may also hold references to other objects.</p>
+
+<table class="tbl">
+<thead><tr><th>Mode</th><th>When created</th><th>When released</th></tr></thead>
+<tbody>
+<tr><td>static</td><td>once</td><td>at the end of the program</td></tr>
+<tr><td>stack-based</td><td>on method call</td><td>when the method returns (last in, first out)</td></tr>
+<tr><td>heap-based</td><td>on explicit request</td><td>when no longer referenced (garbage collection)</td></tr>
+</tbody>
+</table>
+
+<h2>Example</h2>
+<pre data-lang="java"><code>class Student {
+    String name;
+}
+
+public class Example {
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+        s1.name = "John";
+
+        Student s2 = new Student();
+        s2.name = "Kumar";
+
+        s1 = null;
+    }
+}</code></pre>
+<p>Both <code>Student</code> objects are created on request with <code>new</code>. After <code>s1 = null;</code>, no variable refers to the "John" object.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Static mode</td><td>One object for the whole run; memory allocated once</td></tr>
+<tr><td>Stack-based mode</td><td>Allocated on call, released on return, last in first out</td></tr>
+<tr><td>Heap-based mode</td><td>Created on request; not predictable at compile time</td></tr>
+<tr><td><code>null</code></td><td>A reference that refers to no object</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In which mode are objects released in last-in, first-out order?","options":["Static","Stack-based","Heap-based","All of them"],"answer":1,"why":"In the stack-based mode, the most recently created object is removed first."},
+{"q":"Which mode matches objects created with `new` on explicit request?","options":["Static mode","Stack-based mode","Free (heap-based) mode","None"],"answer":2,"why":"The free (heap-based) mode creates objects dynamically through explicit requests."},
+{"q":"When is memory allocated in the stack-based mode?","options":["When the program ends","When entering a function","Never","Only once at the start"],"answer":1,"why":"Memory is automatically allocated when entering a function and released when it returns."},
+{"q":"After `s1 = null;` in the example, what is true?","options":["`s2` is deleted","The \"Kumar\" object has no reference","`s1` refers to the \"John\" object","No variable refers to the \"John\" object"],"answer":3,"why":"`s1` was the only reference to that object. Setting it to `null` removes the link."}
+]</script>
+</body>
+</html>
