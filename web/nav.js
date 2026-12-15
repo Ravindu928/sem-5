@@ -100,6 +100,31 @@ window.SITE = {
             { n: 37, title: "Clean Up Resources",              slug: "37-clean-up-resources",              type: "LESSON", min: 6,  xp: 15 },
             { n: 38, title: "Trace the Memory",                slug: "38-trace-the-memory",                type: "LAB",    min: 7,  xp: 25 }
           ]
+        },
+        {
+          ch: 2, title: "Data Collections (Containers)", slug: "chapter02",
+          pages: [
+            { n: 1,  title: "What Is a Collection",              slug: "01-what-is-a-collection",            type: "LESSON", min: 5,  xp: 12 },
+            { n: 2,  title: "Core Collection Interfaces",        slug: "02-core-collection-interfaces",      type: "LESSON", min: 5,  xp: 12 },
+            { n: 3,  title: "Common Collection Methods",         slug: "03-common-collection-methods",       type: "LESSON", min: 5,  xp: 12 },
+            { n: 4,  title: "Why Generics",                      slug: "04-why-generics",                    type: "LESSON", min: 6,  xp: 15 },
+            { n: 5,  title: "Generic Classes",                   slug: "05-generic-classes",                 type: "LESSON", min: 7,  xp: 15 },
+            { n: 6,  title: "Fix the Raw List",                  slug: "06-fix-the-raw-list",                type: "LAB",    min: 7,  xp: 25 },
+            { n: 7,  title: "Generic Limits: Types and Fields",  slug: "07-generic-limits-types-and-fields", type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Generic Limits: Type Erasure",      slug: "08-generic-limits-type-erasure",     type: "LESSON", min: 7,  xp: 15 },
+            { n: 9,  title: "Spot Illegal Generics",             slug: "09-spot-illegal-generics",           type: "LAB",    min: 7,  xp: 25 },
+            { n: 10, title: "Sets",                              slug: "10-sets",                            type: "LESSON", min: 7,  xp: 15 },
+            { n: 11, title: "Trace a Set",                       slug: "11-trace-a-set",                     type: "LAB",    min: 6,  xp: 22 },
+            { n: 12, title: "Lists",                             slug: "12-lists",                           type: "LESSON", min: 8,  xp: 18 },
+            { n: 13, title: "Iterator",                          slug: "13-iterator",                        type: "LESSON", min: 6,  xp: 15 },
+            { n: 14, title: "For-Each Loop",                     slug: "14-for-each-loop",                   type: "LESSON", min: 5,  xp: 12 },
+            { n: 15, title: "Stream Basics",                     slug: "15-stream-basics",                   type: "LESSON", min: 7,  xp: 15 },
+            { n: 16, title: "Sort and Collect",                  slug: "16-sort-and-collect",                type: "LESSON", min: 6,  xp: 15 },
+            { n: 17, title: "Build a Pipeline",                  slug: "17-build-a-pipeline",                type: "LAB",    min: 8,  xp: 28 },
+            { n: 18, title: "Maps",                              slug: "18-maps",                            type: "LESSON", min: 7,  xp: 15 },
+            { n: 19, title: "List, Set or Map",                  slug: "19-list-set-or-map",                 type: "LESSON", min: 5,  xp: 12 },
+            { n: 20, title: "Choose a Collection",               slug: "20-choose-a-collection",             type: "LAB",    min: 6,  xp: 25 }
+          ]
         }
       ]
     }
