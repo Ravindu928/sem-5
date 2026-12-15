@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Generic Classes · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="05-generic-classes">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>You can write your own generic classes. You put a type parameter in angle brackets after the class name. When you create an object, you choose the real type.</p>
+
+<h2>A generic Stack</h2>
+<p>The class <code>Stack&lt;T&gt;</code> uses <code>T</code> as a stand-in for the real type. Its internal array is <code>T[]</code>.</p>
+<pre data-lang="java"><code>public class Stack&lt;T&gt; {
+    private int curr;
+    private int max;
+    private T[] stack;
+
+    private static final int block_size = 10;
+
+    public Stack() {
+        curr = 0;
+        max = block_size;
+        stack = (T[]) new Object[block_size];
+    }
+    // ...
+}</code></pre>
+<p>Java does not allow <code>new T[block_size]</code>. The common workaround is to create an <code>Object</code> array and cast it to <code>T[]</code>, as above. (The slide has no semicolon after this line. It was added here as an obvious typo fix.)</p>
+<p>The <code>pop</code> method returns <code>T</code>:</p>
+<pre data-lang="java"><code>public T pop() {
+    if (isEmpty()) return null;
+    return stack[--curr];
+}</code></pre>
+
+<h2>Choose the type when you use it</h2>
+<p>The same class works for any type:</p>
+<pre data-lang="java"><code>Stack&lt;Integer&gt; s = new Stack&lt;&gt;();
+Integer value = s.pop();
+
+Stack&lt;Points&gt; s = new Stack&lt;&gt;();
+Points p = s.pop();</code></pre>
+<p>(The slide reuses the name <code>s</code> in two separate examples.)</p>
+<p>You can also make one that holds strings or integers:</p>
+<pre data-lang="java"><code>Stack&lt;String&gt; strStack = new Stack&lt;String&gt;();
+strStack.push("Hello");
+Stack&lt;Integer&gt; intStack = new Stack&lt;Integer&gt;();
+intStack.push(10);</code></pre>
+
+<h2>One or many type parameters</h2>
+<ul>
+<li><code>class Stack&lt;T&gt;</code>: one type parameter. <code>T</code> is one unknown type.</li>
+<li><code>class ClassName&lt;T1, T2, ...&gt;</code>: many type parameters. Each stands for a different type.</li>
+<li>Example: <code>class Pair&lt;K, V&gt;</code>. <code>Pair&lt;Integer, String&gt; p = new Pair&lt;&gt;();</code> stores an <code>Integer</code> key and a <code>String</code> value together, for example key = <code>101</code>, value = <code>"John"</code>.</li>
+</ul>
+<div class="tokens" role="group" aria-label="Parts of Pair&lt;Integer, String&gt; p = new Pair&lt;&gt;();">
+<span class="tok"><b>Pair</b><small>generic class</small></span>
+<span class="tok hl"><b>&lt;Integer, String&gt;</b><small>the real types for K and V</small></span>
+<span class="tok"><b>&lt;&gt;</b><small>Java works out the types from the left side (added explanation)</small></span>
+</div>
+
+<h2>Letters you will see</h2>
+<ul>
+<li><code>E</code>: Element (used a lot in the Collections Framework)</li>
+<li><code>T</code>: Type</li>
+<li><code>N</code>: Number</li>
+<li><code>K</code>: Key</li>
+<li><code>V</code>: Value</li>
+<li><code>S</code>, <code>U</code>, <code>V</code> etc.: 2nd, 3rd, 4th types</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Type parameter</td><td>A placeholder such as <code>T</code> in <code>class Stack&lt;T&gt;</code>.</td></tr>
+<tr><td>Parameterized type</td><td>A generic type with real types filled in, such as <code>Stack&lt;String&gt;</code>.</td></tr>
+<tr><td><code>E</code>, <code>T</code>, <code>K</code>, <code>V</code></td><td>Common letters: Element, Type, Key, Value.</td></tr>
+<tr><td>Multiple type parameters</td><td>A class with several placeholders, such as <code>Pair&lt;K, V&gt;</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In `class Stack<T>`, what does `T` stand for?","options":["A fixed type called `T`","An unknown type chosen when the object is created","The number of items","A method name"],"answer":1,"why":"`T` is a placeholder. You choose the real type, such as `Stack<String>`."},
+{"q":"Which letter is used for a key in a generic class?","options":["`E`","`N`","`T`","`K`"],"answer":3,"why":"`K` means Key. `V` means Value, and `E` means Element."},
+{"q":"What does `Pair<Integer, String> p = new Pair<>();` create?","options":["A pair that holds an `Integer` and a `String` together","A pair of two `Integer` values","A pair that holds any two types","An error, because two types are not allowed"],"answer":0,"why":"A class can have several type parameters. Here `K` is `Integer` and `V` is `String`."},
+{"q":"How does `Stack<T>` create its internal array, since `new T[size]` is not allowed?","options":["`new T[size]` anyway","`(T[]) new Object[size]`","`new int[size]`","It does not use an array"],"answer":1,"why":"The slides show the workaround: create an `Object` array and cast it to `T[]`."}
+]</script>
+</body>
+</html>

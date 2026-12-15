@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Maps · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="18-maps">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A <code>Map</code> stores key-value pairs. You look up a value by its key. Keys cannot repeat, and each key maps to at most one value.</p>
+<table class="tbl">
+<thead><tr><th>Key</th><th>Value</th></tr></thead>
+<tbody><tr><td><code>101</code></td><td><code>John</code></td></tr></tbody>
+</table>
+<p class="caption">Look up by key. No duplicate keys.</p>
+
+<h2>Three map classes</h2>
+<pre data-lang="java"><code>HashMap&lt;Integer, String&gt; map = new HashMap&lt;&gt;();
+TreeMap&lt;Integer, String&gt; map = new TreeMap&lt;&gt;();
+LinkedHashMap&lt;Integer, String&gt; map = new LinkedHashMap&lt;&gt;();</code></pre>
+<p>(The slide reuses the name <code>map</code> to show the three forms.)</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Feature</th><th>HashMap</th><th>LinkedHashMap</th><th>TreeMap</th></tr></thead>
+<tbody>
+<tr><td>Ordering</td><td>No guaranteed order</td><td>Maintains insertion order</td><td>Sorted order (ascending by key)</td></tr>
+<tr><td>Allows null key</td><td>Yes (one null key)</td><td>Yes (one null key)</td><td>No null key</td></tr>
+<tr><td>Allows null values</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Use when</td><td>Fast searching is needed</td><td>You need insertion order</td><td>You need sorted keys</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Map methods</h2>
+<ul>
+<li><code>V put(K key, V value)</code>: <code>map.put(key, value);</code> adds a key-value pair. It returns the previous value, or <code>null</code>.</li>
+<li><code>V get(Object key)</code>: <code>map.get(key);</code> looks up the value for the key.</li>
+<li><code>boolean containsKey(Object key)</code>: is this key in the map?</li>
+<li><code>boolean containsValue(Object value)</code>: is this value in the map?</li>
+</ul>
+<p>Small example (added example):</p>
+<pre data-lang="java"><code>Map&lt;Integer, String&gt; map = new HashMap&lt;&gt;();
+map.put(101, "John");
+String name = map.get(101);        // "John"
+boolean has = map.containsKey(101); // true</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Map</td><td>A collection of key-value pairs.</td></tr>
+<tr><td>Key</td><td>The unique label used to find a value.</td></tr>
+<tr><td>Value</td><td>The data stored under a key.</td></tr>
+<tr><td><code>put</code></td><td>Adds a key-value pair.</td></tr>
+<tr><td><code>get</code></td><td>Looks up the value for a key.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which map keeps keys in ascending order?","options":["`HashMap`","`LinkedHashMap`","`TreeMap`","None of them"],"answer":2,"why":"`TreeMap` keeps entries sorted in ascending key order."},
+{"q":"What does `map.get(key)` do?","options":["Adds a pair","Looks up the value for the key","Removes the key","Counts the pairs"],"answer":1,"why":"`get` looks up the associated value for the given key."},
+{"q":"Which map does NOT allow a null key?","options":["`HashMap`","`LinkedHashMap`","All three allow it","`TreeMap`"],"answer":3,"why":"The table says `TreeMap` has no null key. The other two allow one."},
+{"q":"Which map would you pick if you need insertion order?","options":["`LinkedHashMap`","`HashMap`","`TreeMap`","`SortedMap`"],"answer":0,"why":"`LinkedHashMap` maintains insertion order."}
+]</script>
+</body>
+</html>

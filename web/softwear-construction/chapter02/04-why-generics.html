@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Why Generics · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="04-why-generics">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Early collection code stored everything as <code>Object</code>. That works for any type, but it is risky. Generics fix this.</p>
+
+<h2>The problem with Object</h2>
+<p>A collection that stores <code>Object</code>:</p>
+<ul>
+<li>stores data as <code>Object</code>.</li>
+<li>accepts any data type.</li>
+<li>needs explicit type casting when you read data back.</li>
+<li>may cause <code>ClassCastException</code> at runtime.</li>
+<li>gives no compile-time type safety.</li>
+</ul>
+<p>The slides show a class <code>BadLinkedList</code> with a field <code>Object[] data</code>. It can hold anything, which is exactly the problem.</p>
+
+<h2>Why casting is bad</h2>
+<pre data-lang="java"><code>Points p = new Points(i, j);
+list.add((Object) p);</code></pre>
+<pre data-lang="java"><code>Points p = (Points) list.get(1);
+// ClassCastException if it is a String</code></pre>
+<p>If the item at index 1 is a <code>String</code>, the cast fails when the program runs. The compiler could not warn you.</p>
+
+<h2>Generics to the rescue</h2>
+<p>Generics mean "types to be specified later". The type is filled in when you need it for a specific case. Two benefits:</p>
+<ul>
+<li>No casting needed.</li>
+<li>Mistakes become compile-time errors.</li>
+</ul>
+<pre data-lang="java"><code>// Before
+ArrayList list = new ArrayList();
+list.add("Hello");
+String s = (String) list.get(0);
+
+// After
+ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("Hello");
+String s = list.get(0);</code></pre>
+
+<div class="row" role="group" aria-label="Before and after generics">
+<div class="box"><span class="label">Before</span><div class="node"><code>ArrayList</code></div><div class="node">cast needed</div><div class="node">error at runtime</div></div>
+<div class="arrow" style="flex:0;align-self:center">→</div>
+<div class="box dbms"><span class="label">After</span><div class="node"><code>ArrayList&lt;String&gt;</code></div><div class="node">no cast</div><div class="node">error at compile time</div></div>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Generics</td><td>Types that are specified later, when the class is used.</td></tr>
+<tr><td>Type casting</td><td>Forcing a value to be treated as another type, such as <code>(String)</code>.</td></tr>
+<tr><td><code>ClassCastException</code></td><td>A runtime error when a cast to the wrong type fails.</td></tr>
+<tr><td>Compile-time error</td><td>A mistake the compiler finds before the program runs.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What goes wrong with `Points p = (Points) list.get(1);` if item 1 is a `String`?","options":["The `String` is converted to `Points` automatically","A `ClassCastException` happens at runtime","The compiler stops with an error","The list deletes the item"],"answer":1,"why":"The compiler allows the cast, but it fails at runtime with `ClassCastException`."},
+{"q":"What does `ArrayList<String>` give you over a raw `ArrayList`?","options":["A faster computer","The ability to store any type","No casting and compile-time checking","Automatic sorting"],"answer":2,"why":"With a type given, you do not cast, and wrong types are caught when you compile."},
+{"q":"Which is a problem of storing data as `Object`?","options":["It accepts only one type","It has no compile-time type safety","It cannot store text","It needs generics to run"],"answer":1,"why":"Because anything fits in an `Object`, the compiler cannot check that you put in the right type."},
+{"q":"In `ArrayList<String> list = new ArrayList<>();`, what is `<String>`?","options":["The type of items the list holds","A comment","The name of the list","A loop"],"answer":0,"why":"The type in angle brackets says what the list stores. Here it stores `String` objects."}
+]</script>
+</body>
+</html>

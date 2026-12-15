@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Build a Pipeline · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="17-build-a-pipeline">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="15-stream-basics.html">L15</a> and <a href="16-sort-and-collect.html">L16</a>.</p>
+<h2>Brief</h2>
+<p>You will write two pipelines. One works on fruits, the other on numbers. Predict the output before you run each.</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>import java.util.*;
+import java.util.stream.Collectors;
+
+public class PipelineLab {
+    public static void main(String[] args) {
+        List&lt;String&gt; fruits = new ArrayList&lt;&gt;();
+        fruits.add("Apple");
+        fruits.add("Orange");
+        fruits.add("Mango");
+        fruits.add("Banana");
+
+        List&lt;Integer&gt; numbers = Arrays.asList(5, 8, 2, 11, 14, 7, 10);
+
+        // TODO: fruit pipeline
+        // TODO: number pipeline
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>Task 1 prints <code>[BANANA, ORANGE]</code>. Task 2 prints <code>[15, 21, 33]</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write a pipeline that keeps fruits with more than 5 letters, converts them to uppercase, sorts them, and collects them into a `List<String>`. Print it.","Write a pipeline that keeps the odd numbers, multiplies each by 3, sorts them, and collects them into a `List<Integer>`. Print it.","Predict both outputs before you run them."],
+"hints":["Use `fruit.length() > 5` inside `filter`, then `String::toUpperCase` in `map`.","A number is odd when `num % 2 != 0`."],
+"solution":{"code":"List<String> longFruits =\n    fruits.stream()\n          .filter(fruit -> fruit.length() > 5)\n          .map(String::toUpperCase)\n          .sorted()\n          .collect(Collectors.toList());\nSystem.out.println(longFruits);   // [BANANA, ORANGE]\n\nList<Integer> result =\n    numbers.stream()\n           .filter(num -> num % 2 != 0)\n           .map(num -> num * 3)\n           .sorted()\n           .collect(Collectors.toList());\nSystem.out.println(result);       // [15, 21, 33]","note":"`Orange` and `Banana` have 6 letters, so they pass the filter. After `map` and `sorted` they are `BANANA` then `ORANGE`. The odd numbers are `5, 11, 7`. Tripled they are `15, 33, 21`, and sorted they are `15, 21, 33`. (added example: the data and rules are new, built from the slide pattern.)"}
+}</script>
+</body>
+</html>

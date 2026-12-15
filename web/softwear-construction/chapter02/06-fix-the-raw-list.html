@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Fix the Raw List · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="06-fix-the-raw-list">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="04-why-generics.html">L4</a> and <a href="05-generic-classes.html">L5</a>.</p>
+<h2>Brief</h2>
+<p>The code below uses a raw <code>ArrayList</code> and casts. You will make it generic so the compiler checks types and no casts are needed. Then you will write a small generic class.</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>import java.util.*;
+
+public class RawDemo {
+    public static void main(String[] args) {
+        ArrayList names = new ArrayList();
+        names.add("Nimal");
+        names.add("Kamal");
+        String first = (String) names.get(0);
+        System.out.println(first);
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>The list code compiles without a cast and prints <code>Nimal</code>. Task 3 gives a compile-time error instead of a runtime crash. The <code>Box&lt;Integer&gt;</code> example works with no casting.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Change the list so that it is declared as a list of `String`.","Remove the cast from `names.get(0)`.","Add the line `names.add(42);` and read what the compiler says.","Remove that line again. Then write a generic class `Box<T>` with one field `T obj`, a constructor `Box(T obj)` and a method `T get()`.","Create a `Box<Integer>` that holds `10` and read it into an `Integer`."],
+"hints":["Put the type in angle brackets on the left side: `ArrayList<String>`. Use `<>` on the right.","For `Box`, replace the real type with `T` everywhere, and write `class Box<T>`."],
+"solution":{"code":"import java.util.*;\n\npublic class RawDemo {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Nimal\");\n        names.add(\"Kamal\");\n        String first = names.get(0);\n        System.out.println(first);\n        // names.add(42);   // compile-time error: 42 is not a String\n\n        Box<Integer> box = new Box<>(10);\n        Integer value = box.get();\n        System.out.println(value);\n    }\n}\n\nclass Box<T> {\n    T obj;\n\n    Box(T obj) {\n        this.obj = obj;\n    }\n\n    T get() {\n        return obj;\n    }\n}","note":"With `ArrayList<String>`, the compiler knows every item is a `String`, so no cast is needed and `names.add(42)` is rejected before the program runs. `Box<T>` works for any type you choose when you create it. (added example: `Box` follows the `Box<T>` class pattern from the slides.)"}
+}</script>
+</body>
+</html>

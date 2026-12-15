@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Lists · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="12-lists">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A <code>List</code> is ordered and allows duplicates. Because you can reach elements by index, it works like an array that can grow. The traversal pages that follow use an <code>ArrayList</code>, so learn it first.</p>
+
+<h2>ArrayList and LinkedList</h2>
+<pre data-lang="java"><code>ArrayList&lt;String&gt; fruits = new ArrayList&lt;&gt;();
+LinkedList&lt;String&gt; fruits = new LinkedList&lt;&gt;();</code></pre>
+<p>(The slide shows both lines with the same variable name for comparison.)</p>
+<table class="tbl">
+<thead><tr><th></th><th>ArrayList</th><th>LinkedList</th></tr></thead>
+<tbody>
+<tr><td>Best at</td><td>Faster random access</td><td>Faster insertion and deletion</td></tr>
+<tr><td>Built with</td><td>Uses an array</td><td>Uses linked nodes</td></tr>
+</tbody>
+</table>
+
+<h2>Main operations</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Operation</th><th>Purpose</th><th>Methods</th></tr></thead>
+<tbody>
+<tr><td>Positional access</td><td>Access using an index</td><td><code>get()</code>, <code>set()</code>, <code>add()</code>, <code>addAll()</code>, <code>remove()</code></td></tr>
+<tr><td>Search</td><td>Find the position of an element</td><td><code>indexOf()</code>, <code>lastIndexOf()</code></td></tr>
+<tr><td>Iteration</td><td>Walk through the elements</td><td><code>Iterator</code>, <code>ListIterator</code></td></tr>
+<tr><td>Range view</td><td>Work with part of a list</td><td><code>subList()</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>java.util.List&lt;E&gt;</h2>
+<p>Access by index, like arrays:</p>
+<pre data-lang="java"><code>public E get(int index)
+public E set(int index, E x)
+public void add(int index, E x)
+public E remove(int index)</code></pre>
+<p>Search:</p>
+<pre data-lang="java"><code>public int indexOf(Object x)
+public int lastIndexOf(Object x)</code></pre>
+<p>Also: a specialised iterator called <code>ListIterator</code>, and extraction of a sublist with <code>subList(int fromIndex, int toIndex)</code>.</p>
+<p>(The slide writes <code>Public</code>, <code>object</code> and <code>Object x</code> with inconsistent capitals. They are fixed here.)</p>
+
+<h2>List algorithms</h2>
+<ul>
+<li><code>sort</code>: sorts a list with merge sort. It is fast and stable (equal elements are not reordered).</li>
+<li><code>shuffle</code>: randomly permutes the elements.</li>
+<li><code>reverse</code>: reverses the order.</li>
+<li><code>rotate</code>: rotates all elements by a given distance.</li>
+<li><code>swap</code>: swaps the elements at two positions.</li>
+<li><code>replaceAll</code>: replaces all occurrences of one value with another.</li>
+<li><code>fill</code>: overwrites every element with a value.</li>
+<li><code>copy</code>: copies the source list into the destination list.</li>
+<li><code>binarySearch</code>: searches an ordered list using binary search.</li>
+<li><code>indexOfSubList</code>: index of the first sublist equal to another list.</li>
+<li><code>lastIndexOfSubList</code>: index of the last sublist equal to another list.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>List</td><td>An ordered collection that allows duplicates.</td></tr>
+<tr><td>ArrayList</td><td>A list built on an array. Fast random access.</td></tr>
+<tr><td>LinkedList</td><td>A list built on linked nodes. Fast insertion and deletion.</td></tr>
+<tr><td>Stable sort</td><td>A sort that does not reorder equal elements.</td></tr>
+<tr><td><code>subList</code></td><td>A view of part of a list, from one index to another.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which list is better for fast random access by index?","options":["`LinkedList`","`TreeSet`","`ArrayList`","`HashMap`"],"answer":2,"why":"`ArrayList` uses an array, so access by index is fast."},
+{"q":"What does `indexOf(x)` do?","options":["Removes `x`","Finds the position of `x`","Counts items","Sorts the list"],"answer":1,"why":"`indexOf` is a search method that gives the position of an element."},
+{"q":"What is a stable sort?","options":["A sort that never fails","A sort that only works on numbers","A sort that does not reorder equal elements","A sort that removes duplicates"],"answer":2,"why":"Stable means equal elements stay in their original relative order."},
+{"q":"Which list algorithm overwrites every element with one value?","options":["`fill`","`rotate`","`swap`","`copy`"],"answer":0,"why":"`fill` overwrites every element in the list with the given value."}
+]</script>
+</body>
+</html>

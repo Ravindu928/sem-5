@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Stream Basics · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="15-stream-basics">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Aggregate operations do work on a whole collection without you writing a loop. You tell Java what you want, not how to loop. The work flows through steps, like a pipeline.</p>
+
+<h2>The pipeline idea</h2>
+<p><code>Collection -&gt; filter -&gt; map -&gt; sort -&gt; collect -&gt; Result</code></p>
+<p>The example data is a list of fruits: <code>Apple</code>, <code>Orange</code>, <code>Mango</code>, <code>Banana</code>.</p>
+<ol class="steps">
+<li><code>fruits</code> source</li>
+<li><code>stream()</code> start</li>
+<li><code>filter</code> keep</li>
+<li><code>map</code> change</li>
+<li><code>forEach</code> use</li>
+</ol>
+
+<h2>forEach: visit every element</h2>
+<p><code>stream()</code> creates a stream from the collection. <code>forEach</code> does something with each element.</p>
+<pre data-lang="java"><code>fruits.stream()
+      .forEach(System.out::println);</code></pre>
+<p><code>System.out::println</code> means "print each element" (added explanation). The slides need these imports: <code>import java.util.*;</code> and <code>import java.util.stream.Collectors;</code>.</p>
+
+<h2>filter: select matching elements</h2>
+<p><code>filter</code> keeps only the elements that match a rule. Here, fruits that start with <code>M</code>:</p>
+<pre data-lang="java"><code>fruits.stream()
+      .filter(fruit -&gt; fruit.startsWith("M"))
+      .forEach(System.out::println);</code></pre>
+<p>It checks every fruit. If the fruit starts with <code>M</code>, it is kept. Otherwise it is ignored. Output (added example, worked out from the list): <code>Mango</code>.</p>
+<p><code>fruit -&gt; fruit.startsWith("M")</code> is a short rule: "for each <code>fruit</code>, test <code>fruit.startsWith("M")</code>" (added explanation).</p>
+
+<h2>map: transform elements</h2>
+<p><code>map</code> changes every element.</p>
+<pre data-lang="java"><code>fruits.stream()
+      .map(String::toUpperCase)
+      .forEach(System.out::println);</code></pre>
+<p>It converts every fruit to uppercase. Output (added example): <code>APPLE</code>, <code>ORANGE</code>, <code>MANGO</code>, <code>BANANA</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Aggregate operation</td><td>An operation done on a whole collection without writing a loop.</td></tr>
+<tr><td><code>stream()</code></td><td>Creates a stream from a collection.</td></tr>
+<tr><td><code>forEach</code></td><td>Does an action for every element.</td></tr>
+<tr><td><code>filter</code></td><td>Keeps only matching elements.</td></tr>
+<tr><td><code>map</code></td><td>Transforms every element.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which call starts a stream from the collection `fruits`?","options":["`fruits.start()`","`fruits.stream()`","`fruits.iterator()`","`fruits.map()`"],"answer":1,"why":"`stream()` creates a stream from the collection."},
+{"q":"What does `.filter(fruit -> fruit.startsWith(\"M\"))` keep?","options":["Fruits that end with `M`","All fruits","Fruits that start with `M`","Fruits that contain no `M`"],"answer":2,"why":"Fruits that start with `M` are kept. The others are ignored."},
+{"q":"What does `.map(String::toUpperCase)` do?","options":["Removes uppercase fruits","Counts the fruits","Sorts the fruits","Converts every fruit to uppercase"],"answer":3,"why":"`map` transforms every element. Here it turns each string into uppercase."},
+{"q":"What do aggregate operations let you avoid?","options":["Writing explicit loops","Using collections","Importing packages","Using strings"],"answer":0,"why":"You tell Java what you want, and it does the looping."}
+]</script>
+</body>
+</html>

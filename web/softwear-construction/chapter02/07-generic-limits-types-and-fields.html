@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Generic Limits: Types and Fields · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="07-generic-limits-types-and-fields">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Generics have rules. Break them and the code will not compile. This page covers the first three.</p>
+
+<h2>Rule 1: no primitive types</h2>
+<p>Generic type parameters must be reference types. Use wrapper classes such as <code>Integer</code>, <code>Double</code> and <code>Character</code> instead of <code>int</code>, <code>double</code> and <code>char</code>.</p>
+<pre data-lang="java"><code>// Wrong
+Stack&lt;int&gt; s = new Stack&lt;&gt;();
+
+// Correct
+Stack&lt;Integer&gt; s = new Stack&lt;&gt;();
+Stack&lt;Double&gt; d = new Stack&lt;&gt;();</code></pre>
+
+<h2>Rule 2: no new T()</h2>
+<p>The actual type of <code>T</code> is unknown at runtime, so Java cannot create <code>new T()</code>. Receive the object instead.</p>
+<pre data-lang="java"><code>// Wrong
+class Box&lt;T&gt; {
+    T obj = new T();
+}
+
+// Correct
+class Box&lt;T&gt; {
+    T obj;
+
+    Box(T obj) {
+        this.obj = obj;
+    }
+}</code></pre>
+
+<h2>Rule 3: no static T fields</h2>
+<p>Static members belong to the class, not to a particular generic type such as <code>Box&lt;String&gt;</code> or <code>Box&lt;Integer&gt;</code>. So a static field cannot have the type <code>T</code>.</p>
+<pre data-lang="java"><code>// Wrong
+class Box&lt;T&gt; {
+    static T value;
+}
+
+// Correct
+class Box&lt;T&gt; {
+    T value;
+}</code></pre>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Rule</th><th>Wrong</th><th>Correct</th></tr></thead>
+<tbody>
+<tr><td>Primitives</td><td><code>Stack&lt;int&gt;</code></td><td><code>Stack&lt;Integer&gt;</code></td></tr>
+<tr><td>Instance creation</td><td><code>new T()</code></td><td>pass the object in</td></tr>
+<tr><td>Static field</td><td><code>static T value;</code></td><td><code>T value;</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Wrapper class</td><td>A class for a primitive, such as <code>Integer</code> for <code>int</code>.</td></tr>
+<tr><td>Reference type</td><td>A class, interface or array type. Generics need these.</td></tr>
+<tr><td>Static member</td><td>A member that belongs to the class, not to one object.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which declaration is correct?","options":["`Stack<int> s = new Stack<>();`","`Stack<Integer> s = new Stack<>();`","`Stack<double> s = new Stack<>();`","`Stack<char> s = new Stack<>();`"],"answer":1,"why":"Generic type parameters must be reference types, so use the wrapper `Integer`."},
+{"q":"Why can Java not run `T obj = new T();`?","options":["`T` is a reserved word","Objects cannot be named `obj`","Only static fields can use `T`","The actual type of `T` is unknown at runtime"],"answer":3,"why":"Java does not know what `T` really is at runtime, so it cannot create one."},
+{"q":"Why is `static T value;` not allowed in `Box<T>`?","options":["Static members belong to the class, not to `Box<String>` or `Box<Integer>`","`static` fields must be `int`","`T` cannot be a field","It is allowed"],"answer":0,"why":"A static field is shared by the whole class, so it cannot depend on one chosen type."},
+{"q":"What is the correct wrapper class for `double`?","options":["`Double`","`Decimal`","`Number`","`Float`"],"answer":0,"why":"The slides name `Double` as the wrapper to use instead of `double`."}
+]</script>
+</body>
+</html>

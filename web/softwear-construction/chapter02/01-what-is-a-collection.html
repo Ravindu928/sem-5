@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 What Is a Collection · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="01-what-is-a-collection">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Real data usually comes in groups. A library has a list of books. A class has a list of students. Java gives you ready-made containers for such groups. They are called collections.</p>
+
+<h2>What a collection is</h2>
+<p>A collection is an object that represents a group of objects. The objects in one collection are usually of a similar kind, for example all books.</p>
+<p>Without a collection, you would have to create <code>b1</code>, <code>b2</code>, <code>b3</code> and so on, one variable per book. With a collection, you create one <code>ArrayList</code> for books and put every book in it.</p>
+<pre data-lang="java"><code>ArrayList&lt;Book&gt; books = new ArrayList&lt;&gt;();</code></pre>
+<p>(added example: <code>Book</code> is a made-up class for this illustration)</p>
+
+<h2>What collections let you do</h2>
+<p>Collections let you:</p>
+<ul>
+<li>store and retrieve data, and manipulate it.</li>
+<li>transmit data from one method to another (you pass one collection instead of many separate values).</li>
+</ul>
+
+<h2>The Java Collections Framework</h2>
+<p>The Java Collections Framework (JCF) is a ready-made library. It gives you classes and interfaces to store and manage groups of objects efficiently. It has three parts:</p>
+<ul>
+<li>Interface: describes what a collection can do.</li>
+<li>Implementation: a class that does the work.</li>
+<li>Algorithm: ready-made operations, such as sorting, that work on collections.</li>
+</ul>
+<ol class="steps">
+<li>Interface: what it can do</li>
+<li>Implementation: the class that does it</li>
+<li>Algorithm: ready-made operations</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Collection</td><td>An object that represents a group of objects.</td></tr>
+<tr><td>Java Collections Framework (JCF)</td><td>A ready-made library of interfaces, implementations and algorithms for groups of objects.</td></tr>
+<tr><td>Interface</td><td>The part of the JCF that describes what a collection can do.</td></tr>
+<tr><td>Implementation</td><td>A class that provides the real working collection.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a collection?","options":["A single number stored in memory","An object that represents a group of objects","A loop that repeats code","A method that prints text"],"answer":1,"why":"A collection is an object that holds and represents a group of objects, such as a list of books."},
+{"q":"Why is one `ArrayList` for books better than variables `b1`, `b2`, `b3`, ...?","options":["It stores all books in one container you can store, retrieve and manipulate","It makes each book smaller in memory","It stops you from adding books","It removes the need for a `Book` class"],"answer":0,"why":"One collection replaces many separate variables and gives you ready-made ways to work with the whole group."},
+{"q":"Which is NOT one of the three parts of the JCF?","options":["Interface","Implementation","Algorithm","Compiler"],"answer":3,"why":"The JCF has interfaces, implementations and algorithms. The compiler is not part of it."},
+{"q":"What else do collections help you do besides store and manipulate data?","options":["Delete the program from disk","Draw graphics on screen","Transmit data from one method to another","Rename variables automatically"],"answer":2,"why":"You can pass a whole collection from one method to another instead of passing many separate values."}
+]</script>
+</body>
+</html>

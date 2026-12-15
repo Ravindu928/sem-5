@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Core Collection Interfaces · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="02-core-collection-interfaces">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The JCF is built around a few core interfaces. Each one describes a different kind of group. Knowing them helps you pick the right container later.</p>
+
+<h2>The interface family</h2>
+<p>At the top is <code>Collection</code>. Under it sit <code>Set</code>, <code>List</code>, <code>Queue</code> and <code>Dequeue</code>. <code>SortedSet</code> sits under <code>Set</code>.</p>
+<p><code>Map</code> is a separate family. <code>SortedMap</code> sits under <code>Map</code>. A <code>Map</code> is not a child of <code>Collection</code>.</p>
+<div class="diagram" role="group" aria-label="Two interface trees: Collection with Set, List, Queue and Dequeue below it, and a separate Map tree">
+<div class="box dbms"><div class="node"><code>Collection</code></div></div>
+<div class="arrow">↓</div>
+<div class="row">
+<div class="box"><div class="node"><code>Set</code></div><div class="arrow">↓</div><div class="node"><code>SortedSet</code></div></div>
+<div class="box"><div class="node"><code>List</code></div></div>
+<div class="box"><div class="node"><code>Queue</code></div></div>
+<div class="box"><div class="node"><code>Dequeue</code></div></div>
+</div>
+<div class="box sys"><span class="label">Separate family</span><div class="node"><code>Map</code></div><div class="arrow">↓</div><div class="node"><code>SortedMap</code></div></div>
+</div>
+
+<h2>What each interface means</h2>
+<ul>
+<li><code>Set</code>: cannot contain duplicate elements. Order is not important.</li>
+<li><code>SortedSet</code>: a <code>Set</code> that keeps its elements in ascending order.</li>
+<li><code>List</code>: an ordered collection, also called a sequence. It can contain duplicates.</li>
+<li><code>Map</code>: maps keys to values. It cannot contain duplicate keys. Each key maps to at most one value. Order is not important.</li>
+<li><code>SortedMap</code>: a <code>Map</code> that keeps its entries in ascending key order.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Set</td><td>A collection with no duplicates. Order is not important.</td></tr>
+<tr><td>List</td><td>An ordered collection that allows duplicates.</td></tr>
+<tr><td>Map</td><td>Maps keys to values. No duplicate keys.</td></tr>
+<tr><td>SortedSet / SortedMap</td><td>A Set or Map that stays in ascending order.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which interface cannot contain duplicate elements?","options":["`List`","`Set`","`Queue`","`Dequeue`"],"answer":1,"why":"A `Set` allows no duplicates. A `List` can contain duplicates."},
+{"q":"What does `SortedMap` add to a `Map`?","options":["It keeps entries in ascending key order","It allows duplicate keys","It stores only numbers","It removes null values"],"answer":0,"why":"`SortedMap` is a `Map` that maintains its mappings in ascending key order."},
+{"q":"Which statement about `Map` is true?","options":["It is a child of `List`","It allows many values for one key at the same time","It cannot contain duplicate keys","It always keeps insertion order"],"answer":2,"why":"Each key maps to at most one value, so duplicate keys are not allowed. Order is not important for a plain `Map`."},
+{"q":"Which interface is described as \"an ordered collection (a sequence)\"?","options":["`Set`","`SortedSet`","`Map`","`List`"],"answer":3,"why":"A `List` is an ordered collection, sometimes called a sequence."}
+]</script>
+</body>
+</html>

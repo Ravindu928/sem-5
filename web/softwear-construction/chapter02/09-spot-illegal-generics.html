@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Spot Illegal Generics · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="09-spot-illegal-generics">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="07-generic-limits-types-and-fields.html">L7</a> and <a href="08-generic-limits-type-erasure.html">L8</a>.</p>
+<h2>Brief</h2>
+<p>The class below has five lines that break the rules of generics. Find each one, name the rule it breaks, and write a fixed version.</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>import java.util.*;
+
+class Holder&lt;T&gt; {
+    static T shared;                       // line A
+    T item = new T();                      // line B
+}
+
+class Demo {
+    void run(Object obj) {
+        List&lt;int&gt; numbers = new ArrayList&lt;&gt;();         // line C
+        if (obj instanceof List&lt;String&gt;) { }           // line D
+    }
+
+    void show(List&lt;String&gt; a) { }
+    void show(List&lt;Integer&gt; b) { }                     // line E
+}</code></pre>
+<p>(added example)</p>
+<h2>Expected result</h2>
+<p>Five fixes, each tied to a rule: A static field of type <code>T</code>, B <code>new T()</code>, C primitive type argument, D <code>instanceof</code> with a parameterized type, E overload that erases to the same type.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For each line A to E, write which rule it breaks.","Write a corrected version of each line.","Write the corrected full program."],
+"hints":["Lines C and A can be fixed by changing only one word each.","For E, you can change one parameter type or add another parameter."],
+"solution":{"code":"import java.util.*;\n\nclass Holder<T> {\n    T shared;                              // A: not static\n    T item;                                // B: do not create with new T()\n\n    Holder(T item) {\n        this.item = item;\n    }\n}\n\nclass Demo {\n    void run(Object obj) {\n        List<Integer> numbers = new ArrayList<>();     // C: wrapper class\n        if (obj instanceof List<?>) { }                // D: wildcard\n    }\n\n    void show(List<String> a) { }\n    void show(Set<Integer> b) { }                      // E: different erased type\n}","note":"A static field cannot use `T`. `new T()` is not possible because `T` is unknown at runtime. Generic arguments must be reference types. `instanceof` needs the wildcard because of type erasure. Methods that erase to the same signature clash, so one parameter type was changed."}
+}</script>
+</body>
+</html>

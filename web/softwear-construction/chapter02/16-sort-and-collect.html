@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Sort and Collect · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="16-sort-and-collect">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The last two pipeline steps put your results in order and save them in a collection.</p>
+
+<h2>sorted: sort elements</h2>
+<pre data-lang="java"><code>fruits.stream()
+      .sorted()
+      .forEach(System.out::println);</code></pre>
+<p><code>sorted()</code> sorts the elements in alphabetical order. Output (added example): <code>Apple</code>, <code>Banana</code>, <code>Mango</code>, <code>Orange</code>.</p>
+
+<h2>collect: store the result</h2>
+<p><code>collect</code> stores the result of the pipeline in a new collection.</p>
+<pre data-lang="java"><code>List&lt;String&gt; longNames =
+    fruits.stream()
+          .filter(fruit -&gt; fruit.length() &gt; 5)
+          .collect(Collectors.toList());
+
+System.out.println(longNames);</code></pre>
+<p>This stores the filtered results in a new list. It needs <code>import java.util.stream.Collectors;</code>. Output (added example): <code>[Orange, Banana]</code>.</p>
+
+<h2>The whole pipeline</h2>
+<pre data-lang="java"><code>List&lt;Integer&gt; numbers = Arrays.asList(5, 8, 2, 11, 14, 7, 10);
+
+List&lt;Integer&gt; result =
+    numbers.stream()
+           .filter(num -&gt; num % 2 == 0)
+           .map(num -&gt; num * 2)
+           .sorted()
+           .collect(Collectors.toList());
+
+System.out.println(result);</code></pre>
+<p>Output: <code>[4, 16, 20, 28]</code>.</p>
+<p>Step by step (added explanation): <code>filter</code> keeps the even numbers <code>8, 2, 14, 10</code>. <code>map</code> doubles them to <code>16, 4, 28, 20</code>. <code>sorted</code> puts them in order <code>4, 16, 20, 28</code>. <code>collect</code> stores them in a list.</p>
+<ol class="steps">
+<li><code>[5, 8, 2, 11, 14, 7, 10]</code></li>
+<li>filter even: <code>[8, 2, 14, 10]</code></li>
+<li>map ×2: <code>[16, 4, 28, 20]</code></li>
+<li>sorted: <code>[4, 16, 20, 28]</code></li>
+<li class="hl">collect: List</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>sorted()</code></td><td>Sorts the stream elements in natural order.</td></tr>
+<tr><td><code>collect()</code></td><td>Stores the stream result in a collection.</td></tr>
+<tr><td><code>Collectors.toList()</code></td><td>Collects the results into a new <code>List</code>.</td></tr>
+<tr><td>Pipeline</td><td>A chain of steps: filter, map, sorted, collect.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `.collect(Collectors.toList())` do?","options":["Stores the result in a new list","Prints each element","Deletes the list","Sorts the elements"],"answer":0,"why":"`collect` with `toList()` gathers the stream into a new `List`."},
+{"q":"In the numbers pipeline, what does `.filter(num -> num % 2 == 0)` keep?","options":["Odd numbers","Numbers greater than 2","All numbers","Even numbers"],"answer":3,"why":"`num % 2 == 0` is true for even numbers."},
+{"q":"What is printed by the full numbers pipeline?","options":["`[4, 16, 20, 28]`","`[8, 2, 14, 10]`","`[16, 4, 28, 20]`","`[5, 11, 7]`"],"answer":0,"why":"The even numbers are doubled and then sorted, giving `[4, 16, 20, 28]`."},
+{"q":"Why is `sorted()` placed before `collect()` in the pipeline?","options":["`collect` cannot run first by accident","So the results are in order when they are stored","Because `sorted` creates the list","It makes no difference"],"answer":1,"why":"The steps run in the order you write them. Sorting first means the collected list is already in order."}
+]</script>
+</body>
+</html>

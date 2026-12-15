@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Choose a Collection · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="20-choose-a-collection">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="10-sets.html">L10</a>, <a href="12-lists.html">L12</a>, <a href="18-maps.html">L18</a> and <a href="19-list-set-or-map.html">L19</a>.</p>
+<h2>Brief</h2>
+<p>For each scenario, choose one class from this list: <code>ArrayList</code>, <code>LinkedList</code>, <code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code>, <code>HashMap</code>, <code>TreeMap</code>. Say why.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>A. A list of books where the same title can appear twice and you often read by index.
+B. A collection of student IDs with no duplicates, printed from smallest to largest.
+C. Visitors to a website, no duplicates, shown in the order they first arrived.
+D. A phone book: look up a number by a person's name, as fast as possible.
+E. A to-do list where items are inserted and deleted very often.
+F. Product codes with prices, always printed in ascending order of code.</code></pre>
+<p>(added example)</p>
+<h2>Expected result</h2>
+<p>A <code>ArrayList</code>, B <code>TreeSet</code>, C <code>LinkedHashSet</code>, D <code>HashMap</code>, E <code>LinkedList</code>, F <code>TreeMap</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Choose a class for each scenario A to F.","Write one short reason for each choice."],
+"hints":["Ask yourself: do I need duplicates, an index, a key, or an order?","`Tree...` means sorted. `LinkedHash...` means insertion order. `Hash...` means fastest."],
+"solution":{"code":"A. ArrayList     - list allows duplicates and ArrayList is fast for access by index.\nB. TreeSet       - no duplicates, and TreeSet keeps elements sorted.\nC. LinkedHashSet - no duplicates, and it keeps insertion order.\nD. HashMap       - key-value lookup, and HashMap is the fast one.\nE. LinkedList    - faster insertion and deletion.\nF. TreeMap       - key-value pairs, and it keeps keys in ascending order.","note":"Each choice follows the tables in the chapter: List versus Set versus Map decides the family, and then order and speed decide the class."}
+}</script>
+</body>
+</html>

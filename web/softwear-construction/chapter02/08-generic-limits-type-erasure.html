@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Generic Limits: Type Erasure · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="08-generic-limits-type-erasure">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>At runtime, generic type information is erased. This is called type erasure. Java only knows it is a <code>List</code>, not a <code>List&lt;String&gt;</code>. Four more rules come from this fact.</p>
+<div class="tokens" role="group" aria-label="Type erasure turns List&lt;String&gt; into List">
+<span class="tok"><b>List&lt;String&gt;</b><small>in your code</small></span>
+<span class="tok hl"><b>→</b><small>type erasure at runtime</small></span>
+<span class="tok"><b>List</b><small>what Java sees</small></span>
+</div>
+<p class="caption">Java cannot tell <code>List&lt;String&gt;</code> from <code>List&lt;Integer&gt;</code> at runtime.</p>
+
+<h2>Rule 4: no casts or instanceof with a parameterized type</h2>
+<pre data-lang="java"><code>// Wrong
+Object obj = new ArrayList&lt;String&gt;();
+if (obj instanceof ArrayList&lt;String&gt;) {
+    System.out.println("Yes");
+}
+
+// Correct
+if (obj instanceof ArrayList&lt;?&gt;) {
+    System.out.println("Yes");
+}</code></pre>
+<p>Use the wildcard <code>?</code> when you only need to check the class.</p>
+
+<h2>Rule 5: no arrays of parameterized types</h2>
+<p>Arrays keep type information at runtime. Generics do not. Mixing them is unsafe.</p>
+<pre data-lang="java"><code>// Wrong
+List&lt;String&gt;[] names = new List&lt;String&gt;[10];
+
+// Correct
+List&lt;String&gt;[] names = (List&lt;String&gt;[]) new List&lt;?&gt;[10];</code></pre>
+
+<h2>Rule 6: no generic exceptions</h2>
+<p>Java does not allow generic exception classes, because exception handling happens at runtime after type erasure.</p>
+<pre data-lang="java"><code>// Wrong
+class MyException&lt;T&gt; extends Exception { }
+throw new MyException&lt;String&gt;();
+
+// Correct
+class MyException extends Exception { }
+throw new MyException();</code></pre>
+
+<h2>Rule 7: no overloads that erase to the same type</h2>
+<p>After erasure, <code>display(List&lt;String&gt;)</code> and <code>display(List&lt;Integer&gt;)</code> both become <code>display(List)</code>. That is a duplicate method error.</p>
+<pre data-lang="java"><code>// Wrong
+public void display(List&lt;String&gt; list) { }
+public void display(List&lt;Integer&gt; list) { }
+
+// Correct
+public void display(List&lt;String&gt; list) { }
+public void display(Set&lt;Integer&gt; set) { }
+
+// or
+public void display(List&lt;String&gt; list) { }
+public void display(List&lt;String&gt; list, int size) { }</code></pre>
+<p>(The slide text says both methods become <code>print(List list)</code>. The code uses the name <code>display</code>, so this page uses <code>display</code>. This is probably a slide typo.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Type erasure</td><td>Generic type details are removed at runtime. Java sees only <code>List</code>.</td></tr>
+<tr><td>Wildcard <code>?</code></td><td>An "any type" mark, as in <code>ArrayList&lt;?&gt;</code>.</td></tr>
+<tr><td>Overload</td><td>Two methods with the same name and different parameters.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does type erasure mean?","options":["The compiler deletes your code","Generic type information is removed at runtime","Generics become primitive types","Type names are erased from comments"],"answer":1,"why":"At runtime Java knows only that something is a `List`, not a `List<String>`."},
+{"q":"Which `instanceof` check is allowed?","options":["`obj instanceof ArrayList<String>`","`obj instanceof ArrayList<Integer>`","`obj instanceof ArrayList<?>`","None of these"],"answer":2,"why":"Only the wildcard form is allowed, because the real type is erased."},
+{"q":"Why can you not write `class MyException<T> extends Exception`?","options":["`Exception` is final","Exceptions cannot have names","`T` must be an `int`","Exception handling happens at runtime after type erasure"],"answer":3,"why":"Generic exception classes are not allowed because the type would be erased when exceptions are handled."},
+{"q":"Why do `display(List<String>)` and `display(List<Integer>)` clash?","options":["They have different names","Both erase to `display(List)`","`List` cannot be a parameter","They return different types"],"answer":1,"why":"After erasure the two methods look the same, so Java reports a duplicate method."}
+]</script>
+</body>
+</html>

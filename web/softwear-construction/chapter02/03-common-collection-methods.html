@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Common Collection Methods · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="03-common-collection-methods">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Every class that implements the <code>Collection</code> interface offers the same core methods. Learn them once and you can use them on lists and sets alike.</p>
+
+<h2>Four basic methods</h2>
+<ul>
+<li><code>public int size()</code>: returns the number of elements in the collection.</li>
+<li><code>public boolean add(Object obj)</code>: adds an element. Returns <code>true</code> if the element is added.</li>
+<li><code>public boolean contains(Object obj)</code>: checks if the element exists. Returns <code>true</code> if found.</li>
+<li><code>public boolean isEmpty()</code>: checks if the collection has no elements. Returns <code>true</code> if empty.</li>
+</ul>
+
+<h2>Traversal and conversion</h2>
+<ul>
+<li><code>public Iterator&lt;E&gt; iterator()</code>: returns an <code>Iterator</code> that steps through the elements.</li>
+<li><code>public Object[] toArray()</code>: returns a new array with all the elements.</li>
+<li><code>public &lt;T&gt; T[] toArray(T[] dest)</code>: returns an array with all the elements. It uses <code>dest</code> as that array if it can.</li>
+</ul>
+
+<h2>Bulk operations</h2>
+<p>The slides call these "very powerful". They work on a whole collection at once:</p>
+<pre data-lang="java"><code>public boolean containsAll(Collection&lt;?&gt; c);
+public boolean addAll(Collection&lt;? extends E&gt; c);
+public boolean removeAll(Collection&lt;?&gt; c);
+public boolean retainAll(Collection&lt;?&gt; c);
+public void clear();</code></pre>
+
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Method</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>size()</code></td><td>Returns the number of elements in the collection.</td></tr>
+<tr><td><code>add(obj)</code></td><td>Adds an element. Returns <code>true</code> if the element is added.</td></tr>
+<tr><td><code>contains(obj)</code></td><td>Checks if the element exists. Returns <code>true</code> if found.</td></tr>
+<tr><td><code>isEmpty()</code></td><td>Checks if the collection has no elements. Returns <code>true</code> if empty.</td></tr>
+<tr><td><code>iterator()</code></td><td>Returns an <code>Iterator</code> that steps through the elements.</td></tr>
+<tr><td><code>toArray()</code></td><td>Returns a new array with all the elements.</td></tr>
+<tr><td><code>toArray(dest)</code></td><td>Returns an array with all the elements. It uses <code>dest</code> as that array if it can.</td></tr>
+<tr><td><code>containsAll(c)</code></td><td rowspan="5">Bulk operations: they work on a whole collection at once.</td></tr>
+<tr><td><code>addAll(c)</code></td></tr>
+<tr><td><code>removeAll(c)</code></td></tr>
+<tr><td><code>retainAll(c)</code></td></tr>
+<tr><td><code>clear()</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>size()</code></td><td>Returns how many elements are in the collection.</td></tr>
+<tr><td><code>isEmpty()</code></td><td>Returns <code>true</code> when the collection has no elements.</td></tr>
+<tr><td><code>toArray()</code></td><td>Returns the elements in a new array.</td></tr>
+<tr><td>Bulk operation</td><td>A method that works on a whole collection at once, such as <code>addAll</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `contains(obj)` return when the element is in the collection?","options":["`0`","`null`","`false`","`true`"],"answer":3,"why":"`contains` returns `true` if the element is found."},
+{"q":"Which method tells you how many elements a collection holds?","options":["`size()`","`isEmpty()`","`clear()`","`iterator()`"],"answer":0,"why":"`size()` returns the number of elements."},
+{"q":"Which method would you use to turn a collection into an array?","options":["`addAll()`","`toArray()`","`retainAll()`","`contains()`"],"answer":1,"why":"`toArray()` returns a new array that holds all the elements."},
+{"q":"Which is a bulk operation?","options":["`size()`","`isEmpty()`","`removeAll(c)`","`contains(obj)`"],"answer":2,"why":"`removeAll` works on a whole collection `c` at once. The others work on a single element or on the collection's state."}
+]</script>
+</body>
+</html>

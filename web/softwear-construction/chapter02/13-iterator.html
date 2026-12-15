@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Iterator · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter02" data-page="13-iterator">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>There are three ways to traverse a collection: iterators, the for-each construct, and aggregate operations. This page covers iterators.</p>
+
+<h2>The three ways</h2>
+<ul>
+<li>Iterators</li>
+<li>for-each construct</li>
+<li>Aggregate operations</li>
+</ul>
+<p>All the examples use this list:</p>
+<pre data-lang="java"><code>List&lt;String&gt; fruits = new ArrayList&lt;&gt;();
+fruits.add("Apple");
+fruits.add("Orange");
+fruits.add("Mango");
+fruits.add("Banana");</code></pre>
+
+<h2>What an Iterator does</h2>
+<p>An <code>Iterator</code> is an object that moves through a collection one element at a time.</p>
+<table class="tbl">
+<thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td><code>hasNext()</code></td><td>Is there another element?</td></tr>
+<tr><td><code>next()</code></td><td>Returns the next element.</td></tr>
+<tr><td><code>remove()</code></td><td>Removes the current element.</td></tr>
+</tbody>
+</table>
+<ol class="steps">
+<li><code>hasNext()?</code></li>
+<li>yes: <code>next()</code></li>
+<li>use the element</li>
+<li>back to <code>hasNext()?</code></li>
+</ol>
+<p class="caption">When the answer is no, stop.</p>
+
+<h2>Print and remove</h2>
+<pre data-lang="java"><code>Iterator&lt;String&gt; it = fruits.iterator();
+
+while (it.hasNext()) {
+    System.out.println(it.next());
+}</code></pre>
+<p>Output: <code>Apple</code>, <code>Orange</code>, <code>Mango</code>, <code>Banana</code>, each on its own line.</p>
+<p>To remove an item while walking:</p>
+<pre data-lang="java"><code>Iterator&lt;String&gt; it = fruits.iterator();
+
+while (it.hasNext()) {
+    String item = it.next();
+    if (item.equals("Orange"))
+        it.remove();
+}
+
+System.out.println(fruits);</code></pre>
+<p>Output: <code>[Apple, Mango, Banana]</code>. (This is a fresh iterator on the original list.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Traverse</td><td>Visit the elements of a collection one by one.</td></tr>
+<tr><td>Iterator</td><td>An object that steps through a collection one element at a time.</td></tr>
+<tr><td><code>hasNext()</code></td><td>Asks whether another element exists.</td></tr>
+<tr><td><code>next()</code></td><td>Returns the next element and moves forward.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which method checks whether there is another element?","options":["`next()`","`remove()`","`hasNext()`","`iterator()`"],"answer":2,"why":"`hasNext()` answers \"is there another element?\"."},
+{"q":"How do you get an `Iterator` from `fruits`?","options":["`fruits.next()`","`fruits.iterator()`","`new Iterator(fruits)`","`fruits.hasNext()`"],"answer":1,"why":"The collection method `iterator()` returns an `Iterator` for it."},
+{"q":"After the removal loop for `\"Orange\"`, what does `System.out.println(fruits)` show?","options":["`[Apple, Orange, Mango, Banana]`","`[Apple, Mango, Banana]`","`[Orange]`","`[]`"],"answer":1,"why":"`it.remove()` removed `Orange`, leaving the other three fruits."},
+{"q":"What does `remove()` on an iterator remove?","options":["The first element","The last element","All elements","The current element"],"answer":3,"why":"The table says `remove()` removes the current element, the one last returned by `next()`."}
+]</script>
+</body>
+</html>
