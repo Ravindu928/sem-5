@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 The Exception Hierarchy · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="14-the-exception-hierarchy">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Exceptions are classes, and they form a family tree. Knowing the tree helps you choose the right type in a <code>catch</code>.</p>
+<h2>The tree</h2>
+<p>All exceptions come from <code>Throwable</code>. It has two branches:</p>
+<ul>
+<li><code>Error</code> (for example <code>VirtualMachineError</code>, which has the child <code>OutOfMemoryError</code>)</li>
+<li><code>Exception</code>, which splits into <code>IOException</code> (with child <code>FileNotFoundException</code>) and <code>RuntimeException</code> (with children such as <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code> and <code>NumberFormatException</code>)</li>
+</ul>
+<pre data-lang="text"><code>Throwable
+├── Error
+│   └── VirtualMachineError
+│       └── OutOfMemoryError
+└── Exception
+    ├── IOException
+    │   └── FileNotFoundException
+    └── RuntimeException
+        ├── NullPointerException
+        ├── ArrayIndexOutOfBoundsException
+        └── NumberFormatException</code></pre>
+<h2>The most common exceptions</h2>
+<ul>
+<li><code>NullPointerException</code></li>
+<li><code>ArrayIndexOutOfBoundsException</code></li>
+<li><code>IOException</code></li>
+<li><code>FileNotFoundException</code></li>
+<li><code>NumberFormatException</code></li>
+</ul>
+<p>(The slide diagram spells one name as <code>ArrayIndexOutOfBoundException</code>. The correct class name is <code>ArrayIndexOutOfBoundsException</code>, as on the list slide.)</p>
+<div class="diagram" role="group" aria-label="Throwable has two branches: Error and Exception. Exception splits into IOException and RuntimeException.">
+<div class="box dbms"><div class="node"><code>Throwable</code></div></div>
+<div class="arrow">↓</div>
+<div class="row">
+<div class="box"><span class="label">Branch</span><div class="node"><code>Error</code></div><div class="arrow">↓</div><div class="node"><code>VirtualMachineError</code></div><div class="arrow">↓</div><div class="node"><code>OutOfMemoryError</code></div></div>
+<div class="box"><span class="label">Branch</span><div class="node"><code>Exception</code></div><div class="arrow">↓</div>
+<div class="row">
+<div class="box"><div class="node"><code>IOException</code></div><div class="arrow">↓</div><div class="node"><code>FileNotFoundException</code></div></div>
+<div class="box"><div class="node"><code>RuntimeException</code></div><div class="arrow">↓</div><div class="node"><code>NullPointerException</code></div><div class="node"><code>ArrayIndexOutOfBoundsException</code></div><div class="node"><code>NumberFormatException</code></div></div>
+</div>
+</div>
+</div>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>Throwable</code></td><td>The top class of everything that can be thrown.</td></tr>
+<tr><td><code>Error</code></td><td>The branch for serious problems such as <code>OutOfMemoryError</code>.</td></tr>
+<tr><td><code>Exception</code></td><td>The branch for problems a program can handle.</td></tr>
+<tr><td><code>IOException</code></td><td>An input/output problem; parent of <code>FileNotFoundException</code>.</td></tr>
+<tr><td><code>RuntimeException</code></td><td>Parent of <code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code> and <code>NumberFormatException</code>.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which class is at the top of the exception tree?", "options": ["`Exception`", "`Error`", "`Throwable`", "`IOException`"], "answer": 2, "why": "`Throwable` is the root. `Error` and `Exception` are its two branches."},
+{"q": "Which exception is a child of `IOException`?", "options": ["`FileNotFoundException`", "`NumberFormatException`", "`NullPointerException`", "`OutOfMemoryError`"], "answer": 0, "why": "In the diagram, `FileNotFoundException` sits under `IOException`."},
+{"q": "`NumberFormatException` belongs under which class?", "options": ["`Error`", "`IOException`", "`VirtualMachineError`", "`RuntimeException`"], "answer": 3, "why": "It is one of the children of `RuntimeException`, together with `NullPointerException` and `ArrayIndexOutOfBoundsException`."},
+{"q": "`OutOfMemoryError` is part of which branch?", "options": ["`Error`", "`Exception`", "`RuntimeException`", "`IOException`"], "answer": 0, "why": "It comes from `VirtualMachineError`, which is under `Error`."}
+]</script>
+</body>
+</html>

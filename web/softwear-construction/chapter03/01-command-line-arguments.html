@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Command-Line Arguments · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="01-command-line-arguments">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This chapter has three big parts: command-line arguments, files and streams, and errors and exceptions. We start with the simplest way to give a program input: the command line.</p>
+<h2>What a command-line argument is</h2>
+<p>A command-line argument is a value you pass to a program at the time you run it. The program can receive the values from the console and use them as input.</p>
+<p>In Java, the arguments arrive in the <code>String[] args</code> parameter of <code>main</code>. <code>args.length</code> tells you how many there are.</p>
+<pre data-lang="java"><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Number of arguments: " + args.length);
+
+        for (String arg : args) {
+            System.out.println(arg);
+        }
+    }
+}</code></pre>
+<h2>Arguments are Strings</h2>
+<p>Every argument is stored as a <code>String</code>. If you need a number, you must convert it. This conversion is called parsing.</p>
+<pre data-lang="java"><code>int age = Integer.parseInt(args[0]);
+double salary = Double.parseDouble(args[1]);</code></pre>
+<p><code>Integer.parseInt</code> turns text into an <code>int</code>. <code>Double.parseDouble</code> turns text into a <code>double</code>.</p>
+<h2>Trace the example (added example)</h2>
+<p>If you run <code>java Main 25 5000.50</code>, then <code>args.length</code> is <code>2</code>, <code>args[0]</code> is the text <code>"25"</code> and <code>args[1]</code> is the text <code>"5000.50"</code>. After parsing, <code>age</code> is the number <code>25</code> and <code>salary</code> is the number <code>5000.5</code>.</p>
+<ol class="steps">
+<li><code>java Main 25 5000.50</code></li>
+<li><code>args[0]</code> = "25", <code>args[1]</code> = "5000.50" (both String)</li>
+<li><code>parseInt</code> / <code>parseDouble</code></li>
+<li><code>int age</code>, <code>double salary</code></li>
+</ol>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Command-line argument</td><td>A value passed to a program when it is run.</td></tr>
+<tr><td><code>args</code></td><td>The <code>String[]</code> parameter of <code>main</code> that holds the arguments.</td></tr>
+<tr><td>Parsing</td><td>Converting a String into another type, such as a number.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Where does a Java program receive its command-line arguments?", "options": ["In a global variable called `input`", "In the `String[] args` parameter of `main`", "In the return value of `main`", "In a file called `args.txt`"], "answer": 1, "why": "The arguments passed at run time arrive as an array of Strings in the `args` parameter of `main`."},
+{"q": "What is the type of every command-line argument?", "options": ["`int`", "`double`", "`String`", "`char`"], "answer": 2, "why": "Arguments are always stored as `String`. You convert them if you need another type."},
+{"q": "Which line turns the first argument into an `int`?", "options": ["`int age = args[0];`", "`int age = Integer.parseInt(args[0]);`", "`int age = Double.parseDouble(args[0]);`", "`int age = args.length;`"], "answer": 1, "why": "`Integer.parseInt` parses a String into an `int`. Assigning a String directly to an `int` is a type error."},
+{"q": "What does `args.length` give you?", "options": ["The length of the first argument", "The number of characters in all arguments", "The number of arguments passed", "The index of the last argument"], "answer": 2, "why": "`args` is an array, so `args.length` is the number of elements, which is the number of arguments."}
+]</script>
+</body>
+</html>

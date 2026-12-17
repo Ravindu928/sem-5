@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L23 Write Your Own Regex · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="23-write-your-own-regex">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="20-pattern-and-matcher.html">L20</a>, <a href="21-regex-building-blocks.html">L21</a> and <a href="22-quantifiers.html">L22</a>.</p>
+<h2>Brief</h2>
+<p>For each job, write a regex and then test it in a Java program with <code>Pattern</code> and <code>Matcher</code>.</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>import java.util.regex.*;
+
+public class RegexLab {
+    public static void main(String[] args) {
+        String text = "Call 0771234567 or 011234 today. Codes: AB12, xy7, 99.";
+        // TODO: use each pattern below and print every match
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<ul>
+<li>Pattern 1 finds <code>0771234567</code>.</li>
+<li>Pattern 2 finds <code>AB12</code> and <code>xy7</code>.</li>
+<li>Pattern 3 finds runs such as <code>077</code>, <code>123</code>, <code>456</code> (it splits long digit runs), <code>011</code>, <code>234</code> and <code>99</code>, <code>12</code>.</li>
+</ul>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks": [
+"Pattern 1: match a run of exactly 10 digits.",
+"Pattern 2: match letters followed by digits, such as `AB12` or `xy7`. Use `[A-Za-z]` and `[0-9]`.",
+"Pattern 3: match any run of 2 to 3 digits.",
+"In Java, write a helper `testPattern(String pattern, String text)` that prints each `m.group()`. Remember to double each backslash."
+],
+"hints": [
+"`{n}` means exactly n times. `{n,m}` means between n and m.",
+"For Pattern 2, use `+` after each class."
+],
+"solution": {
+"code": "import java.util.regex.*;\n\npublic class RegexLab {\n    public static void main(String[] args) {\n        String text = \"Call 0771234567 or 011234 today. Codes: AB12, xy7, 99.\";\n        testPattern(\"\\\\d{10}\", text);\n        testPattern(\"[A-Za-z]+[0-9]+\", text);\n        testPattern(\"\\\\d{2,3}\", text);\n    }\n\n    public static void testPattern(String pattern, String text) {\n        System.out.println(\"\\nPattern: \" + pattern);\n        Matcher m = Pattern.compile(pattern).matcher(text);\n        while (m.find()) {\n            System.out.println(\"Match: \" + m.group());\n        }\n    }\n}",
+"note": "`\\d{10}` means exactly ten digits. `[A-Za-z]+[0-9]+` means letters then digits. `\\d{2,3}` takes digits in chunks of up to three, so long runs split into several matches. (added example: this lab is new and built from the slide ideas.) ---"
+}
+}</script>
+</body>
+</html>

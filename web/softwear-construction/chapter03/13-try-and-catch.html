@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Try and Catch · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="13-try-and-catch">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>An error at run time stops your program, unless you handle it. Java reports such errors as exceptions.</p>
+<h2>What happens without handling</h2>
+<p>This program tries to parse the text <code>"OK"</code> as a number.</p>
+<pre data-lang="java"><code>public class TestException {
+    public static void main(String[] args) {
+        int falseNumber = Integer.parseInt("OK");
+        System.out.println("this println statement is not executed");
+    }
+}</code></pre>
+<p>It stops with an error message, and the <code>println</code> line never runs:</p>
+<pre data-lang="text"><code>Exception in thread "main" java.lang.NumberFormatException: For input string: "OK"
+at java.lang.NumberFormatException.forInputString(NumberFormatException.java:48)
+at java.lang.Integer.parseInt(Integer.java:468)
+at java.lang.Integer.parseInt(Integer.java:518)
+at TestException.main(TestException.java:3)</code></pre>
+<p>The first line names the exception and the reason. The last line shows where in your code it happened (<code>TestException.java:3</code>).</p>
+<h2>Handle it with try-catch</h2>
+<p>Put the risky code in a <code>try</code> block. Put the handling code in a <code>catch</code> block for the exception type.</p>
+<pre data-lang="java"><code>try {
+    // Code that may cause an exception
+} catch (ExceptionType e) {
+    // Code to handle the exception
+}</code></pre>
+<pre data-lang="java"><code>public class Test {
+    public static void main(String[] args) {
+
+        try {
+            int num = Integer.parseInt("ABC");
+            System.out.println(num);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number.");
+        }
+
+        System.out.println("Program continues...");
+    }
+}</code></pre>
+<p>Output: <code>Invalid number.</code> then <code>Program continues...</code>. The program does not stop.</p>
+<h2>Another example</h2>
+<pre data-lang="java"><code>try {
+    int number = 10 / 0;   // Error occurs here
+    System.out.println(number);
+}
+catch (ArithmeticException e) {
+    System.out.println("Cannot divide by zero");
+}
+
+System.out.println("Program continues...");</code></pre>
+<p>As soon as the error occurs, Java jumps to the <code>catch</code> block. The <code>println(number)</code> line is skipped.</p>
+<h2>The parts</h2>
+<ul>
+<li>try-block: the statements that run under the control of the following catch clauses.</li>
+<li>catch-block: the statements that run if a statement in the try-block throws an exception of the type in that catch clause.</li>
+</ul>
+<ol class="steps">
+<li><code>try</code> runs</li>
+<li>exception happens</li>
+<li>jump to matching <code>catch</code></li>
+<li>program continues after the block</li>
+</ol>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Exception</td><td>An error that happens while the program runs.</td></tr>
+<tr><td><code>try</code> block</td><td>The code that may cause an exception.</td></tr>
+<tr><td><code>catch</code> block</td><td>The code that handles an exception of a given type.</td></tr>
+<tr><td><code>NumberFormatException</code></td><td>Thrown when a String cannot be parsed as a number.</td></tr>
+<tr><td><code>ArithmeticException</code></td><td>Thrown here by division by zero.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What does `Integer.parseInt(\"ABC\")` cause?", "options": ["A compile-time error", "A `NumberFormatException` at run time", "The value `0`", "A `NullPointerException`"], "answer": 1, "why": "The text is not a number, so the program throws `NumberFormatException` while running."},
+{"q": "In `try { int n = 10 / 0; System.out.println(n); } catch (ArithmeticException e) {...}`, what happens to the `println`?", "options": ["It prints `0`", "It prints `10`", "It is skipped because the exception jumps to the catch block", "It runs twice"], "answer": 2, "why": "Once the exception occurs, Java leaves the try-block and runs the matching catch block."},
+{"q": "Where do you put code that may cause an exception?", "options": ["In the `catch` block", "In the `try` block", "In the method name", "In a comment"], "answer": 1, "why": "The try-block holds the risky statements. The catch-block holds the handling code."},
+{"q": "In the `\"ABC\"` example, what prints after the catch block finishes?", "options": ["Nothing; the program has ended", "A stack trace", "`Invalid number.` again", "`Program continues...`"], "answer": 3, "why": "The exception was handled, so the statement after the try-catch still runs."}
+]</script>
+</body>
+</html>

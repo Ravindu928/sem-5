@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L24 Capturing Groups · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="24-capturing-groups">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Often you do not want the whole match. You want pieces of it, such as the letters and the number inside an ID. Capturing groups do this.</p>
+<h2>group()</h2>
+<p>The <code>Matcher</code> class provides <code>group()</code> methods to retrieve the text that was matched.</p>
+<ul>
+<li><code>m.group()</code> returns the String matched by the entire pattern. It is the same as <code>m.group(0)</code>. It could be an empty string.</li>
+<li><code>m.group(n)</code> returns the String matched by capturing group <code>n</code>. It could be an empty string. It is <code>null</code> if the pattern as a whole matched but this group matched nothing.</li>
+<li>If <code>m</code> did not match, or was not tried, these methods throw an <code>IllegalStateException</code>.</li>
+</ul>
+<pre data-lang="java"><code>String text = "Java2026";
+
+Pattern p = Pattern.compile("[A-Za-z]+[0-9]+");
+Matcher m = p.matcher(text);
+
+if (m.find()) {
+    System.out.println("group(): " + m.group());
+    System.out.println("group(0): " + m.group(0));
+}</code></pre>
+<p>Output: <code>group(): Java2026</code> and <code>group(0): Java2026</code>.</p>
+<h2>Make groups with parentheses</h2>
+<p>Put part of the pattern in <code>( )</code> to make a group. Groups are numbered by their opening parenthesis from left to right, starting at 1.</p>
+<pre data-lang="java"><code>String text = "Student ID: CE123";
+
+Pattern p = Pattern.compile("(\\w+) (\\w+): (\\w+)(\\d+)");
+Matcher m = p.matcher(text);
+
+if (m.find()) {
+    System.out.println("Entire match: " + m.group(0));
+    System.out.println("Group 1: " + m.group(1));
+    System.out.println("Group 2: " + m.group(2));
+    System.out.println("Group 3: " + m.group(3));
+    System.out.println("Group 4: " + m.group(4));
+}</code></pre>
+<pre data-lang="text"><code>Entire match: Student ID: CE123
+Group 1: Student
+Group 2: ID
+Group 3: CE
+Group 4: 123</code></pre>
+<p>Note that the slide's output shows <code>CE</code> and <code>123</code> as the last two groups. The greedy <code>\w+</code> in group 3 would normally take as much as it can, so the real Java output can differ. Group 3 would take <code>CE12</code> and group 4 would take <code>3</code>, because <code>\d</code> is also matched by <code>\w</code>. Treat the slide output as the intended idea, and check your own output by running it (added note).</p>
+<div class="tokens" role="group" aria-label="Student ID: CE123 split into groups">
+<span class="tok"><b>Student</b><small>group 1</small></span>
+<span class="tok"><b>ID</b><small>group 2</small></span>
+<span class="tok"><b>CE</b><small>group 3</small></span>
+<span class="tok"><b>123</b><small>group 4</small></span>
+<span class="tok hl"><b>Student ID: CE123</b><small>group 0 (the whole match)</small></span>
+</div>
+<p class="caption">Slide output shown as the intended idea. Run the code to check the real groups.</p>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Capturing group</td><td>Part of a pattern in <code>( )</code> whose matched text you can retrieve.</td></tr>
+<tr><td><code>group(0)</code> / <code>group()</code></td><td>The text matched by the entire pattern.</td></tr>
+<tr><td><code>group(n)</code></td><td>The text matched by group number n.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What does `m.group()` return?", "options": ["The text matched by the entire pattern", "The index of the match", "The first group only", "The pattern"], "answer": 0, "why": "`group()` is the same as `group(0)`: the whole match."},
+{"q": "What is `m.group(1)` for the pattern `(\\\\w+) (\\\\w+)` on `\"Hello World\"`?", "options": ["`Hello World`", "`World`", "`Hello`", "`1`"], "answer": 2, "why": "Group 1 is the first pair of parentheses, which matches `Hello`."},
+{"q": "What happens if you call `m.group()` before any match?", "options": ["It returns an empty string", "It returns `null`", "It returns `0`", "It throws `IllegalStateException`"], "answer": 3, "why": "If the matcher did not match or was not tried, the group methods throw `IllegalStateException`."},
+{"q": "How are capturing groups numbered?", "options": ["From 0 by alphabet", "From 1, left to right by opening parenthesis (0 is the whole match)", "From 10 downward", "They have no numbers"], "answer": 1, "why": "Group 0 is the entire match. Numbered groups start at 1."}
+]</script>
+</body>
+</html>

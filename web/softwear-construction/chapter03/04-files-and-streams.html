@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Files and Streams · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="04-files-and-streams">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>In Java, files and streams are used to store, read and write data permanently, or to transfer data between programs and devices.</p>
+<h2>What files are used for</h2>
+<p>Files can store Java classes and programs, pictures, music and videos. You can also use files to store the input and output of a program.</p>
+<h2>What a stream is</h2>
+<p>A stream is a flow of input or output data. The data can be characters, numbers or bytes. Streams are implemented as objects of special stream classes. Two you already know are the class <code>Scanner</code> and the object <code>System.out</code>.</p>
+<p>An input stream carries data into the program (from a keyboard or a disc). An output stream carries data out of the program (to a monitor or a hard disk).</p>
+<h2>Why use files for I/O</h2>
+<p>Keyboard input and screen output deal with temporary data. When the program ends, the data is gone. Data in a file remains after the program ends. It can be used the next time the program runs, or by another program.</p>
+<div class="diagram" role="group" aria-label="Keyboard and compact disc feed the program through input streams. The program sends data through output streams to the monitor and hard disk.">
+<div class="row">
+<div class="box"><span class="label">Source</span><div class="node"><code>Keyboard</code></div></div>
+<div class="box"><span class="label">Source</span><div class="node"><code>Compact disc</code></div></div>
+</div>
+<div class="arrow">↓ Input stream</div>
+<div class="box dbms"><span class="label">Program</span><div class="node"><code>Program</code></div></div>
+<div class="arrow">↓ Output stream</div>
+<div class="row">
+<div class="box"><span class="label">Destination</span><div class="node"><code>Monitor</code></div></div>
+<div class="box"><span class="label">Destination</span><div class="node"><code>Hard disk</code></div></div>
+</div>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Stream</td><td>A flow of input or output data (characters, numbers or bytes).</td></tr>
+<tr><td>Input stream</td><td>A stream that carries data into a program.</td></tr>
+<tr><td>Output stream</td><td>A stream that carries data out of a program.</td></tr>
+<tr><td>I/O</td><td>Input/Output: reading data from a source and writing data to a destination.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What is a stream?", "options": ["A flow of input or output data", "A Java keyword for loops", "A type of compiler error", "A file that cannot be edited"], "answer": 0, "why": "A stream is a flow of input or output data, such as characters, numbers or bytes."},
+{"q": "Why use a file for output instead of only the screen?", "options": ["Files run faster than the screen", "Screen output cannot contain text", "Data in a file remains after the program ends", "Files do not need a program to read them"], "answer": 2, "why": "Screen output is temporary. File data stays and can be used the next time or by another program."},
+{"q": "Which is an output stream in the diagram?", "options": ["Keyboard to program", "Compact disc to program", "Program to monitor", "Program to compiler"], "answer": 2, "why": "Output streams carry data out of the program, for example to the monitor or the hard disk."},
+{"q": "Which of these is an example of a stream object from the slides?", "options": ["`System.out`", "`args`", "`parseInt`", "`main`"], "answer": 0, "why": "The slides give the class `Scanner` and the object `System.out` as examples of streams."}
+]</script>
+</body>
+</html>

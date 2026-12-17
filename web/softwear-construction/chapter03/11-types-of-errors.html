@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Types of Errors · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="11-types-of-errors">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Programs go wrong in different ways. Knowing the type of an error tells you where to look.</p>
+<h2>Syntax errors</h2>
+<p>Syntax errors happen when the rules of the language are not followed. The statement is written in an incorrect format. The compiler can easily detect these errors.</p>
+<pre data-lang="text"><code>int a = 5
+X = (3+5;
+Y = 3+*5;</code></pre>
+<h2>Semantic errors</h2>
+<p>Semantic errors happen when statements are used incorrectly, even though the syntax is correct. The program can compile, but the meaning of the statement is wrong. Some are detected by the compiler, others appear during execution.</p>
+<pre data-lang="text"><code>Use of a non-initialized variable:  int i; i++;
+Type incompatibility:               int a="hello";
+Errors in expressions:              String s="..."; int a=5-s;
+Unknown references:                 String x; System.out.println("hello"); String s; s.println();
+Array index out of range (dynamic): int [] v = new int [10]; v[10] = 100;</code></pre>
+<h2>Logical errors</h2>
+<p>Logical errors happen when the program does not implement the required logic or specification. The program runs successfully but gives incorrect results. They are usually found through testing and debugging.</p>
+<pre data-lang="text"><code>Non termination:
+String s=br.readLine(); while (s!=null){System.out.println(s);}</code></pre>
+<p>Here <code>s</code> is never changed in the loop, so the loop never ends.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>TYPE</th><th>CAUSE</th><th>EXAMPLE</th></tr></thead>
+<tbody>
+<tr><td>Syntax</td><td>language rules not respected</td><td><code>int a = 5</code></td></tr>
+<tr><td>Semantic</td><td>statements used wrongly</td><td><code>int a="hello";</code></td></tr>
+<tr><td>Logical</td><td>specification not respected</td><td>loop that never ends</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Syntax error</td><td>The syntax of the language is not respected.</td></tr>
+<tr><td>Semantic error</td><td>A statement is used improperly, though the syntax is correct.</td></tr>
+<tr><td>Logical error</td><td>The program runs but does not follow the specification.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which line is a syntax error?", "options": ["`int a = 5`", "`int[] v = new int[10]; v[10] = 100;`", "`int a = \"hello\";`", "`while (s != null) { ... }` that never ends"], "answer": 0, "why": "The semicolon is missing, so the language rules are broken. That is a syntax error."},
+{"q": "A program compiles and runs but prints the wrong total. What type of error is it?", "options": ["Syntax error", "Logical error", "Compiler error", "Static semantic error"], "answer": 1, "why": "The specification is not respected and the program runs. That is a logical error, found by testing."},
+{"q": "Which is a semantic error?", "options": ["`X = (3+5;`", "`Y = 3+*5;`", "`int a = 5`", "`int a = \"hello\";`"], "answer": 3, "why": "The syntax is fine, but a String cannot be stored in an `int`. This is type incompatibility."},
+{"q": "Why is the loop `while (s!=null){System.out.println(s);}` a logical error?", "options": ["It has a missing semicolon", "It never changes `s`, so it never stops", "It uses the wrong type", "It cannot be compiled"], "answer": 1, "why": "This is the PDF's \"non termination\" example. The code is valid but does not do what it should."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Byte Streams · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="07-byte-streams">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Java has three kinds of streams: byte streams, character streams and buffered streams. I/O means reading data from a source and writing data to a destination. Input reads data into a program. Output sends data out of a program. We start with byte streams.</p>
+<h2>When to use byte streams</h2>
+<p>Byte streams handle binary data (data stored as bytes). They suit images (<code>.jpg</code>, <code>.png</code>), audio (<code>.mp3</code>), videos (<code>.mp4</code>), PDF files and executable files.</p>
+<h2>The main classes</h2>
+<ul>
+<li>Input: <code>InputStream</code> (an abstract class) and <code>FileInputStream</code></li>
+<li>Output: <code>OutputStream</code> (an abstract class) and <code>FileOutputStream</code></li>
+</ul>
+<h2>Read bytes from a file</h2>
+<p><code>read()</code> returns one byte at a time as an <code>int</code>. It returns <code>-1</code> at the end of the file. Close the stream when you finish.</p>
+<pre data-lang="java"><code>FileInputStream input = new FileInputStream("image.jpg");
+
+int data;
+
+while ((data = input.read()) != -1) {
+    System.out.print(data);
+}
+
+input.close();</code></pre>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>DIRECTION</th><th>ABSTRACT CLASS</th><th>FILE CLASS</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td><code>InputStream</code></td><td><code>FileInputStream</code></td></tr>
+<tr><td>Output</td><td><code>OutputStream</code></td><td><code>FileOutputStream</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Byte stream</td><td>A stream that handles binary data as bytes.</td></tr>
+<tr><td><code>FileInputStream</code></td><td>Reads bytes from a file.</td></tr>
+<tr><td><code>FileOutputStream</code></td><td>Writes bytes to a file.</td></tr>
+<tr><td><code>-1</code></td><td>The value <code>read()</code> returns at the end of the stream.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which files suit byte streams?", "options": ["Images, audio and PDF files", "Only `.txt` files", "Only Java source code", "Only `.csv` files"], "answer": 0, "why": "Byte streams handle binary data such as images, audio, video, PDFs and executables."},
+{"q": "What does `read()` return at the end of the file?", "options": ["`0`", "`-1`", "`null`", "`true`"], "answer": 1, "why": "The loop `while ((data = input.read()) != -1)` stops when `read()` returns `-1`."},
+{"q": "Which class writes bytes to a file?", "options": ["`InputStream`", "`FileInputStream`", "`FileOutputStream`", "`FileReader`"], "answer": 2, "why": "`FileOutputStream` is the file output class for byte streams."},
+{"q": "What should you do when you finish with a stream?", "options": ["Call `close()`", "Call `main()`", "Call `parseInt()`", "Nothing; Java never needs it"], "answer": 0, "why": "The example ends with `input.close();` to close the stream."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Read Your Arguments · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="03-read-your-arguments">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="01-command-line-arguments.html">L1</a> and <a href="02-argument-conventions.html">L2</a>.</p>
+<h2>Brief</h2>
+<p>You will write a small program that reads command-line arguments. It must print how many arguments it got, parse the age as a number, and print extra details only when the flag <code>-v</code> is given.</p>
+<h2>Starter</h2>
+<pre data-lang="java"><code>public class Greeter {
+    public static void main(String[] args) {
+        // TODO
+    }
+}</code></pre>
+<h2>Expected result</h2>
+<p>Running <code>java Greeter Nimal 21 -v</code> prints:</p>
+<pre data-lang="text"><code>Number of arguments: 3
+Hello Nimal, you are 21
+Verbose mode is on</code></pre>
+<p>Running <code>java Greeter Nimal 21</code> prints the first two lines only.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks": [
+"Print `Number of arguments: ` followed by `args.length`.",
+"Treat `args[0]` as a name (a word argument) and `args[1]` as an age. Convert the age with `Integer.parseInt`.",
+"Print `Hello <name>, you are <age>`.",
+"If `args.length` is 3 and `args[2]` equals `-v`, also print `Verbose mode is on`. (Use `args[2].equals(\"-v\")`.)"
+],
+"hints": [
+"Arguments are Strings. Only the age needs parsing.",
+"Check `args.length` before you read `args[2]`, or the array index will be out of range."
+],
+"solution": {
+"code": "public class Greeter {\n    public static void main(String[] args) {\n        System.out.println(\"Number of arguments: \" + args.length);\n\n        String name = args[0];\n        int age = Integer.parseInt(args[1]);\n        System.out.println(\"Hello \" + name + \", you are \" + age);\n\n        if (args.length == 3 && args[2].equals(\"-v\")) {\n            System.out.println(\"Verbose mode is on\");\n        }\n    }\n}",
+"note": "`args[0]` is used as a plain String. `args[1]` is parsed to an `int`. The `-v` flag is a switch with no value, so we only test whether it is present. (added example: the whole solution is a new example built from the slide ideas.) ---"
+}
+}</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Compile-Time and Run-Time · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="12-compile-time-and-run-time">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The same errors can also be grouped by when they are detected.</p>
+<h2>Compile-time errors</h2>
+<p>Compile-time errors are detected by the compiler before the program runs. They include syntax errors and static semantic errors. Examples: a missing semicolon, wrong data type usage, undeclared variables.</p>
+<h2>Run-time errors</h2>
+<p>Run-time errors occur while the program is executing. They include dynamic semantic errors and logical errors. Examples: division by zero, accessing an invalid array index, wrong calculation results, a file that does not exist.</p>
+<p>The compiler cannot always detect these errors. They require testing and debugging.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>WHEN</th><th>INCLUDES</th><th>EXAMPLES</th></tr></thead>
+<tbody>
+<tr><td>Compile time</td><td>syntax errors, static semantic errors</td><td>missing semicolon, wrong type, undeclared variable</td></tr>
+<tr><td>Run time</td><td>dynamic semantic errors, logical errors</td><td>division by zero, invalid array index, wrong results, missing file</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Compile-time error</td><td>An error the compiler finds before the program runs.</td></tr>
+<tr><td>Run-time error</td><td>An error that happens while the program is executing.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "When are compile-time errors detected?", "options": ["While the program is executing", "Before the program runs", "Only during testing", "After the program ends"], "answer": 1, "why": "The compiler detects them before the program runs."},
+{"q": "Which is a run-time error?", "options": ["A missing semicolon", "An undeclared variable", "Opening a file that does not exist", "Wrong data type usage"], "answer": 2, "why": "A missing file only shows up while the program runs. The others are caught by the compiler."},
+{"q": "Which errors does the compiler usually catch?", "options": ["Logical errors", "Syntax errors and static semantic errors", "Division by zero", "Wrong calculation results"], "answer": 1, "why": "Compile-time errors include syntax errors and static semantic errors."},
+{"q": "How are run-time errors usually found?", "options": ["By testing and debugging", "By the compiler alone", "By renaming variables", "By closing the program"], "answer": 0, "why": "The compiler cannot always detect them, so they require testing and debugging."}
+]</script>
+</body>
+</html>

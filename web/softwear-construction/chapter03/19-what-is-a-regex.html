@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 What Is a Regex · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="19-what-is-a-regex">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The last part of this chapter is about text. How do you find a phone number, an ID or a word shape inside a long string? You describe it with a pattern.</p>
+<h2>Pattern matching</h2>
+<p>Pattern matching is the process of finding specific text patterns inside a string. A Regular Expression (Regex) is a special sequence of characters used to describe a search pattern.</p>
+<h2>Where regex comes from and where it is used</h2>
+<p>Perl is a server-side language well known for powerful text manipulation, and regular expressions are built into it. Since Java 1.4, Java provides regex support through the <code>java.util.regex</code> package. Java's regex syntax is very similar to Perl's.</p>
+<p>Regular expressions are widely used in automatic web page generation, input validation, text searching and data extraction.</p>
+<h2>Be patient with regex</h2>
+<p>Regular expressions are not easy to use at first:</p>
+<ul>
+<li>It is a bunch of punctuation, not words.</li>
+<li>The individual pieces are not hard, but it takes practice to put them together correctly.</li>
+<li>Regular expressions form a miniature programming language, different from Java, that needs new thought patterns.</li>
+<li>In Java you cannot just use a regular expression. You first create <code>Pattern</code>s and <code>Matcher</code>s.</li>
+</ul>
+<p class="caption">Regex = a small language for describing text. In Java: Pattern, then Matcher.</p>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Pattern matching</td><td>Finding specific text patterns inside a string.</td></tr>
+<tr><td>Regular expression (regex)</td><td>A special sequence of characters that describes a search pattern.</td></tr>
+<tr><td><code>java.util.regex</code></td><td>The Java package that provides regex support (since Java 1.4).</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What is a regular expression?", "options": ["A sequence of characters that describes a search pattern", "A kind of exception", "A way to open files", "A Java loop"], "answer": 0, "why": "A regex is a special sequence of characters used to describe a search pattern."},
+{"q": "Which package provides regex support in Java?", "options": ["`java.io`", "`java.util.regex`", "`java.lang.regex`", "`java.net`"], "answer": 1, "why": "Since Java 1.4, regex support is in `java.util.regex`."},
+{"q": "Which is a common use of regex?", "options": ["Compiling Java code", "Input validation and data extraction", "Drawing graphics", "Closing files"], "answer": 1, "why": "The slides name input validation, text searching, data extraction and web page generation."},
+{"q": "What must you create in Java before you can use a regex?", "options": ["A `File` and a `Scanner`", "A `Throwable`", "A `Pattern` and a `Matcher`", "A `BufferedReader` only"], "answer": 2, "why": "In Java you cannot just use a regular expression. You first create Patterns and Matchers."}
+]</script>
+</body>
+</html>

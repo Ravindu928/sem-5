@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Argument Conventions · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="02-argument-conventions">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Programs do not take arguments in a random way. There are common habits, called conventions. If you follow them, other people can use your program without surprise.</p>
+<h2>The four conventions</h2>
+<ul>
+<li>A word argument is a simple value passed to the program, such as a file name.</li>
+<li>Verbose mode shows detailed information about what the program does.</li>
+<li>An argument with a value is an option followed by a required value.</li>
+<li>A flag is a switch that turns a feature on or off. It needs no value.</li>
+</ul>
+<pre data-lang="text"><code>java Main input.txt output.txt
+java Main --verbose
+java Main -v
+java Main --file data.txt
+java Main -n 100
+java Main --debug
+java Main --help</code></pre>
+<h2>Value or no value</h2>
+<p>Compare <code>--file data.txt</code> with <code>--debug</code>. The first needs a value (<code>data.txt</code>). The second is only a switch. <code>-v</code> and <code>--verbose</code> are two spellings of the same verbose option.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>CONVENTION</th><th>DESCRIPTION</th><th>EXAMPLE</th></tr></thead>
+<tbody>
+<tr><td>Word Argument</td><td>A simple value passed to the program</td><td><code>java Main input.txt output.txt</code></td></tr>
+<tr><td>Verbose Mode</td><td>Displays detailed execution information</td><td><code>java Main --verbose</code> or <code>-v</code></td></tr>
+<tr><td>Argument with Value</td><td>An option followed by a required value</td><td><code>java Main --file data.txt</code>, <code>-n 100</code></td></tr>
+<tr><td>Flag</td><td>A switch that enables/disables a feature; no value required</td><td><code>java Main --debug</code>, <code>--help</code>, <code>-v</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Word argument</td><td>A plain value such as a file name.</td></tr>
+<tr><td>Verbose mode</td><td>An option that prints detailed execution information (<code>--verbose</code> or <code>-v</code>).</td></tr>
+<tr><td>Argument with value</td><td>An option followed by a required value, such as <code>-n 100</code>.</td></tr>
+<tr><td>Flag</td><td>A switch that enables or disables a feature and needs no value.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which command uses an argument with a value?", "options": ["`java Main --debug`", "`java Main --help`", "`java Main --file data.txt`", "`java Main -v`"], "answer": 2, "why": "`--file` is followed by the required value `data.txt`. The others are switches with no value."},
+{"q": "What is a flag?", "options": ["A switch that enables or disables a feature and needs no value", "A required file name", "A number that must be parsed", "A kind of exception"], "answer": 0, "why": "A flag such as `--debug` only turns something on or off."},
+{"q": "What does verbose mode do?", "options": ["Hides all output", "Displays detailed execution information", "Deletes temporary files", "Compiles the program again"], "answer": 1, "why": "Verbose mode (`--verbose` or `-v`) shows detailed information about what the program is doing."},
+{"q": "In `java Main input.txt output.txt`, what are `input.txt` and `output.txt`?", "options": ["Flags", "Verbose options", "Word arguments", "Exceptions"], "answer": 2, "why": "They are simple values passed to the program, which the PDF calls word arguments."}
+]</script>
+</body>
+</html>

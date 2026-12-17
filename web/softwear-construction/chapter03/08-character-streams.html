@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Character Streams · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="08-character-streams">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Character streams are for text. They are designed for reading and writing text files such as <code>.txt</code>, <code>.java</code> and <code>.csv</code>.</p>
+<h2>Why character streams</h2>
+<p>The Java platform stores character values using Unicode conventions. Character stream I/O automatically translates this internal format to and from the local character set.</p>
+<h2>The main classes</h2>
+<ul>
+<li>Input: <code>Reader</code> and <code>FileReader</code></li>
+<li>Output: <code>Writer</code> and <code>FileWriter</code></li>
+</ul>
+<h2>Read characters from a file</h2>
+<p>This looks like the byte example, but we cast the value to <code>char</code> to print it as a character.</p>
+<pre data-lang="java"><code>FileReader reader = new FileReader("data.txt");
+
+int character;
+
+while ((character = reader.read()) != -1) {
+    System.out.print((char) character);
+}
+
+reader.close();</code></pre>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>DIRECTION</th><th>ABSTRACT CLASS</th><th>FILE CLASS</th></tr></thead>
+<tbody>
+<tr><td>Input</td><td><code>Reader</code></td><td><code>FileReader</code></td></tr>
+<tr><td>Output</td><td><code>Writer</code></td><td><code>FileWriter</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Character stream</td><td>A stream for reading and writing text data.</td></tr>
+<tr><td>Unicode</td><td>The convention Java uses to store character values.</td></tr>
+<tr><td><code>FileReader</code></td><td>Reads characters from a text file.</td></tr>
+<tr><td><code>FileWriter</code></td><td>Writes characters to a text file.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which stream type is made for text files?", "options": ["Byte stream", "Character stream", "Binary stream", "Image stream"], "answer": 1, "why": "Character streams handle text data such as `.txt`, `.java` and `.csv`."},
+{"q": "Which class reads characters from a file?", "options": ["`FileInputStream`", "`FileWriter`", "`OutputStream`", "`FileReader`"], "answer": 3, "why": "`FileReader` is the file input class for character streams."},
+{"q": "Why does the example write `(char) character`?", "options": ["`read()` returns an `int`, so we cast it to print it as a character", "To close the file", "To convert it to a binary number", "To skip the first character"], "answer": 0, "why": "`read()` returns an `int`. Casting to `char` prints the actual character."},
+{"q": "What does character stream I/O do automatically?", "options": ["Compresses the file", "Deletes blank lines", "Encrypts the text", "Translates between Java's internal Unicode format and the local character set"], "answer": 3, "why": "The slides say it automatically translates the internal format to and from the local character set."}
+]</script>
+</body>
+</html>

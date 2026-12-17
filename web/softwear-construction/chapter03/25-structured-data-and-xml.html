@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L25 Structured Data and XML · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="25-structured-data-and-xml">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Regex is good for finding patterns. But some data has a fixed format that a program should read properly. We call it structured data.</p>
+<h2>Structured data and parsers</h2>
+<p>Structured data is organized in a fixed format so computers can easily read, process and exchange it. Examples: XML, JSON, CSV, database records.</p>
+<p>A parser is a program that reads structured data and converts it into a form that a program can understand.</p>
+<h2>XML</h2>
+<p>XML (eXtensible Markup Language) is a markup language used to store and transport structured data. Here is a small XML document:</p>
+<pre data-lang="text"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE Student&gt;
+&lt;Student id="101"&gt;
+    &lt;Name&gt;John Mathew&lt;/Name&gt;
+    &lt;Age&gt;22&lt;/Age&gt;
+    &lt;Department&gt;Computer Engineering&lt;/Department&gt;
+    &lt;Email&gt;john@example.com&lt;/Email&gt;
+&lt;/Student&gt;</code></pre>
+<ul>
+<li><code>&lt;?xml ... ?&gt;</code> is the XML declaration (version and encoding).</li>
+<li><code>&lt;!DOCTYPE Student&gt;</code> is the document type declaration.</li>
+<li><code>&lt;Student id="101"&gt;</code> ... <code>&lt;/Student&gt;</code> is an element. <code>id="101"</code> is an attribute of that element.</li>
+<li>Inside it, <code>&lt;Name&gt;</code>, <code>&lt;Age&gt;</code>, <code>&lt;Department&gt;</code> and <code>&lt;Email&gt;</code> are child elements with text.</li>
+</ul>
+<h2>Two ways to parse XML</h2>
+<ul>
+<li>SAX reads the document from beginning to end and generates events.</li>
+<li>DOM loads the entire document into memory as a tree.</li>
+</ul>
+<p>The next two pages explain each.</p>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Structured data</td><td>Data in a fixed format that computers can easily read and exchange.</td></tr>
+<tr><td>Parser</td><td>A program that reads structured data and converts it for a program to use.</td></tr>
+<tr><td>XML</td><td>eXtensible Markup Language, used to store and transport structured data.</td></tr>
+<tr><td>Element</td><td>A tag pair with content, such as <code>&lt;Student&gt;...&lt;/Student&gt;</code>.</td></tr>
+<tr><td>Attribute</td><td>A name and value inside an element's start tag, such as <code>id="101"</code>.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What is a parser?", "options": ["A program that reads structured data and converts it into a form a program can understand", "A type of file", "A kind of loop", "A compiler error"], "answer": 0, "why": "This is the definition given in the PDF."},
+{"q": "In `<Student id=\"101\">`, what is `id=\"101\"`?", "options": ["A child element", "The DOCTYPE", "A comment", "An attribute"], "answer": 3, "why": "It is a name and value inside the start tag of the `Student` element."},
+{"q": "Which is an example of structured data?", "options": ["JSON", "A photo of a cat", "Random notes", "A running program"], "answer": 0, "why": "XML, JSON, CSV and database records are the given examples."},
+{"q": "What are the two common ways to parse XML?", "options": ["HTML and CSS", "`try` and `catch`", "SAX and DOM", "`File` and `Scanner`"], "answer": 2, "why": "The PDF names SAX and DOM."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Buffered Streams · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="09-buffered-streams">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Reading one byte or one character at a time is slow. Buffered streams fix this.</p>
+<h2>What a buffer does</h2>
+<p>Buffered streams improve performance by using a temporary memory area called a buffer. Instead of reading or writing one byte or character at a time, they read or write a block of data.</p>
+<h2>The four buffered classes</h2>
+<p>They wrap unbuffered streams:</p>
+<ul>
+<li><code>BufferedInputStream</code> and <code>BufferedOutputStream</code> create buffered byte streams.</li>
+<li><code>BufferedReader</code> and <code>BufferedWriter</code> create buffered character streams.</li>
+</ul>
+<pre data-lang="java"><code>BufferedInputStream input =
+    new BufferedInputStream(
+        new FileInputStream("data.txt"));
+
+BufferedReader reader =
+    new BufferedReader(
+        new FileReader("data.txt"));
+
+String line = reader.readLine(); //allows reading a complete line at once</code></pre>
+<h2>Read a line</h2>
+<p><code>readLine()</code> on a <code>BufferedReader</code> reads a complete line at once.</p>
+<ol class="steps">
+<li><code>new FileReader("data.txt")</code></li>
+<li>wrapped by <code>new BufferedReader(...)</code></li>
+<li><code>readLine()</code> returns one whole line</li>
+</ol>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Buffer</td><td>A temporary memory area used to read or write a block of data.</td></tr>
+<tr><td>Buffered stream</td><td>A stream that wraps another stream and uses a buffer.</td></tr>
+<tr><td><code>readLine()</code></td><td>A <code>BufferedReader</code> method that reads a complete line.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Why use a buffered stream?", "options": ["It improves performance by reading or writing blocks of data", "It makes binary files readable", "It deletes the file after reading", "It converts text to numbers"], "answer": 0, "why": "A buffer lets the stream work with a block of data instead of one byte or character at a time."},
+{"q": "Which class creates a buffered character input stream?", "options": ["`BufferedInputStream`", "`BufferedReader`", "`BufferedOutputStream`", "`FileOutputStream`"], "answer": 1, "why": "`BufferedReader` and `BufferedWriter` are the buffered character streams."},
+{"q": "Which method reads a complete line?", "options": ["`read()`", "`close()`", "`readLine()`", "`exists()`"], "answer": 2, "why": "`readLine()` reads one full line at once."},
+{"q": "How many buffered stream classes does the PDF list, and what do they do?", "options": ["One; it reads lines", "Four; they wrap unbuffered streams", "Two; they replace `File`", "Three; they create files"], "answer": 1, "why": "There are four: two for bytes and two for characters, all used to wrap unbuffered streams."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Quantifiers · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="22-quantifiers">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>So far each piece matched one character. Quantifiers say how many times a pattern should occur.</p>
+<h2>The greedy quantifiers</h2>
+<p>Let <code>X</code> stand for any regex pattern.</p>
+<pre data-lang="text"><code>Quantifier  Meaning               Example    Matches
+X?          0 or 1 occurrence     colou?r    color, colour
+X*          0 or more             a*         "", a, aa, aaa
+X+          1 or more             a+         a, aa, aaa
+X{n}        Exactly n times       \d{4}      2026
+X{n,}       n or more times       \d{3,}     123, 1234
+X{n,m}      Between n and m times \d{2,4}    12, 123, 1234</code></pre>
+<h2>Run them all</h2>
+<p>This program tries each pattern on the same text.</p>
+<pre data-lang="java"><code>import java.util.regex.*;
+
+public class RegexQuantifierDemo {
+    public static void main(String[] args) {
+        String text = "color colour aa aaa 1234 12345 12 Java Java8";
+        testPattern("colou?r", text);
+        testPattern("a*", text);
+        testPattern("a+", text);
+        testPattern("\\d{4}", text);
+        testPattern("\\d{3,}", text);
+        testPattern("\\d{2,4}", text);
+    }
+
+    public static void testPattern(String pattern, String text) {
+
+        System.out.println("\nPattern: " + pattern);
+
+        Pattern p = Pattern.compile(pattern);
+        Matcher m = p.matcher(text);
+
+        while (m.find()) {
+            System.out.println("Match: " + m.group());
+        }
+    }
+}</code></pre>
+<p>For example, <code>colou?r</code> finds <code>color</code> and <code>colour</code>. <code>\d{4}</code> finds <code>1234</code> and, inside <code>12345</code>, another <code>1234</code>. <code>a*</code> can match zero characters, so it also reports empty matches. (added example: reading of the output)</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>QUANTIFIER</th><th>MEANING</th><th>EXAMPLE</th><th>MATCHES</th></tr></thead>
+<tbody>
+<tr><td><code>X?</code></td><td>0 or 1 occurrence</td><td><code>colou?r</code></td><td>color, colour</td></tr>
+<tr><td><code>X*</code></td><td>0 or more</td><td><code>a*</code></td><td>"", a, aa, aaa</td></tr>
+<tr><td><code>X+</code></td><td>1 or more</td><td><code>a+</code></td><td>a, aa, aaa</td></tr>
+<tr><td><code>X{n}</code></td><td>Exactly n times</td><td><code>\d{4}</code></td><td>2026</td></tr>
+<tr><td><code>X{n,}</code></td><td>n or more times</td><td><code>\d{3,}</code></td><td>123, 1234</td></tr>
+<tr><td><code>X{n,m}</code></td><td>Between n and m times</td><td><code>\d{2,4}</code></td><td>12, 123, 1234</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Quantifier</td><td>A symbol that says how many times a pattern should occur.</td></tr>
+<tr><td><code>?</code></td><td>0 or 1 time.</td></tr>
+<tr><td><code>*</code></td><td>0 or more times.</td></tr>
+<tr><td><code>+</code></td><td>1 or more times.</td></tr>
+<tr><td><code>{n,m}</code></td><td>Between n and m times.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which pattern matches both `color` and `colour`?", "options": ["`colo+r`", "`colou?r`", "`colou*r` only", "`colou{2}r`"], "answer": 1, "why": "`u?` means zero or one `u`."},
+{"q": "What is the difference between `a*` and `a+`?", "options": ["`a*` needs at least one `a`; `a+` allows none", "There is none", "`a*` allows zero `a`s; `a+` needs at least one", "`a+` matches exactly two"], "answer": 2, "why": "`*` is 0 or more. `+` is 1 or more."},
+{"q": "What does `\\d{4}` match?", "options": ["Exactly four digits", "Four or more digits", "One to four digits", "The text `d4`"], "answer": 0, "why": "`{n}` means exactly n times."},
+{"q": "Which pattern matches `12`, `123` and `1234`?", "options": ["`\\d{4}`", "`\\d{3,}`", "`\\d{2,4}`", "`\\d?`"], "answer": 2, "why": "`{2,4}` means between 2 and 4 times."}
+]</script>
+</body>
+</html>

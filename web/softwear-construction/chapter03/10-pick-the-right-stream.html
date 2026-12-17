@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Pick the Right Stream · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="10-pick-the-right-stream">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises <a href="07-byte-streams.html">L7</a>, <a href="08-character-streams.html">L8</a> and <a href="09-buffered-streams.html">L9</a>.</p>
+<h2>Brief</h2>
+<p>For each job below, pick a stream class from this chapter. Then finish a loop that reads a text file line by line.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Job A: copy the file photo.jpg
+Job B: print the characters of notes.txt
+Job C: read notes.txt one full line at a time, fast</code></pre>
+<pre data-lang="java"><code>BufferedReader reader = new BufferedReader(new FileReader("notes.txt"));
+String line;
+// TODO: loop until there are no more lines
+reader.close();</code></pre>
+<h2>Expected result</h2>
+<p>Job A uses byte streams, Job B a character stream, Job C a buffered character stream. The loop prints every line of the file.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks": [
+"For Job A, name the input class and the output class.",
+"For Job B, name the class you would use.",
+"For Job C, name the class you would use.",
+"Complete the loop so it prints each line. Remember that `readLine()` returns `null` at the end of the file (added example: the slides show `readLine()` but not this end value)."
+],
+"hints": [
+"A `.jpg` is a binary file. A `.txt` file is text.",
+"A `BufferedReader` wraps a `FileReader`."
+],
+"solution": {
+"code": "Job A: FileInputStream and FileOutputStream (byte streams, binary data)\nJob B: FileReader (character stream, text data)\nJob C: BufferedReader wrapped around FileReader (readLine)\n\nBufferedReader reader = new BufferedReader(new FileReader(\"notes.txt\"));\nString line;\nwhile ((line = reader.readLine()) != null) {\n    System.out.println(line);\n}\nreader.close();",
+"note": "Binary files use byte streams, text files use character streams, and a buffered stream gives you `readLine()` and better performance. ---"
+}
+}</script>
+</body>
+</html>

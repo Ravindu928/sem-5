@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 The File Class and Paths · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="06-the-file-class-and-paths">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Before you read a file, you need a way to name it. Java uses the <code>File</code> class for that.</p>
+<h2>The File class</h2>
+<p>The <code>File</code> class represents a file name in a general way. A <code>File</code> object represents the path and name of a file. It does not mean the actual file is opened or loaded into memory.</p>
+<p><code>new File("treasure.txt")</code> is not simply a String. It is an object that knows it is supposed to name a file. It only stores information about the file name and location, and gives you methods to work with files.</p>
+<pre data-lang="java"><code>File file = new File("treasure.txt");</code></pre>
+<h2>What a File object can do</h2>
+<ul>
+<li>check whether the file exists: <code>exists()</code></li>
+<li>get the file name: <code>getName()</code></li>
+<li>get the file path: <code>getPath()</code></li>
+<li>create a new file: <code>createNewFile()</code></li>
+<li>delete a file: <code>delete()</code></li>
+</ul>
+<h2>Paths</h2>
+<p>A path is either relative or absolute. An absolute path always contains the root element and the complete directory list needed to find the file. A relative path must be combined with another path to access a file.</p>
+<p class="caption">A File object is a name tag, not the file itself.</p>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>File</code></td><td>A class that represents the path and name of a file.</td></tr>
+<tr><td>Absolute path</td><td>A path with the root element and the full directory list.</td></tr>
+<tr><td>Relative path</td><td>A path that must be combined with another path to find a file.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What does `new File(\"treasure.txt\")` do?", "options": ["Opens the file and loads it into memory", "Creates an object that represents the file name and location", "Deletes the file", "Reads the first line of the file"], "answer": 1, "why": "A `File` object only stores the name and location. It does not open or load the file."},
+{"q": "Which method checks whether a file exists?", "options": ["`getName()`", "`delete()`", "`getPath()`", "`exists()`"], "answer": 3, "why": "`exists()` returns whether the file exists. The others get information or delete."},
+{"q": "What is an absolute path?", "options": ["A path that always contains the root element and the complete directory list", "A path with only a file name", "A path that must be combined with another path", "A path to a binary file only"], "answer": 0, "why": "An absolute path has everything needed to locate the file."},
+{"q": "Which method creates a new file?", "options": ["`createNewFile()`", "`exists()`", "`getName()`", "`parseInt()`"], "answer": 0, "why": "`createNewFile()` creates a new file. `exists()` and `getName()` only inspect."}
+]</script>
+</body>
+</html>

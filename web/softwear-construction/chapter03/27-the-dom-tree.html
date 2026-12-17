@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L27 The DOM Tree · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="27-the-dom-tree">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>DOM is the second way to parse XML. Instead of reacting to events, you load the whole document and then walk around it.</p>
+<h2>What DOM is</h2>
+<p>DOM stands for Document Object Model. It is a language-neutral API, with implementations in Java, C++, Python and others. DOM loads the entire XML document into memory and represents it as a tree structure. A parser converts the XML into an in-memory DOM tree.</p>
+<h2>What the DOM API lets you do</h2>
+<ul>
+<li>construct a DOM tree from an XML document</li>
+<li>traverse and read a DOM tree</li>
+<li>construct a new, empty DOM tree from scratch</li>
+<li>modify an existing DOM tree</li>
+<li>copy subtrees from one DOM tree to another</li>
+</ul>
+<h2>Nodes</h2>
+<p>In a DOM tree, every part of an XML document is a <code>Node</code> object. Different parts are different node types.</p>
+<pre data-lang="text"><code>Node Type     Represents               Example
+Document      Entire XML document      Whole file
+DocumentType  DOCTYPE declaration      &lt;!DOCTYPE Student&gt;
+Element       XML elements/tags        &lt;Student&gt;
+Attr          Element attributes       id="101"
+Text          Text inside elements     John</code></pre>
+<h2>A tree picture</h2>
+<p>For the bibliography example, the tree has a <code>Document</code> at the top, then <code>DocumentType</code> and the root <code>Element</code> (<code>bibliography</code>). Under it come <code>Element</code>s for each <code>book</code>, with <code>Attr</code> nodes for <code>ISBN</code> and <code>price</code>, and <code>Element</code>s for <code>title</code> and <code>author</code>, each with a <code>Text</code> node holding the words. The blue <code>Text</code> nodes in the picture are the white space between tags.</p>
+<div class="diagram" role="group" aria-label="DOM tree: Document has DocumentType and the root Element bibliography. Under it are Element book with Attr nodes, and Element title and author, each with a Text node.">
+<div class="box dbms"><div class="node"><code>Document</code></div></div>
+<div class="arrow">↓</div>
+<div class="row">
+<div class="box"><div class="node"><code>DocumentType</code></div></div>
+<div class="box"><div class="node"><code>Element (bibliography)</code></div><div class="arrow">↓</div>
+<div class="row">
+<div class="box"><div class="node"><code>Element (book)</code></div></div>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="box"><span class="label">Under book</span><div class="node"><code>Attr (ISBN)</code></div><div class="node"><code>Attr (price)</code></div><div class="node"><code>Element (title)</code></div><div class="node"><code>Element (author)</code></div></div>
+<div class="box"><span class="label">Text nodes</span><div class="node"><code>Text (the words inside title and author)</code></div></div>
+</div>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>DOM</td><td>Document Object Model; the whole XML document as an in-memory tree.</td></tr>
+<tr><td>Node</td><td>An object that represents one part of the XML document.</td></tr>
+<tr><td><code>Element</code> node</td><td>Represents a tag such as <code>&lt;Student&gt;</code>.</td></tr>
+<tr><td><code>Attr</code> node</td><td>Represents an attribute such as <code>id="101"</code>.</td></tr>
+<tr><td><code>Text</code> node</td><td>Represents text inside an element.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "How does DOM hold an XML document?", "options": ["As a stream of events that are thrown away", "As one long String", "As a regex", "As a tree in memory"], "answer": 3, "why": "DOM loads the entire document into memory and represents it as a tree."},
+{"q": "Which node type represents `id=\"101\"`?", "options": ["`Attr`", "`Text`", "`Element`", "`Document`"], "answer": 0, "why": "`Attr` nodes represent element attributes."},
+{"q": "Which node represents the text `John` inside `<Name>John</Name>`?", "options": ["`Element`", "`Text`", "`DocumentType`", "`Document`"], "answer": 1, "why": "Text inside elements is represented by `Text` nodes."},
+{"q": "Which can the DOM API do that SAX events alone are not described as doing on the slides?", "options": ["Read a file from top to bottom", "Raise `StartElement`", "Modify an existing tree and copy subtrees", "Report `characters`"], "answer": 2, "why": "The DOM slide lists modifying a tree and copying subtrees. SAX is described as reading in order and generating events."}
+]</script>
+</body>
+</html>

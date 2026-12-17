@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Regex Building Blocks · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="21-regex-building-blocks">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A regex is built from a few small pieces. Learn the pieces and you can read most patterns.</p>
+<h2>Basic patterns</h2>
+<pre data-lang="text"><code>Regex        Meaning                   Example matches
+abc          Exact sequence            abc
+[abc]        One of a, b, or c         a, b, c
+[^abc]       Anything except a, b, c   d, x, 1
+[a-z]        Any lowercase letter      a, m, z
+[A-Za-z0-9]  Any letter or digit       A, b, 5
+[A-Za-z]+[0-9]  One or more letters followed by one digit   Java8, A1
+abc | xyz    Either abc or xyz         cat|dog</code></pre>
+<p>(The slide writes the last row's example as <code>cat|dog</code>. It is an example of the <code>|</code> "or" form.)</p>
+<h2>Predefined character classes</h2>
+<p>These are shortcuts for commonly used character sets.</p>
+<pre data-lang="text"><code>Regex  Meaning                              Equivalent
+.      Any single character except newline  Any character except \n
+\d     One digit                            [0-9]
+\D     One non-digit                        [^0-9]
+\s     One whitespace character             [ \t\n\x0B\f\r]
+\S     One non-whitespace character         [^\s]
+\w     One word character (letter, digit, _)  [a-zA-Z0-9_]
+\W     One non-word character               [^\w]</code></pre>
+<h2>Backslash in Java strings</h2>
+<p>Inside a Java String, a backslash is written twice. So the regex <code>\w</code> is written <code>"\\w"</code>.</p>
+<pre data-lang="java"><code>import java.util.regex.*;
+
+public class RegexDemo {
+    public static void main(String[] args) {
+        String text = "Java_17 @2026";
+
+        Pattern p = Pattern.compile("\\w");
+        Matcher m = p.matcher(text);
+
+        while (m.find()) {
+            System.out.print(m.group() + " ");
+        }
+    }
+}</code></pre>
+<p><code>m.group()</code> returns the text that matched. <code>\w</code> matches one word character at a time. It matches every letter, digit and <code>_</code>, but not the space or <code>@</code>. Output: <code>J a v a _ 1 7 2 0 2 6 </code>.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>REGEX</th><th>MEANING</th></tr></thead>
+<tbody>
+<tr><td><code>abc</code></td><td>Exact sequence</td></tr>
+<tr><td><code>[abc]</code></td><td>One of a, b, or c</td></tr>
+<tr><td><code>[^abc]</code></td><td>Anything except a, b, c</td></tr>
+<tr><td><code>[a-z]</code></td><td>Any lowercase letter</td></tr>
+<tr><td><code>[A-Za-z0-9]</code></td><td>Any letter or digit</td></tr>
+<tr><td><code>[A-Za-z]+[0-9]</code></td><td>One or more letters followed by one digit</td></tr>
+<tr><td><code>abc | xyz</code></td><td>Either abc or xyz</td></tr>
+<tr><td><code>.</code></td><td>Any single character except newline</td></tr>
+<tr><td><code>\d</code></td><td>One digit, same as <code>[0-9]</code></td></tr>
+<tr><td><code>\D</code></td><td>One non-digit, same as <code>[^0-9]</code></td></tr>
+<tr><td><code>\s</code></td><td>One whitespace character</td></tr>
+<tr><td><code>\S</code></td><td>One non-whitespace character</td></tr>
+<tr><td><code>\w</code></td><td>One word character (letter, digit, _)</td></tr>
+<tr><td><code>\W</code></td><td>One non-word character</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Character class</td><td>A set of characters in <code>[]</code>, such as <code>[a-z]</code>.</td></tr>
+<tr><td><code>[^...]</code></td><td>Any character except those listed.</td></tr>
+<tr><td><code>\d</code> / <code>\s</code> / <code>\w</code></td><td>Shortcut for a digit / whitespace / word character.</td></tr>
+<tr><td><code>.</code></td><td>Any single character except newline.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What does `[^abc]` match?", "options": ["Only a, b or c", "The text `^abc`", "Any character except a, b or c", "Any digit"], "answer": 2, "why": "`^` at the start inside `[]` means \"not\"."},
+{"q": "What does `\\d` match?", "options": ["One digit", "One letter", "One whitespace character", "Any character"], "answer": 0, "why": "`\\d` is the same as `[0-9]`."},
+{"q": "How do you write the regex `\\w` in a Java String?", "options": ["`\"\\w\"`", "`\"/w\"`", "`\"\\\\w\"`", "`\"w\"`"], "answer": 2, "why": "The backslash must be doubled in a Java string, as in the slide's `Pattern.compile(\"\\\\w\")`."},
+{"q": "Which characters does `\\w` match in `\"Java_17 @2026\"`?", "options": ["Only letters", "Only digits", "Everything, including the space and `@`", "Letters, digits and `_`, but not the space or `@`"], "answer": 3, "why": "A word character is a letter, digit or `_`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Many Catches and Finally · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="15-many-catches-and-finally">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>One piece of code can fail in more than one way. You can add several <code>catch</code> blocks, and a <code>finally</code> block for code that must always run.</p>
+<h2>The full form</h2>
+<pre data-lang="text"><code>try {
+    try-block }
+catch (ExceptionClass1 e) {
+    catch-block }
+catch (ExceptionClass2 e) {
+    catch-block }
+...
+finally {
+    finally-block }</code></pre>
+<h2>What each block does</h2>
+<ul>
+<li>try-block: statements that run under the control of the catch clauses.</li>
+<li>catch-block: statements that run if the try-block throws an exception of the type in that clause.</li>
+<li>finally-block: statements that are always executed. They run both when the try-block ends without exceptions and when a catch-block ran.</li>
+</ul>
+<h2>Example</h2>
+<pre data-lang="java"><code>try {
+    System.out.println(Integer.parseInt(br.readLine()));
+}
+catch (IOException e1) {
+    System.out.println("An IO error occurred.");
+}
+catch (NumberFormatException e2) {
+    System.out.println("The string read does not contain an integer.");
+}
+finally {
+    System.out.println("Block executed.");
+}</code></pre>
+<p>(The slide prints <code>IOExceptione1</code> and <code>NumberFormatExceptione2</code> because the space before the variable names was lost. They are fixed here to <code>IOException e1</code> and <code>NumberFormatException e2</code>. <code>br</code> is a <code>BufferedReader</code>, as on the throw slide.)</p>
+<p>If <code>readLine()</code> has an I/O problem, the first catch runs. If the text is not a number, the second catch runs. In every case, <code>Block executed.</code> prints at the end.</p>
+<ol class="steps">
+<li>try</li>
+<li>(exception? yes: matching catch / no: skip)</li>
+<li>finally always runs</li>
+</ol>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Multiple catch</td><td>Several catch blocks, one per exception type.</td></tr>
+<tr><td><code>finally</code></td><td>A block that always runs, with or without an exception.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "When does a `finally` block run?", "options": ["Only when an exception happens", "Only when no exception happens", "Never", "Always"], "answer": 3, "why": "It runs after a normal try-block and after a catch-block that handled an exception."},
+{"q": "In the example, which catch runs if the user types `abc`?", "options": ["The `NumberFormatException` catch", "The `IOException` catch", "Both catches", "Neither"], "answer": 0, "why": "`abc` is not an integer, so `parseInt` throws `NumberFormatException`."},
+{"q": "Why would you write two `catch` blocks?", "options": ["To run the code twice", "To handle different exception types in different ways", "To skip the try-block", "To avoid using `finally`"], "answer": 1, "why": "Each catch clause handles one exception type."},
+{"q": "If no exception happens in the example, what prints?", "options": ["Only `An IO error occurred.`", "Only the number read", "The number read and then `Block executed.`", "Nothing"], "answer": 2, "why": "The try-block prints the number, both catches are skipped, and `finally` still runs."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Text and Binary Files · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="05-text-and-binary-files">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>All data in files is stored as binary digits, a long series of zeros and ones. But Java treats files in two groups: text files and binary files.</p>
+<h2>Text files</h2>
+<p>Files treated as a sequence of characters are called text files. Java program source code is an example. You can view and edit a text file with a text editor.</p>
+<h2>Binary files</h2>
+<p>All other files are called binary files, for example movie and music files. You need a specialized program to access them.</p>
+<p>In the slide picture, a text file stores the number <code>12345</code> as the separate characters 1, 2, 3, 4, 5. A binary file stores <code>12345</code> as one number.</p>
+<h2>Compare them</h2>
+<pre data-lang="text"><code>Text file            Binary file
+Human-readable       Not human-readable
+Stores characters    Stores raw bytes
+Editable in Notepad  Requires special software
+Example: .txt, .java Example: .jpg, .mp3, .pdf</code></pre>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>TEXT FILE</th><th>BINARY FILE</th></tr></thead>
+<tbody>
+<tr><td>Human-readable</td><td>Not human-readable</td></tr>
+<tr><td>Stores characters</td><td>Stores raw bytes</td></tr>
+<tr><td>Editable in Notepad</td><td>Requires special software</td></tr>
+<tr><td>Example: <code>.txt</code>, <code>.java</code></td><td>Example: <code>.jpg</code>, <code>.mp3</code>, <code>.pdf</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Text file</td><td>A file treated as a sequence of characters; human-readable.</td></tr>
+<tr><td>Binary file</td><td>Any other file; stores raw bytes and needs special software.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "Which file is a text file?", "options": ["`photo.jpg`", "`song.mp3`", "`Main.java`", "`report.pdf`"], "answer": 2, "why": "`.java` source code is a sequence of characters. `.jpg`, `.mp3` and `.pdf` are binary files."},
+{"q": "What does a binary file store?", "options": ["Raw bytes", "Only letters", "Only comments", "Only file names"], "answer": 0, "why": "Binary files store raw bytes and are not human-readable."},
+{"q": "Which is true of text files?", "options": ["They cannot be edited", "They need special software", "They store pictures only", "They are human-readable and can be edited in Notepad"], "answer": 3, "why": "Text files store characters, so a text editor can show and edit them."},
+{"q": "How is data stored in all files at the lowest level?", "options": ["As binary digits (zeros and ones)", "As Java objects", "As Strings only", "As compiler messages"], "answer": 0, "why": "The slides say all data in files is stored as binary digits."}
+]</script>
+</body>
+</html>

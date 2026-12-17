@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L26 SAX Events · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="26-sax-events">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>SAX is the first way to parse XML. Think of it as reading a document from top to bottom, calling out what you see.</p>
+<h2>What SAX is</h2>
+<p>SAX stands for Simple API for XML. It started out as a Java API but now exists for other languages too. It reads the XML document sequentially from beginning to end. When it finds something, it generates an event.</p>
+<h2>The most used events</h2>
+<ul>
+<li><code>StartDocument</code></li>
+<li><code>EndDocument</code></li>
+<li><code>StartElement</code></li>
+<li><code>EndElement</code></li>
+<li><code>characters</code></li>
+</ul>
+<h2>Follow the events</h2>
+<p>On the slide, a bibliography document is read like this:</p>
+<pre data-lang="text"><code>&lt;?xml version="1.0"?&gt;             -&gt; startDocument
+&lt;bibliography&gt;                    -&gt; startElement
+  &lt;book ISBN="ISBN-10" price="80.00"&gt;   -&gt; startElement
+    &lt;title&gt;Foundations of Databases&lt;/title&gt;
+        &lt;title&gt;                   -&gt; startElement
+        Foundations of Databases  -&gt; characters
+        &lt;/title&gt;                  -&gt; endElement
+  &lt;/book&gt;                         -&gt; endElement
+&lt;/bibliography&gt;                   -&gt; endElement
+(end of file)                     -&gt; endDocument</code></pre>
+<p>You write code that reacts to each event, for example "when a <code>title</code> element starts, get ready to save the text".</p>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>SAX</td><td>Simple API for XML; reads the document in order and generates events.</td></tr>
+<tr><td>Event</td><td>A signal raised when the parser finds something.</td></tr>
+<tr><td><code>StartElement</code> / <code>EndElement</code></td><td>Raised at an opening / closing tag.</td></tr>
+<tr><td><code>characters</code></td><td>Raised for the text inside an element.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "How does SAX read an XML document?", "options": ["It loads everything into a tree first", "Sequentially from beginning to end, generating events", "Only the last line", "Randomly"], "answer": 1, "why": "SAX reads in order and generates an event whenever it finds something."},
+{"q": "Which event is raised for the text inside `<title>...</title>`?", "options": ["`StartDocument`", "`EndElement`", "`characters`", "`StartElement`"], "answer": 2, "why": "The text content between tags is reported as `characters`."},
+{"q": "Which event is raised when the parser meets `</book>`?", "options": ["`EndElement`", "`EndDocument`", "`StartElement`", "`characters`"], "answer": 0, "why": "A closing tag raises `EndElement`. `EndDocument` is only for the end of the whole file."},
+{"q": "What does SAX stand for?", "options": ["Standard Array for XML", "Simple API for XML", "Sequential Attribute eXchange", "Structured API for XHTML"], "answer": 1, "why": "The slide gives \"Simple API for XML\"."}
+]</script>
+</body>
+</html>

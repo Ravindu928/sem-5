@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Throw Your Own Exception · Softwear Construction · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="softwear-construction" data-lesson="chapter03" data-page="17-throw-your-own-exception">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Sometimes the code is valid but the data breaks a rule of your program, such as an age that is too low. You can raise an exception yourself with <code>throw</code>.</p>
+<h2>The throw statement</h2>
+<p><code>throw</code> raises an exception at a chosen point. In this example, a number outside 10 to 30 raises a <code>MyException</code>. The method must list it in <code>throws</code>.</p>
+<pre data-lang="java"><code>import java.io.*;
+
+public class UseMyException {
+    public static void main(String[] args) throws MyException, IOException {
+
+        int min = 10, max = 30;
+
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.println("Input a number between " + min + " and " + max + " included");
+
+        int value = Integer.parseInt(br.readLine());
+
+        if (value &lt; min || value &gt; max)
+            throw new MyException("The value is not in the allowed interval");
+
+        System.out.println("The value is in the allowed interval");
+    }
+}</code></pre>
+<p>(The slide does not show the class <code>MyException</code>. It must be defined like the class in the next section.)</p>
+<h2>Make your own exception class</h2>
+<p>An own exception class extends <code>Exception</code> and passes the message to <code>super</code>.</p>
+<pre data-lang="java"><code>class AgeException extends Exception {
+    public AgeException(String message) {
+        super(message);
+    }
+}</code></pre>
+<h2>Use it</h2>
+<pre data-lang="java"><code>public class VoteCheck {
+    public static void main(String[] args) {
+
+        int age = 15;
+
+        try {
+            if (age &lt; 18) {
+                throw new AgeException("Age is not enough for voting");
+            }
+
+            System.out.println("You can vote");
+        }
+
+        catch (AgeException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Program continues...");
+    }
+}</code></pre>
+<p>Output: <code>Age is not enough for voting</code>, then <code>Program continues...</code>. <code>e.getMessage()</code> returns the text you gave the exception.</p>
+<ol class="steps">
+<li><code>if (age &lt; 18)</code></li>
+<li><code>throw new AgeException("...")</code></li>
+<li><code>catch (AgeException e)</code></li>
+<li><code>e.getMessage()</code></li>
+</ol>
+<h2>Key terms</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>throw</code></td><td>A statement that raises an exception object.</td></tr>
+<tr><td>Own exception class</td><td>A class that extends <code>Exception</code> for your own rule.</td></tr>
+<tr><td><code>getMessage()</code></td><td>Returns the message stored in the exception.</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q": "What does `throw new AgeException(\"...\")` do?", "options": ["Declares an exception in the header", "Raises an exception at that point", "Catches an exception", "Deletes the exception class"], "answer": 1, "why": "`throw` creates and raises the exception object."},
+{"q": "How do you create your own exception class?", "options": ["Extend `Exception` and call `super(message)`", "Extend `File`", "Use `new Exception()` only", "Write it inside `main`"], "answer": 0, "why": "`AgeException extends Exception` and passes the message to the parent with `super(message)`."},
+{"q": "With `age = 15`, what does `VoteCheck` print first?", "options": ["`You can vote`", "`Program continues...`", "`15`", "`Age is not enough for voting`"], "answer": 3, "why": "`15 < 18`, so the exception is thrown and the catch block prints `e.getMessage()`."},
+{"q": "What is the difference between `throw` and `throws`?", "options": ["None; they are the same", "`throw` is in a method header; `throws` raises an exception", "`throw` raises an exception; `throws` is in the method header", "`throw` closes files; `throws` opens files"], "answer": 2, "why": "`throw` is a statement that raises one. `throws` is a header clause that lets exceptions pass to the caller."}
+]</script>
+</body>
+</html>
