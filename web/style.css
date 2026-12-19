@@ -318,6 +318,8 @@ sup, sub { line-height: 0; }
 .fig .sig.c1 { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1.5; }
 .fig .sig.c2 { stroke: var(--muted); stroke-width: 1.5; }
 .fig .sig.c3 { stroke: var(--text); stroke-width: 1.5; }
+.fig .sig.thin { stroke-width: 1.1; }
+.tbl tr.hl td { background: var(--accent-soft); color: var(--text); }
 .pair.wide-right { grid-template-columns: 2fr 3fr; }
 @media (max-width: 700px) { .pair.wide-right { grid-template-columns: 1fr; } }
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 What Is Modulation · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="01-what-is-modulation" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2–3</p>
+<p>You want to send a message from a transmitter to a receiver. The message has to travel through a <code>communication channel</code>. Modulation is what lets it make that trip.</p>
+
+<h2>The idea</h2>
+<p><code>Modulation</code> is the process of varying a characteristic of a <code>carrier wave</code> according to an <code>information-bearing signal</code>.</p>
+<ul>
+<li>The <code>carrier</code> is commonly a sinusoidal wave.</li>
+<li>The <code>information-bearing signal</code> contains the message you want to send.</li>
+<li>Modulation lets the message travel through a communication channel, from the transmitter to the receiver.</li>
+</ul>
+
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":540,"h":150,"alt":"The message goes into the modulator, the carrier feeds in from below, and the result goes through the channel to the receiver","els":[["box",5,30,100,40,"Message"],["a",105,50,140,50],["box",140,30,110,40,"Modulator","dly"],["a",250,50,285,50],["box",285,30,100,40,"Channel"],["a",385,50,420,50],["box",420,30,110,40,"Receiver"],["a",195,115,195,70],["t",195,135,"Carrier","acc"]]}</script></figure>
+<p class="caption">The message changes the carrier. The carrier travels through the channel.</p>
+
+<h2>Continuous-wave modulation</h2>
+<p>When an analogue message varies a sinusoidal carrier, the process is called <code>continuous-wave modulation</code>.</p>
+<p>It has two main categories. They differ in which part of the carrier the message changes.</p>
+<table class="tbl">
+<thead><tr><th>Modulation type</th><th>Carrier characteristic varied</th></tr></thead>
+<tbody>
+<tr><td>Amplitude modulation</td><td>Amplitude</td></tr>
+<tr><td>Angle modulation</td><td>Phase or frequency</td></tr>
+</tbody>
+</table>
+<p>The rest of this chapter is about amplitude modulation.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Modulation</td><td>Varying a characteristic of a carrier according to an information-bearing signal</td></tr>
+<tr><td>Carrier</td><td>The wave that gets changed, commonly a sinusoid</td></tr>
+<tr><td>Information-bearing signal</td><td>The signal that contains the message</td></tr>
+<tr><td>Continuous-wave modulation</td><td>An analogue message varying a sinusoidal carrier</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is modulation?","options":["Removing noise from a message at the receiver","Varying a characteristic of a carrier wave according to an information-bearing signal","Turning a sinusoidal wave into a digital code","Increasing the power of the message without using a carrier"],"answer":1,"why":"Modulation changes some property of the carrier so that it follows the message."},
+{"q":"What shape is the carrier commonly?","options":["A sinusoidal wave","A single pulse","A constant voltage","Random noise"],"answer":0,"why":"The carrier is commonly a sinusoidal wave."},
+{"q":"In angle modulation, what does the message vary?","options":["Only the amplitude","The channel","The phase or the frequency","The resistance of the receiver"],"answer":2,"why":"Angle modulation varies the phase or frequency of the carrier."},
+{"q":"An analogue message varies the amplitude of a sinusoidal carrier. What is this?","options":["Angle modulation, which is not continuous-wave","Digital modulation","Frequency modulation","Amplitude modulation, a kind of continuous-wave modulation"],"answer":3,"why":"An analogue message on a sinusoidal carrier is continuous-wave modulation, and changing the amplitude makes it AM."}
+]</script>
+</body>
+</html>

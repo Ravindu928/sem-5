@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Single-Tone Modulation · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="09-single-tone-modulation" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–14</p>
+<p>The simplest message is a single pure tone. It is a good way to see exactly what AM does.</p>
+
+<h2>The single-tone message</h2>
+<p>A <code>single-tone</code> message contains one sinusoidal frequency.</p>
+<div class="math">m(t) = Am cos(2πfm t)</div>
+<p>The matching AM signal is:</p>
+<div class="math">s(t) = Ac[1 + µ cos(2πfm t)] cos(2πfc t)</div>
+<ul>
+<li><code>Am</code> is the message amplitude.</li>
+<li><code>fm</code> is the message frequency.</li>
+<li><code>Ac</code> is the carrier amplitude.</li>
+<li><code>fc</code> is the carrier frequency.</li>
+</ul>
+
+<h2>The modulation factor</h2>
+<div class="math">µ = ka Am</div>
+<p><code>µ</code> is the <code>modulation factor</code>. It is also called the <code>modulation index</code>. For a single tone it equals the modulation depth <code>max|ka m(t)|</code>.</p>
+
+<h2>Time view and frequency view</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Time-domain appearance</th><th>Frequency-domain components</th></tr></thead>
+<tbody>
+<tr><td>Message <code>m(t)</code></td><td>Low-frequency sinusoid</td><td>Lines at <code>+fm</code> and <code>-fm</code></td></tr>
+<tr><td>Carrier <code>c(t)</code></td><td>Constant-amplitude, high-frequency sinusoid</td><td>Lines at <code>+fc</code> and <code>-fc</code></td></tr>
+<tr><td>AM signal <code>s(t)</code></td><td>Carrier with a varying envelope</td><td>Carrier and side-frequency components</td></tr>
+</tbody>
+</table>
+</div>
+<p>The message changes the amplitude of the carrier. This produces extra frequency components around the carrier.</p>
+
+<p><strong>Time domain (left) and frequency domain (right)</strong></p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"am","show":"message","w":300,"h":150,"title":"m(t)","levels":[[1,"Am",0]],"xt":[[0.5,"1/fm"]],"alt":"A slow cosine message with amplitude Am and period 1 over fm"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"x":[-6,6],"y":[0,1.5],"w":300,"h":150,"left":20,"arrows":[[-1.8,1],[1.8,1]],"xt":[[-1.8,"−fm"],[0,"0"],[1.8,"fm"]],"title":"M(f)","alt":"Spectrum of the message: two lines at minus fm and plus fm"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","show":"carrier","fc":12,"w":300,"h":150,"title":"c(t)","levels":[[1,"Ac",0]],"xt":[[0.0833,"1/fc"]],"alt":"A fast constant-amplitude cosine carrier with amplitude Ac and period 1 over fc"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"x":[-6,6],"y":[0,1.5],"w":300,"h":150,"left":20,"arrows":[[-4,1],[4,1]],"xt":[[-4,"−fc"],[0,"0"],[4,"fc"]],"title":"C(f)","alt":"Spectrum of the carrier: two lines at minus fc and plus fc"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","mu":0.6,"fc":20,"w":300,"h":160,"title":"s(t)","levels":[[1.6,"Amax",0],[0.4,"Amin",0.25]],"alt":"The AM signal: a fast wave inside a dashed envelope, with maximum amplitude Amax and minimum amplitude Amin"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"x":[-6,6],"y":[0,1.6],"w":300,"h":160,"left":20,"arrows":[[-4,1.15],[4,1.15],[-4.9,0.5],[-3.1,0.5],[3.1,0.5],[4.9,0.5]],"xt":[[-4,"−fc"],[0,"0"],[4,"fc"]],"dims":[[3.1,1.3,4.9,1.3]],"texts":[[4,1.4,"2fm"]],"title":"S(f)","alt":"Spectrum of the AM signal: a tall line at minus fc and at plus fc, each with a shorter line on both sides, the two short lines 2fm apart"}</script></figure>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Single-tone message</td><td>A message with one sinusoidal frequency</td></tr>
+<tr><td><code>Am</code></td><td>Message amplitude</td></tr>
+<tr><td><code>fm</code></td><td>Message frequency</td></tr>
+<tr><td><code>µ</code></td><td>Modulation factor or modulation index, <code>ka Am</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a single-tone message?","options":["A message with one sinusoidal frequency","A message with a constant value of 1","A carrier with no modulation","A message with all frequencies up to `W`"],"answer":0,"why":"It is one sinusoid, `Am cos(2πfm t)`."},
+{"q":"`ka = 0.1` per volt and `Am = 4 V` (added example). What is `µ`?","options":["4.1","40","0.4","0.025"],"answer":2,"why":"`µ = ka Am = 0.1 × 4 = 0.4`."},
+{"q":"Where are the spectral lines of the message `m(t)`?","options":["At `+fc` and `-fc`","At `+fm` and `-fm`","At `0` only","At `fc + fm` only"],"answer":1,"why":"A single tone has lines at its own frequency, positive and negative."},
+{"q":"How does the AM signal look in the time domain?","options":["A low-frequency sinusoid","A constant-amplitude, high-frequency sinusoid","A straight line","A carrier with a varying envelope"],"answer":3,"why":"The message shows up as the changing envelope of the carrier."}
+]</script>
+</body>
+</html>

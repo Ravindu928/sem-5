@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Coherent Detection · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="09-coherent-detection" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 9–10</p>
+<p>The envelope of a DSB-SC signal does not keep the sign of the message. To get it back you need <strong>coherent detection</strong>, also called <strong>synchronous detection</strong>.</p>
+
+<h2>A carrier at the receiver</h2>
+<p>The received signal is:</p>
+<div class="math">s(t) = A_c·m(t)·cos(2π f_c t)</div>
+<p>The receiver makes its own <strong>local carrier</strong> with a <strong>local oscillator</strong>:</p>
+<div class="math">c_(LO)(t) = A_c'·cos(2π f_c t + φ)</div>
+<p><code>A_c'</code> is its amplitude. <code>φ</code> is its <strong>phase error</strong>, the amount it is out of step with the carrier used at the transmitter.</p>
+
+<h2>Two steps</h2>
+<ol>
+<li>Multiply the received signal by the local carrier.</li>
+<li>Pass the product through a low-pass filter.</li>
+</ol>
+<p>To recover the message accurately, the local carrier must match the carrier <strong>frequency</strong> and <strong>phase</strong>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":680,"h":175,"els":[["a",5,60,150,60],["box",150,40,180,40,"Product modulator"],["a",330,60,385,60],["box",385,40,150,40,"Low-pass filter"],["a",535,60,675,60],["box",160,125,160,40,"Local oscillator"],["a",240,125,240,80],["t",72,30,"Modulated wave"],["t",72,48,"s(t)","acc"],["t",357,46,"v(t)","acc"],["t",607,14,"Demodulated"],["t",607,30,"signal"],["t",607,48,"v_{o}(t)","acc"],["t",250,107,"A_{c}' cos(2π f_{c} t + φ)","acc","start"]],"alt":"Coherent detector: the modulated wave and the local oscillator feed a product modulator, its output v(t) passes through a low-pass filter to give the demodulated signal"}</script></figure>
+<p class="caption">Multiply, then filter.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Coherent (synchronous) detection</td><td>Demodulation using a local carrier matched to the transmitter carrier.</td></tr>
+<tr><td>Local oscillator</td><td>The circuit in the receiver that generates the local carrier.</td></tr>
+<tr><td>Phase error <code>φ</code></td><td>The phase difference of the local carrier from the transmitter carrier.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is another name for coherent detection?","options":["Envelope detection","Synchronous detection","Product suppression","DC blocking"],"answer":1,"why":"The receiver carrier must be in step, or synchronised, with the transmitter carrier."},
+{"q":"What is the first step of coherent detection?","options":["Multiply the received signal by the local carrier","Low-pass filter the received signal","Take the envelope of the received signal","Add the local carrier to the received signal"],"answer":0,"why":"Multiplication comes first, and the low-pass filter follows."},
+{"q":"What must the local carrier match for accurate recovery?","options":["Only the amplitude of the message","The message bandwidth","The carrier frequency and phase","The DC offset"],"answer":2,"why":"Accurate recovery needs both the carrier frequency and the phase to match."},
+{"q":"Which block follows the product modulator?","options":["Local oscillator","Envelope detector","High-pass filter","Low-pass filter"],"answer":3,"why":"The product `v(t)` goes through a low-pass filter to give `v_o(t)`."}
+]</script>
+</body>
+</html>

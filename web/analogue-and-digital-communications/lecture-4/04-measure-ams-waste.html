@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Measure AM's Waste · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="04-measure-ams-waste" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2–4</p>
+<p>This lab practises L1, L2 and L3.</p>
+<h2>Brief</h2>
+<p>You are given one AM transmitter. Find what its receiver recovers, and how much power and bandwidth it wastes. (added example)</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Modulation:        single tone
+Carrier amplitude: A_c = 2 V
+Modulation index:  μ = 0.8   (so k_a·m(t) swings between -0.8 and +0.8)
+Carrier power:     P_c = 100 W
+Message bandwidth: W = 15 kHz
+Carrier frequency: f_c = 1000 kHz</code></pre>
+<h2>Expected result</h2>
+<p>Envelope <code>0.4 V</code> to <code>3.6 V</code>. Recovered message <code>-1.6 V</code> to <code>+1.6 V</code>. Total power <code>132 W</code>, sideband power <code>32 W</code>, <code>η ≈ 24.2%</code>. Sidebands <code>985–1000 kHz</code> and <code>1000–1015 kHz</code>. Bandwidth <code>30 kHz</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the range of the ideal envelope, then the range of the message after the DC offset is removed.","Find the total transmitted power and the total sideband power.","Find the efficiency `η`.","Write the frequency range of each sideband.","Find the AM bandwidth."],
+"hints":["The envelope is `A_c·(1 + k_a·m(t))`. The DC offset is `A_c`.","Use `P_(total) = P_c·(1 + μ²/2)`, then `η = μ²/(2 + μ²)`."],
+"solution":{"code":"1. Envelope:  2 × (1 - 0.8) = 0.4 V   to   2 × (1 + 0.8) = 3.6 V\n   Remove the 2 V offset:  -1.6 V to +1.6 V\n\n2. P_total = 100 × (1 + 0.64/2) = 132 W\n   Sideband power = 132 - 100 = 32 W\n\n3. η = 0.64 / (2 + 0.64) = 0.242 = 24.2%     (check: 32 / 132 = 0.242)\n\n4. LSB: 1000 - 15 = 985 kHz  to 1000 kHz\n   USB: 1000 kHz  to 1000 + 15 = 1015 kHz\n\n5. B_AM = 2W = 30 kHz","note":"About three-quarters of the power goes into a carrier that says nothing, and half of the `30 kHz` repeats information."}
+}</script>
+</body>
+</html>

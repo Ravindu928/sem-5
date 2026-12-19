@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 The Vestige and Bandwidth · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="10-the-vestige-and-bandwidth">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12, 14</p>
+<p>A <code>vestige</code> is a small part that is left over. That is where VSB gets its name.</p>
+
+<h2>What VSB sends</h2>
+<p>VSB transmits:</p>
+<ul>
+<li>Almost all of one sideband.</li>
+<li>A small portion, or <code>vestige</code>, of the other sideband.</li>
+</ul>
+
+<h2>The bandwidth</h2>
+<pre data-lang="text"><code>B_T = W + fv</code></pre>
+<ul>
+<li><code>B_T</code> is the transmission bandwidth.</li>
+<li><code>W</code> is the highest message frequency.</li>
+<li><code>fv</code> is the width of the kept vestige.</li>
+</ul>
+<p>The spectrum figure in the lecture writes the message bandwidth as <code>B</code> in place of <code>W</code>, so it shows <code>B + fv</code>. They mean the same thing.</p>
+<p>For example, with <code>W = 5 MHz</code> and <code>fv = 1 MHz</code>, the VSB bandwidth is <code>6 MHz</code> (added example). SSB would need <code>5 MHz</code> and DSB-SC <code>10 MHz</code>.</p>
+
+<h2>Where it sits</h2>
+<p>When the upper sideband is the one kept, the positive-frequency part of the spectrum runs from <code>fc − fv</code> to <code>fc + W</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"plot","h":240,"x":[0,10],"y":[-0.6,1.45],"areas":[[[2,0],[2.6,0.08],[3.2,0.26],[4,0.62],[4.6,0.86],[5.4,0.97],[6.4,0.85],[7.6,0.55],[9,0]]],"lines":[[[2,0],[2.6,0.08],[3.2,0.26],[4,0.62],[4.6,0.86],[5.4,0.97],[6.4,0.85],[7.6,0.55],[9,0]]],"dash":[[2,0,2,1.25],[4,0,4,1.25],[9,0,9,1.25]],"dims":[[2,1.2,4,1.2],[4,1.2,9,1.2],[2,-0.34,9,-0.34]],"texts":[[3,1.3,"fv"],[6.5,1.3,"W"],[2,-0.16,"fc − fv"],[4,-0.16,"fc"],[9,-0.16,"fc + W"],[5.5,-0.54,"VSB bandwidth = W + fv"]],"alt":"Positive-frequency VSB spectrum rising gently from zero at fc minus fv, through fc, then falling to zero at fc plus W. The bandwidth is W plus fv"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Vestige</td><td>The small kept portion of the second sideband</td></tr>
+<tr><td>fv</td><td>Width of the vestige</td></tr>
+<tr><td>B_T</td><td>Transmission bandwidth</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does VSB transmit?","options":["Both sidebands in full","Almost all of one sideband and a vestige of the other","Only one sideband and the full carrier","A vestige of each sideband"],"answer":1,"why":"One sideband is nearly complete, and only a small part of the other is kept."},
+{"q":"`W = 4 MHz` and `fv = 0.5 MHz` (added example). What is `B_T`?","options":["3.5 MHz","8 MHz","2 MHz","4.5 MHz"],"answer":3,"why":"`B_T = W + fv = 4.5 MHz`."},
+{"q":"In `B_T = W + fv`, what is `fv`?","options":["The width of the retained vestige","The carrier frequency","The highest message frequency","The local oscillator frequency"],"answer":0,"why":"`fv` measures how much of the second sideband is kept."},
+{"q":"The upper sideband is kept. Where does the positive-frequency VSB spectrum begin?","options":["At `fc + W`","At `fc`","At `fc − fv`","At `fc − W`"],"answer":2,"why":"The vestige reaches `fv` below the carrier."}
+]</script>
+</body>
+</html>

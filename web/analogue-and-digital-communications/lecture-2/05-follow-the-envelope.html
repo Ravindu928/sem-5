@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Follow the Envelope · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="05-follow-the-envelope" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 7–8, 10</p>
+<p>Look at an AM wave and join its peaks with a smooth line. That line is where your message lives.</p>
+
+<h2>The envelope</h2>
+<p>The <code>envelope</code> is the outline traced by the varying amplitude of the AM wave. It carries the message information.</p>
+<p>When the amplitude factor stays positive, the upper envelope is:</p>
+<div class="math">envelope = Ac[1 + ka m(t)]</div>
+<p class="note">Note: PDF page 7 writes this line as <code>s(t) = Ac[1 + ka m(t)]</code>. It is the envelope. The full <code>s(t)</code> also has the factor <code>cos(2πfc t)</code>.</p>
+
+<h2>Condition 1, a positive amplitude factor</h2>
+<p>This condition makes sure the factor stays positive:</p>
+<div class="math">|ka m(t)| &lt; 1    for all t</div>
+<p>It keeps <code>1 + ka m(t) &gt; 0</code>. Under the required AM conditions, the envelope follows the shape of the message signal.</p>
+
+<h2>Condition 2, a fast carrier</h2>
+<p>The carrier frequency must be much larger than the message bandwidth.</p>
+<div class="math">fc &gt;&gt; W</div>
+<ul>
+<li><code>fc</code> is the carrier frequency.</li>
+<li><code>W</code> is the highest frequency component of the message. It is called the <code>message bandwidth</code>.</li>
+</ul>
+<p>The carrier must oscillate much faster than the message changes. Then the envelope can be clearly identified and tracked.</p>
+
+<p><strong>Original message signal</strong></p>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","show":"message","msg":"wavy","ylabel":"m(t)","h":150,"alt":"A slowly varying message that goes above and below zero"}</script></figure>
+<p><strong>Properly modulated AM wave: <code>|ka m(t)| &lt; 1</code></strong></p>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","msg":"wavy","mu":0.65,"fc":14,"ylabel":"s(t)","h":200,"alt":"A fast carrier whose peaks follow a dashed envelope with the shape of the message, mirrored below zero"}</script></figure>
+<p class="caption">The dashed envelope has the shape of the message.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Envelope</td><td>The outline traced by the varying amplitude of the AM wave</td></tr>
+<tr><td>Message bandwidth (<code>W</code>)</td><td>The highest frequency component of the message</td></tr>
+<tr><td><code>fc &gt;&gt; W</code></td><td>The carrier frequency is much greater than the message bandwidth</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the envelope of an AM wave?","options":["The fast carrier oscillation itself","The outline traced by the varying amplitude","The average power of the wave","The range of frequencies used by the channel"],"answer":1,"why":"The envelope is the outline of the changing peaks, and it carries the message."},
+{"q":"Which condition keeps `1 + ka m(t)` positive?","options":["`|ka m(t)| < 1` for all `t`","`|ka m(t)| > 1` for all `t`","`ka = 1` for all `t`","`fc = W`"],"answer":0,"why":"If `ka m(t)` is always between -1 and 1, adding 1 gives a positive number."},
+{"q":"What does `W` stand for?","options":["The carrier amplitude","The carrier frequency","The highest frequency component of the message","The total power of the wave"],"answer":2,"why":"`W` is the message bandwidth."},
+{"q":"Why must `fc` be much larger than `W`?","options":["So the message has a larger amplitude","So the carrier uses no power","So `ka` can be ignored","So the envelope can be clearly identified and tracked"],"answer":3,"why":"A carrier that oscillates much faster than the message changes outlines the envelope clearly."}
+]</script>
+</body>
+</html>

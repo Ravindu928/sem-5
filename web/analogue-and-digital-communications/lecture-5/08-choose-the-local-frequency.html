@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Choose the Local Frequency · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="08-choose-the-local-frequency">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 10</p>
+<p>This lab practises L7.</p>
+<h2>Brief</h2>
+<p>You will choose the local oscillator frequency for some mixers and say which output the band-pass filter must keep. The numbers are new (added example).</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Job A: move a signal from f1 = 100 kHz  to f2 = 455 kHz
+Job B: move a signal from f1 = 1000 kHz to f2 = 455 kHz
+Job C: a signal at f1 = 2000 kHz is multiplied with fl = 500 kHz
+The signal in every job has a bandwidth of 10 kHz.</code></pre>
+<h2>Expected result</h2>
+<p>Two local frequencies with their conversion type, two output carriers for Job C, and the output bandwidth.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For Job A, say if it is upconversion or downconversion and find `fl`.","For Job B, do the same.","For Job C, list both carrier frequencies that come out of the multiplication.","For Job C, say which one the filter keeps for upconversion and which for downconversion.","State the bandwidth of the signal after mixing."],
+"hints":["Compare `f2` with `f1` first. Higher means up, lower means down.","Multiplication gives carriers at `f1 + fl` and `f1 − fl`."],
+"solution":{"code":"Job A: upconversion,   fl = 455 − 100  = 355 kHz\nJob B: downconversion, fl = 1000 − 455 = 545 kHz\nJob C: outputs at 2000 + 500 = 2500 kHz and 2000 − 500 = 1500 kHz\n       upconversion keeps 2500 kHz, downconversion keeps 1500 kHz\nBandwidth after mixing: 10 kHz","note":"The mixer changes where the signal sits. It does not change the bandwidth or the message."}
+}</script>
+</body>
+</html>

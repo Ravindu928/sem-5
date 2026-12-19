@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Suppress the Carrier · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="05-suppress-the-carrier" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5</p>
+<p>The carrier wastes power, so why send it? <strong>Double Sideband-Suppressed Carrier</strong> (<strong>DSB-SC</strong>) modulation sends both sidebands and suppresses the separate carrier component.</p>
+
+<h2>Multiply message and carrier</h2>
+<p>You generate DSB-SC by multiplying the message by the carrier:</p>
+<div class="math">s(t) = m(t)·c(t)
+c(t) = A_c·cos(2π f_c t)
+
+s(t) = A_c·m(t)·cos(2π f_c t)</div>
+<p>The device that does this multiplication is called a <strong>product modulator</strong>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":600,"h":165,"els":[["a",10,40,140,40],["box",140,20,180,40,"Product modulator"],["a",320,40,590,40],["a",230,130,230,60],["t",70,28,"m(t)"],["t",455,28,"s(t) = A_{c} m(t) cos(2π f_{c} t)","acc"],["t",230,150,"c(t) = A_{c} cos(2π f_{c} t)"]],"alt":"Block diagram: the message enters a product modulator, the carrier enters from below, and the DSB-SC signal s(t) comes out"}</script></figure>
+
+<h2>Used, but not sent</h2>
+<ul>
+<li>The carrier is used during modulation.</li>
+<li>Ideally, no separate carrier tone is transmitted for a <strong>zero-mean</strong> message (a message whose average value is zero).</li>
+</ul>
+
+<h2>What you gain</h2>
+<p>Suppressing the carrier saves the carrier power. The bandwidth stays <code>2W</code>.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th></th><th>Conventional AM</th><th>DSB-SC</th></tr></thead>
+<tbody>
+<tr><td>Separate carrier sent</td><td>Yes</td><td>No</td></tr>
+<tr><td>Sidebands sent</td><td>2</td><td>2</td></tr>
+<tr><td>Bandwidth</td><td><code>2W</code></td><td><code>2W</code></td></tr>
+</tbody>
+</table></div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>DSB-SC</td><td>Double Sideband-Suppressed Carrier: both sidebands, no separate carrier.</td></tr>
+<tr><td>Product modulator</td><td>A device that multiplies the message by the carrier.</td></tr>
+<tr><td>Zero-mean message</td><td>A message whose average value is zero.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How is a DSB-SC signal generated?","options":["By adding the carrier to the message","By multiplying the message and the carrier","By passing the message through a low-pass filter","By blocking the DC offset of the carrier"],"answer":1,"why":"`s(t) = m(t)·c(t)`, done by a product modulator."},
+{"q":"Which expression is the DSB-SC signal?","options":["`A_c·m(t)·cos(2π f_c t)`","`A_c·cos(2π f_c t) + m(t)`","`A_c·[1 + k_a·m(t)]·cos(2π f_c t)`","`A_c·|m(t)|`"],"answer":0,"why":"There is no separate carrier term. C is conventional AM."},
+{"q":"What does DSB-SC save compared with conventional AM?","options":["Half of the bandwidth","One sideband","The carrier power","The need for a carrier at the receiver"],"answer":2,"why":"The separate carrier is suppressed. Both sidebands are still sent."},
+{"q":"What is the bandwidth of DSB-SC?","options":["`W/2`","`W`","`4W`","`2W`"],"answer":3,"why":"Both sidebands are sent, so the bandwidth is the same as conventional AM."}
+]</script>
+</body>
+</html>

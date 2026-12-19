@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Find the Sidebands · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="04-find-the-sidebands">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5–7</p>
+<p>This lab practises L1, L2 and L3.</p>
+<h2>Brief</h2>
+<p>A message is modulated onto a carrier. You will find where each sideband sits, so you know what the SSB filter must pass. These numbers are new (added example).</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>message frequencies: 200 Hz to 4000 Hz
+carrier frequency:   fc = 50 kHz</code></pre>
+<h2>Expected result</h2>
+<p>Two frequency ranges in kHz, one width, one gap, and a clear choice of pass and reject ranges.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the frequency range of the USB.","Find the frequency range of the LSB.","Find the occupied width of one sideband.","Find the gap between the two sidebands in DSB-SC.","You want to send LSB. Which range must the band-pass filter pass, and which must it reject?"],
+"hints":["Change `200 Hz` and `4000 Hz` into `0.2 kHz` and `4 kHz` first.","Add to `fc` for the USB. Subtract from `fc` for the LSB, and write the smaller number first."],
+"solution":{"code":"USB:   50 + 0.2  to  50 + 4    = 50.2 kHz to 54 kHz\nLSB:   50 − 4    to  50 − 0.2  = 46 kHz to 49.8 kHz\nWidth: 4000 − 200              = 3800 Hz\nGap:   2 × 200                 = 400 Hz\nLSB filter: pass 46–49.8 kHz, reject 50.2–54 kHz","note":"Both sidebands are `3.8 kHz` wide. The filter has only the `400 Hz` gap, from `49.8 kHz` to `50.2 kHz`, to change from passing to rejecting."}
+}</script>
+</body>
+</html>

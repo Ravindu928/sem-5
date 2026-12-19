@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Phase Reversals · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="06-phase-reversals" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6–7</p>
+<p>The message can be positive or negative. In DSB-SC, its sign changes the <strong>phase</strong> of the carrier in the output.</p>
+
+<h2>Sign of the message</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Message value</th><th>DSB-SC behaviour</th></tr></thead>
+<tbody>
+<tr><td><code>m(t) &gt; 0</code></td><td>Same phase as the reference carrier</td></tr>
+<tr><td><code>m(t) = 0</code></td><td>Instantaneous signal amplitude becomes zero</td></tr>
+<tr><td><code>m(t) &lt; 0</code></td><td>Carrier oscillations are inverted</td></tr>
+</tbody>
+</table></div>
+
+<h2>The 180° flip</h2>
+<p>When the message changes sign, the carrier phase reverses by 180°, because:</p>
+<div class="math">-cos(θ) = cos(θ + π)</div>
+<p>These <strong>phase reversals</strong> happen when the message crosses zero and changes sign.</p>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":270,"x":[0,2],"y":[-1.5,1.5],"xt":[0,0.25,0.5,0.75,1,1.25,1.5,1.75,2],"yt":[-1,0,1],"dash":[[0.25,-1.5,0.25,1.5],[0.75,-1.5,0.75,1.5],[1.25,-1.5,1.25,1.5],[1.75,-1.5,1.75,1.5]],"tones":[{"fm":1,"fc":28,"cls":"sig thin"},{"fm":1,"abs":true,"cls":"sig c3 dashed"},{"fm":1,"abs":true,"sign":-1,"cls":"sig c3 dashed"}],"ylabel":"Amplitude","title":"DSB-SC: message sign produces 180° phase reversals","xlabel":"Time (arbitrary units)","alt":"DSB-SC wave inside a dashed envelope that pinches to zero at times 0.25, 0.75, 1.25 and 1.75"}</script></figure>
+<p class="caption">The wave pinches to zero and flips phase each time the message changes sign.</p>
+
+<h2>What the envelope shows</h2>
+<p>The amplitude envelope is:</p>
+<div class="math">E(t) = A_c·|m(t)|</div>
+<p>The bars mean "size only, ignore the sign". For a <strong>bipolar</strong> message (one with both positive and negative values), the envelope loses the difference between the two.</p>
+
+<h2>Why an envelope detector fails</h2>
+<p>A simple envelope detector cannot correctly recover a general DSB-SC message. You need <strong>coherent detection</strong>, which you meet in L9.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Phase reversal</td><td>A sudden 180° change in the phase of the carrier.</td></tr>
+<tr><td>Bipolar message</td><td>A message that takes both positive and negative values.</td></tr>
+<tr><td>Envelope detector</td><td>A circuit that follows the outline of the carrier peaks.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the DSB-SC wave do when `m(t) < 0`?","options":["It stays at zero","Its carrier oscillations are inverted","Its carrier frequency doubles","It keeps the same phase as the reference carrier"],"answer":1,"why":"A negative message flips the sign of the carrier, which is a 180° phase change."},
+{"q":"When do phase reversals happen?","options":["When the message is at its peak","Once in every carrier cycle","When the message crosses zero and changes sign","Only when the receiver has a phase error"],"answer":2,"why":"The sign of the message decides the phase, so it flips at a sign change."},
+{"q":"What is the envelope of a DSB-SC signal?","options":["`A_c·|m(t)|`","`A_c·m(t)`","`A_c·[1 + k_a·m(t)]`","`A_c`"],"answer":0,"why":"The envelope gives only the size of the message, not its sign."},
+{"q":"Why can a simple envelope detector not recover a general DSB-SC message?","options":["The bandwidth is too wide","The carrier power is too high","The signal has only one sideband","The envelope loses the sign of the message"],"answer":3,"why":"Positive and negative message values give the same envelope."}
+]</script>
+</body>
+</html>

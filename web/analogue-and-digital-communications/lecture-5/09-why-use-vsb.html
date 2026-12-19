@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Why Use VSB · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="09-why-use-vsb">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11</p>
+<p>SSB saves bandwidth, but it does not suit every message. Some <code>wideband</code> messages (messages that cover a wide range of frequencies) have important content close to <code>0 Hz</code>. Video signals and certain data waveforms are examples.</p>
+
+<h2>The problem with SSB</h2>
+<p>When a message reaches down close to zero, there is very little energy gap around the carrier. The two sidebands almost touch. Separating them with a filter becomes difficult.</p>
+
+<h2>The problem with DSB-SC</h2>
+<p>DSB-SC avoids that filter, but it needs a bandwidth of <code>2W</code>. For a wideband message, that can be too much.</p>
+
+<h2>The compromise</h2>
+<p><code>Vestigial-sideband modulation</code> (<code>VSB</code>) sits between the two in bandwidth.</p>
+<p>It allows a practical filter transition, meaning the filter can change gradually from passing to rejecting. It also keeps the important low-frequency information of the message.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Scheme</th><th>Bandwidth</th><th>Problem for wideband messages</th></tr></thead>
+<tbody>
+<tr><td>SSB</td><td><code>W</code></td><td>Sidebands hard to separate near the carrier</td></tr>
+<tr><td>DSB-SC</td><td><code>2W</code></td><td>Can be too much bandwidth</td></tr>
+<tr><td>VSB</td><td>between <code>W</code> and <code>2W</code></td><td>Compromise</td></tr>
+</tbody>
+</table></div>
+<p class="caption">VSB: a gentle filter in return for a little extra bandwidth.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Wideband message</td><td>A message that covers a wide range of frequencies</td></tr>
+<tr><td>VSB</td><td>Vestigial-sideband modulation, a compromise between SSB and DSB-SC</td></tr>
+<tr><td>Filter transition</td><td>The range where a filter changes from passing to rejecting</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why is SSB hard to use for a video signal?","options":["Video signals have no sidebands","Video signals need the carrier to be removed twice","There is little energy gap around the carrier, so the sidebands are hard to separate","SSB needs a bandwidth of `2W`"],"answer":2,"why":"Important content near `0 Hz` puts the two sidebands very close to each other."},
+{"q":"What is the drawback of DSB-SC for a wideband message?","options":["It needs `2W` of bandwidth, which can be excessive","It loses all low frequencies","It needs a very sharp filter to separate the sidebands","It sends only a vestige of the message"],"answer":0,"why":"Both full sidebands are sent."},
+{"q":"Which of these is given as a message with important frequencies close to zero?","options":["A single tone at 100 kHz","A video signal","A local carrier","A band from 300 Hz to 3400 Hz"],"answer":1,"why":"Video signals and certain data waveforms are the examples."},
+{"q":"What does VSB allow?","options":["A bandwidth smaller than `W`","Transmission with no filter at all","Removing the low frequencies of the message","A practical filter while keeping low-frequency information"],"answer":3,"why":"That is the reason VSB exists."}
+]</script>
+</body>
+</html>

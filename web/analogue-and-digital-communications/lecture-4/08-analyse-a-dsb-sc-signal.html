@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Analyse a DSB-SC Signal · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="08-analyse-a-dsb-sc-signal" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5–8</p>
+<p>This lab practises L5, L6 and L7.</p>
+<h2>Brief</h2>
+<p>A single-tone message goes into a product modulator. Describe what comes out, in time and in frequency. (added example)</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>m(t) = 2·cos(2π·500·t)          message, W = 500 Hz
+c(t) = 5·cos(2π·10000·t)        carrier, A_c = 5, f_c = 10 kHz</code></pre>
+<h2>Expected result</h2>
+<p><code>s(t) = 10·cos(2π·500t)·cos(2π·10000t)</code>, <code>E(t) = 10·|cos(2π·500t)|</code> with peak <code>10</code>, reversals at <code>0.5 ms</code> and <code>1.5 ms</code>, inverted at <code>1 ms</code>, sidebands <code>9.5–10 kHz</code> and <code>10–10.5 kHz</code>, bandwidth <code>1 kHz</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `s(t)`.","Write the envelope `E(t)` and give its largest value.","Find the first two times after `t = 0` when a phase reversal happens.","At `t = 1 ms`, is the carrier in phase with the reference or inverted?","Give both sideband ranges and the bandwidth."],
+"hints":["Use `s(t) = m(t)·c(t)` and `E(t) = A_c·|m(t)|`.","A reversal happens where `m(t)` crosses zero. A cosine is zero when its angle is `π/2`, `3π/2`, and so on."],
+"solution":{"code":"1. s(t) = m(t)·c(t) = 10·cos(2π·500t)·cos(2π·10000t)\n\n2. E(t) = A_c·|m(t)| = 10·|cos(2π·500t)|,  largest value 10\n\n3. 2π·500·t = π/2    →  t = 0.5 ms\n   2π·500·t = 3π/2   →  t = 1.5 ms\n\n4. m(1 ms) = 2·cos(π) = -2 < 0  →  inverted\n\n5. LSB: 9.5 kHz to 10 kHz\n   USB: 10 kHz to 10.5 kHz\n   B = 2W = 1 kHz","note":"The envelope is positive at `1 ms` even though the message is negative. Only the inverted carrier phase shows the sign."}
+}</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Split the Power · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="15-split-the-power" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 18–19</p>
+<p>This lab practises L13 and L14.</p>
+<h2>Brief</h2>
+<p>An AM voltage drives a resistor (added example). Work out where the power goes, then see what full modulation changes.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Ac = 10 V (peak)
+R  = 50 Ω
+µ  = 0.6</code></pre>
+<h2>Expected result</h2>
+<p>At <code>µ = 0.6</code>: <code>Pc = 1 W</code>, <code>P_(SB) = 0.18 W</code>, <code>P_T = 1.18 W</code>, carrier 84.7%, sidebands 15.3%. At <code>µ = 1</code>: <code>P_(SB) = 0.5 W</code>, <code>P_T = 1.5 W</code>, sidebands 33.3%.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Calculate the carrier power `Pc`.","Calculate the power in each side frequency and in both together.","Calculate the total power `P_T`.","Find the share of total power, in percent, for the carrier and for the sidebands.","Repeat the sideband power, total power and sideband share for `µ = 1`."],
+"hints":["Start with `Pc = Ac² / (2R)`. Everything else can be built from it.","`P_(SB) = (µ²/2) Pc`, and each side frequency is half of `P_(SB)`."],
+"solution":{"code":"Pc = 10² / (2 × 50) = 1 W\n\nµ = 0.6\nP_USB = µ²Ac² / (8R) = 0.36 × 100 / 400 = 0.09 W\nP_LSB = 0.09 W\nP_SB  = 0.18 W            (check: 0.36/2 × 1 W)\nP_T   = 1 + 0.18 = 1.18 W\ncarrier share  = 1 / 1.18    = 84.7%\nsideband share = 0.18 / 1.18 = 15.3%\n\nµ = 1\nP_SB  = 0.5 W\nP_T   = 1.5 W\nsideband share = 0.5 / 1.5 = 33.3%","note":"The carrier power is the same in both cases because `Ac` and `R` did not change. Only the sideband power grew. Even at full modulation the carrier takes two thirds of the total."}
+}</script>
+</body>
+</html>

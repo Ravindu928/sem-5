@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Spot Overmodulation · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="07-spot-overmodulation" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 7–9</p>
+<p>This lab practises L5 and L6.</p>
+<h2>Brief</h2>
+<p>A message swings between <code>-4 V</code> and <code>+2 V</code> (added example). You try three modulators on it. Find out which ones keep the envelope clean.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>m(t) stays between -4 V and +2 V and reaches both values
+
+Modulator A: ka = 0.2  per volt
+Modulator B: ka = 0.25 per volt
+Modulator C: ka = 0.4  per volt</code></pre>
+<h2>Expected result</h2>
+<p>Three values of <code>µ</code>, one label for each, a note about phase reversals for C, and a maximum <code>ka</code> of <code>0.25</code> per volt.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find `µ = max|ka m(t)|` for each modulator.","Classify each as below 100%, 100%, or overmodulation.","For modulator C, find the value of `1 + ka m(t)` at `m(t) = -4 V`. Say what happens to the carrier.","Find the largest `ka` that does not cause overmodulation."],
+"hints":["Use the largest size of `m(t)`, ignoring its sign. It is not the positive peak here.","The largest `|m(t)|` is 4 V. Multiply it by each `ka`. For task 4, set `ka × 4 = 1`."],
+"solution":{"code":"max|m(t)| = 4 V\n\nA: µ = 0.2  × 4 = 0.8  → below 100% modulation\nB: µ = 0.25 × 4 = 1.0  → 100% modulation (limiting case)\nC: µ = 0.4  × 4 = 1.6  → overmodulation\n\nC at m = -4 V:  1 + 0.4 × (-4) = -0.6\n\nLargest ka without overmodulation: 1 / 4 = 0.25 per volt","note":"For modulator C the factor `1 + ka m(t)` goes below zero. Each time it crosses zero the carrier has a 180° phase reversal, and an envelope detector cannot recover the message accurately. At `ka = 0.25` you are exactly at the limit; keep `ka` below it to meet `|ka m(t)| < 1`."}
+}</script>
+</body>
+</html>

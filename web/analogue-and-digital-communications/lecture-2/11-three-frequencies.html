@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Three Frequencies · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="11-three-frequencies" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 17</p>
+<p>A single-tone AM signal looks like one wave with a changing size. Expand the equation and you find three separate cosine waves.</p>
+
+<h2>Expand the equation</h2>
+<div class="math">s(t) = Ac cos(2πfc t)
+     + (µAc/2) cos[2π(fc + fm)t]
+     + (µAc/2) cos[2π(fc - fm)t]</div>
+
+<h2>The three components</h2>
+<table class="tbl">
+<thead><tr><th>Component</th><th>Frequency</th><th>Peak amplitude</th></tr></thead>
+<tbody>
+<tr><td>Carrier</td><td><code>fc</code></td><td><code>Ac</code></td></tr>
+<tr><td>Upper side frequency</td><td><code>fc + fm</code></td><td><code>µAc/2</code></td></tr>
+<tr><td>Lower side frequency</td><td><code>fc - fm</code></td><td><code>µAc/2</code></td></tr>
+</tbody>
+</table>
+<p>The carrier amplitude does not depend on <code>µ</code>. The two side frequencies do.</p>
+
+<h2>Bandwidth</h2>
+<p>The band runs from <code>fc - fm</code> to <code>fc + fm</code>. So for a single-tone message:</p>
+<div class="math">B_T = 2 fm</div>
+
+<figure class="fig" data-fig><script type="application/json">{"x":[0,8],"y":[0,2.5],"h":220,"left":20,"arrows":[[4,1.6],[2.2,0.8],[5.8,0.8]],"xt":[[2.2,"fc − fm"],[4,"fc"],[5.8,"fc + fm"]],"texts":[[4,1.72,"Ac"],[2.2,0.95,"µAc/2"],[5.8,0.95,"µAc/2"],[7.7,0.12,"f"]],"bracket":[2.2,5.8,2.1,"B_T = 2fm"],"alt":"Line spectrum with a tall carrier line of height Ac at fc and two shorter lines of height mu Ac over 2 at fc minus fm and fc plus fm"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Upper side frequency</td><td>The component at <code>fc + fm</code></td></tr>
+<tr><td>Lower side frequency</td><td>The component at <code>fc - fm</code></td></tr>
+<tr><td><code>B_T</code></td><td>Transmission bandwidth, <code>2 fm</code> for a single tone</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the peak amplitude of each side frequency?","options":["`µAc`","`Ac/2`","`µAc/2`","`µ²Ac/8`"],"answer":2,"why":"Expanding the equation gives `µAc/2` in front of each side-frequency cosine."},
+{"q":"`fc = 200 kHz` and `fm = 3 kHz` (added example). Where is the lower side frequency?","options":["197 kHz","203 kHz","194 kHz","3 kHz"],"answer":0,"why":"The lower side frequency is `fc - fm`."},
+{"q":"For the same signal, what is `B_T`?","options":["3 kHz","200 kHz","400 kHz","6 kHz"],"answer":3,"why":"`B_T = 2fm = 6 kHz`."},
+{"q":"You increase `µ` and keep `Ac` fixed. Which amplitude stays the same?","options":["The upper side frequency","The carrier","The lower side frequency","Both side frequencies"],"answer":1,"why":"The carrier term is `Ac cos(2πfc t)`, with no `µ` in it."}
+]</script>
+</body>
+</html>

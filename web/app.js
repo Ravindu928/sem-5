@@ -429,6 +429,12 @@
     });
     /* dashed envelope ±r^n */
     if (c.env) [1, -1].forEach(function (sign) { var ep = []; for (var i = 0; i <= 80; i++) { var v = c.env.from + (c.env.to - c.env.from) * i / 80; ep.push([v, sign * Math.pow(c.env.r, v)]); } s += sPath(poly(map(ep)), "dash-line"); });
+    /* cosines: amp·cos(2π fm x), times cos(2π fc x) when fc is set; abs and sign draw envelopes */
+    (c.tones || []).forEach(function (o) {
+      var tp = [], n = o.n || 1200;
+      for (var i = 0; i <= n; i++) { var v = x0 + (x1 - x0) * i / n, y = (o.amp || 1) * Math.cos(2 * Math.PI * o.fm * v); if (o.fc) y *= Math.cos(2 * Math.PI * o.fc * v); tp.push([v, (o.abs ? Math.abs(y) : y) * (o.sign || 1)]); }
+      s += sPath(poly(map(tp)), o.cls || "sig");
+    });
     var stems = (c.stems || []).slice();
     if (c.damped) seq(c.damped.from, c.damped.to).forEach(function (n) { var d = c.damped; stems.push([n, Math.pow(d.r, n) * (d.th ? Math.sin(n * d.th) : 1)]); });
     if (c.stemwave) seq(c.stemwave.from, c.stemwave.to).forEach(function (n) { stems.push([n, waveAt(c.stemwave, n)]); });
@@ -538,7 +544,9 @@
     });
     return s + "</svg>";
   }
-  function figSvg(c) { return c.type === "am" ? amSvg(c) : c.type === "circuit" ?circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c); }
+  function figSvg(c) { return subLabels(c.type === "am" ? amSvg(c) : c.type === "circuit" ?circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c)); }
+  /* f_{c} in a figure label becomes a subscript (not for use in alt text) */
+  function subLabels(s) { return s.replace(/_\{([^}]*)\}/g, '<tspan dy="3" font-size="9">$1</tspan><tspan dy="-3">&#8203;</tspan>'); }
   /* plot slider kinds: each returns the label text and, optionally, a plot config */
   var SLIDERS = {
     /* step size of a B-bit converter over a ±10 V range */
@@ -561,6 +569,12 @@
       });
       c.dash = [[-v / 2, 0, -v / 2, 1.15], [v / 2, 0, v / 2, 1.15]];
       return { cfg: c, text: "fs = " + v + " kHz · fs/2 = " + v / 2 + " kHz · " + (over ? "copies overlap: aliasing" : "no overlap") };
+    },
+    /* coherent detector output scaled by cos φ, φ in degrees */
+    cosphi: function (c, v) {
+      var a = Math.cos(v * Math.PI / 180); if (Math.abs(a) < 0.0005) a = 0;
+      c.wave.amp = a;
+      return { cfg: c, text: "φ = " + v + "° · cos φ = " + a.toFixed(3) + (a === 0 ? " · zero output" : a < 0 ? " · inverted" : "") };
     },
     /* samples of 10 sin(300πt + φ) at fs = 300 Hz */
     phase: function (c, v) {

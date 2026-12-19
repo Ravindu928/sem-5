@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 The Carrier Wastes Power · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="02-the-carrier-wastes-power" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3</p>
+<p>Conventional AM is easy to detect, but it has a price. Its first limitation is that it uses power badly.</p>
+
+<h2>What is inside an AM signal</h2>
+<p>An AM signal contains a <strong>carrier</strong> and two <strong>sidebands</strong>. The sidebands are the new frequencies created on each side of the carrier.</p>
+<div class="math">s_(AM)(t) = A_c·cos(2π f_c t)  +  A_c·k_a·m(t)·cos(2π f_c t)</div>
+<div class="tokens">
+<div class="tok"><b>A<sub>c</sub>·cos(2π f<sub>c</sub> t)</b><small>carrier</small></div>
+<div class="tok"><b>+</b></div>
+<div class="tok hl"><b>A<sub>c</sub>·k<sub>a</sub>·m(t)·cos(2π f<sub>c</sub> t)</b><small>sideband-producing term</small></div>
+</div>
+<ul>
+<li>The carrier itself does not change with the message.</li>
+<li>The message information is carried by the sidebands.</li>
+<li>So sending the carrier uses power without adding any message information.</li>
+</ul>
+
+<h2>Total power</h2>
+<p>For <strong>single-tone</strong> AM (the message is one sinusoid) with modulation index <code>μ</code>:</p>
+<div class="math">P_(total) = P_c · (1 + {μ²//2})</div>
+<p><code>P_c</code> is the carrier power. The rest, <code>P_c·μ²/2</code>, is in the sidebands.</p>
+
+<h2>Efficiency</h2>
+<p><strong>Efficiency</strong> <code>η</code> is the share of the transmitted power that is in the sidebands.</p>
+<div class="math">η = {total sideband power//total transmitted power} = {μ²//2 + μ²}</div>
+<p>The best case in this lecture is 100% modulation (<code>μ = 1</code>):</p>
+<div class="math">η_(max) = {1//3} = 33.3%</div>
+<p>So even then, two-thirds of the transmitted power stays in the carrier.</p>
+<p>At 50% modulation (<code>μ = 0.5</code>), <code>η = 0.25 / 2.25 = 11.1%</code>. (added example)</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":460,"h":90,"els":[["shade",10,15,293,44,"no"],["shade",303,15,147,44],["dash",10,15,293,44],["dash",303,15,147,44],["t",156,42,"carrier: no information"],["t",376,42,"sidebands: message","acc"],["t",156,78,"2/3"],["t",376,78,"1/3","acc"]],"alt":"Power bar at 100 percent modulation: two-thirds is carrier with no information, one-third is sidebands with the message"}</script></figure>
+<p class="caption">Even at 100% modulation, only one-third of the power carries the message.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Carrier</td><td>The high-frequency sinusoid that is modulated.</td></tr>
+<tr><td>Sideband</td><td>A band of frequencies next to the carrier that holds the message.</td></tr>
+<tr><td>Modulation index <code>μ</code></td><td>A number for how deep the modulation is. 100% modulation is <code>μ = 1</code>.</td></tr>
+<tr><td>Efficiency <code>η</code></td><td>Sideband power divided by total transmitted power.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where is the message information in a conventional AM signal?","options":["In the carrier only","In the sidebands","Shared equally by the carrier and the DC offset","In the carrier ripple"],"answer":1,"why":"The carrier does not change with the message. The sidebands carry the information."},
+{"q":"What is the total power of single-tone AM?","options":["`P_c·(1 + μ²/2)`","`P_c·(1 + μ/2)`","`P_c·μ²/2`","`P_c·(2 + μ²)`"],"answer":0,"why":"It is the carrier power `P_c` plus the sideband power `P_c·μ²/2`."},
+{"q":"What is the efficiency at 100% modulation?","options":["100%","66.7%","50%","33.3%"],"answer":3,"why":"`η = 1/(2 + 1) = 1/3`."},
+{"q":"Why is sending the carrier wasteful?","options":["It doubles the bandwidth","It reverses the phase of the message","It uses power but adds no message information","It removes one sideband"],"answer":2,"why":"The carrier does not vary with the message, yet it takes most of the power."}
+]</script>
+</body>
+</html>

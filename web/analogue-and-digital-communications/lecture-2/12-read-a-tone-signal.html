@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Read a Tone Signal · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="12-read-a-tone-signal" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–17</p>
+<p>This lab practises L9, L10 and L11.</p>
+<h2>Brief</h2>
+<p>You observe a single-tone AM wave on a screen (added example). Use the envelope values to work out everything else about it.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Amax = 16 V
+Amin = 4 V
+fc   = 500 kHz
+fm   = 5 kHz
+ka   = 0.2 per volt</code></pre>
+<h2>Expected result</h2>
+<p><code>µ = 0.6</code>, <code>Ac = 10 V</code>, <code>Am = 3 V</code>, lines at 495, 500 and 505 kHz, and a bandwidth of 10 kHz.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Calculate `µ` and the percentage modulation.","Find the carrier amplitude `Ac`.","Find the message amplitude `Am`.","Write `s(t)`.","List the three frequency components with their peak amplitudes.","Calculate the transmission bandwidth."],
+"hints":["Use `µ = (Amax - Amin) / (Amax + Amin)`. Then use `Amax = Ac(1 + µ)`.","`µ = ka Am`, so `Am = µ / ka`. Each side frequency has amplitude `µAc/2`."],
+"solution":{"code":"µ  = (16 - 4) / (16 + 4) = 12 / 20 = 0.6      → 60% modulation\nAc = Amax / (1 + µ) = 16 / 1.6 = 10 V\nAm = µ / ka = 0.6 / 0.2 = 3 V\n\ns(t) = 10[1 + 0.6 cos(2π·5000t)] cos(2π·500000t)\n\nCarrier:               500 kHz, 10 V\nUpper side frequency:  505 kHz, 0.6 × 10 / 2 = 3 V\nLower side frequency:  495 kHz, 3 V\n\nB_T = 2 × 5 kHz = 10 kHz","note":"Since `µ < 1`, the wave is not overmodulated, so the envelope formula applies. You can check `Amin = 10 × (1 - 0.6) = 4 V`."}
+}</script>
+</body>
+</html>

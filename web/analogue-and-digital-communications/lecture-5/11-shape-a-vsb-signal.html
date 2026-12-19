@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Shape a VSB Signal · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="11-shape-a-vsb-signal">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–14</p>
+<p>VSB is generated much like SSB. You make DSB-SC first. The difference is in the filter.</p>
+
+<h2>Two stages</h2>
+<p>A product modulator, followed by a <code>sideband-shaping filter</code>. A local oscillator gives the carrier <code>c(t) = Ac cos(2π fc t)</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":620,"h":190,"els":[["a",15,50,110,50],["t",55,40,"m(t)"],["box",110,25,140,50,""],["t",180,46,"Product","big"],["t",180,64,"Modulator","big"],["a",250,50,368,50],["t",309,40,"DSB-SC wave"],["box",368,18,144,64,""],["t",440,39,"Sideband","big"],["t",440,56,"Shaping","big"],["t",440,73,"Filter","big"],["a",512,50,610,50],["t",562,40,"VSB-SC wave"],["box",110,133,140,48,""],["t",180,153,"Local","big"],["t",180,172,"Oscillator","big"],["a",180,133,180,75],["t",192,118,"c(t) = Ac cos(2πfc t)","lbl","start"]],"alt":"VSB generator: m(t) enters a product modulator fed by a local oscillator, the DSB-SC wave passes through a sideband shaping filter and leaves as a VSB-SC wave"}</script></figure>
+<p>First, make DSB-SC.</p>
+<pre data-lang="text"><code>s_DSB(t) = Ac m(t) cos(2π fc t)</code></pre>
+<p>Then pass it through a band-pass filter with response <code>H(f)</code>. The <code>response</code> tells how much of each frequency the filter lets through.</p>
+
+<h2>The spectrum</h2>
+<p>A <code>spectrum</code> shows which frequencies a signal contains. <code>M(f)</code> is the spectrum of the message <code>m(t)</code>.</p>
+<pre data-lang="text"><code>S_VSB(f) = (Ac / 2) [M(f − fc) + M(f + fc)] H(f)</code></pre>
+<ul>
+<li><code>M(f − fc)</code> is the message spectrum moved up to <code>+fc</code>.</li>
+<li><code>M(f + fc)</code> is the message spectrum moved down to <code>−fc</code>.</li>
+<li><code>H(f)</code> then shapes the result.</li>
+</ul>
+
+<h2>The job of the filter</h2>
+<p>The filter:</p>
+<ul>
+<li>Keeps most of the selected sideband.</li>
+<li>Allows a vestige of the opposite sideband.</li>
+<li>Shapes the two parts so the message can be recovered without <code>amplitude distortion</code> (some message frequencies coming out stronger or weaker than they should).</li>
+</ul>
+
+<h2>Compare the spectra</h2>
+<p>Picture the four spectra one under another.</p>
+<ol>
+<li>Message: one hump from <code>−B</code> to <code>B</code>, centred on <code>0</code>.</li>
+<li>DSB: two full humps, centred on <code>−fc</code> and <code>+fc</code>.</li>
+<li>SSB: only the outer half of each hump, cut sharply at <code>−fc</code> and <code>+fc</code>.</li>
+<li>VSB: the outer half plus a small vestige on the inner side of the carrier.</li>
+</ol>
+<figure class="fig" data-fig><script type="application/json">{"type":"plot","h":130,"x":[-10,10],"y":[0,1.4],"title":"(a) Message","ylabel":"M(f)","xlabel":"f","xt":[[-3,"−B"],[0,"0"],[3,"B"]],"areas":[[[-3,0],[-2.7,0.44],[-2.25,0.66],[-1.5,0.87],[-0.75,0.97],[0,1],[0.75,0.97],[1.5,0.87],[2.25,0.66],[2.7,0.44],[3,0]]],"lines":[[[-3,0],[-2.7,0.44],[-2.25,0.66],[-1.5,0.87],[-0.75,0.97],[0,1],[0.75,0.97],[1.5,0.87],[2.25,0.66],[2.7,0.44],[3,0]]],"alt":"Message spectrum: one hump from minus B to B"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"plot","h":130,"x":[-10,10],"y":[0,1.4],"title":"(b) DSB","ylabel":"S_DSB(f)","xlabel":"f","xt":[[-6,"−fc"],[0,"0"],[6,"fc"]],"areas":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-6.75,0.97],[-6,1],[-5.25,0.97],[-4.5,0.87],[-3.75,0.66],[-3.3,0.44],[-3,0]],[[3,0],[3.3,0.44],[3.75,0.66],[4.5,0.87],[5.25,0.97],[6,1],[6.75,0.97],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"lines":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-6.75,0.97],[-6,1],[-5.25,0.97],[-4.5,0.87],[-3.75,0.66],[-3.3,0.44],[-3,0]],[[3,0],[3.3,0.44],[3.75,0.66],[4.5,0.87],[5.25,0.97],[6,1],[6.75,0.97],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"alt":"DSB spectrum: full humps centred on minus fc and fc"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"plot","h":130,"x":[-10,10],"y":[0,1.4],"title":"(c) SSB","ylabel":"S_SSB(f)","xlabel":"f","xt":[[-6,"−fc"],[0,"0"],[6,"fc"]],"areas":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-6.75,0.97],[-6,1],[-6,0]],[[6,0],[6,1],[6.75,0.97],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"lines":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-6.75,0.97],[-6,1],[-6,0]],[[6,0],[6,1],[6.75,0.97],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"alt":"SSB spectrum: only the outer half of each hump, with vertical edges at minus fc and fc"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"plot","h":190,"x":[-10,10],"y":[0,1.6],"title":"(d) VSB","ylabel":"S_VSB(f)","xlabel":"f","xt":[[-6,"−fc"],[0,"0"],[4.5,"fc−fv"],[6,"fc"],[9,"fc+B"]],"areas":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-7,1],[-6.5,0.9],[-6,0.65],[-5.5,0.3],[-5,0.12],[-4.5,0]],[[4.5,0],[5,0.12],[5.5,0.3],[6,0.65],[6.5,0.9],[7,1],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"lines":[[[-9,0],[-8.7,0.44],[-8.25,0.66],[-7.5,0.87],[-7,1],[-6.5,0.9],[-6,0.65],[-5.5,0.3],[-5,0.12],[-4.5,0]],[[4.5,0],[5,0.12],[5.5,0.3],[6,0.65],[6.5,0.9],[7,1],[7.5,0.87],[8.25,0.66],[8.7,0.44],[9,0]]],"dash":[[4.5,0,4.5,1.3],[6,0,6,1.3],[9,0,9,1.3]],"dims":[[4.5,1.2,6,1.2],[6,1.2,9,1.2]],"texts":[[5.25,1.34,"fv"],[7.5,1.34,"B"],[-5,1.34,"VSB bandwidth = B + fv"]],"alt":"VSB spectrum: a smooth roll-off from fc down to fc minus fv and the sideband up to fc plus B, mirrored on the negative side. VSB bandwidth is B plus fv"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sideband-shaping filter</td><td>The filter that turns DSB-SC into VSB</td></tr>
+<tr><td>H(f)</td><td>Frequency response of the filter</td></tr>
+<tr><td>M(f)</td><td>Spectrum of the message</td></tr>
+<tr><td>Amplitude distortion</td><td>Unequal changes in the strength of message frequencies</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What comes first when you generate VSB this way?","options":["Making a DSB-SC signal","Low-pass filtering the carrier","Removing the low message frequencies","Adding a large carrier to the message"],"answer":0,"why":"The product modulator makes DSB-SC, and the filter then shapes it."},
+{"q":"In `S_VSB(f)`, what does `H(f)` stand for?","options":["The message spectrum","The carrier amplitude","The frequency response of the filter","The width of the vestige"],"answer":2,"why":"`H(f)` describes how the filter treats each frequency."},
+{"q":"What does the term `M(f − fc)` describe?","options":["The message spectrum moved to `−fc`","The message spectrum moved to `+fc`","The filter moved to `fc`","The carrier with its frequency removed"],"answer":1,"why":"`M(f − fc)` centres the message spectrum on `+fc`."},
+{"q":"How is the VSB filter different from an ideal SSB cut?","options":["It removes both sidebands","It passes both sidebands in full","It works on the message before modulation","It lets a vestige of the opposite sideband through"],"answer":3,"why":"VSB keeps a small part of the second sideband and shapes it for distortion-free recovery."}
+]</script>
+</body>
+</html>

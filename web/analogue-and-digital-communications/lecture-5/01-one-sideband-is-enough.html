@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 One Sideband Is Enough · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="01-one-sideband-is-enough">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p><code>DSB-SC</code> (double-sideband suppressed-carrier) saves carrier power. But it still sends two <code>sidebands</code>, and both contain the same message information. Sending the same thing twice costs bandwidth.</p>
+
+<h2>Send only one</h2>
+<p><code>Single-sideband modulation</code> (<code>SSB</code>) transmits only one sideband.</p>
+<ul>
+<li><code>Upper SSB</code> (<code>USB</code>) transmits the upper sideband, the one above the carrier frequency.</li>
+<li><code>Lower SSB</code> (<code>LSB</code>) transmits the lower sideband, the one below the carrier frequency.</li>
+<li>The separate carrier component is suppressed. This means it is not sent.</li>
+</ul>
+<p>Because the duplicated sideband is removed, SSB needs less bandwidth.</p>
+
+<h2>The bandwidth</h2>
+<p>Take a <code>low-pass message</code>: its frequencies run from <code>0</code> up to <code>W</code>.</p>
+<pre data-lang="text"><code>B_SSB = W</code></pre>
+<p><code>Conventional AM</code> and <code>DSB-SC</code> both need <code>2W</code>. SSB needs half of that.</p>
+<p>For example, if <code>W = 5 kHz</code>, DSB-SC needs <code>10 kHz</code> and SSB needs <code>5 kHz</code> (added example).</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Scheme</th><th>Sidebands sent</th><th>Carrier sent</th><th>Bandwidth</th></tr></thead>
+<tbody>
+<tr><td>Conventional AM</td><td>2</td><td>yes</td><td><code>2W</code></td></tr>
+<tr><td>DSB-SC</td><td>2</td><td>no</td><td><code>2W</code></td></tr>
+<tr><td>SSB</td><td>1</td><td>no</td><td><code>W</code></td></tr>
+</tbody>
+</table></div>
+<p class="caption">One sideband carries the whole message.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sideband</td><td>A band of frequencies on one side of the carrier that carries the message</td></tr>
+<tr><td>DSB-SC</td><td>Double-sideband suppressed-carrier: two sidebands, no separate carrier</td></tr>
+<tr><td>SSB</td><td>Single-sideband modulation: only one sideband is sent</td></tr>
+<tr><td>USB</td><td>Upper sideband SSB</td></tr>
+<tr><td>LSB</td><td>Lower sideband SSB</td></tr>
+<tr><td>W</td><td>The highest frequency of a low-pass message</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why is it wasteful to send both sidebands?","options":["The two sidebands cancel each other at the receiver","Both sidebands contain the same message information","One sideband contains only carrier power","The two sidebands always overlap"],"answer":1,"why":"The second sideband repeats the information of the first, but it takes extra bandwidth."},
+{"q":"What does `LSB` transmit?","options":["The carrier and the lower sideband","Both sidebands at a lower power","Only the upper sideband","Only the lower sideband"],"answer":3,"why":"Lower SSB sends the lower sideband, and the carrier is suppressed."},
+{"q":"A low-pass message extends from `0` to `4 kHz` (added example). What is the SSB bandwidth?","options":["4 kHz","8 kHz","2 kHz","16 kHz"],"answer":0,"why":"`B_SSB = W`, and here `W = 4 kHz`."},
+{"q":"Which two schemes need a bandwidth of `2W`?","options":["SSB and DSB-SC","SSB and conventional AM","Conventional AM and DSB-SC","Upper SSB and lower SSB"],"answer":2,"why":"Both send two sidebands, so both need `2W`."}
+]</script>
+</body>
+</html>

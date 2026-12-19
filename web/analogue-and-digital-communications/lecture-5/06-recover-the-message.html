@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Recover the Message · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="06-recover-the-message">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 8–9</p>
+<p>This lab practises L5.</p>
+<h2>Brief</h2>
+<p>You are the receiver. Follow each frequency through the product detector and the low-pass filter to find the original message tones. The numbers are new (added example).</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>carrier / local carrier: fc = 200 kHz (synchronized, φ = 0)
+received USB signal:     components at 200.5 kHz and 202 kHz
+rule: multiplying a tone at f by a carrier at fc gives tones at |f − fc| and f + fc</code></pre>
+<h2>Expected result</h2>
+<p>The formula, four frequencies, the two recovered tones, and one tone for the LSB case.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write the local carrier formula for this receiver.","List the four frequencies present after the product detector.","Say which of them the low-pass filter keeps.","Now suppose the signal is LSB with one component at `197 kHz`. Which message tone comes out?"],
+"hints":["Each received component gives one difference frequency and one sum frequency.","The frequencies near `2fc = 400 kHz` are the ones to remove."],
+"solution":{"code":"c_LO(t) = A'c cos(2π · 200000 t)\n\n200.5 kHz → 0.5 kHz and 400.5 kHz\n202 kHz   → 2 kHz   and 402 kHz\n\nlow-pass filter keeps: 0.5 kHz and 2 kHz\n\nLSB case: 197 kHz → 3 kHz and 397 kHz → output 3 kHz","note":"The difference frequencies are the message tones. The sum frequencies sit around `2fc`, so the filter removes them."}
+}</script>
+</body>
+</html>

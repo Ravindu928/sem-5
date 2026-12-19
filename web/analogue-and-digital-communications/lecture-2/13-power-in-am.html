@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Power in AM · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="13-power-in-am" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 18</p>
+<p>Each of the three components carries power. Here you work out how much.</p>
+
+<h2>Power of each component</h2>
+<p>Take an AM voltage across a resistance <code>R</code>, with peak carrier amplitude <code>Ac</code>.</p>
+<table class="tbl">
+<thead><tr><th>Component</th><th>Average power</th></tr></thead>
+<tbody>
+<tr><td>Carrier</td><td><code>Pc = Ac² / (2R)</code></td></tr>
+<tr><td>Upper side frequency</td><td><code>P_(USB) = µ²Ac² / (8R)</code></td></tr>
+<tr><td>Lower side frequency</td><td><code>P_(LSB) = µ²Ac² / (8R)</code></td></tr>
+<tr><td>Both side frequencies</td><td><code>P_(SB) = (µ²/2) Pc</code></td></tr>
+</tbody>
+</table>
+<p>A sinusoid with peak amplitude <code>A</code> across <code>R</code> has average power <code>A² / (2R)</code>. Put <code>A = µAc/2</code> into this to get each side-frequency power (added example).</p>
+
+<h2>Total power</h2>
+<div class="math">P_T = Pc (1 + µ²/2)</div>
+<p>For a fixed carrier amplitude, increasing <code>µ</code> increases the sideband power.</p>
+
+<figure class="fig" data-fig><script type="application/json">{"alt":"A stacked bar of carrier power and the two side-frequency powers","slider":{"kind":"ampower","label":"µ","min":0,"max":1,"step":0.1,"value":0.6}}</script></figure>
+<p class="caption">The carrier block stays fixed. Each side frequency holds <code>µ²Pc/4</code>, half of <code>P_(SB)</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>Pc</code></td><td>Average carrier power</td></tr>
+<tr><td><code>P_(SB)</code></td><td>Power in both side frequencies together</td></tr>
+<tr><td><code>P_T</code></td><td>Total transmitted power</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the carrier power across a resistance `R`?","options":["`Ac² / (2R)`","`Ac / R`","`Ac² / (8R)`","`µ²Ac² / (2R)`"],"answer":0,"why":"The carrier is a sinusoid of peak `Ac`, so its average power is `Ac² / (2R)`."},
+{"q":"Which formula gives the total transmitted power?","options":["`Pc (1 + µ)`","`Pc µ² / 2`","`Pc (1 + µ²/2)`","`Pc (1 + µ²/8)`"],"answer":2,"why":"Total power is the carrier power plus `(µ²/2) Pc` from the side frequencies."},
+{"q":"`Pc = 100 W` and `µ = 1` (added example). What is the total power?","options":["100 W","150 W","200 W","125 W"],"answer":1,"why":"`100 × (1 + 1/2) = 150 W`."},
+{"q":"`Ac` is fixed and `µ` goes up. What happens?","options":["Carrier power goes up","Sideband power goes down","Both stay the same","Sideband power goes up"],"answer":3,"why":"`P_(SB)` grows with `µ²`, while `Pc` depends only on `Ac` and `R`."}
+]</script>
+</body>
+</html>

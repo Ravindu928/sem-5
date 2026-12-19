@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Plan a VSB Channel · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="12-plan-a-vsb-channel">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11–14</p>
+<p>This lab practises L9, L10 and L11.</p>
+<h2>Brief</h2>
+<p>You have a video-like message with content close to <code>0 Hz</code>. Compare the three schemes and work out where the VSB signal sits. The numbers are new (added example).</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>message highest frequency: W  = 4 MHz
+vestige width:             fv = 0.75 MHz
+carrier frequency:         fc = 50 MHz
+kept sideband:             upper</code></pre>
+<h2>Expected result</h2>
+<p>Three bandwidths, a saving and an extra cost, one frequency range, a short reason, and one vestige width.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the bandwidth for DSB-SC, SSB and VSB.","Find how much bandwidth VSB saves compared with DSB-SC, and how much extra it uses compared with SSB.","Find the positive-frequency range of the VSB signal.","Explain in one sentence why you would not choose SSB here.","Another system has `W = 5 MHz` and a VSB bandwidth of `6.25 MHz`. Find `fv`."],
+"hints":["Use `2W` for DSB-SC, `W` for SSB and `W + fv` for VSB.","With the upper sideband kept, the range is `fc − fv` to `fc + W`."],
+"solution":{"code":"DSB-SC: 2 × 4       = 8 MHz\nSSB:    4 MHz\nVSB:    4 + 0.75    = 4.75 MHz\n\nsaving vs DSB-SC: 8 − 4.75    = 3.25 MHz\nextra vs SSB:     4.75 − 4    = 0.75 MHz\n\nVSB range: 50 − 0.75 to 50 + 4 = 49.25 MHz to 54 MHz\n\nfv = 6.25 − 5 = 1.25 MHz","note":"SSB is a poor choice because the message reaches close to `0 Hz`, so there is little gap for a filter to separate the sidebands. VSB gives the filter room for only `0.75 MHz` of extra bandwidth."}
+}</script>
+</body>
+</html>

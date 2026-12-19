@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Design a Coherent Receiver · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="12-design-a-coherent-receiver" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 9–12</p>
+<p>This lab practises L9, L10 and L11.</p>
+<h2>Brief</h2>
+<p>You are building the receiver for a DSB-SC link. Pick a safe filter cutoff, then check how phase errors change the output. (added example)</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>m(t) = 3·cos(2π·1000·t)
+W    = 5 kHz            message bandwidth allowed by the system
+f_c  = 100 kHz
+A_c  = 2
+A_c' = 2</code></pre>
+<h2>Expected result</h2>
+<p>Unwanted part <code>195–205 kHz</code>. Cutoff between <code>5 kHz</code> and <code>195 kHz</code>. <code>K = 2</code>. Outputs <code>6cos</code>, <code>3cos</code>, <code>0</code> and <code>-6cos</code> (all at <code>1 kHz</code>).</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write the received signal `s(t)` and the local carrier `c_(LO)(t)`.","Find the frequency range of the unwanted part of the multiplier output.","Give the allowed range for the ideal filter cutoff `f_(LPF)`.","Find `K`.","Write `v_o(t)` for `φ` = 0°, 60°, 90° and 180°."],
+"hints":["The unwanted part sits from `2 f_c - W` to `2 f_c + W`.","`K = A_c·A_c'/2`, and `v_o(t) = K·cos φ·m(t)`."],
+"solution":{"code":"1. s(t)    = 2·m(t)·cos(2π·100000t) = 6·cos(2π·1000t)·cos(2π·100000t)\n   c_LO(t) = 2·cos(2π·100000t + φ)\n\n2. 2·100 - 5 = 195 kHz  to  2·100 + 5 = 205 kHz\n\n3. W < f_LPF < 2f_c - W   →   5 kHz < f_LPF < 195 kHz\n\n4. K = 2·2/2 = 2\n\n5. φ = 0°:    v_o(t) =  6·cos(2π·1000t)\n   φ = 60°:   v_o(t) =  3·cos(2π·1000t)\n   φ = 90°:   v_o(t) =  0\n   φ = 180°:  v_o(t) = -6·cos(2π·1000t)","note":"The condition `f_c > W` holds easily, so there is a wide gap for the filter. The phase of the local carrier matters far more: an error can shrink, remove or invert the message."}
+}</script>
+</body>
+</html>

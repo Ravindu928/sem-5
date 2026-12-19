@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Measure the Modulation Index · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="10-measure-the-modulation-index" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 15–16</p>
+<p>You do not need to know <code>ka</code> to find <code>µ</code>. You can read it straight from the picture of the wave.</p>
+
+<h2>The largest and smallest envelope</h2>
+<p>For a single-tone AM wave without overmodulation:</p>
+<div class="math">Amax = Ac(1 + µ)
+Amin = Ac(1 - µ)</div>
+
+<h2>The formula for µ</h2>
+<p>Combine the two equations.</p>
+<div class="math">µ = {Amax - Amin//Amax + Amin}</div>
+<ul>
+<li><code>Percentage modulation</code> is <code>100µ%</code>.</li>
+<li>At 100% modulation, <code>µ = 1</code> and <code>Amin = 0</code>.</li>
+</ul>
+
+<h2>What different values look like</h2>
+<table class="tbl">
+<thead><tr><th>Value of µ</th><th>What you see</th></tr></thead>
+<tbody>
+<tr><td><code>µ = 0</code></td><td>No carrier-amplitude variation</td></tr>
+<tr><td><code>µ = 0.5</code></td><td>50% modulation, moderate envelope variation</td></tr>
+<tr><td><code>µ = 1</code></td><td>100% modulation, the minimum of the envelope touches zero</td></tr>
+<tr><td><code>µ &gt; 1</code></td><td>Overmodulation, envelope detection becomes distorted</td></tr>
+</tbody>
+</table>
+<p>The <code>Amax</code> and <code>Amin</code> formula is only for waves that are not overmodulated.</p>
+
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"am","mu":0,"peak":2.4,"fc":28,"w":300,"h":150,"left":12,"title":"No modulation","alt":"A carrier with a flat envelope"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","mu":0.5,"peak":2.4,"fc":28,"w":300,"h":150,"left":12,"title":"µ = 0.5","alt":"An AM wave with a gently swelling envelope"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","mu":1,"peak":2.4,"fc":28,"w":300,"h":150,"left":12,"title":"µ = 1","alt":"An AM wave whose envelope pinches to zero"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","mu":1.3,"peak":2.4,"fc":28,"w":300,"h":150,"left":12,"title":"µ = 1.3","alt":"An overmodulated wave whose envelope lines cross"}</script></figure>
+</div>
+<p>Move the slider to draw <code>Ac[1 + µ cos(2πfm t)] cos(2πfc t)</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"am","peak":2.6,"fc":28,"h":220,"ylabel":"s(t)","alt":"An AM wave drawn for the chosen modulation factor","slider":{"kind":"amwave","label":"µ","min":0,"max":1.5,"step":0.1,"value":0.5}}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>Amax</code></td><td>Maximum envelope amplitude</td></tr>
+<tr><td><code>Amin</code></td><td>Minimum envelope amplitude</td></tr>
+<tr><td>Percentage modulation</td><td><code>100µ%</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula gives `µ`?","options":["`(Amax + Amin) / (Amax - Amin)`","`(Amax - Amin) / (Amax + Amin)`","`Amax / Amin`","`(Amax - Amin) / 2`"],"answer":1,"why":"The difference of the two envelope values divided by their sum gives `µ`."},
+{"q":"`Amax = 6 V` and `Amin = 2 V` (added example). What is the percentage modulation?","options":["50%","33%","200%","75%"],"answer":0,"why":"`µ = (6 - 2) / (6 + 2) = 0.5`, which is 50%."},
+{"q":"What is `Amin` at 100% modulation?","options":["`Ac`","`2Ac`","`Amax`","0"],"answer":3,"why":"`Amin = Ac(1 - 1) = 0`."},
+{"q":"What does a wave with `µ = 0` look like?","options":["Its envelope touches zero","Its envelope lines cross","Its carrier amplitude does not vary","It has no carrier"],"answer":2,"why":"With `µ = 0` the message has no effect, so the amplitude stays constant."}
+]</script>
+</body>
+</html>

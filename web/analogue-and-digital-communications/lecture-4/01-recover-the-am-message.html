@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Recover the AM Message · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="01-recover-the-am-message" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p>In AM, the message rides on the <strong>envelope</strong> of the carrier. The envelope is the outline that follows the carrier peaks. A detector follows that outline, but what comes out is not yet a clean message.</p>
+
+<h2>Three things come out</h2>
+<p>The output of a practical detector is approximately:</p>
+<div class="math">v_o(t) ≈ A_c  +  A_c·k_a·m(t)  +  r(t)</div>
+<ul>
+<li><code>A_c</code> is a <strong>DC offset</strong>, a constant level.</li>
+<li><code>A_c·k_a·m(t)</code> is the <strong>message component</strong>. This is the part you want. <code>k_a</code> is the constant from the AM equation that sets how strongly the message changes the carrier amplitude.</li>
+<li><code>r(t)</code> is <strong>carrier ripple</strong>, a small high-frequency wobble left over from the carrier.</li>
+</ul>
+
+<h2>Clean it up</h2>
+<ol>
+<li>A <strong>low-pass filter</strong> reduces the high-frequency ripple and passes the message.</li>
+<li>A <strong>DC-blocking coupling capacitor</strong> removes the constant offset.</li>
+</ol>
+<ol class="steps">
+<li>Detector output</li>
+<li>Low-pass filter (removes ripple)</li>
+<li>DC-blocking capacitor (removes offset)</li>
+<li class="hl">Recovered message</li>
+</ol>
+<p>The signal that remains is proportional to the original message:</p>
+<div class="math">v_(recovered)(t) ≈ A_c·k_a·m(t)</div>
+
+<h2>A worked case</h2>
+<p>Take <code>A_c = 1 V</code> and 50% sinusoidal modulation. The ideal envelope moves between <code>0.5 V</code> and <code>1.5 V</code>. Remove the <code>1 V</code> offset and the message moves between <code>-0.5 V</code> and <code>+0.5 V</code>.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[0,2],"y":[-0.8,1.8],"yt":[0.5,1,1.5],"wave":{"kind":"sin","amp":0.5,"off":1,"per":1,"from":0,"to":2},"dash":[[0,1,2,1]],"title":"with offset (V)","alt":"Sine wave from 0.5 V to 1.5 V centred on a dashed 1 V line"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":190,"x":[0,2],"y":[-0.8,1.8],"yt":[-0.5,0,0.5],"wave":{"kind":"sin","amp":0.5,"per":1,"from":0,"to":2},"title":"offset removed (V)","alt":"The same sine wave from -0.5 V to +0.5 V centred on 0 V"}</script></figure>
+</div>
+<p class="caption">Filter the ripple, then block the DC.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Envelope</td><td>The outline that follows the peaks of the carrier.</td></tr>
+<tr><td>DC offset</td><td>A constant level added to a signal.</td></tr>
+<tr><td>Carrier ripple</td><td>Small high-frequency variation left over from the carrier.</td></tr>
+<tr><td>Low-pass filter</td><td>A filter that passes low frequencies and reduces high ones.</td></tr>
+<tr><td>Coupling capacitor</td><td>A capacitor in the signal path that blocks DC.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which part of the detector output carries the information?","options":["`A_c`","`r(t)`","`A_c·k_a·m(t)`","The sum of `A_c` and `r(t)`"],"answer":2,"why":"Only this term changes with the message `m(t)`."},
+{"q":"What removes the constant offset `A_c`?","options":["A DC-blocking coupling capacitor","A low-pass filter","A product modulator","A local oscillator"],"answer":0,"why":"A coupling capacitor blocks DC. A low-pass filter would let a constant level through."},
+{"q":"What is the low-pass filter for?","options":["To remove the message","To add a DC offset","To increase the carrier frequency","To reduce the high-frequency carrier ripple"],"answer":3,"why":"The ripple is high-frequency, so a low-pass filter reduces it while passing the message."},
+{"q":"With `A_c = 1 V` and 50% sinusoidal modulation, what range does the recovered message cover after the offset is removed?","options":["`0.5 V` to `1.5 V`","`-0.5 V` to `+0.5 V`","`-1 V` to `+1 V`","`0 V` to `1 V`"],"answer":1,"why":"The envelope is `0.5 V` to `1.5 V`. Subtracting `1 V` gives `-0.5 V` to `+0.5 V`."}
+]</script>
+</body>
+</html>

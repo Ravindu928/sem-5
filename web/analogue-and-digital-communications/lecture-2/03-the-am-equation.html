@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 The AM Equation · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="03-the-am-equation" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5–6</p>
+<p>Now you combine the message and the carrier. In AM, the message controls only one thing: the size of the carrier.</p>
+
+<h2>The principle</h2>
+<p><code>Amplitude modulation</code> (<code>AM</code>) is the process of varying the amplitude of the carrier linearly with the message signal, around a mean value.</p>
+<p>The AM wave is written like this.</p>
+<div class="math">s(t) = Ac[1 + ka m(t)] cos(2πfc t)</div>
+<ul>
+<li>The carrier amplitude changes according to <code>m(t)</code>.</li>
+<li>The carrier frequency stays the same.</li>
+<li>The carrier phase stays the same.</li>
+</ul>
+
+<div class="tokens" role="group" aria-label="The parts of the AM equation">
+<span class="tok"><b>Ac</b><small>carrier amplitude</small></span>
+<span class="tok hl"><b>[1 + ka m(t)]</b><small>amplitude factor that follows the message</small></span>
+<span class="tok"><b>cos(2πfc t)</b><small>unchanged carrier oscillation</small></span>
+</div>
+<p class="caption">Only the size changes. Frequency and phase stay the same.</p>
+
+<h2>Amplitude sensitivity</h2>
+<p><code>ka</code> is the <code>amplitude sensitivity</code> of the modulator. It decides how strongly the message changes the carrier amplitude.</p>
+<p>A larger <code>ka</code> gives bigger amplitude changes for the same message.</p>
+<p>When <code>Ac</code> and <code>m(t)</code> are measured in volts, <code>ka</code> has the unit <code>V⁻¹</code> (per volt). That makes <code>ka m(t)</code> a plain number with no unit.</p>
+
+<h2>When the message is off</h2>
+<p>Switch the message off, so <code>m(t) = 0</code>. The bracket becomes 1. Only the carrier is left.</p>
+<div class="math">c(t) = Ac cos(2πfc t)</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>AM</td><td>Varying the carrier amplitude linearly with the message, around a mean value</td></tr>
+<tr><td><code>s(t)</code></td><td>The AM wave</td></tr>
+<tr><td><code>ka</code></td><td>Amplitude sensitivity of the modulator, unit <code>V⁻¹</code></td></tr>
+<tr><td>Amplitude factor</td><td>The part <code>1 + ka m(t)</code> that scales the carrier</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which equation describes an AM wave?","options":["`s(t) = Ac cos(2πfc t + ka m(t))`","`s(t) = m(t) + Ac cos(2πfc t)`","`s(t) = Ac[1 + ka m(t)] cos(2πfc t)`","`s(t) = ka Ac cos(2πm(t) t)`"],"answer":2,"why":"The message sits inside the factor that scales the carrier amplitude."},
+{"q":"What stays unchanged in AM?","options":["The carrier frequency and phase","The carrier amplitude only","The message amplitude and the carrier amplitude","Nothing stays unchanged"],"answer":0,"why":"AM changes only the carrier amplitude."},
+{"q":"You make `ka` larger and keep the same message. What happens?","options":["The carrier frequency rises","The amplitude variations become greater","The amplitude variations become smaller","The message changes"],"answer":1,"why":"`ka` sets how strongly `m(t)` changes the carrier amplitude."},
+{"q":"`m(t) = 0`. What is `s(t)`?","options":["Zero","`ka cos(2πfc t)`","`Ac`","`Ac cos(2πfc t)`"],"answer":3,"why":"The factor `1 + ka m(t)` becomes 1, so only the carrier remains."}
+]</script>
+</body>
+</html>

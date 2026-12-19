@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Carrier and Message · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="02-carrier-and-message" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4</p>
+<p>AM starts with two signals. One is the carrier. The other is the message. You need a clear name for each part before you combine them.</p>
+
+<h2>The carrier wave</h2>
+<p>A sinusoidal carrier wave is written like this.</p>
+<div class="math">c(t) = Ac cos(2πfc t)</div>
+<ul>
+<li><code>Ac</code> is the carrier amplitude.</li>
+<li><code>fc</code> is the carrier frequency.</li>
+</ul>
+<p>For simplicity, the initial phase of the carrier is assumed to be zero.</p>
+
+<div class="tokens" role="group" aria-label="The parts of the carrier equation">
+<span class="tok"><b>c(t)</b><small>carrier signal</small></span>
+<span class="tok hl"><b>Ac</b><small>carrier amplitude</small></span>
+<span class="tok"><b>cos</b><small>sinusoidal shape</small></span>
+<span class="tok hl"><b>fc</b><small>carrier frequency</small></span>
+<span class="tok"><b>t</b><small>time</small></span>
+</div>
+
+<h2>The message signal</h2>
+<p><code>m(t)</code> is the <code>message signal</code>. It contains the information you want to transmit.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>c(t)</code></td><td>The carrier wave</td></tr>
+<tr><td><code>Ac</code></td><td>Carrier amplitude</td></tr>
+<tr><td><code>fc</code></td><td>Carrier frequency</td></tr>
+<tr><td><code>m(t)</code></td><td>Message signal</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In `c(t) = Ac cos(2πfc t)`, what is `Ac`?","options":["The message signal","The carrier frequency","The carrier amplitude","The initial phase"],"answer":2,"why":"`Ac` sets the peak size of the carrier."},
+{"q":"Which symbol stands for the signal that holds the information?","options":["`m(t)`","`c(t)`","`fc`","`Ac`"],"answer":0,"why":"`m(t)` is the message signal."},
+{"q":"What is assumed about the initial phase of the carrier here?","options":["It is 180°","It is zero","It equals the message","It changes with time"],"answer":1,"why":"The phase is set to zero to keep the equation simple."},
+{"q":"A carrier is `c(t) = 5 cos(2π·2000t)` (added example). What is `fc`?","options":["5 Hz","4000 Hz","2π Hz","2000 Hz"],"answer":3,"why":"Compare with `Ac cos(2πfc t)`: the number after `2π` that multiplies `t` is `fc`."}
+]</script>
+</body>
+</html>

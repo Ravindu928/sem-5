@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Build an AM Wave · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="04-build-an-am-wave" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4–6</p>
+<p>This lab practises L2 and L3.</p>
+<h2>Brief</h2>
+<p>You are given a carrier, a message and a modulator (added example). Build the AM wave and check how big the carrier gets at different message values.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>c(t) = 10 cos(2π·100000t)   volts
+m(t) = 3 cos(2π·1000t)      volts
+ka   = 0.2 per volt</code></pre>
+<h2>Expected result</h2>
+<p>A single equation for <code>s(t)</code>, four amplitude values in volts, a frequency of <code>100 kHz</code>, and a clear statement that a smaller <code>ka</code> gives a smaller swing.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write down `Ac` and `fc`.","Write the full AM wave `s(t)`.","Find the carrier amplitude `Ac[1 + ka m(t)]` when `m(t)` is `+3 V`, `0 V`, `+1.5 V` and `-3 V`.","State the frequency of the carrier inside `s(t)`.","Repeat the amplitude for `m(t) = +3 V` and `m(t) = -3 V` with `ka = 0.1`. Say what changed."],
+"hints":["Match the carrier with `Ac cos(2πfc t)`. Then put `ka` and `m(t)` into the bracket.","Work out `ka m(t)` first, add 1, then multiply by `Ac`."],
+"solution":{"code":"Ac = 10 V, fc = 100000 Hz = 100 kHz\n\ns(t) = 10[1 + 0.2 × 3 cos(2π·1000t)] cos(2π·100000t)\n     = 10[1 + 0.6 cos(2π·1000t)] cos(2π·100000t)\n\nka = 0.2\nm = +3 V    →  10 × (1 + 0.6) = 16 V\nm =  0 V    →  10 × (1 + 0)   = 10 V\nm = +1.5 V  →  10 × (1 + 0.3) = 13 V\nm = -3 V    →  10 × (1 - 0.6) =  4 V\n\nka = 0.1\nm = +3 V    →  10 × (1 + 0.3) = 13 V\nm = -3 V    →  10 × (1 - 0.3) =  7 V","note":"The amplitude moves above and below the mean value of 10 V as the message goes up and down. The carrier frequency stays at 100 kHz. With `ka = 0.1` the swing is from 7 V to 13 V instead of 4 V to 16 V."}
+}</script>
+</body>
+</html>

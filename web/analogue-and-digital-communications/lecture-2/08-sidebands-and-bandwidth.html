@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Sidebands and Bandwidth · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-2" data-page="08-sidebands-and-bandwidth" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11–12</p>
+<p>So far you looked at AM over time. Now look at which frequencies it uses. This view is called the <code>spectrum</code>.</p>
+
+<h2>The spectrum moves</h2>
+<p>Take a message limited to frequencies between <code>-W</code> and <code>W</code>. Modulation shifts the message spectrum so that it is centred around <code>+fc</code> and <code>-fc</code>.</p>
+<p>Conventional AM contains the carrier and two <code>sidebands</code>.</p>
+
+<h2>Around the positive carrier frequency</h2>
+<ul>
+<li>The message spectrum from <code>-W</code> to <code>0</code> becomes the <code>lower sideband</code>.</li>
+<li>The message spectrum from <code>0</code> to <code>W</code> becomes the <code>upper sideband</code>.</li>
+</ul>
+<table class="tbl">
+<thead><tr><th>Component</th><th>Frequency or frequency range</th></tr></thead>
+<tbody>
+<tr><td>Lower sideband</td><td><code>fc - W</code> to <code>fc</code></td></tr>
+<tr><td>Carrier</td><td><code>fc</code></td></tr>
+<tr><td>Upper sideband</td><td><code>fc</code> to <code>fc + W</code></td></tr>
+</tbody>
+</table>
+<p>The condition <code>fc &gt; W</code> keeps the copy at <code>+fc</code> apart from the copy at <code>-fc</code>.</p>
+
+<p><strong>(a) Message spectrum <code>M(f)</code></strong></p>
+<figure class="fig" data-fig><script type="application/json">{"x":[-3,3],"y":[0,1.25],"h":150,"left":40,"areas":[[[-1,0],[0,1],[1,0]]],"xt":[[-1,"−W"],[0,"0"],[1,"W"]],"texts":[[-0.1,1,"M(0)","end"],[2.8,0.12,"f"]],"ylabel":"M(f)","alt":"A triangular message spectrum from minus W to W with peak M of 0 at zero"}</script></figure>
+<p><strong>(b) AM spectrum <code>S(f)</code></strong></p>
+<figure class="fig" data-fig><script type="application/json">{"x":[-6,6],"y":[0,2.3],"h":230,"areas":[[[-5.4,0],[-4,1],[-2.6,0]],[[2.6,0],[4,1],[5.4,0]]],"arrows":[[-4,1.7],[4,1.7]],"dash":[[-4,1,4,1]],"xt":[[-5.4,"−fc−W"],[-4,"−fc"],[-2.6,"−fc+W"],[0,"0"],[2.6,"fc−W"],[4,"fc"],[5.4,"fc+W"]],"texts":[[4,1.95,"(Ac/2) δ(f − fc)"],[-4,1.95,"(Ac/2) δ(f + fc)"],[0.15,1.08,"½ ka Ac M(0)","start"],[2.6,0.72,"Lower","end"],[2.6,0.5,"sideband","end"],[5,0.72,"Upper","start"],[5,0.5,"sideband","start"],[5.95,0.12,"f","end"]],"ylabel":"S(f)","alt":"The AM spectrum: a triangle and an impulse around plus fc and a mirror copy around minus fc, with the lower and upper sidebands labelled"}</script></figure>
+
+<h2>Transmission bandwidth</h2>
+<p>The bandwidth runs from the lowest positive frequency to the highest.</p>
+<div class="math">B_(AM) = (fc + W) - (fc - W) = 2W</div>
+<p>So conventional AM needs twice the message bandwidth.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Spectrum</td><td>The frequencies a signal contains</td></tr>
+<tr><td>Lower sideband</td><td>The part from <code>fc - W</code> to <code>fc</code></td></tr>
+<tr><td>Upper sideband</td><td>The part from <code>fc</code> to <code>fc + W</code></td></tr>
+<tr><td>Transmission bandwidth</td><td>Width of the band the AM signal occupies, <code>2W</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where is the upper sideband at positive frequencies?","options":["`0` to `W`","`fc - W` to `fc`","`fc` to `fc + W`","`fc + W` to `2fc`"],"answer":2,"why":"The upper sideband sits just above the carrier frequency."},
+{"q":"A message has `W = 5 kHz` (added example). What is the AM bandwidth?","options":["5 kHz","10 kHz","2.5 kHz","`fc` + 5 kHz"],"answer":1,"why":"`B_(AM) = 2W = 10 kHz`."},
+{"q":"What does conventional AM contain?","options":["The carrier and both sidebands","The upper sideband only","Both sidebands without a carrier","The carrier only"],"answer":0,"why":"The spectrum has the carrier line and the two sidebands."},
+{"q":"Which part of the message spectrum becomes the lower sideband?","options":["From `0` to `W`","Only the point at `0`","From `W` to `2W`","From `-W` to `0`"],"answer":3,"why":"After shifting by `fc`, the range `-W` to `0` lands just below the carrier."}
+]</script>
+</body>
+</html>

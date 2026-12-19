@@ -20,6 +20,60 @@ window.SITE = {
             { n: 11, title: "Work Out Your Mark",          slug: "11-work-out-your-mark",          type: "LAB",    min: 7, xp: 22 },
             { n: 12, title: "Books for the Course",        slug: "12-books-for-the-course",        type: "LESSON", min: 4, xp: 10 }
           ]
+        },
+        {
+          ch: 2, title: "Amplitude Modulation", slug: "lecture-2",
+          pages: [
+            { n: 1,  title: "What Is Modulation",           slug: "01-what-is-modulation",           type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "Carrier and Message",          slug: "02-carrier-and-message",          type: "LESSON", min: 4,  xp: 10 },
+            { n: 3,  title: "The AM Equation",              slug: "03-the-am-equation",              type: "LESSON", min: 7,  xp: 15 },
+            { n: 4,  title: "Build an AM Wave",             slug: "04-build-an-am-wave",             type: "LAB",    min: 8,  xp: 25 },
+            { n: 5,  title: "Follow the Envelope",          slug: "05-follow-the-envelope",          type: "LESSON", min: 7,  xp: 15 },
+            { n: 6,  title: "Overmodulation",               slug: "06-overmodulation",               type: "LESSON", min: 7,  xp: 15 },
+            { n: 7,  title: "Spot Overmodulation",          slug: "07-spot-overmodulation",          type: "LAB",    min: 8,  xp: 25 },
+            { n: 8,  title: "Sidebands and Bandwidth",      slug: "08-sidebands-and-bandwidth",      type: "LESSON", min: 8,  xp: 20 },
+            { n: 9,  title: "Single-Tone Modulation",       slug: "09-single-tone-modulation",       type: "LESSON", min: 7,  xp: 15 },
+            { n: 10, title: "Measure the Modulation Index", slug: "10-measure-the-modulation-index", type: "LESSON", min: 6,  xp: 15 },
+            { n: 11, title: "Three Frequencies",            slug: "11-three-frequencies",            type: "LESSON", min: 6,  xp: 15 },
+            { n: 12, title: "Read a Tone Signal",           slug: "12-read-a-tone-signal",           type: "LAB",    min: 10, xp: 30 },
+            { n: 13, title: "Power in AM",                  slug: "13-power-in-am",                  type: "LESSON", min: 7,  xp: 15 },
+            { n: 14, title: "Depth and Power",              slug: "14-depth-and-power",              type: "LESSON", min: 5,  xp: 15 },
+            { n: 15, title: "Split the Power",              slug: "15-split-the-power",              type: "LAB",    min: 9,  xp: 30 }
+          ]
+        },
+        {
+          ch: 4, title: "AM Limitations and DSB-SC Modulation", slug: "lecture-4",
+          pages: [
+            { n: 1,  title: "Recover the AM Message",     slug: "01-recover-the-am-message",     type: "LESSON", min: 6,  xp: 15 },
+            { n: 2,  title: "The Carrier Wastes Power",   slug: "02-the-carrier-wastes-power",   type: "LESSON", min: 7,  xp: 18 },
+            { n: 3,  title: "AM Wastes Bandwidth",        slug: "03-am-wastes-bandwidth",        type: "LESSON", min: 5,  xp: 12 },
+            { n: 4,  title: "Measure AM's Waste",         slug: "04-measure-ams-waste",          type: "LAB",    min: 9,  xp: 28 },
+            { n: 5,  title: "Suppress the Carrier",       slug: "05-suppress-the-carrier",       type: "LESSON", min: 6,  xp: 15 },
+            { n: 6,  title: "Phase Reversals",            slug: "06-phase-reversals",            type: "LESSON", min: 8,  xp: 20 },
+            { n: 7,  title: "The DSB-SC Spectrum",        slug: "07-the-dsb-sc-spectrum",        type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Analyse a DSB-SC Signal",    slug: "08-analyse-a-dsb-sc-signal",    type: "LAB",    min: 9,  xp: 28 },
+            { n: 9,  title: "Coherent Detection",         slug: "09-coherent-detection",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 10, title: "Filter Out the Message",     slug: "10-filter-out-the-message",     type: "LESSON", min: 7,  xp: 18 },
+            { n: 11, title: "Carrier Phase Error",        slug: "11-carrier-phase-error",        type: "LESSON", min: 5,  xp: 12 },
+            { n: 12, title: "Design a Coherent Receiver", slug: "12-design-a-coherent-receiver", type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
+          ch: 5, title: "Single-Sideband and Vestigial-Sideband Modulation", slug: "lecture-5",
+          pages: [
+            { n: 1,  title: "One Sideband Is Enough",     slug: "01-one-sideband-is-enough",     type: "LESSON", min: 5, xp: 10 },
+            { n: 2,  title: "The Filter Method",          slug: "02-the-filter-method",          type: "LESSON", min: 7, xp: 15 },
+            { n: 3,  title: "SSB Frequency Ranges",       slug: "03-ssb-frequency-ranges",       type: "LESSON", min: 7, xp: 15 },
+            { n: 4,  title: "Find the Sidebands",         slug: "04-find-the-sidebands",         type: "LAB",    min: 8, xp: 25 },
+            { n: 5,  title: "Coherent Detection",         slug: "05-coherent-detection",         type: "LESSON", min: 7, xp: 15 },
+            { n: 6,  title: "Recover the Message",        slug: "06-recover-the-message",        type: "LAB",    min: 8, xp: 25 },
+            { n: 7,  title: "Frequency Translation",      slug: "07-frequency-translation",      type: "LESSON", min: 7, xp: 15 },
+            { n: 8,  title: "Choose the Local Frequency", slug: "08-choose-the-local-frequency", type: "LAB",    min: 8, xp: 25 },
+            { n: 9,  title: "Why Use VSB",                slug: "09-why-use-vsb",                type: "LESSON", min: 5, xp: 10 },
+            { n: 10, title: "The Vestige and Bandwidth",  slug: "10-the-vestige-and-bandwidth",  type: "LESSON", min: 6, xp: 15 },
+            { n: 11, title: "Shape a VSB Signal",         slug: "11-shape-a-vsb-signal",         type: "LESSON", min: 8, xp: 20 },
+            { n: 12, title: "Plan a VSB Channel",         slug: "12-plan-a-vsb-channel",         type: "LAB",    min: 9, xp: 30 }
+          ]
         }
       ]
     },

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Carrier Phase Error · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="11-carrier-phase-error" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12</p>
+<p>What if the local carrier is out of step? The recovered message is multiplied by <code>cos φ</code>.</p>
+
+<h2>One factor decides</h2>
+<div class="math">v_o(t) = K·cos φ·m(t),     K = {A_c·A_c'//2}</div>
+
+<h2>Common phase errors</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Phase error <code>φ</code></th><th><code>cos φ</code></th><th>Recovered output</th></tr></thead>
+<tbody>
+<tr><td>0°</td><td>1</td><td>Full reference amplitude</td></tr>
+<tr><td>30°</td><td>0.866</td><td>Reduced amplitude</td></tr>
+<tr><td>60°</td><td>0.5</td><td>Half amplitude</td></tr>
+<tr class="hl"><td>90°</td><td>0</td><td>Zero output</td></tr>
+<tr><td>180°</td><td>-1</td><td>Inverted message</td></tr>
+</tbody>
+</table></div>
+<p>So at <code>90°</code> you get nothing at all, even though the signal is arriving. At <code>180°</code> you get the message upside down.</p>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":190,"x":[0,2],"y":[-1.2,1.2],"yt":[-1,0,1],"wave":{"kind":"cos","amp":1,"per":1,"from":0,"to":2},"tones":[{"fm":1,"cls":"dash-line"}],"alt":"Recovered sine wave scaled by cos phi, compared with the dashed full-amplitude reference","slider":{"kind":"cosphi","label":"phase error φ","min":0,"max":180,"step":5,"value":0}}</script></figure>
+<p class="caption">The output follows <code>cos φ</code>. The dashed curve is the output with no phase error.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Reference amplitude</td><td>The output amplitude <code>K</code> times the message, obtained with no phase error.</td></tr>
+<tr><td>Inverted message</td><td>The message with its sign flipped.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What multiplies the recovered message when there is a phase error `φ`?","options":["`sin φ`","`cos φ`","`φ/2`","`cos 2φ`"],"answer":1,"why":"The filtered output is `K·cos φ·m(t)`."},
+{"q":"What is the output when `φ = 90°`?","options":["Zero","Half amplitude","Inverted message","Full amplitude"],"answer":0,"why":"`cos 90° = 0`."},
+{"q":"A phase error gives half of the reference amplitude. Which value in the table is it?","options":["30°","45°","60°","90°"],"answer":2,"why":"`cos 60° = 0.5`."},
+{"q":"What happens at `φ = 180°`?","options":["The output is zero","The output doubles","Only the carrier comes out","The message comes out inverted"],"answer":3,"why":"`cos 180° = -1`, so the sign of the message flips."}
+]</script>
+</body>
+</html>

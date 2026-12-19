@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 AM Wastes Bandwidth · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="03-am-wastes-bandwidth" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4</p>
+<p>The second limitation of conventional AM is that it takes twice as much spectrum as the message needs.</p>
+
+<h2>Two sidebands</h2>
+<p><strong>Bandwidth</strong> is the width of the range of frequencies a signal uses. For a message with bandwidth <code>W</code>:</p>
+<ul>
+<li>The <strong>lower sideband</strong> goes from <code>f_c - W</code> to <code>f_c</code>.</li>
+<li>The <strong>upper sideband</strong> goes from <code>f_c</code> to <code>f_c + W</code>.</li>
+</ul>
+<p>Both sidebands hold the same message information. Only the order of the frequencies is different.</p>
+
+<h2>Total bandwidth</h2>
+<div class="math">B_(AM) = (f_c + W) - (f_c - W) = 2W</div>
+<p>Only one sideband is needed to convey the message.</p>
+<p>For example, a message bandwidth of <code>5 kHz</code> needs <code>10 kHz</code> with conventional AM.</p>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":210,"x":[0,10],"y":[-0.7,1.5],"xt":[[3,"f_{c} − W"],[5,"f_{c}"],[7,"f_{c} + W"]],"areas":[[[3,0],[3,0.25],[5,0.7],[5,0]],[[5,0],[5,0.7],[7,0.25],[7,0]]],"arrows":[[5,1.2]],"texts":[[5,1.32,"carrier"],[3.9,0.14,"LSB"],[6.1,0.14,"USB"],[5,-0.55,"2W"]],"dims":[[3,-0.25,7,-0.25]],"xlabel":"frequency","alt":"AM spectrum: a carrier spike at the carrier frequency, the lower sideband just below it and the mirror-image upper sideband just above it, together 2W wide"}</script></figure>
+<p class="caption">Two sidebands, one message.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Bandwidth</td><td>The width of the frequency range a signal uses.</td></tr>
+<tr><td>Lower sideband (LSB)</td><td>The band from <code>f_c - W</code> to <code>f_c</code>.</td></tr>
+<tr><td>Upper sideband (USB)</td><td>The band from <code>f_c</code> to <code>f_c + W</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the bandwidth of conventional AM for a message of bandwidth `W`?","options":["`W`","`f_c + W`","`2 f_c`","`2W`"],"answer":3,"why":"`(f_c + W) - (f_c - W) = 2W`."},
+{"q":"Which range is the upper sideband?","options":["`f_c - W` to `f_c`","`f_c` to `f_c + W`","`0` to `W`","`f_c` to `2 f_c`"],"answer":1,"why":"The upper sideband sits just above the carrier frequency."},
+{"q":"How do the two sidebands compare?","options":["They hold the same information in a different frequency order","Each holds half of the message","One holds the message and the other holds the carrier","The lower one holds noise only"],"answer":0,"why":"Both contain the same message information, so only one is needed."},
+{"q":"A message has a bandwidth of `5 kHz`. How much bandwidth does conventional AM need?","options":["`5 kHz`","`2.5 kHz`","`10 kHz`","`25 kHz`"],"answer":2,"why":"`2W = 2 × 5 kHz = 10 kHz`."}
+]</script>
+</body>
+</html>

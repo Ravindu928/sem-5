@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 The Filter Method · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-5" data-page="02-the-filter-method">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3–4</p>
+<p>How do you get only one sideband? The simplest idea is to make both, then throw one away. This is the <code>frequency discrimination method</code>, also called the <code>filter method</code>.</p>
+
+<h2>Two stages</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Stage</th><th>Operation</th></tr></thead>
+<tbody>
+<tr><td>Product modulator</td><td>Multiply the message by the carrier to make DSB-SC</td></tr>
+<tr><td>Band-pass filter</td><td>Pass the sideband you want and reject the other</td></tr>
+</tbody>
+</table></div>
+<p>A <code>product modulator</code> multiplies two signals. The diagram in the lecture calls this block a <code>balanced modulator</code>. A <code>carrier oscillator</code> supplies the carrier <code>c(t)</code>.</p>
+<p>A <code>band-pass filter</code> (<code>BPF</code>) lets through one range of frequencies and blocks the rest.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":620,"h":210,"els":[["t",40,86,"Message"],["t",40,102,"signal m(t)"],["a",78,95,115,95],["box",115,70,130,50,""],["t",180,91,"Balanced","big"],["t",180,109,"Modulator","big"],["a",245,95,340,95],["t",292,70,"DSB-SC"],["t",292,85,"signal"],["box",340,70,130,50,""],["t",405,91,"Band-Pass","big"],["t",405,109,"Filter (BPF)","big"],["t",405,20,"Selects only one sideband"],["a",405,28,405,68],["a",470,95,505,95],["box",505,75,105,40,"SSB Output"],["t",557,135,"USB or LSB"],["t",557,151,"Bandwidth = W"],["box",115,156,130,48,""],["t",180,176,"Carrier","big"],["t",180,195,"oscillator c(t)","big"],["a",180,156,180,122]],"alt":"Filter method: the message m(t) enters a balanced modulator fed by a carrier oscillator c(t), the DSB-SC signal passes through a band-pass filter that selects only one sideband, and the SSB output is USB or LSB with bandwidth W"}</script></figure>
+
+<h2>The signal in the middle</h2>
+<p>After the first stage you have a DSB-SC signal.</p>
+<pre data-lang="text"><code>s_DSB(t) = Ac m(t) cos(2π fc t)</code></pre>
+<ul>
+<li><code>Ac</code> is the carrier amplitude.</li>
+<li><code>m(t)</code> is the message signal.</li>
+<li><code>fc</code> is the carrier frequency.</li>
+</ul>
+
+<h2>Pick a side</h2>
+<p>The filter decides which kind of SSB you get.</p>
+<ul>
+<li>For <code>USB</code>, it selects the frequencies above <code>fc</code>.</li>
+<li>For <code>LSB</code>, it selects the frequencies below <code>fc</code>.</li>
+</ul>
+<p>The output is SSB with bandwidth <code>W</code>.</p>
+<p>The main design challenge is the filter itself. It must reject the unwanted sideband strongly enough while keeping the wanted one intact.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Filter method</td><td>Making SSB by generating DSB-SC and filtering out one sideband</td></tr>
+<tr><td>Product modulator</td><td>A block that multiplies the message by the carrier</td></tr>
+<tr><td>Band-pass filter</td><td>A filter that passes one range of frequencies and rejects others</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What comes out of the product modulator in the filter method?","options":["A DSB-SC signal","A finished SSB signal","The message with its low frequencies removed","A conventional AM signal with a strong carrier"],"answer":0,"why":"Multiplying the message by the carrier gives DSB-SC. The filter comes after."},
+{"q":"You want `USB`. Which frequencies must the filter pass?","options":["Those below `fc`","Those around `2fc`","Those above `fc`","Those from `0` to `W`"],"answer":2,"why":"The upper sideband sits above the carrier frequency."},
+{"q":"What is the main design challenge of the filter method?","options":["Making a carrier with a large amplitude","Adding the carrier back after filtering","Keeping both sidebands equal in size","Rejecting the unwanted sideband well while keeping the wanted one"],"answer":3,"why":"The two sidebands can sit close together, so the filter must separate them sharply."},
+{"q":"Which other name does the filter method have?","options":["Coherent detection","Frequency discrimination method","Frequency translation","Vestigial method"],"answer":1,"why":"The lecture calls it the frequency discrimination method, or filter method."}
+]</script>
+</body>
+</html>

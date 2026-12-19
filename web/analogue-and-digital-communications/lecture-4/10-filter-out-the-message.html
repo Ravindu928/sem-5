@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Filter Out the Message · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-4" data-page="10-filter-out-the-message" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11</p>
+<p>The multiplier output contains two things: the message you want, and a copy of it around twice the carrier frequency. The low-pass filter keeps the first and rejects the second.</p>
+
+<h2>Inside the product</h2>
+<p>This step is not written on the slides. It uses the identity <code>cos A·cos B = ½[cos(A - B) + cos(A + B)]</code>. (added step)</p>
+<div class="math">v(t) = s(t)·c_(LO)(t)
+     = A_c·A_c'·m(t)·cos(2π f_c t)·cos(2π f_c t + φ)
+     = {A_c·A_c'//2}·cos φ·m(t)              ← slow: the message
+     + {A_c·A_c'//2}·m(t)·cos(4π f_c t + φ)  ← fast: around 2 f_c</div>
+
+<h2>Choose the cutoff</h2>
+<p>The filter must pass the message bandwidth and reject the part around <code>2 f_c</code>. For an ideal filter, a suitable <strong>cutoff frequency</strong> satisfies:</p>
+<div class="math">W &lt; f_(LPF) &lt; 2 f_c - W</div>
+<p>This separation is possible when <code>f_c &gt; W</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":200,"x":[-12,12],"y":[0,1.4],"xt":[[-8,"−2f_{c}"],[-4,"−f_{LPF}"],[-2,"−W"],[2,"W"],[4,"f_{LPF}"],[8,"2f_{c}"]],"areas":[[[-10,0],[-10,0.4],[-6,0.4],[-6,0]],[[-2,0],[-2,0.8],[2,0.8],[2,0]],[[6,0],[6,0.4],[10,0.4],[10,0]]],"dash":[[-4,0,-4,1.05],[-4,1.05,4,1.05],[4,1.05,4,0]],"texts":[[0,0.35,"message"],[-8,0.52,"around −2f_{c}"],[8,0.52,"around 2f_{c}"],[0,1.17,"ideal low-pass"]],"ylabel":"V(f)","alt":"Spectrum of the multiplier output: the message block from minus W to W, smaller blocks around plus and minus twice the carrier frequency, and a dashed ideal low-pass rectangle whose edges sit in the gap"}</script></figure>
+<p class="caption">Put the cutoff in the gap between <code>W</code> and <code>2 f_c - W</code>.</p>
+
+<h2>The output</h2>
+<p>After filtering:</p>
+<div class="math">v_o(t) = {A_c·A_c'//2}·cos φ·m(t)</div>
+<p>With perfect synchronization (<code>φ = 0</code>):</p>
+<div class="math">v_o(t) = {A_c·A_c'//2}·m(t)</div>
+<p>The recovered signal has the same shape as the original message, scaled by a constant.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Cutoff frequency <code>f_(LPF)</code></td><td>The frequency where an ideal low-pass filter stops passing signals.</td></tr>
+<tr><td>Perfect synchronization</td><td>The local carrier has the right frequency and no phase error.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which component must the low-pass filter reject?","options":["The message from `0` to `W`","The part around `2 f_c`","Everything below `W`","The factor `cos φ`"],"answer":1,"why":"The multiplication makes a high-frequency part around `2 f_c`, which is not wanted."},
+{"q":"Which cutoff condition is correct for an ideal filter?","options":["`f_(LPF) < W`","`f_(LPF) > 2 f_c + W`","`f_c < f_(LPF) < W`","`W < f_(LPF) < 2 f_c - W`"],"answer":3,"why":"The cutoff is above the message band and below the lowest high-frequency part."},
+{"q":"When can the two parts be separated?","options":["When `f_c > W`","When `f_c < W`","When `φ = 90°`","When `A_c = A_c'`"],"answer":0,"why":"With `f_c > W`, there is a gap between `W` and `2 f_c - W`."},
+{"q":"What is the output when `φ = 0`?","options":["`A_c·A_c'·m(t)`","`A_c·|m(t)|`","`(A_c·A_c'/2)·m(t)`","Zero"],"answer":2,"why":"`cos 0 = 1`, leaving the message scaled by `A_c·A_c'/2`."}
+]</script>
+</body>
+</html>
