@@ -232,6 +232,7 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 .fig .head.hl { fill: var(--accent); }
 .fig .sig { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
 .fig .sig.dashed { stroke-width: 1.5; stroke-dasharray: 6 4; }
+.fig .sig.am { stroke-width: 1.3; }
 .fig .stem { stroke: var(--muted); stroke-width: 1.5; }
 .fig .stem.hl { stroke: var(--accent); stroke-width: 2.5; }
 .fig .pt { fill: var(--text); }

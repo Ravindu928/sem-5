@@ -419,6 +419,7 @@
     if (c.wave) { var wp = [], from = c.wave.from, to = c.wave.to; for (var i = 0; i <= 160; i++) { var v = from + (to - from) * i / 160; wp.push([v, waveAt(c.wave, v)]); } s += sPath(poly(map(wp)), c.wave.dashed ? "sig dashed" : "sig"); }
     if (c.humps) { var hu = c.humps; seq(hu.from, hu.to).forEach(function (n) { var hp = []; for (var j = 0; j <= 30; j++) { var u = -1 + j / 15; hp.push([n + u * hu.half, hu.h * Math.sqrt(Math.max(0, 1 - u * u))]); } s += sPath(poly(map(hp)), "sig") + sLine(X(n), Y(0), X(n), Y(hu.h), "dash"); }); }
     (c.lines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig"); });
+    (c.dlines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig dashed"); });
     (c.smooth || []).forEach(function (p) { s += sPath(smoothPath(map(p)), "sig"); });
     /* frequency responses: |H| from the coefficients of z^0, z^-1, z^-2 ... on top (b) and bottom (a); db plots 20·log10 */
     (c.resp || []).forEach(function (h) {
@@ -537,7 +538,7 @@
     });
     return s + "</svg>";
   }
-  function figSvg(c) { return c.type === "circuit" ? circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c); }
+  function figSvg(c) { return c.type === "am" ? amSvg(c) : c.type === "circuit" ?circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c); }
   /* plot slider kinds: each returns the label text and, optionally, a plot config */
   var SLIDERS = {
     /* step size of a B-bit converter over a ±10 V range */
@@ -630,6 +631,72 @@
         stemPlot(c, prod, [0, 1.3], "x[i] h[" + v + "-i]", { h: 130 }) + stemPlot(c, out, [0, 2.1], "y[n] so far", { h: 140, hl: [v], yt: [1, 2] }) };
     }
   };
+  /* AM waveforms: s(x) = [1 + mu·m(x)]·cos(2π·fc·x) for x from 0 to 1.
+     msg "cos" (per periods) or "wavy"; show "am" (default), "message" or "carrier" */
+  var WAVY = [[0, .7], [.12, .66], [.28, .38], [.42, .26], [.56, -.15], [.66, -.75], [.74, -1], [.84, -.78], [.92, -.15], [1, .3]];
+  function wavyAt(x) {
+    var i = 0; while (i < WAVY.length - 2 && x > WAVY[i + 1][0]) i++;
+    var a = WAVY[i], b = WAVY[i + 1], p = WAVY[i - 1] || a, n = WAVY[i + 2] || b, d = b[0] - a[0], u = (x - a[0]) / d, u2 = u * u, u3 = u2 * u;
+    var m0 = (b[1] - p[1]) / (b[0] - p[0]) * d, m1 = (n[1] - a[1]) / (n[0] - a[0]) * d;
+    return (2 * u3 - 3 * u2 + 1) * a[1] + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * b[1] + (u3 - u2) * m1;
+  }
+  function amSvg(c) {
+    var W = c.w || 560, H = c.h || 170, l = c.left || 40, r = 18, t = c.title || c.ylabel ? 24 : 10, b = c.xt ? 22 : 10;
+    var show = c.show || "am", mu = show === "carrier" ? 0 : (c.mu || 0), fc = c.fc || 24, per = c.per || 2;
+    var peak = c.peak || (show === "am" ? 1 + mu : 1) * 1.12, mid = t + (H - t - b) / 2, u = (H - t - b) / 2 / peak;
+    function m(x) { return c.msg === "wavy" ? wavyAt(x) : Math.cos(2 * Math.PI * per * x); }
+    function X(x) { return l + x * (W - l - r); }
+    function Y(v) { return mid - v * u; }
+    function curve(f, n, cls) { var p = []; for (var i = 0; i <= n; i++) p.push([X(i / n), Y(f(i / n))]); return sPath(poly(p), cls); }
+    var s = svgOpen(W, H, c.alt) + sArrow(l, mid, W - 4, mid) + sArrow(l, H - b, l, t - 6);
+    s += sText(W - 6, mid + 14, "t", "lbl", "end");
+    if (show === "message") s += curve(m, 240, "sig");
+    else {
+      s += curve(function (x) { return (1 + mu * m(x)) * Math.cos(2 * Math.PI * fc * x); }, fc * 20, "sig am");
+      if (show === "am" && c.env !== false) [1, -1].forEach(function (k) { s += curve(function (x) { return k * (1 + mu * m(x)); }, 240, "dash-line"); });
+    }
+    (c.levels || []).forEach(function (v) { s += sLine(l, Y(v[0]), X(v[2] || 0), Y(v[0]), "dash") + sText(l - 5, Y(v[0]) + 4, v[1], "tick", "end"); });
+    (c.xt || []).forEach(function (v) { s += sLine(X(v[0]), mid - 3, X(v[0]), mid + 3) + sText(X(v[0]), H - 6, v[1], "tick"); });
+    if (c.reversals) {
+      var at = [], n = 600, prev = 1 + mu * m(0);
+      for (var i = 1; i <= n; i++) { var v = 1 + mu * m(i / n); if (v * prev < 0) at.push(i / n); prev = v; }
+      if (at.length) {
+        var lx = X((at[0] + at[at.length - 1]) / 2), ly = Y(peak * .72);
+        at.forEach(function (x) { s += sArrow(lx, ly + 5, X(x), mid - 3, "brk", "head hl"); });
+        s += sText(lx, ly, "Phase reversals", "acc");
+      }
+    }
+    if (c.ylabel) s += sText(l + 7, t - 10, c.ylabel, "acc", "start");
+    if (c.title) s += sText(W - 6, 12, c.title, "lbl", "end");
+    return s + "</svg>";
+  }
+  /* AM wave with a slider for the modulation factor */
+  FRAMES.amwave = function (c, v) {
+    var cfg = {}; for (var key in c) cfg[key] = c[key];
+    cfg.mu = v;
+    var what = v === 0 ? "no modulation" : v < 1 ? "below 100%" : v === 1 ? "100%: envelope touches zero" : "overmodulation";
+    return { text: "µ = " + v.toFixed(1) + " · " + what, html: amSvg(cfg) };
+  };
+  /* stacked bar of carrier and side-frequency power, in units of Pc */
+  FRAMES.ampower = function (c, v) {
+    var side = v * v / 4, total = 1 + 2 * side, x = 10, u = 540 / 1.5;
+    var s = svgOpen(560, 96, c.alt);
+    function block(size, cls, name, value) {
+      var w = size * u;
+      if (w > 0) s += '<rect x="' + x + '" y="22" width="' + w + '" height="36" class="' + cls + '"/>';
+      if (name) s += sText(x + w / 2, 14, name, "lbl") + sText(x + w / 2, 76, value, "tick");
+      x += w;
+    }
+    block(1, "zblk", "Carrier Pc", "1.00 Pc");
+    var from = x;
+    block(side, "area"); block(side, "area");
+    if (side > 0) {
+      var mid = Math.min((from + x) / 2, 500);
+      s += sText(mid, 14, "LSB + USB", "acc") + sText(mid, 76, side.toFixed(3) + " Pc each", "tick");
+    }
+    return { text: "µ = " + v.toFixed(1) + " · P_SB = " + (2 * side).toFixed(3) + " Pc · P_T = " + total.toFixed(3) + " Pc", html: s + "</svg>" };
+  };
+
   /* slider figures: shift a sequence by k, change the base of an exponential, or any FRAMES kind */
   function sliderFig(fig, c) {
     var sl = c.slider, id = "sl" + Math.random().toString(36).slice(2, 7);
