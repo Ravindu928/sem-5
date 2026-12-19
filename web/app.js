@@ -708,7 +708,7 @@
       var mid = Math.min((from + x) / 2, 500);
       s += sText(mid, 14, "LSB + USB", "acc") + sText(mid, 76, side.toFixed(3) + " Pc each", "tick");
     }
-    return { text: "µ = " + v.toFixed(1) + " · P_SB = " + (2 * side).toFixed(3) + " Pc · P_T = " + total.toFixed(3) + " Pc", html: s + "</svg>" };
+    return { text: "µ = " + v.toFixed(1) + " · sidebands " + (2 * side).toFixed(3) + " Pc · total " + total.toFixed(3) + " Pc", html: s + "</svg>" };
   };
 
   /* slider figures: shift a sequence by k, change the base of an exponential, or any FRAMES kind */
