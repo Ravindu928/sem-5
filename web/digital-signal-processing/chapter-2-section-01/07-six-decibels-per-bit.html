@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Six Decibels Per Bit · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="07-six-decibels-per-bit">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12</p>
+<p>For a sine wave input, SQNR depends only on the number of bits.</p>
+
+<h2>The derivation</h2>
+<p>A sine wave of amplitude <code>A</code> has average power <code>A²/2</code> (its rms value <code>A/√2</code>, squared). Its step size is <code>ΔV ≈ 2A/2^B</code>.</p>
+<pre data-lang="text"><code>SQNR = 10 log ( (A²/2) / (ΔV²/12) )
+     = 10 log ( (A²/2) / ((2A/2^B)²/12) )
+     = 10 log ( 3 × 2^(2B) / 2 )
+
+SQNR = 6.02B + 1.76  dB</code></pre>
+
+<h2>What it means</h2>
+<p>SQNR rises with <code>B</code>. Each extra bit adds about 6 dB. In many DSP applications, an A/D resolution of 12 to 16 bits is adequate.</p>
+
+<h2>Typical values</h2>
+<table class="tbl">
+<thead><tr><th>Bits</th><th>Levels</th><th>From <code>6.02B + 1.76</code></th><th>Printed in the notes</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>8</td><td>19.8 dB</td><td>19.7 dB</td></tr>
+<tr><td>4</td><td>16</td><td>25.8 dB</td><td>25.3 dB</td></tr>
+<tr><td>5</td><td>32</td><td>31.9 dB</td><td>31.6 dB</td></tr>
+<tr><td>6</td><td>64</td><td>37.9 dB</td><td>37.7 dB</td></tr>
+<tr><td>7</td><td>128</td><td>43.9 dB</td><td>43.8 dB</td></tr>
+</tbody>
+</table>
+<p class="note">Note: the table in the notes does not exactly match the formula. The third column is calculated from the formula.</p>
+<div class="bars" role="img" aria-label="Bar chart of SQNR for B = 3 to 7: 19.8, 25.8, 31.9, 37.9 and 43.9 dB">
+<div>19.8<i style="height:36%"></i>B=3</div>
+<div>25.8<i style="height:47%"></i>B=4</div>
+<div>31.9<i style="height:58%"></i>B=5</div>
+<div>37.9<i style="height:69%"></i>B=6</div>
+<div>43.9<i style="height:80%"></i>B=7</div>
+</div>
+<p class="caption">One more bit: about 6 dB more.</p>
+<figure class="fig" data-fig><script type="application/json">{"slider":{"kind":"sqnr","label":"B","min":1,"max":16,"step":1,"value":8}}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>rms value</td><td>Root mean square; for a sine wave, <code>A/√2</code>.</td></tr>
+<tr><td>Decibel (dB)</td><td>A logarithmic unit for ratios; <code>10 log</code> of a power ratio.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula gives the SQNR for a sine wave input?","options":["`1.76B + 6.02` dB","`6.02B + 1.76` dB","`6.02 / B` dB","`12B` dB"],"answer":1,"why":"The derivation gives `10 log(1.5 × 2^(2B))`."},
+{"q":"About how much does SQNR rise when you add one bit?","options":["1.76 dB","3 dB","12 dB","6 dB"],"answer":3,"why":"The coefficient of `B` is 6.02."},
+{"q":"What is the average power of a sine wave with amplitude `A`?","options":["`A²/2`","`A²`","`A/2`","`2A²`"],"answer":0,"why":"It is the square of the rms value `A/√2`."},
+{"q":"What A/D resolution is adequate in many DSP applications?","options":["2 to 4 bits","6 to 8 bits","12 to 16 bits","48 to 64 bits"],"answer":2,"why":"The notes give 12 to 16 bits."}
+]</script>
+</body>
+</html>

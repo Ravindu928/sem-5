@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Find the Nyquist Rate · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="14-find-the-nyquist-rate">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 22–23</p>
+<p>The <strong>Nyquist rate</strong> is twice the highest frequency in a signal: <code>fN = 2 fmax</code>.</p>
+
+<h2>Example</h2>
+<pre data-lang="text"><code>x(t) = 3 cos 50πt + 10 sin 300πt - cos 100πt
+
+f1 = 25 Hz,  f2 = 150 Hz,  f3 = 50 Hz
+fmax = 150 Hz
+fs &gt; 2 fmax = 300 Hz
+Nyquist rate fN = 2 fmax = 300 Hz</code></pre>
+<p>Each frequency is the number in front of <code>t</code> divided by <code>2π</code>.</p>
+
+<h2>A second example</h2>
+<pre data-lang="text"><code>x(t) = 3 cos(2000πt) + 5 sin(6000πt) + 10 cos(12000πt)
+
+f1 = 1 kHz,  f2 = 3 kHz,  f3 = 6 kHz
+fmax = 6 kHz  →  Nyquist rate = 12 kHz</code></pre>
+
+<h2>Sampling exactly at the Nyquist rate</h2>
+<p>Take <code>x(t) = 10 sin 300πt</code> and <code>fs = 300 Hz</code>.</p>
+<pre data-lang="text"><code>x[n] = 10 sin(300πn / fs) = 10 sin(πn) = 0   for every n</code></pre>
+<p>You sample at the zero crossings and miss the signal completely.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"A dashed sine with sample dots exactly on its zero crossings","h":180,"x":[0,6.4],"y":[-12,12],"xt":[1,2,3,4,5,6],"yt":[10,-10],"wave":{"kind":"sin","amp":10,"per":2,"from":0,"to":6,"dashed":true},"marks":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0]],"ylabel":"x[n]","xlabel":"n"}</script></figure>
+<p class="caption">All samples are zero.</p>
+<p>Now give the sine a phase <code>φ</code>:</p>
+<pre data-lang="text"><code>x(t) = 10 sin(300πt + φ)
+x[n] = 10 sin(πn + φ)
+     = 10 [ sin(πn) cos φ + cos(πn) sin φ ]
+     = 10 cos(πn) sin φ
+     = (-1)^n · 10 sin φ          (n = 0, 1, 2, …)</code></pre>
+<p>So if <code>φ</code> is not 0 or <code>π</code>, the samples are not all zero.</p>
+<p class="note">Note: the notes end this example with "If θ = 0 or θ = π, … are not all zero". The equations show the opposite: when the phase <code>φ</code> is 0 or <code>π</code>, all samples are zero.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Samples of a phase-shifted sine taken at the Nyquist rate","h":200,"x":[0,6.4],"y":[-12,12],"xt":[1,2,3,4,5,6],"yt":[10,-10],"wave":{"kind":"sin","amp":10,"per":2,"from":0,"to":6,"dashed":true},"stemwave":{"kind":"sin","amp":10,"per":2,"from":0,"to":6},"xlabel":"n","slider":{"kind":"phase","label":"phase φ (× π)","min":0,"max":2,"step":0.05,"value":0.5}}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Nyquist rate</td><td><code>2 fmax</code>.</td></tr>
+<tr><td><code>fmax</code></td><td>Highest frequency in the signal.</td></tr>
+<tr><td>Phase <code>φ</code></td><td>A shift of a sinusoid.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the Nyquist rate of `3 cos 50πt + 10 sin 300πt - cos 100πt`?","options":["150 Hz","600 Hz","300 Hz","100 Hz"],"answer":2,"why":"The highest frequency is 150 Hz."},
+{"q":"What frequency does `cos(12000πt)` have?","options":["12 kHz","6 kHz","24 kHz","3 kHz"],"answer":1,"why":"`12000π / 2π = 6000` Hz."},
+{"q":"You sample `10 sin 300πt` at 300 Hz, starting at `t = 0`. What are the samples?","options":["All zero","All 10","Alternating 10 and -10","The same as the original curve"],"answer":0,"why":"Every sample lands on `sin(πn) = 0`."},
+{"q":"(added example) With phase `φ = π/2` at the same sampling rate, what are the samples?","options":["All zero","All 10","All 5","Alternating 10 and -10"],"answer":3,"why":"`(-1)^n · 10 sin(π/2) = (-1)^n · 10`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Compute Convolutions · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="20-compute-convolutions">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 27–29</p>
+<p>This lab practises L18 and L19.</p>
+<h2>Brief</h2>
+<p>This is the exercise from the notes. Predict the length first, then flip, slide, multiply and add.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>x1[n] = [1, -2, 1]                      (starts at n = 0)
+
+x2[n] = 1   for 0 ≤ n ≤ 5
+x2[n] = 0   elsewhere
+
+y[n] = x1[n] * x2[n]</code></pre>
+<h2>Expected result</h2>
+<p>A list of numbers with many zeros in the middle.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `x2[n]` as a list and predict the length of `y`.","Choose the shorter sequence to flip. Write it flipped.","Compute each `y[n]`."],
+"hints":["The length is `3 + 6 - 1`.","Flipping `[1, -2, 1]` gives the same list. When it sits fully inside the ones, the sum is `1 - 2 + 1`."],
+"solution":{"code":"x2 = [1, 1, 1, 1, 1, 1]        length of y = 3 + 6 - 1 = 8\n\ny[0] =  1\ny[1] = -2 + 1      = -1\ny[2] =  1 - 2 + 1  =  0\ny[3] = y[4] = y[5] =  0\ny[6] =  1 - 2      = -1\ny[7] =  1\n\ny[n] = [1, -1, 0, 0, 0, 0, -1, 1]","note":"The output is nonzero only at the two edges of the block, where the overlap is partial. The notes give no answer, so this is worked out here."}
+}</script>
+</body>
+</html>

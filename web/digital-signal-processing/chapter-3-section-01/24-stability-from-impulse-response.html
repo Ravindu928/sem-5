@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L24 Stability From h[n] · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="24-stability-from-impulse-response">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 32–34</p>
+<p>For an LTI system you do not need to try every bounded input. You only need to look at <code>h[n]</code>.</p>
+
+<h2>The stability factor</h2>
+<p>An LTD system is stable if, and only if, the <strong>stability factor</strong> <code>S</code> is finite:</p>
+<pre data-lang="text"><code>S = Σ |h[k]|  &lt; ∞           k from -∞ to ∞            (3.13)</code></pre>
+<p>In words: the impulse response is <strong>absolutely summable</strong>.</p>
+
+<h2>Why a finite S is enough</h2>
+<p>Let the input be bounded: <code>|x[n]| &lt; M</code>.</p>
+<pre data-lang="text"><code>| y[n] | = | Σ h[k] x[n-k] |
+         ≤ Σ |h[k]| |x[n-k]|        (size of a sum ≤ sum of sizes)
+         ≤ M Σ |h[k]|
+         = M S</code></pre>
+<p><code>M</code> and <code>S</code> are both finite, so the output is bounded. (The notes prove this direction only.)</p>
+
+<h2>Worked example</h2>
+<p>Check <code>y[n] = a y[n-1] + x[n]</code>. You know <code>h[n] = a^n u[n]</code>.</p>
+<pre data-lang="text"><code>S = Σ(n=0..∞) |a|^n</code></pre>
+<ul>
+<li>If <code>|a| ≥ 1</code>, every term is at least 1, so <code>S</code> is unbounded. <strong>Unstable.</strong></li>
+<li>If <code>|a| &lt; 1</code>, the infinite geometric sum gives <code>S = 1 / (1 - |a|)</code>. <strong>Stable.</strong></li>
+</ul>
+<p class="note">Note: the notes write the limits as <code>k</code> from <code>-∞</code> while the term uses <code>n</code>, and print "for all formula" (meaning "for all n"). Because of <code>u[n]</code>, the sum starts at <code>n = 0</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":100,"alt":"Number line for a: stable between -1 and 1, unstable elsewhere","els":[["shade",30,35,150,40,"no"],["shade",180,35,200,40],["shade",380,35,150,40,"no"],["a",20,55,545,55],["dot",180,55],["dot",280,55],["dot",380,55],["t",180,92,"-1"],["t",280,92,"0"],["t",380,92,"1"],["t",105,25,"unstable"],["t",280,25,"stable","acc"],["t",455,25,"unstable"],["t",545,80,"a"]]}</script></figure>
+<p>Move the slider to see <code>|a|^n</code> and its running total.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":180,"x":[-1,11],"xt":[0,1,2,3,4,5,6,7,8,9,10],"alt":"Interactive stem plot of |a|^n with a running total","slider":{"kind":"stability","label":"a","min":-1.5,"max":1.5,"step":0.05,"value":0.5}}</script></figure>
+
+<h2>Chapter checklist</h2>
+<p>By the end of this chapter you should know:</p>
+<ul>
+<li>the definition of a discrete-time system, and its blocks: adder, multiplier, unit delay</li>
+<li>how to go from a difference equation to a block diagram and back</li>
+<li>Direct Form I, Direct Form II and canonic form, and why they are equivalent</li>
+<li>static, time-invariant, linear, causal and stable systems</li>
+<li>a signal as a weighted sum of delayed impulses</li>
+<li>convolution, by hand and with plots</li>
+<li>the impulse response of an LTI system, and how to find it</li>
+<li>FIR against IIR (FIR: <code>h[n]</code> equals the coefficients)</li>
+<li>the overall impulse response of two cascaded systems</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Stability factor <code>S</code></td><td>The sum of the absolute values of <code>h[n]</code>.</td></tr>
+<tr><td>Absolutely summable</td><td>That sum is finite.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When is an LTI system stable?","options":["When `h[0] = 1`","When `Σ |h[k]|` is finite","When `h[n]` is positive","When the system is causal"],"answer":1,"why":"This is condition (3.13)."},
+{"q":"For which `a` is `y[n] = a y[n-1] + x[n]` stable?","options":["`|a| < 1`","`|a| ≥ 1`","Any `a > 0`","Only `a = 1`"],"answer":0,"why":"Only then does the geometric series add up to a finite number."},
+{"q":"(added example) What is `S` for `a = 0.5`?","options":["0.5","1","2","Infinite"],"answer":2,"why":"`S = 1 / (1 - 0.5) = 2`."},
+{"q":"The input satisfies `|x[n]| < M`. What bounds the output?","options":["`M + S`","`M / S`","`S - M`","`M S`"],"answer":3,"why":"The proof gives `|y[n]| ≤ M S`."}
+]</script>
+</body>
+</html>

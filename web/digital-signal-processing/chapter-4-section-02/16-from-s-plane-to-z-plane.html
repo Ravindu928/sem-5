@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 From s-Plane to z-Plane · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="16-from-s-plane-to-z-plane" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2, 13–14</p>
+<p>The z-transform and the Laplace transform are closely linked. One formula maps the s-plane onto the z-plane.</p>
+
+<h2>The mapping</h2>
+<p>Let <code>z = e^(sT)</code>, where <code>T</code> is the sampling period and <code>s = σ + jω</code>.</p>
+<div class="math">z = e^((σ + jω)T) = e^(σT) · e^(jωT) = e^(σT) · e^(jθ)        -π ≤ θ ≤ π</div>
+<p>So:</p>
+<div class="math">|z| = e^(σT)
+angle of z = ωT = 2π f/fs = θ        (the digital frequency)</div>
+
+<h2>Where things land</h2>
+<p>As <code>ω</code> varies from <code>-∞</code> to <code>∞</code>:</p>
+<ul>
+<li>The whole <code>jω</code> axis maps onto the <strong>unit circle</strong>.</li>
+<li>The <strong>left half</strong> of the s-plane maps <strong>inside</strong> the unit circle.</li>
+<li>The <strong>right half</strong> of the s-plane maps <strong>outside</strong> the unit circle.</li>
+</ul>
+<p>The left half is the stable region in the s-plane. So the inside of the unit circle is the stable region in the z-plane.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","kind":"s","shade":"left","title":"s-plane","alt":"The s-plane with axes sigma and j omega and the left half shaded"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","shade":"inside","title":"z-plane","arc":true,"dots":[[1,0],[0,1],[-1,0]],"texts":[[1.05,0.16,"θ = 0","start"],[0.08,1.14,"θ = π/2","start"],[-1.04,0.16,"θ = ±π","end"],[-0.1,-1.3,"±π: half the sampling frequency"]],"alt":"The z-plane with the inside of the unit circle shaded, points theta equals 0, pi over 2 and plus or minus pi marked, and an anticlockwise arrow from theta equals 0"}</script></figure>
+</div>
+<p class="caption">Figure 4.1: Mapping of the s-plane to the z-plane.</p>
+
+<h2>The frequency points</h2>
+<p>For frequency response, the <code>jω</code> axis matters most. There <code>σ = 0</code>, so:</p>
+<div class="math">z = e^(jθ)</div>
+<ul>
+<li><code>θ = 0</code> is at <code>z = 1</code>.</li>
+<li><code>θ = π/2</code> is at the top of the circle.</li>
+<li><code>θ = ±π</code> is at <code>z = -1</code>. That is half the sampling frequency, <code>f = fs/2</code>.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>s-plane</td><td>The complex plane of the Laplace variable <code>s = σ + jω</code>.</td></tr>
+<tr><td>z-plane</td><td>The complex plane of <code>z</code>.</td></tr>
+<tr><td>Stable region</td><td>Left half of the s-plane; inside the unit circle of the z-plane.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where does the `jω` axis map to?","options":["The real axis of the z-plane","The origin","The unit circle","The outside of the circle"],"answer":2,"why":"On the axis `σ = 0`, so `|z| = 1`."},
+{"q":"Where does the left half of the s-plane go?","options":["Inside the unit circle","Outside the unit circle","To the left half of the z-plane","Onto the unit circle"],"answer":0,"why":"`σ < 0` gives `|z| = e^(σT) < 1`."},
+{"q":"What frequency is at `θ = π`?","options":["`0`","`fs/2`","`fs/4`","`2 fs`"],"answer":1,"why":"`θ = 2πf/fs`, so `θ = π` gives `f = fs/2`."},
+{"q":"What is `|z|` when `z = e^(sT)`?","options":["`ωT`","`e^(jωT)`","`σT`","`e^(σT)`"],"answer":3,"why":"The `e^(jωT)` part has size 1."}
+]</script>
+</body>
+</html>

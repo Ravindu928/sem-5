@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Convolve Short Sequences · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="18-convolve-short-sequences">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 29</p>
+<p>When both sequences are short, you can do convolution by hand in a few lines. The result is also finite.</p>
+
+<h2>The problem</h2>
+<p>Find <code>y[n] = x[n] * h[n]</code>, where both sequences start at <code>n = 0</code>.</p>
+<pre data-lang="text"><code>x[n] = [4, 1, 3]
+h[n] = [2, 5, 0, 4]</code></pre>
+
+<h2>Flip, then slide</h2>
+<p>Flip <code>h</code>: <code>h[-i] = [4, 0, 5, 2]</code>. Put it under <code>x</code> so that they just begin to overlap. For each shift, multiply the values that line up and add the products.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Flip and slide table","slider":{"kind":"slide","label":"shift","min":0,"max":5,"step":1,"value":0,"x":[4,1,3],"h":[2,5,0,4]}}</script></figure>
+<pre data-lang="text"><code>y[0] = 4·2                      = 8
+y[1] = 4·5 + 1·2                = 22
+y[2] = 4·0 + 1·5 + 3·2          = 11
+y[3] = 4·4 + 1·0 + 3·5          = 31
+y[4] =       1·4 + 3·0          = 4
+y[5] =             3·4          = 12
+
+y[n] = [8, 22, 11, 31, 4, 12]</code></pre>
+
+<h2>Check the length</h2>
+<pre data-lang="text"><code>length of y = length of x + length of h - 1
+     6      =      3      +      4      - 1</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Flipped sequence</td><td>The sequence written backwards, <code>h[-i]</code>.</td></tr>
+<tr><td>Shift</td><td>Moving the flipped sequence one place to the right.</td></tr>
+<tr><td>Finite-length sequence</td><td>A sequence with a limited number of samples.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `h[-i]` for `h = [2, 5, 0, 4]`?","options":["`[-2, -5, 0, -4]`","`[2, 5, 0, 4]`","`[4, 0, 5, 2]`","`[5, 2, 4, 0]`"],"answer":2,"why":"Flipping reverses the order. It does not change signs."},
+{"q":"In this example, what is `y[1]`?","options":["22","8","11","31"],"answer":0,"why":"`4·5 + 1·2 = 22`."},
+{"q":"`x` has 3 samples and `h` has 4. How long is `x * h`?","options":["7","12","4","6"],"answer":3,"why":"`3 + 4 - 1 = 6`."},
+{"q":"(added example) What is `[1, 2] * [1, 1]`?","options":["`[1, 2]`","`[1, 3, 2]`","`[2, 3]`","`[1, 3, 3]`"],"answer":1,"why":"`y[0] = 1`, `y[1] = 1 + 2 = 3`, `y[2] = 2`."}
+]</script>
+</body>
+</html>

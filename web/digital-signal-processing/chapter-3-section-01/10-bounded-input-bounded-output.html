@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Bounded Input, Bounded Output · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="10-bounded-input-bounded-output">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–14</p>
+<p>A stable system does not blow up. If the input stays within limits, so does the output.</p>
+
+<h2>Bounded signals</h2>
+<p>A signal <code>x[n]</code> is <strong>bounded</strong> if there is a finite number <code>M</code> such that <code>|x[n]| &lt; M</code> for all <code>n</code>. Here <code>|x[n]|</code> is the size of the sample without its sign.</p>
+
+<h2>BIBO stability</h2>
+<p>A system is <strong>Bounded Input, Bounded Output (BIBO) stable</strong> if <strong>every</strong> bounded input produces a bounded output.</p>
+<pre data-lang="text"><code>If  |x[n]| ≤ A,  then  |y[n]| ≤ B          (A and B finite)</code></pre>
+
+<h2>An unstable system</h2>
+<p>Check this system. It is <strong>at rest</strong>, meaning <code>y[-1] = 0</code>.</p>
+<pre data-lang="text"><code>y[n] = n y[n-1] + x[n],      n ≥ 0</code></pre>
+<p>Choose a bounded input, <code>x[n] = u[n]</code>, so <code>|x[n]| ≤ 1</code>.</p>
+<pre data-lang="text"><code>n = 0 :  y[0] = x[0]          = 1
+n = 1 :  y[1] = 1·y[0] + x[1] = 2
+n = 2 :  y[2] = 2·y[1] + x[2] = 5
+...</code></pre>
+<p>The output keeps increasing without limit. One bounded input gave an unbounded output, so the system is <strong>unstable</strong>.</p>
+<p class="note">Note: the notes print <code>n &gt; 0</code> here but start the working at <code>n = 0</code>. It should be <code>n ≥ 0</code>.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":280,"h":200,"x":[-1,4],"y":[0,18],"xt":[0,1,2,3],"yt":[1,5,10,16],"ylabel":"x[n] = u[n]","stems":[[0,1],[1,1],[2,1],[3,1]],"alt":"Input stem plot, flat at 1"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":280,"h":200,"x":[-1,4],"y":[0,18],"xt":[0,1,2,3],"yt":[1,5,10,16],"ylabel":"y[n]","stems":[[0,1],[1,2],[2,5],[3,16]],"alt":"Output stem plot rising 1, 2, 5, 16"}</script></figure>
+</div>
+<p class="caption">Bounded in, unbounded out: unstable. (The value <code>y[3] = 16 = 3·5 + 1</code> is added here.)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Bounded signal</td><td>Its size never goes above some finite number.</td></tr>
+<tr><td>BIBO stable</td><td>Every bounded input gives a bounded output.</td></tr>
+<tr><td>At rest</td><td>The system starts with zero stored output, <code>y[-1] = 0</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When is a system BIBO stable?","options":["When one bounded input gives a bounded output","When every bounded input gives a bounded output","When its input is always zero","When it has no multipliers"],"answer":1,"why":"The condition must hold for every bounded input."},
+{"q":"When is `x[n]` bounded?","options":["When `|x[n]| < M` for all `n`, with `M` finite","When `x[n]` is positive","When `x[n] = 0` for `n < 0`","When `x[n]` has a period"],"answer":0,"why":"A finite limit on its size is all that is needed."},
+{"q":"For `y[n] = n y[n-1] + x[n]` at rest with `x[n] = u[n]`, what is `y[2]`?","options":["3","4","5","2"],"answer":2,"why":"`y[2] = 2·y[1] + 1 = 2·2 + 1 = 5`."},
+{"q":"How do you show that a system is unstable?","options":["Show that one input gives a bounded output","Show that the input is bounded","Show that the system has memory","Find one bounded input that gives an unbounded output"],"answer":3,"why":"A single counterexample breaks \"every bounded input\"."}
+]</script>
+</body>
+</html>

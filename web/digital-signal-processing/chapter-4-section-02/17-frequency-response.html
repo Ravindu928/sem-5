@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Frequency Response · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="17-frequency-response" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 14–16</p>
+<p>Often you need the <strong>frequency response</strong> of a discrete-time system: how it treats each frequency. You get it straight from the z-transform.</p>
+
+<h2>Walk around the unit circle</h2>
+<p>Set <code>z = e^(jθ)</code>. Evaluating <code>H(z)</code> around the unit circle gives the Fourier transform of the system.</p>
+<div class="math">H(θ) = H(z) at z = e^(jθ),        -π ≤ θ ≤ π</div>
+<p><code>|H(θ)|</code> is the <strong>magnitude response</strong>: how much each frequency is scaled.</p>
+
+<h2>Example 1</h2>
+<p><code>H(z) = 1 / (1 - a z^-1)</code> with <code>0 &lt; a &lt; 1</code>, say <code>a = 0.6</code>.</p>
+<div class="math">H(θ) = {1//1 - a e^(-jθ)} = {1//(1 - a cos θ) + j a sin θ}
+
+|H(θ)| = {1//sqrt((1 - a cos θ)² + (a sin θ)²)}
+       = {1//sqrt(1 - 2a cos θ + a²)}</div>
+<p>The value is largest at <code>θ = 0</code>: <code>1/(1 - a)</code>. It is smallest at <code>θ = ±π</code>: <code>1/(1 + a)</code>. With <code>a = 0.6</code> these are <code>2.5</code> and <code>0.625</code> (added example values).</p>
+<figure class="fig" data-fig><script type="application/json">{"h":210,"left":66,"axis":"left","x":[-3.35,3.35],"y":[0,2.9],"xt":[[-3.14159,"−π (−fs/2)"],[0,"0"],[3.14159,"π (fs/2)"]],"yt":[[2.5,"1/(1−a)"],[0.625,"1/(1+a)"]],"ylabel":"|H(θ)|, a = 0.6","xlabel":"θ","resp":[{"b":[1],"a":[1,-0.6]}],"alt":"Magnitude response for a equals 0.6: a peak of 1 over 1 minus a at 0, falling to 1 over 1 plus a at plus and minus pi"}</script></figure>
+
+<h2>Example 2</h2>
+<p><code>H(z) = 1 - z^-1</code>.</p>
+<div class="math">H(θ) = 1 - e^(-jθ)
+
+|H(θ)| = sqrt((1 - cos θ)² + (-sin θ)²) = sqrt(2 - 2 cos θ)</div>
+<p>It is <code>0</code> at <code>θ = 0</code> and <code>2</code> at <code>θ = ±π</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":200,"axis":"left","x":[-3.35,3.35],"y":[0,2.4],"xt":[[-3.14159,"−π"],[0,"0"],[3.14159,"π"]],"yt":[1,2],"ylabel":"|H(θ)| = sqrt(2 − 2 cos θ)","xlabel":"θ","resp":[{"b":[1,-1],"a":[1]}],"alt":"Magnitude response of 1 minus z to the minus 1: zero at 0, rising to 2 at plus and minus pi"}</script></figure>
+<p class="caption">The first favours low frequencies. The second favours high ones.</p>
+
+<h2>Back to hertz</h2>
+<p><code>θ = ωT = 2πf/fs</code>. So the range <code>-π</code> to <code>π</code> is the range <code>-fs/2</code> to <code>fs/2</code> in analogue frequency.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Frequency response <code>H(θ)</code></td><td><code>H(z)</code> evaluated on the unit circle.</td></tr>
+<tr><td>Magnitude response <code>|H(θ)|</code></td><td>The size of <code>H(θ)</code> at each frequency.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How do you get `H(θ)` from `H(z)`?","options":["Set `z = θ`","Set `z = e^(jθ)`","Set `z = e^(θ)`","Differentiate `H(z)`"],"answer":1,"why":"The frequency response is `H(z)` on the unit circle."},
+{"q":"For `H(z) = 1/(1 - a z^-1)`, `0 < a < 1`, what is `|H(0)|`?","options":["`1/(1 + a)`","`1 - a`","`a`","`1/(1 - a)`"],"answer":3,"why":"At `θ = 0`, `e^(-jθ) = 1`."},
+{"q":"For `H(z) = 1 - z^-1`, what is `|H(π)|`?","options":["`2`","`0`","`1`","`sqrt(2)`"],"answer":0,"why":"`sqrt(2 - 2 cos π) = sqrt(4) = 2`."},
+{"q":"Which range of `θ` covers the frequency response?","options":["`0` to `1`","`-1` to `1`","`-π` to `π`","`-fs` to `fs`"],"answer":2,"why":"The digital frequency runs from `-π` to `π`, one full turn of the circle."}
+]</script>
+</body>
+</html>

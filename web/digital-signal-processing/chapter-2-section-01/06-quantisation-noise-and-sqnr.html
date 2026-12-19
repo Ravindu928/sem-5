@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Quantisation Noise and SQNR · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="06-quantisation-noise-and-sqnr">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 10–11</p>
+<p>The quantisation error acts like noise added to your signal. You can measure how strong it is.</p>
+
+<h2>Noise power</h2>
+<p>The error is uniform between <code>-ΔV/2</code> and <code>ΔV/2</code>. So its <strong>probability density function</strong> (how likely each value is) is flat: <code>P(e) = 1/ΔV</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"A flat rectangle P(e) of height 1 over delta V, from minus delta V over 2 to delta V over 2","h":170,"left":56,"x":[-2,2],"y":[0,1.4],"xt":[[-1,"-ΔV/2"],[1,"ΔV/2"]],"yt":[[1,"1/ΔV"]],"lines":[[[-1,0],[-1,1],[1,1],[1,0]]],"ylabel":"P(e)","xlabel":"e"}</script></figure>
+<p>The noise power, or <strong>variance</strong> <code>σe²</code>, is:</p>
+<pre data-lang="text"><code>σe² = ∫ e² P(e) de                  from -ΔV/2 to ΔV/2
+    = (1/ΔV) [ e³/3 ]               from -ΔV/2 to ΔV/2
+    = ΔV² / 12</code></pre>
+<p>This is for <strong>uniform quantisation</strong>, where all steps have the same size.</p>
+
+<h2>SQNR</h2>
+<p>The <strong>signal-to-quantisation noise ratio (SQNR)</strong> is signal power divided by noise power.</p>
+<pre data-lang="text"><code>SQNR = Pin / PN
+
+Pin = (1/N) Σ x²[n]                  (n = 1 … N)
+PN  = (1/N) Σ e²[n]     or     σe² = ΔV²/12
+
+SQNR(dB) = 10 log (Pin / PN) = 10 log ( Σ x²[n] / Σ e²[n] )</code></pre>
+<p><code>log</code> here is base 10, and <code>dB</code> means decibels.</p>
+<p>(added example) If <code>Pin = 1</code> and <code>PN = 0.01</code>, then SQNR is <code>10 log 100 = 20 dB</code>.</p>
+
+<h2>In terms of range and levels</h2>
+<p>The <strong>dynamic range</strong> of the signal is <code>R = max x[n] - min x[n]</code>. With <code>L</code> levels, <code>ΔV = R / L</code>. Put this into <code>ΔV²/12</code>:</p>
+<pre data-lang="text"><code>SQNR(dB) = 10 log ( 12 Pin L² / R² )
+         = 10 log Pin + 20 log L + 10 log 12 - 20 log R</code></pre>
+<div class="tokens">
+<span class="tok"><b>10 log Pin</b><small>signal power</small></span>
+<span class="tok hl"><b>+ 20 log L</b><small>more levels help</small></span>
+<span class="tok"><b>+ 10 log 12</b><small>from the noise formula</small></span>
+<span class="tok"><b>- 20 log R</b><small>wider range</small></span>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Variance <code>σe²</code></td><td>The noise power of the zero-mean error, <code>ΔV²/12</code>.</td></tr>
+<tr><td>Uniform quantisation</td><td>All steps have equal size.</td></tr>
+<tr><td>SQNR</td><td>Signal power divided by quantisation noise power.</td></tr>
+<tr><td>Dynamic range <code>R</code></td><td>Largest sample minus smallest sample.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the noise power of a uniform quantiser with step `ΔV`?","options":["`ΔV / 2`","`ΔV² / 2`","`ΔV² / 12`","`ΔV / 12`"],"answer":2,"why":"Integrating `e²/ΔV` over `±ΔV/2` gives `ΔV²/12`."},
+{"q":"What is SQNR?","options":["Signal power divided by quantisation noise power","Noise power divided by signal power","Signal power minus noise power","Step size divided by range"],"answer":0,"why":"`SQNR = Pin / PN`."},
+{"q":"If the step size `ΔV` is halved, what happens to the noise power?","options":["It is halved","It doubles","It stays the same","It becomes one quarter"],"answer":3,"why":"Noise power depends on `ΔV²`."},
+{"q":"(added example) A signal runs from -3 to 5. What is its dynamic range `R`?","options":["2","8","5","15"],"answer":1,"why":"`R = 5 - (-3) = 8`."}
+]</script>
+</body>
+</html>

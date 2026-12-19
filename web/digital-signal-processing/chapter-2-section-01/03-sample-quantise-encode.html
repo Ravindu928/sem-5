@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Sample, Quantise, Encode · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="03-sample-quantise-encode">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5, 8</p>
+<p>Before any DSP algorithm can run, the signal must be in digital form. The A/D converter does this in three steps.</p>
+
+<h2>The three steps</h2>
+<ol>
+<li><strong>Sample.</strong> The band-limited signal is sampled. This gives a discrete-time signal.</li>
+<li><strong>Quantise.</strong> The amplitude of each sample is rounded to one of <code>2^B</code> levels. <code>B</code> is the number of bits used for one sample.</li>
+<li><strong>Encode.</strong> Each level is written as a binary word <code>B</code> bits long.</li>
+</ol>
+<ol class="steps"><li>Sample</li><li>Quantise</li><li>Encode</li></ol>
+
+<h2>Sample and hold</h2>
+<p>The first block is <strong>sample and hold (S/H)</strong>. It takes a snapshot of the analogue signal every <code>T</code> seconds. Then it holds that value constant for <code>T</code> seconds, until the next snapshot.</p>
+<pre data-lang="text"><code>xa(t) → [Sample &amp; Hold] → [B-bit Quantiser] → [Encoder (logic circuit)] → x[n]  (B bits)</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"alt":"A sine-like curve with the sample and hold staircase on top, over dotted quantisation levels","h":220,"x":[0,12.6],"y":[0,9],"smooth":[[[0,4.5],[1,6.3],[2,7.6],[3,8],[4,7.6],[5,6.3],[6,4.5],[7,2.7],[8,1.4],[9,1],[10,1.4],[11,2.7],[12,4.5]]],"lines":[[[0,4.5],[1,4.5],[1,6.3],[2,6.3],[2,7.6],[3,7.6],[3,8],[4,8],[4,7.6],[5,7.6],[5,6.3],[6,6.3],[6,4.5],[7,4.5],[7,2.7],[8,2.7],[8,1.4],[9,1.4],[9,1],[10,1],[10,1.4],[11,1.4],[11,2.7],[12,2.7]]],"dash":[[0,1,12.4,1],[0,2,12.4,2],[0,3,12.4,3],[0,4,12.4,4],[0,5,12.4,5],[0,6,12.4,6],[0,7,12.4,7],[0,8,12.4,8]],"dims":[[3,8.6,4,8.6]],"texts":[[4.2,8.5,"T","start"]],"xlabel":"t"}</script></figure>
+<p class="caption">Sample and hold output, the analogue signal and the quantisation levels.</p>
+
+<h2>A 3-bit example</h2>
+<p>With <code>B = 3</code> there are <code>2^3 = 8</code> levels, numbered 0 to 7. In the table, MSB is the most significant bit and LSB is the least significant bit.</p>
+<pre data-lang="text"><code>n       :  1    2    3    4    5    6    7    8    9
+level   :  3    6    7    6    4    4    5    4    3
+code    : 011  110  111  110  100  100  101  100  011</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"alt":"A smooth curve sampled at n = 1 to 9 with dots at about 3, 5.7, 7, 6, 3.7, 3.9, 5, 4 and 3","h":200,"x":[0,9.8],"y":[0,8],"xt":[1,2,3,4,5,6,7,8,9],"yt":[1,2,3,4,5,6,7],"smooth":[[[0,0],[1,3],[2,5.7],[3,7],[4,6],[5,3.7],[6,3.9],[7,5],[8,4],[9,3]]],"marks":[[1,3],[2,5.7],[3,7],[4,6],[5,3.7],[6,3.9],[7,5],[8,4],[9,3]],"ylabel":"level","xlabel":"n"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Stem plot of the quantised levels 3, 6, 7, 6, 4, 4, 5, 4, 3 with their 3-bit codes","h":220,"x":[0,9.8],"y":[0,8],"xt":[[1,"011"],[2,"110"],[3,"111"],[4,"110"],[5,"100"],[6,"100"],[7,"101"],[8,"100"],[9,"011"]],"yt":[1,2,3,4,5,6,7],"stems":[[1,3],[2,6],[3,7],[4,6],[5,4],[6,4],[7,5],[8,4],[9,3]],"ylabel":"quantised level","xlabel":"3-bit code for n = 1 … 9"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sample and hold</td><td>Takes a value every <code>T</code> seconds and holds it until the next one.</td></tr>
+<tr><td>Quantisation</td><td>Assigning each sample to one of a fixed set of levels.</td></tr>
+<tr><td>Encoding</td><td>Writing each level as a binary word.</td></tr>
+<tr><td><code>B</code></td><td>Number of bits per sample.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the correct order of the A/D steps?","options":["Quantise, sample, encode","Encode, sample, quantise","Sample, quantise, encode","Sample, encode, quantise"],"answer":2,"why":"You first pick the times, then the levels, then write the levels in bits."},
+{"q":"How many levels does a `B`-bit quantiser have?","options":["`2^B`","`2B`","`B^2`","`B`"],"answer":0,"why":"`B` bits can form `2^B` different words."},
+{"q":"What does the sample and hold block do between two snapshots?","options":["Follows the analogue signal exactly","Holds the last value constant","Sets the output to zero","Doubles the last value"],"answer":1,"why":"It holds the value for `T` seconds until the next snapshot."},
+{"q":"With 3 bits, what is the code for level 5?","options":["`110`","`011`","`100`","`101`"],"answer":3,"why":"5 in 3-bit binary is `101`."}
+]</script>
+</body>
+</html>

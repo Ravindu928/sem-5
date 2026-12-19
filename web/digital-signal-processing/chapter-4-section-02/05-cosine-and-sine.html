@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Cosine and Sine · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="05-cosine-and-sine" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5</p>
+<p>You can get two transforms for the price of one. Transform a complex exponential, then split the answer into its two parts.</p>
+
+<h2>Linearity</h2>
+<p>The z-transform is <strong>linear</strong>: you can transform each part of a sum on its own, and constants stay outside.</p>
+<div class="math">a·x[n] + b·y[n]   ⇄   a·X(z) + b·Y(z)</div>
+<p><code>⇄</code> links a signal and its z-transform.</p>
+
+<h2>The complex exponential</h2>
+<p><code>x[n] = e^(jnθ)</code> is a geometric sequence with <code>a = e^(jθ)</code>.</p>
+<div class="math">Z{e^(jθn)} = {1//1 - e^(jθ)/z} = {z//z - e^(jθ)}</div>
+<p>To make the bottom real, multiply top and bottom by <code>z - e^(-jθ)</code>.</p>
+<div class="math">= {z (z - e^(-jθ))//(z - e^(jθ))(z - e^(-jθ))} = {z (z - e^(-jθ))//z² - (e^(jθ) + e^(-jθ)) z + 1}
+
+= {z (z - cos θ + j sin θ)//z² - 2z cos θ + 1}</div>
+
+<h2>Split it into two parts</h2>
+<p><code>e^(jθn) = cos θn + j sin θn</code>. So:</p>
+<div class="math">Z{cos θn + j sin θn} = {z (z - cos θ)//z² - 2z cos θ + 1} + j {z sin θ//z² - 2z cos θ + 1}</div>
+<p>By linearity, match the real part with the cosine and the <code>j</code> part with the sine.</p>
+<div class="math">Z{cos nθ} = {z (z - cos θ)//z² - 2z cos θ + 1}
+Z{sin nθ} = {z sin θ//z² - 2z cos θ + 1}</div>
+<ol class="steps">
+<li>transform <code>e^(jθn)</code></li>
+<li>make the bottom real</li>
+<li>split into real and <code>j</code> parts</li>
+<li>read off cosine and sine</li>
+</ol>
+<p class="caption">One exponential gives both cosine and sine.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Linearity</td><td><code>a·x[n] + b·y[n]</code> transforms to <code>a·X(z) + b·Y(z)</code>.</td></tr>
+<tr><td>Complex exponential</td><td><code>e^(jnθ) = cos nθ + j sin nθ</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does linearity say about `3x[n] + 2y[n]`?","options":["It transforms to `3X(z) + 2Y(z)`","It transforms to `6X(z)Y(z)`","It transforms to `X(3z) + Y(2z)`","It transforms to `X(z) + Y(z) + 5`"],"answer":0,"why":"Constants stay outside and each part is transformed on its own."},
+{"q":"What is `Z{e^(jθn)}` for `n ≥ 0`?","options":["`1 / (z - θ)`","`z / (z + e^(jθ))`","`z / (z - e^(jθ))`","`e^(jθ) / z`"],"answer":2,"why":"It is the geometric sequence result with `a = e^(jθ)`."},
+{"q":"What is the bottom of both `Z{cos nθ}` and `Z{sin nθ}`?","options":["`z² + 2z cos θ + 1`","`z² - 2z cos θ + 1`","`z² - 2z sin θ + 1`","`z - cos θ`"],"answer":1,"why":"Both come from the same fraction, so they share `z² - 2z cos θ + 1`."},
+{"q":"What is the top of `Z{sin nθ}`?","options":["`z (z - cos θ)`","`z cos θ`","`z - sin θ`","`z sin θ`"],"answer":3,"why":"The sine is the `j` part, which has `z sin θ` on top."}
+]</script>
+</body>
+</html>

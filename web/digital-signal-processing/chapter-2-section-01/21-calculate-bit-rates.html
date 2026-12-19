@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Calculate Bit Rates · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="21-calculate-bit-rates">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30–31</p>
+<p><strong>Bit rate</strong> is the number of bits produced or carried each second.</p>
+
+<h2>The rule</h2>
+<pre data-lang="text"><code>bit rate = fs × number of bits per sample</code></pre>
+
+<h2>Three examples</h2>
+<pre data-lang="text"><code>(a) 12-bit A/D, fs = 8000 Hz
+    8000 × 12 = 96,000 bits/s
+
+(b) Telephone speech with PCM (Pulse Code Modulation)
+    speech filtered to 0–3.4 kHz, fs = 8000 Hz, 8 bits (compressed PCM)
+    8000 × 8 = 64,000 bits/s
+
+(c) Audio CD: 16 bits, fs = 44.1 kHz
+    16 × 44100 = 0.7056 Mbits/s
+    CD → CD reader → 16-bit D/A → low-pass filter → amplifier → speaker</code></pre>
+<p class="note">Note: the diagram for (a) in the notes says <code>fs = 8,000 kHz</code>. It should be 8,000 Hz.</p>
+<table class="tbl">
+<thead><tr><th>System</th><th><code>fs</code></th><th>Bits</th><th>Bit rate</th></tr></thead>
+<tbody>
+<tr><td>12-bit A/D</td><td>8 kHz</td><td>12</td><td>96 kbit/s</td></tr>
+<tr><td>Telephone PCM</td><td>8 kHz</td><td>8</td><td>64 kbit/s</td></tr>
+<tr><td>Audio CD</td><td>44.1 kHz</td><td>16</td><td>705.6 kbit/s</td></tr>
+</tbody>
+</table>
+<p>CD playback chain:</p>
+<ol class="steps"><li>CD</li><li>CD reader</li><li>16-bit D/A</li><li>Low-pass filter</li><li>Amplifier</li><li>Speaker</li></ol>
+
+<h2>Chapter checklist</h2>
+<p>By the end of this chapter you should know:</p>
+<ul>
+<li>The block diagram from analogue to digital and back, and what each block does.</li>
+<li>Amplitude quantisation, quantisation error, and how to calculate SQNR.</li>
+<li>The Fourier transform and its inverse.</li>
+<li>The link between analogue and digital spectra after sampling.</li>
+<li>The DTFT and its inverse.</li>
+<li>The sampling theorem and the Nyquist frequency.</li>
+<li>How to show aliasing with sketched magnitude spectra.</li>
+<li>D/A conversion and the role of the reconstruction filter.</li>
+<li>Aliased frequencies: <code>f0 = fk - k fs</code>, where <code>fk</code> is a frequency outside the Nyquist frequency.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Bit rate</td><td>Bits per second.</td></tr>
+<tr><td>PCM</td><td>Pulse Code Modulation: sending samples as binary codes.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How do you find the bit rate?","options":["`fs / bits`","`fs + bits`","`fs × bits per sample`","`2^bits × fs`"],"answer":2,"why":"Each of the `fs` samples per second carries that many bits."},
+{"q":"What is the bit rate of telephone PCM in the example?","options":["64,000 bits/s","8,000 bits/s","96,000 bits/s","3,400 bits/s"],"answer":0,"why":"`8000 × 8 = 64,000`."},
+{"q":"Above what frequency are telephone speech components removed?","options":["8 kHz","3.4 kHz","20 kHz","44.1 kHz"],"answer":1,"why":"Speech is filtered to 0–3.4 kHz before sampling at 8 kHz."},
+{"q":"(added example) A 10-bit converter samples at 2 kHz. What is the bit rate?","options":["2,000 bits/s","200 bits/s","2,010 bits/s","20,000 bits/s"],"answer":3,"why":"`2000 × 10 = 20,000`."}
+]</script>
+</body>
+</html>

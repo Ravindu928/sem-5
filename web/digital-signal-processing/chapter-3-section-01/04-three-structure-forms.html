@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Three Structure Forms · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="04-three-structure-forms">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6–8</p>
+<p>The same difference equation can be built in more than one way. Some ways need less memory. Take this equation:</p>
+<pre data-lang="text"><code>y[n] = a0 x[n] + a1 x[n-1] - b1 y[n-1]          (3.2)</code></pre>
+
+<h2>Direct Form I</h2>
+<p>Split the equation into two systems. System 1 is the <strong>feedforward part</strong> (it uses inputs). System 2 is the <strong>feedback part</strong> (it uses past outputs).</p>
+<pre data-lang="text"><code>v[n] = a0 x[n] + a1 x[n-1]       System 1
+y[n] = v[n] - b1 y[n-1]          System 2</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":600,"h":220,"alt":"Direct Form I: feedforward system then feedback system, two unit delays","els":[["dash",45,8,215,182],["dash",335,8,205,182],["a",8,40,117,40],["mul",130,40,"r"],["a",143,40,216,40],["add",230,40],["a",244,40,346,40],["add",360,40],["a",374,40,595,40],["dot",70,40],["w",70,40,70,80],["box",50,80,40,40,"T","dly"],["w",70,120,70,160],["a",70,160,117,160],["mul",130,160,"r"],["a",143,160,230,160,230,54],["dot",500,40],["w",500,40,500,80],["box",480,80,40,40,"T","dly"],["w",500,120,500,160],["a",500,160,473,160],["mul",460,160,"l"],["a",447,160,360,160,360,54],["t",25,30,"x[n]"],["t",130,20,"a0"],["t",295,30,"v[n]"],["t",572,30,"y[n]"],["t",130,188,"a1"],["t",460,188,"-b1"],["t",150,210,"System 1 (feedforward)","acc"],["t",440,210,"System 2 (feedback)","acc"]]}</script></figure>
+<p class="caption">Direct Form I (Figure 3.5): 2 delays.</p>
+
+<h2>Swap the order: Direct Form II</h2>
+<p>When two systems are connected one after the other (a <strong>cascade</strong>), you can swap their order and the final output stays the same. So put the feedback part first. The signal between them is now <code>p[n]</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":190,"alt":"Two systems in cascade can be swapped without changing the output","els":[["a",15,40,110,40],["box",110,20,110,40,"System 1"],["a",220,40,330,40],["box",330,20,110,40,"System 2"],["a",440,40,545,40],["a",15,150,110,150],["box",110,130,110,40,"System 2"],["a",220,150,330,150],["box",330,130,110,40,"System 1"],["a",440,150,545,150],["a",200,65,350,125],["a",350,65,200,125],["t",55,30,"x[n]"],["t",275,30,"v[n]"],["t",495,30,"y[n]"],["t",55,140,"x[n]"],["t",275,140,"p[n]"],["t",495,140,"y[n]"]]}</script></figure>
+<p class="caption">Swapping the systems (Figure 3.6).</p>
+<pre data-lang="text"><code>p[n] = x[n] - b1 p[n-1]               (3.2.a)
+y[n] = a0 p[n] + a1 p[n-1]            (3.2.b)</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":600,"h":220,"alt":"Direct Form II: feedback system first, then feedforward system, two unit delays","els":[["dash",45,8,205,182],["dash",305,8,250,182],["a",8,40,66,40],["add",80,40],["a",94,40,417,40],["mul",430,40,"r"],["a",443,40,506,40],["add",520,40],["a",534,40,595,40],["dot",200,40],["w",200,40,200,80],["box",180,80,40,40,"T","dly"],["w",200,120,200,160],["a",200,160,153,160],["mul",140,160,"l"],["a",127,160,80,160,80,54],["dot",340,40],["w",340,40,340,80],["box",320,80,40,40,"T","dly"],["w",340,120,340,160],["a",340,160,417,160],["mul",430,160,"r"],["a",443,160,520,160,520,54],["t",25,30,"x[n]"],["t",275,30,"p[n]"],["t",430,20,"a0"],["t",575,30,"y[n]"],["t",228,150,"p[n-1]"],["t",372,150,"p[n-1]"],["t",140,188,"-b1"],["t",430,188,"a1"],["t",147,210,"System 2 (feedback)","acc"],["t",430,210,"System 1 (feedforward)","acc"]]}</script></figure>
+<p class="caption">Direct Form II (Figure 3.7): 2 delays.</p>
+
+<h2>Share the delay: canonic form</h2>
+<p>Direct Form II has two delays, and both store the same thing, <code>p[n-1]</code>. Combine them into one. This is the <strong>canonic form</strong>. Delays are built with computer memory, so it needs less memory.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":200,"alt":"Canonic form: one unit delay shared by the feedback and feedforward paths","els":[["a",10,40,66,40],["add",80,40],["a",94,40,357,40],["mul",370,40,"r"],["a",383,40,446,40],["add",460,40],["a",474,40,550,40],["dot",270,40],["w",270,40,270,80],["box",250,80,40,40,"T","dly"],["w",270,120,270,160],["dot",270,160],["a",270,160,193,160],["mul",180,160,"l"],["a",167,160,80,160,80,54],["a",270,160,357,160],["mul",370,160,"r"],["a",383,160,460,160,460,54],["t",30,30,"x[n]"],["t",300,30,"p[n]"],["t",370,20,"a0"],["t",525,30,"y[n]"],["t",270,182,"p[n-1]"],["t",180,190,"-b1"],["t",370,190,"a1"]]}</script></figure>
+<p class="caption">Canonic form (Figure 3.8): 1 delay. Same equation, same output, fewer delays.</p>
+
+<h2>Proof that nothing changed</h2>
+<p>Write (3.2.b) at time <code>n-1</code> and multiply it by <code>b1</code>:</p>
+<pre data-lang="text"><code>b1 y[n-1] = a0 b1 p[n-1] + a1 b1 p[n-2]</code></pre>
+<p>Add this to (3.2.b):</p>
+<pre data-lang="text"><code>y[n] + b1 y[n-1] = a0 (p[n] + b1 p[n-1]) + a1 (p[n-1] + b1 p[n-2])
+                 = a0 x[n]               + a1 x[n-1]</code></pre>
+<p>The brackets equal <code>x[n]</code> and <code>x[n-1]</code> because of (3.2.a). Move <code>b1 y[n-1]</code> to the right and you get equation (3.2) again.</p>
+<p class="note">Note: the notes label both the Direct Form II figure and the canonic form figure "Figure 3.8", and say Figure 3.8 needs less memory than Figure 3.8. The first one should be Figure 3.7. The canonic form is the one that needs less memory.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Feedforward part</td><td>The part that uses current and past inputs.</td></tr>
+<tr><td>Feedback part</td><td>The part that uses past outputs.</td></tr>
+<tr><td>Cascade</td><td>Systems connected one after the other.</td></tr>
+<tr><td>Direct Form I</td><td>Feedforward part first, then feedback part.</td></tr>
+<tr><td>Direct Form II</td><td>Feedback part first, then feedforward part.</td></tr>
+<tr><td>Canonic form</td><td>Direct Form II with the two delays combined into one.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What comes first in Direct Form II?","options":["The feedforward part","A multiplier by `a1`","The output adder","The feedback part"],"answer":3,"why":"The order of the two systems is reversed compared with Direct Form I."},
+{"q":"Why can the canonic form use one delay?","options":["Both delays in Direct Form II hold the same signal, `p[n-1]`","The coefficient `a1` is zero","The output never depends on the past","Delays do not use memory"],"answer":0,"why":"Identical stored values only need to be stored once."},
+{"q":"What happens to the final output if you swap the two systems in this cascade?","options":["It is delayed by one sample","It changes sign","It does not change","It doubles"],"answer":2,"why":"The order can be reversed without changing the input-output relationship."},
+{"q":"Which equation gives `p[n]` in the canonic form?","options":["`p[n] = a0 x[n] + a1 x[n-1]`","`p[n] = x[n] - b1 p[n-1]`","`p[n] = x[n] - b1 y[n-1]`","`p[n] = a0 p[n-1] + x[n]`"],"answer":1,"why":"This is equation (3.2.a), the feedback part."}
+]</script>
+</body>
+</html>

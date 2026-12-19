@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Complex Pole Pairs · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="21-complex-pole-pairs" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 18–20</p>
+<p>Take a system with two <strong>complex conjugate</strong> poles: the same size, opposite angles. Its impulse response oscillates.</p>
+
+<h2>The system</h2>
+<div class="math">p1 = r e^(jθ)        p2 = r e^(-jθ)        zero: z1 = 0</div>
+<p><code>r</code> is the distance of each pole from the origin. A typical transfer function is:</p>
+<div class="math">H(z) = {z//(z - r e^(jθ)) (z - r e^(-jθ))} = z [ {A//z - r e^(jθ)} + {B//z - r e^(-jθ)} ]
+
+H(z) = {1//j 2r sin θ} · [ {1//1 - r e^(jθ) z^-1} - {1//1 - r e^(-jθ) z^-1} ]</div>
+
+<h2>The impulse response</h2>
+<p>Invert each term:</p>
+<div class="math">h(n) = 1/(j 2r sin θ) · [ (r e^(jθ))^n - (r e^(-jθ))^n ]
+     = r^n/(j 2r sin θ) · [ e^(jθn) - e^(-jθn) ]
+
+h(n) = (1/sin θ) · r^(n-1) · sin nθ</div>
+<p><code>θ</code> is the frequency of oscillation. <code>r^(n-1)</code> sets how the size changes. The response decays to zero when <code>r &lt; 1</code>. So the system is stable when the poles are inside the unit circle.</p>
+
+<h2>Four cases</h2>
+<table class="tbl">
+<thead><tr><th>Poles</th><th>Impulse response</th></tr></thead>
+<tbody>
+<tr><td>pair inside the circle (<code>r &lt; 1</code>)</td><td>decaying sinewave; stable</td></tr>
+<tr><td>pair on the circle (<code>r = 1</code>)</td><td>sinewave with constant size</td></tr>
+<tr><td>pair outside the circle (<code>r &gt; 1</code>)</td><td>growing sinewave</td></tr>
+<tr><td>one real pole inside (<code>θ = 0</code>)</td><td>decaying <code>r^n</code>, no oscillation</td></tr>
+</tbody>
+</table>
+<p>A pole on the circle is not inside it, so it does not meet the stability rule.</p>
+
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","title":"1. r < 1","poles":[[0.779,0.45],[0.779,-0.45]],"zeros":[[0,0]],"rays":[[0.779,0.45],[0.779,-0.45]],"texts":[[0.3,0.06,"±θ","start"]],"alt":"A pair of poles inside the unit circle at angles plus and minus theta, and a zero at the origin"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":210,"x":[-1,26],"y":[-1.1,1.1],"xlabel":"n","ylabel":"h(n)","damped":{"r":0.9,"th":0.5236,"from":0,"to":24},"env":{"r":0.9,"from":0,"to":24},"alt":"Decaying sinewave stems inside a dashed envelope r to the n"}</script></figure>
+</div>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","title":"2. r = 1","poles":[[0.866,0.5],[0.866,-0.5]],"zeros":[[0,0]],"rays":[[0.866,0.5],[0.866,-0.5]],"alt":"A pair of poles on the unit circle"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":210,"x":[-1,26],"y":[-1.3,1.3],"yt":[-1,1],"xlabel":"n","ylabel":"h(n)","damped":{"r":1,"th":0.5236,"from":0,"to":24},"alt":"A steady sinewave between 1 and -1"}</script></figure>
+</div>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","title":"3. r > 1","poles":[[1.082,0.625],[1.082,-0.625]],"zeros":[[0,0]],"rays":[[1.082,0.625],[1.082,-0.625]],"alt":"A pair of poles outside the unit circle"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":210,"x":[-1,26],"y":[-7,7],"xlabel":"n","ylabel":"h(n)","damped":{"r":1.08,"th":0.5236,"from":0,"to":24},"env":{"r":1.08,"from":0,"to":24},"alt":"A growing sinewave inside a dashed envelope r to the n"}</script></figure>
+</div>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","title":"4. one real pole","poles":[[0.8,0]],"alt":"One pole on the positive real axis inside the unit circle"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":210,"x":[-1,16],"y":[0,1.2],"yt":[1],"xlabel":"n","ylabel":"h(n)","damped":{"r":0.8,"th":0,"from":0,"to":14},"alt":"Smoothly decaying positive stems r to the n"}</script></figure>
+</div>
+<p class="caption">Shape sketches: the constant scale factor in h(n) and the one-power offset in r are left out.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Complex conjugate poles</td><td>A pair <code>r e^(jθ)</code> and <code>r e^(-jθ)</code>.</td></tr>
+<tr><td>Second order system</td><td>A system with two poles.</td></tr>
+<tr><td>Envelope</td><td>The curve that bounds the peaks of the oscillation.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What sets whether the oscillation grows or decays?","options":["The angle `θ`","The zero at the origin","The radius `r`","The sign of `n`"],"answer":2,"why":"The factor `r^(n-1)` shrinks if `r < 1` and grows if `r > 1`."},
+{"q":"What does `θ` set?","options":["The frequency of oscillation","The rate of decay","The number of poles","The sampling period"],"answer":0,"why":"The response contains `sin nθ`."},
+{"q":"What do poles on the unit circle give?","options":["A decaying sinewave","A sinewave of constant size","A growing sinewave","A single spike"],"answer":1,"why":"`r = 1`, so `r^(n-1) = 1`."},
+{"q":"One real positive pole inside the circle gives:","options":["A growing exponential","A steady sinewave","A step","A decaying exponential with no oscillation"],"answer":3,"why":"`θ = 0`, so the response is `r^n`."}
+]</script>
+</body>
+</html>

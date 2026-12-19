@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Build z-Transforms · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="08-build-z-transforms" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3–6, 9</p>
+<p>This lab practises L2, L3, L4, L5, L6 and L7.</p>
+<h2>Brief</h2>
+<p>You will build transforms from pieces you already know. Write <code>X(z)</code> and the ROC where asked, before opening the solution.</p>
+<h2>Starter</h2>
+<p>(added example)</p>
+<pre data-lang="text"><code>A) x[n] = {1, -3, 0, 2}            starts at n = 0, zero elsewhere
+B) x[n] = (0.8)^n u[n]
+C) x[n] = 4δ[n] + 2u[n]
+D) x[n] = u[n - 3]
+E) x[n] = u[n] - u[n - 4]
+F) x[n] = cos(nπ/2) u[n]</code></pre>
+<h2>Expected result</h2>
+<p>Six transforms. B, C and D each have a ROC.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `X(z)` for A by using the definition.","Write `X(z)` and the ROC for B, C and D.","Write `X(z)` for E as a single fraction, and list its samples.","Write `X(z)` for F and simplify it."],
+"hints":["C uses linearity. D uses the delay theorem.","For F, `cos(π/2) = 0`, so the middle term of the bottom disappears."],
+"solution":{"code":"A) X(z) = 1 - 3z^-1 + 2z^-3\n\nB) X(z) = z / (z - 0.8)                      ROC: |z| > 0.8\n\nC) X(z) = 4 + 2z / (z - 1)                   ROC: |z| > 1\n\nD) X(z) = z^-3 · z/(z - 1) = z^-2 / (z - 1)  ROC: |z| > 1\n\nE) samples {1, 1, 1, 1} at n = 0..3\n   X(z) = (1 - z^-4) / (1 - z^-1)\n\nF) X(z) = z (z - 0) / (z² - 0 + 1) = z² / (z² + 1)","note":"In C, the sum converges only where both parts converge. The delta part is fine everywhere, so the step decides the ROC. In F, the samples are `1, 0, -1, 0, ...`."}
+}</script>
+</body>
+</html>

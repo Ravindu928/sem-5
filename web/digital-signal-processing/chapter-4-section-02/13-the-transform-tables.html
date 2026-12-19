@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 The Transform Tables · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="13-the-transform-tables" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11–12</p>
+<p>You do not need to derive a transform every time. Keep these two tables close.</p>
+
+<h2>Basic z-transforms</h2>
+<div class="box scroll">
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Transform</th><th>ROC</th></tr></thead>
+<tbody>
+<tr><td><code>δ[n]</code></td><td><code>1</code></td><td>all <code>z</code></td></tr>
+<tr><td><code>u[n]</code></td><td><code>1 / (1 - z^-1)</code></td><td><code>|z| &gt; 1</code></td></tr>
+<tr><td><code>α^n u[n]</code></td><td><code>1 / (1 - α z^-1)</code></td><td><code>|z| &gt; |α|</code></td></tr>
+<tr><td><code>n α^n u[n]</code></td><td><code>α z^-1 / (1 - α z^-1)²</code></td><td><code>|z| &gt; |α|</code></td></tr>
+<tr><td><code>cos(nθ) u[n]</code></td><td><code>(1 - z^-1 cos θ) / (1 - 2 z^-1 cos θ + z^-2)</code></td><td><code>|z| &gt; 1</code></td></tr>
+<tr><td><code>sin(nθ) u[n]</code></td><td><code>z^-1 sin θ / (1 - 2 z^-1 cos θ + z^-2)</code></td><td><code>|z| &gt; 1</code></td></tr>
+<tr><td><code>r^n cos(nθ) u[n]</code></td><td><code>(1 - z^-1 r cos θ) / (1 - 2r z^-1 cos θ + r² z^-2)</code></td><td><code>|z| &gt; r</code></td></tr>
+<tr><td><code>r^n sin(nθ) u[n]</code></td><td><code>z^-1 r sin θ / (1 - 2r z^-1 cos θ + r² z^-2)</code></td><td><code>|z| &gt; r</code></td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Note: the PDF prints the top of the last row as <code>1 - z^-1 r sin θ</code>. That is a typo. It should be <code>z^-1 r sin θ</code>, matching the <code>sin(nθ)</code> row.</p>
+
+<h2>Properties</h2>
+<div class="box scroll">
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Transform</th></tr></thead>
+<tbody>
+<tr><td><code>x[n]</code></td><td><code>X(z)</code></td></tr>
+<tr><td><code>a x[n] + b y[n]</code></td><td><code>a X(z) + b Y(z)</code></td></tr>
+<tr><td><code>x[n - k]</code></td><td><code>z^(-k) X(z)</code></td></tr>
+<tr><td><code>a^n x[n]</code></td><td><code>X(z/a)</code></td></tr>
+<tr><td><code>x[-n]</code></td><td><code>X(1/z)</code></td></tr>
+<tr><td><code>x[n] * y[n]</code></td><td><code>X(z) · Y(z)</code></td></tr>
+<tr><td><code>n x[n]</code></td><td><code>-z dX(z)/dz</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>The same answer in two forms</h2>
+<p>The tables use powers of <code>z^-1</code>. Earlier pages often used powers of <code>z</code>. They are equal:</p>
+<div class="math">{1//1 - α z^-1}  =  {z//z - α}</div>
+
+<h2>Sum formulas</h2>
+<div class="math">S_N = 1 + z^-1 + ... + z^-(N-1) = {1 - z^-N//1 - z^-1}
+S_∞  = {1//1 - z^-1},   |z^-1| &lt; 1</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Transform pair</td><td>A signal and its matching z-transform.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which signal has transform `1 / (1 - α z^-1)` with `|z| > |α|`?","options":["`n α^n u[n]`","`α δ[n]`","`α^n u[n]`","`u[n - α]`"],"answer":2,"why":"This is the geometric sequence pair."},
+{"q":"Which signal has a transform that exists for all `z`?","options":["`u[n]`","`δ[n]`","`cos(nθ) u[n]`","`α^n u[n]`"],"answer":1,"why":"`Z{δ[n]} = 1`, with no restriction on `z`."},
+{"q":"What is the ROC of `r^n cos(nθ) u[n]`?","options":["`|z| > r`","`|z| > 1` always","`|z| < r`","All `z`"],"answer":0,"why":"The factor `r^n` moves the edge of the ROC to radius `r`."},
+{"q":"Which top belongs to `sin(nθ) u[n]`?","options":["`1 - z^-1 cos θ`","`1 - z^-1 sin θ`","`z^-1 cos θ`","`z^-1 sin θ`"],"answer":3,"why":"The sine pair has `z^-1 sin θ` on top."}
+]</script>
+</body>
+</html>

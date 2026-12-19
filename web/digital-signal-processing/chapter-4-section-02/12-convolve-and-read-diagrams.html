@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Convolve and Read Diagrams · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="12-convolve-and-read-diagrams" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 10–11</p>
+<p>This lab practises L10 and L11.</p>
+<h2>Brief</h2>
+<p>In a block diagram, <code>+</code> adds its inputs, a triangle multiplies by the number beside it, and <code>T</code> delays by one sample. You will read two diagrams and write <code>H(z)</code> for each.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Part A (added example)
+  x1[n] = [1, -1]      x2[n] = [1, 2, 1]      both start at n = 0</code></pre>
+<p><strong>Part B, diagram (i)</strong></p>
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":420,"h":190,"wires":[[[30,40],[117,40]],[[143,40],[390,40]],[[280,40],[280,78]],[[195,160],[130,160],[130,53]]],"plain":[[[280,112],[280,160],[215,160]]],"adders":[[130,40]],"boxes":[[280,95,48,"T"]],"gains":[[205,160,"l","a"]],"dots":[[280,40]],"texts":[[55,30,"x[n]"],[370,30,"y[n]"]],"alt":"Diagram i: x[n] enters an adder whose output is y[n]. The output is delayed by T, multiplied by a, and fed back into the adder."}</script></figure>
+<p class="caption">The output is delayed by T, multiplied by a, and fed back into the adder.</p>
+<p><strong>Part B, diagram (ii)</strong></p>
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":520,"h":270,"wires":[[[20,40],[97,40]],[[123,40],[397,40]],[[423,40],[505,40]],[[260,40],[260,73]],[[260,107],[260,163]],[[175,135],[110,135],[110,53]],[[175,240],[88,240],[88,90],[101,50]],[[345,135],[410,135],[410,53]],[[345,240],[432,240],[432,90],[419,50]]],"plain":[[[260,197],[260,240]],[[260,135],[195,135]],[[260,135],[325,135]],[[260,240],[195,240]],[[260,240],[325,240]]],"adders":[[110,40],[410,40]],"boxes":[[260,90,48,"T"],[260,180,48,"T"]],"gains":[[185,135,"l","b1"],[185,240,"l","b2"],[335,135,"r","−a1"],[335,240,"r","a2"]],"dots":[[260,40],[260,135],[260,240]],"texts":[[45,30,"x[n]"],[488,30,"y[n]"],[190,30,"w[n]","middle","acc"]],"alt":"Diagram ii: x[n] enters a left adder, then a right adder giving y[n]. The signal between them passes down two delays T. Gains b1 and b2 feed the delayed signals back into the left adder; gains minus a1 and a2 feed them forward into the right adder."}</script></figure>
+<p class="caption">The b1 and b2 branches feed back into the left adder. The −a1 and a2 branches feed forward into the right adder.</p>
+<h2>Expected result</h2>
+<p>One sequence for Part A, and one transfer function for each diagram.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For Part A, find `y[n] = x1[n] * x2[n]` by multiplying `X1(z)` and `X2(z)`.","For diagram (i), write the difference equation, then `H(z)`.","For diagram (ii), call the signal just after the left adder `w[n]`. Write an equation for `w[n]` and one for `y[n]`.","Turn both equations into the z-domain and find `H(z) = Y(z)/X(z)`."],
+"hints":["After one `T` the signal is `w[n-1]`. After two it is `w[n-2]`.","Find `W(z)/X(z)` and `Y(z)/W(z)`, then multiply them."],
+"solution":{"code":"Part A\n  Y(z) = (1 - z^-1)(1 + 2z^-1 + z^-2) = 1 + z^-1 - z^-2 - z^-3\n  y[n] = [1, 1, -1, -1]\n\nDiagram (i)\n  y[n] = x[n] + a y[n-1]\n  H(z) = 1 / (1 - a z^-1)\n\nDiagram (ii)\n  w[n] = x[n] + b1 w[n-1] + b2 w[n-2]\n  y[n] = w[n] - a1 w[n-1] + a2 w[n-2]\n\n  W/X = 1 / (1 - b1 z^-1 - b2 z^-2)\n  Y/W = 1 - a1 z^-1 + a2 z^-2\n\n          1 - a1 z^-1 + a2 z^-2\n  H(z) = ------------------------\n          1 - b1 z^-1 - b2 z^-2","note":"Feed-forward gains appear on the top of `H(z)` with the same sign. Feedback gains appear on the bottom with the sign flipped."}
+}</script>
+</body>
+</html>

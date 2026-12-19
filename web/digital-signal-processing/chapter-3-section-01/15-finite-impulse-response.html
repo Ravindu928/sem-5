@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Finite Impulse Response · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="15-finite-impulse-response">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 21, 23–25</p>
+<p>Some impulse responses stop after a few samples. These systems are called <strong>FIR</strong>.</p>
+
+<h2>The definition</h2>
+<p>If the impulse response of an LTI system has <strong>finite duration</strong>, the system is a <strong>Finite Impulse Response (FIR)</strong> system.</p>
+
+<h2>A small example</h2>
+<p>This system is <strong>non-recursive</strong>: it never uses a past output.</p>
+<pre data-lang="text"><code>y[n] = 2 x[n] - 0.5 x[n-1]
+
+n = 0 :  h[0] = 2·x[0] - 0.5·x[-1] =  2
+n = 1 :  h[1] = 2·x[1] - 0.5·x[0]  = -0.5
+n = 2 :  h[2] = 2·x[2] - 0.5·x[1]  =  0      and 0 from then on</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[-3,4],"y":[0,2.4],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"x[n] = δ[n]","stems":[[-2,0],[-1,0],[0,1],[1,0],[2,0],[3,0]],"alt":"Stem plot of the unit impulse"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":170,"alt":"x[n] times 2 added to x[n-1] times -0.5","els":[["a",20,40,160,40],["box",160,20,50,40,"T","dly"],["w",210,40,270,40,270,77],["dot",100,40],["w",100,40,100,77],["mul",100,90,"d"],["mul",270,90,"d"],["a",100,103,100,140,366,140],["a",270,103,270,115,380,115,380,126],["add",380,140],["a",394,140,480,140],["t",50,30,"x[n]"],["t",120,94,"2","lbl","start"],["t",290,94,"-0.5","lbl","start"],["t",445,130,"y[n]"]]}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":170,"x":[-3,4],"y":[-1,2.6],"xt":[-2,-1,1,2,3],"yt":[-0.5,2],"ylabel":"y[n] = h[n]","stems":[[-2,0],[-1,0],[0,2],[1,-0.5],[2,0],[3,0]],"alt":"Stem plot of h[n]: 2 at n = 0 and -0.5 at n = 1"}</script></figure>
+<p class="caption">Figure 3.14: <code>δ[n]</code> in, <code>h[n]</code> out. Note: the notes label the right plot <code>x[n] = δ[n]</code>. It is <code>y[n] = h[n]</code>.</p>
+
+<h2>A fourth order system</h2>
+<pre data-lang="text"><code>y[n] = a0 x[n] + a1 x[n-1] + a2 x[n-2] + a3 x[n-3] + a4 x[n-4]</code></pre>
+<p class="note">Note: the notes print the first term as <code>a0[n]</code>. The <code>x</code> is missing.</p>
+<p>Put <code>x[n] = δ[n]</code>. At each step only one <code>δ</code> is 1:</p>
+<pre data-lang="text"><code>h[0] = a0,  h[1] = a1,  h[2] = a2,  h[3] = a3,  h[4] = a4
+h[n] = 0 for n ≥ 5</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":640,"h":220,"alt":"Delay line with four unit delays and taps a0 to a4 into one adder","els":[["a",10,40,70,40],["box",70,20,50,40,"T","dly"],["a",120,40,180,40],["box",180,20,50,40,"T","dly"],["a",230,40,290,40],["box",290,20,50,40,"T","dly"],["a",340,40,400,40],["box",400,20,50,40,"T","dly"],["w",450,40,480,40,480,77],["dot",40,40],["dot",150,40],["dot",260,40],["dot",370,40],["w",40,40,40,77],["w",150,40,150,77],["w",260,40,260,77],["w",370,40,370,77],["mul",40,90,"d"],["mul",150,90,"d"],["mul",260,90,"d"],["mul",370,90,"d"],["mul",480,90,"d"],["a",480,103,480,135,540,135],["a",370,103,370,150,540,150],["a",260,103,260,165,540,165],["a",150,103,150,180,540,180],["a",40,103,40,195,540,195],["box",540,125,30,80,"+"],["a",570,165,632,165],["t",20,30,"x[n]"],["t",58,94,"a0","lbl","start"],["t",168,94,"a1","lbl","start"],["t",278,94,"a2","lbl","start"],["t",388,94,"a3","lbl","start"],["t",498,94,"a4","lbl","start"],["t",602,155,"h[n]"]]}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":180,"x":[-3,7],"y":[-1,2.2],"xt":[-2,-1,0,1,2,3,4,5,6],"ylabel":"h[n]","stems":[[-2,0],[-1,0],[0,1],[1,0.6],[2,1.5],[3,0.6],[4,-0.6],[5,0],[6,0]],"texts":[[0,1.2,"a0","end"],[1,0.8,"a1"],[2,1.7,"a2"],[3,0.8,"a3"],[4,-0.95,"a4"]],"alt":"Stem plot of h[n] with heights a0 to a4, a4 negative"}</script></figure>
+<p>From <code>n = 5</code> the impulse has moved out of the system's memory. <code>a0 … a4</code> are called <strong>coefficients</strong> (constants, positive or negative). In an FIR system like this, <code>h[n]</code> has the same values as the coefficients.</p>
+
+<h2>Read it from the diagram</h2>
+<pre data-lang="text"><code>Structure 1:  y[n] = x[n] + x[n-1] + x[n-2]
+              h[n] = δ[n] + δ[n-1] + δ[n-2]
+              h = 1, 1, 1, then 0</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":540,"h":210,"alt":"Structure 1: two delays, taps multiplied by 1, 1 and 1","els":[["a",20,40,120,40],["box",120,20,50,40,"T","dly"],["a",170,40,300,40],["box",300,20,50,40,"T","dly"],["w",350,40,430,40,430,82],["dot",65,40],["dot",235,40],["w",65,40,65,82],["w",235,40,235,82],["mul",65,95,"d"],["mul",235,95,"d"],["mul",430,95,"d"],["a",430,108,430,140,480,140,480,151],["a",235,108,235,165,466,165],["a",65,108,65,195,480,195,480,179],["add",480,165],["a",494,165,535,165],["t",35,30,"x[n]"],["t",85,100,"1","lbl","start"],["t",255,100,"1","lbl","start"],["t",450,100,"1","lbl","start"],["t",515,155,"y[n]"]]}</script></figure>
+<pre data-lang="text"><code>Structure 2:  y[n] = x[n] - x[n-2]
+              h[n] = δ[n] - δ[n-2]
+              h = 1, 0, -1, then 0</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":540,"h":210,"alt":"Structure 2: two delays, taps multiplied by +1 and -1 with no middle tap","els":[["a",20,40,120,40],["box",120,20,50,40,"T","dly"],["a",170,40,300,40],["box",300,20,50,40,"T","dly"],["w",350,40,430,40,430,82],["dot",65,40],["w",65,40,65,82],["mul",65,95,"d"],["mul",430,95,"d"],["a",430,108,430,140,480,140,480,151],["a",65,108,65,195,480,195,480,179],["add",480,165],["a",494,165,535,165],["t",35,30,"x[n]"],["t",85,100,"+1","lbl","start"],["t",450,100,"-1","lbl","start"],["t",515,155,"y[n]"]]}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>FIR</td><td>Finite Impulse Response: <code>h[n]</code> has finite duration.</td></tr>
+<tr><td>Non-recursive</td><td>Uses only inputs, never past outputs.</td></tr>
+<tr><td>Coefficient</td><td>A constant that multiplies a sample.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What makes a system FIR?","options":["Its input is finite","Its impulse response has finite duration","It has no delays","It uses past outputs forever"],"answer":1,"why":"FIR describes the length of `h[n]`."},
+{"q":"For `y[n] = 2x[n] - 0.5x[n-1]`, what is `h[1]`?","options":["`-0.5`","`2`","`1.5`","`0`"],"answer":0,"why":"At `n = 1` only the term `-0.5 x[0]` is nonzero."},
+{"q":"For `y[n] = x[n] - x[n-2]`, what is `h[n]`?","options":["`1, -1, 0, …`","`1, 1, 1, …`","`1, 0, -1, 0, …`","`0, 1, -1, …`"],"answer":2,"why":"`h[n] = δ[n] - δ[n-2]`."},
+{"q":"In the fourth order non-recursive system, when is `h[n]` zero for all later `n`?","options":["From `n = 3`","From `n = 4`","Never","From `n = 5`"],"answer":3,"why":"The last nonzero value is `h[4] = a4`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Delta and Geometric Signals · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="04-delta-and-geometric-signals" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4</p>
+<p>Two more basic signals appear again and again: the delta sequence and the geometric sequence.</p>
+
+<h2>The delta sequence</h2>
+<p><code>δ[n]</code> is 1 at <code>n = 0</code> and 0 everywhere else. So only one term survives.</p>
+<div class="math">Z{δ[n]} = Σ[n=0,∞] δ[n] z^(-n)  =  1</div>
+<p><code>Z{ }</code> means "the z-transform of". The result is finite for all <code>z</code>.</p>
+
+<h2>The geometric sequence</h2>
+<p>Take <code>x[n] = a^n</code> for <code>n ≥ 0</code>.</p>
+<div class="math">X(z) = Σ[n=0,∞] a^n z^(-n)  =  {1//1 - a/z}  =  {z//z - a}
+valid for |a/z| &lt; 1,  that is  |z| &gt; |a|</div>
+<p>The common ratio is <code>a/z</code>.</p>
+
+<h2>The step is a special case</h2>
+<p>When <code>a = 1</code>, <code>x[n] = 1</code> for <code>n ≥ 0</code>. That is <code>x[n] = u[n]</code>, the unit step.</p>
+<div class="math">X(z) = {z//z - 1}        ROC: |z| &gt; 1</div>
+<p>This matches the result from the last page.</p>
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Transform</th><th>ROC</th></tr></thead>
+<tbody>
+<tr><td><code>δ[n]</code></td><td><code>1</code></td><td>all <code>z</code></td></tr>
+<tr><td><code>a^n u[n]</code></td><td><code>z/(z - a)</code></td><td><code>|z| &gt; |a|</code></td></tr>
+<tr><td><code>u[n]</code></td><td><code>z/(z - 1)</code></td><td><code>|z| &gt; 1</code></td></tr>
+</tbody>
+</table>
+<p class="caption">The step is the geometric sequence with a = 1.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Delta sequence <code>δ[n]</code></td><td>1 at <code>n = 0</code>, 0 elsewhere.</td></tr>
+<tr><td>Geometric sequence</td><td><code>x[n] = a^n</code>, each sample <code>a</code> times the last.</td></tr>
+<tr><td><code>Z{ }</code></td><td>"The z-transform of".</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `Z{δ[n]}`?","options":["`0`","`z`","`1`","`z/(z - 1)`"],"answer":2,"why":"The only nonzero term is at `n = 0`, and it equals 1."},
+{"q":"What is the transform of `x[n] = a^n u[n]`?","options":["`z / (z - a)`","`a / (z - 1)`","`z / (z + a)`","`1 / (z - a)`"],"answer":0,"why":"The series sums to `1/(1 - a/z) = z/(z - a)`."},
+{"q":"(added example) What is the ROC for `x[n] = (0.5)^n u[n]`?","options":["`|z| < 0.5`","`|z| > 1`","All `z`","`|z| > 0.5`"],"answer":3,"why":"The ROC is `|z| > |a|`."},
+{"q":"Which value of `a` turns `a^n u[n]` into the unit step?","options":["`0`","`1`","`-1`","`z`"],"answer":1,"why":"`1^n = 1` for all `n ≥ 0`."}
+]</script>
+</body>
+</html>

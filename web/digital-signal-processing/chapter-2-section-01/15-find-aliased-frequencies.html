@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Find Aliased Frequencies · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="15-find-aliased-frequencies">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 20, 23–25</p>
+<p>Sample this signal at only <code>fs = 5 kHz</code>, well below its Nyquist rate of 12 kHz.</p>
+<pre data-lang="text"><code>x(t) = 3 cos(2000πt) + 5 sin(6000πt) + 10 cos(12000πt)</code></pre>
+
+<h2>Method 1, simplify the angles</h2>
+<pre data-lang="text"><code>x[n] = 3 cos(2π (1/5) n) + 5 sin(2π (3/5) n) + 10 cos(2π (6/5) n)
+     = 3 cos(2π (1/5) n) + 5 sin(2π (1 - 2/5) n) + 10 cos(2π (1 + 1/5) n)
+     = 3 cos(2π (1/5) n) + 5 sin(-2π (2/5) n) + 10 cos(2π (1/5) n)
+
+x[n] = 13 cos(2π (1/5) n) - 5 sin(2π (2/5) n)</code></pre>
+<p>Adding or removing a whole number of turns (<code>2πn</code>) does not change a sample.</p>
+
+<h2>Method 2, move each frequency</h2>
+<p>Subtract a whole multiple of <code>fs</code> until the result lies between <code>-fs/2</code> and <code>fs/2</code>:</p>
+<pre data-lang="text"><code>f0 = fk - k fs           fs/2 = 2.5 kHz
+
+f1 = 1 kHz   is below 2.5 kHz, so no aliasing
+f2' = 3000 - 1·5000 = -2 kHz
+f3' = 6000 - 1·5000 =  1 kHz</code></pre>
+<p>Both methods give the same <code>x[n]</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Number line: 3 kHz folds to -2 kHz and 6 kHz folds to 1 kHz, inside the region -2.5 to 2.5 kHz","h":190,"x":[-3.5,7],"y":[0,3.4],"axis":"left","xt":[[-2.5,"-fs/2"],[-2,"-2"],[1,"1"],[2.5,"fs/2"],[3,"3"],[5,"fs"],[6,"6"]],"dash":[[-2.5,0,-2.5,3.2],[2.5,0,2.5,3.2]],"dims":[[3,2,-2,2],[6,1,1,1]],"marks":[[3,2],[-2,2],[6,1],[1,1]],"texts":[[0.5,2.2,"3 kHz → -2 kHz"],[3.7,1.2,"6 kHz → 1 kHz"]],"xlabel":"f (kHz)"}</script></figure>
+<table class="tbl">
+<thead><tr><th>Original</th><th>After sampling</th></tr></thead>
+<tbody>
+<tr><td>1 kHz cos, amplitude 3</td><td>1 kHz</td></tr>
+<tr><td>3 kHz sin, amplitude 5</td><td>-2 kHz</td></tr>
+<tr><td>6 kHz cos, amplitude 10</td><td>1 kHz</td></tr>
+</tbody>
+</table>
+
+<h2>What you get back</h2>
+<p>With ideal interpolation, only the 1 kHz and 2 kHz parts exist:</p>
+<pre data-lang="text"><code>y(t) = 13 cos(2000πt) - 5 sin(4000πt)</code></pre>
+<p>This is different from <code>x(t)</code>. The low sampling rate caused aliasing and distorted the signal.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Aliased frequency</td><td>The frequency in the fundamental region that a high frequency turns into.</td></tr>
+<tr><td>Ideal interpolation</td><td>Perfect rebuilding of a signal from its samples.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula finds the aliased frequency?","options":["`f0 = fk + fs/2`","`f0 = fk - k fs`","`f0 = fk / fs`","`f0 = 2fk - fs`"],"answer":1,"why":"Subtract whole multiples of `fs` until the result is in the fundamental region."},
+{"q":"With `fs = 5 kHz`, what does 3 kHz become?","options":["3 kHz","8 kHz","1 kHz","-2 kHz"],"answer":3,"why":"`3000 - 5000 = -2000` Hz."},
+{"q":"In the example, why do the 3 and 10 amplitudes add to 13?","options":["The 6 kHz cosine aliases to 1 kHz, the same frequency as the first cosine","Quantisation adds them","Every sampled amplitude is added together","The 3 kHz sine aliases to 1 kHz"],"answer":0,"why":"Two cosines at the same frequency combine: `3 + 10 = 13`."},
+{"q":"(added example) `fs = 8 kHz` and a tone is at 5 kHz. What is its aliased frequency?","options":["5 kHz","13 kHz","-3 kHz","1 kHz"],"answer":2,"why":"`5 - 8 = -3` kHz."}
+]</script>
+</body>
+</html>

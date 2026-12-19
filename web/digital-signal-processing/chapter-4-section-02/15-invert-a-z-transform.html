@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Invert a z-Transform · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="15-invert-a-z-transform" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13</p>
+<p>This lab practises L14.</p>
+<h2>Brief</h2>
+<p>You will invert a transform that looks like the worked example. Then you will check the first samples.</p>
+<h2>Starter</h2>
+<p>(added example)</p>
+<pre data-lang="text"><code>                 z^-1
+X(z) = ---------------------------        causal signal
+        1 - 0.25z^-1 - 0.125z^-2</code></pre>
+<h2>Expected result</h2>
+<p>A formula for <code>x[n]</code> and three sample values.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Rewrite `X(z)` in powers of `z` and factor the bottom.","Split it as `z [ A/(z - p1) + B/(z - p2) ]` and find `A` and `B`.","Write `x[n]`.","Work out `x[0]`, `x[1]` and `x[2]`."],
+"hints":["Multiply top and bottom by `z²`. Look for two numbers that add to `0.25` and multiply to `-0.125`.","The poles are `0.5` and `-0.25`."],
+"solution":{"code":"X(z) = z / (z² - 0.25z - 0.125) = z / ((z - 0.5)(z + 0.25))\n\nA = 1/(0.5 + 0.25) = 4/3        B = -4/3\n\nx[n] = (4/3) [ (0.5)^n - (-0.25)^n ],   n ≥ 0\n\nx[0] = 0\nx[1] = (4/3)(0.75) = 1\nx[2] = (4/3)(0.25 - 0.0625) = 0.25","note":"The samples fit the difference equation `x[n] = δ[n-1] + 0.25 x[n-1] + 0.125 x[n-2]`: `x[2] = 0.25 × 1 = 0.25`."}
+}</script>
+</body>
+</html>

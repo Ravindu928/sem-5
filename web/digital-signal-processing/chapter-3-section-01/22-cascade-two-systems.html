@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Cascade Two Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="22-cascade-two-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30–31</p>
+<p>Here you put the associative law to work on two IIR systems in series.</p>
+
+<h2>The problem</h2>
+<pre data-lang="text"><code>h1[n] = (1/2)^n u[n]        h2[n] = (1/4)^n u[n]</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":150,"alt":"Two blocks h1 and h2 in series equal one block h","els":[["a",20,40,110,40],["box",110,20,80,40,"h1"],["a",190,40,280,40],["box",280,20,80,40,"h2"],["a",360,40,460,40],["t",55,30,"x[n]"],["t",235,30,"p[n]"],["t",420,30,"y[n]"],["t",18,82,"≡","big"],["a",20,115,160,115],["box",160,95,150,40,"h"],["a",310,115,460,115],["t",55,105,"x[n]"],["t",420,105,"y[n]"]]}</script></figure>
+<p>Since <code>y = (x * h1) * h2 = x * (h1 * h2)</code>, you need <code>h[n] = h1[n] * h2[n]</code>.</p>
+<ol class="steps">
+<li>write the sum</li>
+<li>use <code>u</code> to set limits</li>
+<li>pull out the <code>n</code> term</li>
+<li class="hl">geometric sum</li>
+</ol>
+
+<h2>Set up the sum</h2>
+<pre data-lang="text"><code>h[n] = Σ h1[k] h2[n-k]
+     = Σ (1/2)^k u[k] · (1/4)^(n-k) u[n-k]</code></pre>
+<p><code>u[k]</code> is zero for <code>k &lt; 0</code>, and <code>u[n-k]</code> is zero for <code>k &gt; n</code>. So the sum runs from <code>k = 0</code> to <code>n</code>:</p>
+<pre data-lang="text"><code>h[n] = (1/4)^n  Σ(k=0..n) 2^k
+     = (1/4)^n ( 2^(n+1) - 1 )</code></pre>
+
+<h2>Finish</h2>
+<p>This uses the geometric sum:</p>
+<pre data-lang="text"><code>1 + r + r^2 + … + r^(n-1) = (1 - r^n) / (1 - r)</code></pre>
+<p>The result, for <code>n ≥ 0</code> (and 0 for <code>n &lt; 0</code>):</p>
+<pre data-lang="text"><code>h[n] = (1/2)^n [ 2 - (1/2)^n ] u[n]</code></pre>
+<p>(added check) <code>h[0] = 1</code>, <code>h[1] = 0.75</code>, <code>h[2] = 0.4375</code>.</p>
+
+<h2>The other order gives the same</h2>
+<pre data-lang="text"><code>h2 * h1 = Σ(k=0..n) (1/4)^k (1/2)^(n-k)
+        = (1/2)^n Σ(k=0..n) (1/2)^k
+        = (1/2)^n · (1 - (1/2)^(n+1)) / (1 - 1/2)
+        = (1/2)^n [ 2 - (1/2)^n ]</code></pre>
+<p>So <code>h1[n] * h2[n] = h2[n] * h1[n]</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Summation limits</td><td>The first and last <code>k</code> where the terms are not zero.</td></tr>
+<tr><td>Geometric sum</td><td>A sum where each term is the previous one times <code>r</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why does the sum start at `k = 0`?","options":["`h2[n]` is zero at `n = 0`","`u[k]` is zero for `k < 0`","Convolution always starts at 0","`x[n]` is zero"],"answer":1,"why":"The step inside `h1[k]` removes all negative `k`."},
+{"q":"Why does the sum end at `k = n`?","options":["`u[n-k]` is zero for `k > n`","`u[k]` is zero for `k > n`","The series diverges","`n` is the sampling period"],"answer":0,"why":"`u[n-k]` needs `n - k ≥ 0`."},
+{"q":"What is `h[1]`?","options":["0.5","0.125","1","0.75"],"answer":3,"why":"`(1/2)(2 - 1/2) = 0.75`."},
+{"q":"What is the geometric sum `1 + r + … + r^(n-1)`?","options":["`(1 - r) / (1 - r^n)`","`r^n / (1 - r)`","`(1 - r^n) / (1 - r)`","`n r`"],"answer":2,"why":"This is the formula given beside the example (for `r ≠ 1`)."}
+]</script>
+</body>
+</html>

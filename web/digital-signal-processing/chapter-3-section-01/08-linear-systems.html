@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Linear Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="08-linear-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11–12</p>
+<p>A <strong>linear</strong> system treats a mix of inputs the same way it treats each input alone, and then mixes the results.</p>
+
+<h2>The definition</h2>
+<pre data-lang="text"><code>                           H
+a1 x1[n] + a2 x2[n]  ──────────▶  a1 y1[n] + a2 y2[n]        (3.4)</code></pre>
+<p><code>a1</code> and <code>a2</code> are any constants. <code>y1[n]</code> is the response to <code>x1[n]</code>, and <code>y2[n]</code> is the response to <code>x2[n]</code>.</p>
+<p>The test: put <code>a x1[n] + b x2[n]</code> into the system. Check if you get <code>a y1[n] + b y2[n]</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":290,"alt":"Path one mixes the inputs then processes; path two processes each input then mixes; compare the results","els":[["t",15,18,"mix, then process","acc","start"],["a",55,45,120,45],["a",55,85,120,85],["box",120,30,100,70,"mix a, b"],["a",220,65,300,65],["box",300,45,100,40,"system H"],["a",400,65,480,65],["t",32,49,"x1[n]"],["t",32,89,"x2[n]"],["t",515,70,"result 1"],["t",15,138,"process each, then mix","acc","start"],["a",55,175,120,175],["box",120,155,100,40,"system H"],["a",55,245,120,245],["box",120,225,100,40,"system H"],["a",220,175,300,195],["a",220,245,300,225],["box",300,175,100,70,"mix a, b"],["a",400,210,480,210],["t",32,179,"x1[n]"],["t",32,249,"x2[n]"],["t",260,175,"y1[n]"],["t",260,255,"y2[n]"],["t",515,215,"result 2"],["t",515,143,"=?","acc"]]}</script></figure>
+<p class="caption">If the two results are always equal, the system is linear.</p>
+
+<h2>Example 1, linear</h2>
+<p>The three sample averager:</p>
+<pre data-lang="text"><code>y[n] = (1/3) { x[n+1] + x[n] + x[n-1] }
+
+H{ a x1[n] + b x2[n] } = (1/3) { a x1[n+1] + b x2[n+1]
+                               + a x1[n]   + b x2[n]
+                               + a x1[n-1] + b x2[n-1] }
+                       = a y1[n] + b y2[n]</code></pre>
+<p>So it is linear.</p>
+
+<h2>Example 2, nonlinear</h2>
+<pre data-lang="text"><code>y[n] = x^2[n]
+
+H{ a x1[n] + b x2[n] } = ( a x1[n] + b x2[n] )^2
+                       = a^2 x1^2[n] + b^2 x2^2[n] + 2ab x1[n] x2[n]</code></pre>
+<p>This is not equal to <code>a x1^2[n] + b x2^2[n]</code>. So the system is <strong>nonlinear</strong>.</p>
+
+<h2>Example 3, linear but time variant</h2>
+<pre data-lang="text"><code>y[n] = n x[n]
+
+H{ a x1[n] + b x2[n] } = a n x1[n] + b n x2[n]
+                       = a y1[n] + b y2[n]</code></pre>
+<p>It is linear. You showed before that it is time variant. The two properties are separate.</p>
+<table class="tbl">
+<thead><tr><th>System</th><th>Linear?</th></tr></thead>
+<tbody>
+<tr><td>Three sample averager</td><td>yes</td></tr>
+<tr><td><code>y[n] = x^2[n]</code></td><td>no</td></tr>
+<tr><td><code>y[n] = n x[n]</code></td><td>yes</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Linear</td><td>A weighted sum of inputs gives the same weighted sum of outputs.</td></tr>
+<tr><td>Nonlinear</td><td>Not linear.</td></tr>
+<tr><td>Three sample averager</td><td>A system that outputs the mean of three neighbouring samples.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which system is nonlinear?","options":["`y[n] = n x[n]`","`y[n] = 3 x[n]`","`y[n] = x^2[n]`","`y[n] = x[n-1]`"],"answer":2,"why":"Squaring a sum creates the extra term `2ab x1[n] x2[n]`."},
+{"q":"In a linear system, what is the response to `a x1[n] + b x2[n]`?","options":["`a y1[n] + b y2[n]`","`y1[n] y2[n]`","`(a+b)(y1[n] + y2[n])`","`y1[n] + y2[n]`"],"answer":0,"why":"The constants stay with their own outputs."},
+{"q":"What is `y[n] = n x[n]`?","options":["Nonlinear and time-invariant","Nonlinear and time variant","Linear and time-invariant","Linear and time variant"],"answer":3,"why":"It passes the linearity test but its gain changes with time."},
+{"q":"In the three sample averager, which samples are used for `y[n]`?","options":["`x[n]`, `x[n-1]`, `x[n-2]`","`x[n+1]`, `x[n]`, `x[n-1]`","`x[n]`, `y[n-1]`, `y[n-2]`","Only `x[n]`"],"answer":1,"why":"It averages the next, current and previous samples."}
+]</script>
+</body>
+</html>

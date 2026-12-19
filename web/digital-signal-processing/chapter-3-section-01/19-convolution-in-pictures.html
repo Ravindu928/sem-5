@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 Convolution in Pictures · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="19-convolution-in-pictures">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 27–28</p>
+<p>The same calculation can be done with plots. Here the sum index is called <code>i</code>.</p>
+<pre data-lang="text"><code>y[n] = Σ x[i] h[n-i]</code></pre>
+
+<h2>The five steps</h2>
+<pre data-lang="text"><code>1. Fold    h[i] over in time to get h[-i]
+2. Shift   h[-i] by n to get h[n-i]
+3. Multiply x[i] by h[n-i], sample by sample
+4. Sum     the products over all i: this is one value y[n]
+5. Repeat  for every n from -∞ to ∞: this is the whole y[n]</code></pre>
+
+<h2>One value in detail</h2>
+<p>(added example, small numbers) Let <code>h = {1, 0.5, 0.25}</code> and <code>x = {1, 1, 1}</code>, both from 0. Find <code>y[2]</code>.</p>
+<pre data-lang="text"><code>i           :  0     1     2
+x[i]        :  1     1     1
+h[2-i]      :  0.25  0.5   1
+product     :  0.25  0.5   1
+y[2]        =  1.75</code></pre>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":280,"h":140,"x":[-3,4],"y":[0,1.3],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"h[i]","stems":[[-2,0],[-1,0],[0,1],[1,0.5],[2,0.25],[3,0]],"alt":"Stem plot of h[i]"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":280,"h":140,"x":[-3,4],"y":[0,1.3],"xt":[-2,-1,0,1,2,3],"yt":[1],"ylabel":"x[i]","stems":[[-2,0],[-1,0],[0,1],[1,1],[2,1],[3,0]],"alt":"Stem plot of x[i]"}</script></figure>
+</div>
+<figure class="fig" data-fig><script type="application/json">{"h":140,"x":[-3,5],"y":[0,1.3],"xt":[-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"h[-i]  (step 1: fold)","stems":[[-2,0.25],[-1,0.5],[0,1],[1,0],[2,0],[3,0],[4,0]],"alt":"Stem plot of the folded sequence h[-i]"}</script></figure>
+<p>Move <code>n</code> to see steps 2 to 5: the shifted sequence, the product, and the output built so far.</p>
+<figure class="fig" data-fig><script type="application/json">{"x":[-3,6],"xt":[-2,-1,0,1,2,3,4,5],"yt":[1],"alt":"Interactive graphical convolution","slider":{"kind":"graph","label":"n","min":0,"max":4,"step":1,"value":2,"x":[1,1,1],"h":[1,0.5,0.25]}}</script></figure>
+
+<h2>The whole output</h2>
+<p>(added example) Repeating for each <code>n</code> gives:</p>
+<pre data-lang="text"><code>n    :  0    1     2     3     4
+y[n] :  1    1.5   1.75  0.75  0.25</code></pre>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Fold</td><td>Mirror a sequence in time: <code>h[i]</code> becomes <code>h[-i]</code>.</td></tr>
+<tr><td><code>h[n-i]</code></td><td>The folded sequence shifted by <code>n</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the first step of graphical convolution?","options":["Sum the products","Fold `h[i]` to get `h[-i]`","Multiply `x` by `h` directly","Vary `n`"],"answer":1,"why":"Folding comes before shifting and multiplying."},
+{"q":"How do you get `h[n-i]` from `h[-i]`?","options":["Fold it again","Multiply it by `n`","Sum it","Shift it by `n`"],"answer":3,"why":"Step 2 moves the folded sequence a distance `n`."},
+{"q":"What does one sum of products give?","options":["One value `y[n]`","The whole output","The impulse response","The input"],"answer":0,"why":"Each shift produces a single output sample."},
+{"q":"In the product step for `y[2]`, which two sequences are multiplied?","options":["`x[i]` and `h[i]`","`x[2]` and `h[i]`","`x[i]` and `h[2-i]`","`x[-i]` and `h[-i]`"],"answer":2,"why":"Only one sequence is folded and shifted."}
+]</script>
+</body>
+</html>

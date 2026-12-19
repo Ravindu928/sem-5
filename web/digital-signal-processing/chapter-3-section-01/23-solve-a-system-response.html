@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L23 Solve a System Response · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="23-solve-a-system-response">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 31</p>
+<p>This lab practises L14 and L22.</p>
+<h2>Brief</h2>
+<p>This is the exercise from the notes. The system is <strong>relaxed</strong> (it starts at rest, with nothing stored).</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>h[n] = (1/2)^n u[n]
+x[n] = 2^n u[n]
+
+find y[n]</code></pre>
+<h2>Expected result</h2>
+<p>A closed formula for <code>y[n]</code>, with no <code>Σ</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write the convolution sum for `y[n]`.","Use the two `u` terms to find the limits.","Simplify with the geometric sum.","Check `y[0]` and `y[1]`."],
+"hints":["`y[n] = Σ x[k] h[n-k]`, from `k = 0` to `n`.","Pull out `(1/2)^n`. What is left is a geometric sum with `r = 4`."],
+"solution":{"code":"y[n] = Σ(k=0..n) 2^k (1/2)^(n-k)\n     = (1/2)^n Σ(k=0..n) 4^k\n     = (1/2)^n ( 4^(n+1) - 1 ) / 3\n     = (2/3) [ 2^(n+1) - (1/2)^(n+1) ] u[n]\n\ny[0] = 1\ny[1] = 2.5","note":"The last line matches the answer printed in the notes. The check: `y[1] = x[0] h[1] + x[1] h[0] = 0.5 + 2 = 2.5`."}
+}</script>
+</body>
+</html>

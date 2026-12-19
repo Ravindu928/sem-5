@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 What a System Does · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="01-what-a-system-does">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p>You already know discrete-time signals: sequences of numbers such as <code>x[n]</code>. Now you look at the things that change one sequence into another.</p>
+
+<h2>The definition</h2>
+<p>A <strong>discrete-time system</strong> is a device or algorithm that works on a discrete-time signal by following a well defined rule.</p>
+<ul>
+<li>The signal that goes in is the <strong>input</strong>, also called the <strong>excitation</strong>.</li>
+<li>The signal that comes out is the <strong>output</strong>, also called the <strong>response</strong>.</li>
+</ul>
+
+<h2>The notation</h2>
+<p>We say the system <strong>transforms</strong> the input <code>x[n]</code> into the output <code>y[n]</code>:</p>
+<pre data-lang="text"><code>y[n] = H{ x[n] }                    (3.1)</code></pre>
+<p><code>H</code> stands for the transformation, or processing, that the system does.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":380,"h":80,"alt":"x[n] goes into a box H and y[n] comes out","els":[["a",30,45,150,45],["box",150,23,80,44,"H"],["a",230,45,350,45],["t",80,32,"x[n]"],["t",300,32,"y[n]"]]}</script></figure>
+<p>(added example) If the rule is "double every sample", the input <code>{1, 2, 3}</code> gives the output <code>{2, 4, 6}</code>.</p>
+
+<div class="tokens">
+<div class="tok"><b>y[n]</b><small>output (response)</small></div>
+<div class="tok"><b>=</b></div>
+<div class="tok hl"><b>H{ }</b><small>what the system does</small></div>
+<div class="tok"><b>x[n]</b><small>input (excitation)</small></div>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Discrete-time system</td><td>A device or algorithm that turns one discrete-time signal into another by a defined rule.</td></tr>
+<tr><td>Input (excitation)</td><td>The signal given to the system.</td></tr>
+<tr><td>Output (response)</td><td>The signal the system produces.</td></tr>
+<tr><td><code>H</code></td><td>The transformation the system performs.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `H` stand for in `y[n] = H{x[n]}`?","options":["The sampling period","The processing the system does on `x[n]`","The length of the signal","The output signal"],"answer":1,"why":"`H` denotes the transformation performed on `x[n]` to produce `y[n]`."},
+{"q":"What is another name for the input of a system?","options":["Response","Coefficient","Delay","Excitation"],"answer":3,"why":"The input is also called the excitation, and the output the response."},
+{"q":"What can a discrete-time system be?","options":["A device or an algorithm","Only an electric circuit","Only a computer program that adds","A sequence of numbers"],"answer":0,"why":"The definition covers both devices and algorithms."},
+{"q":"In `y[n] = H{x[n]}`, what is `y[n]`?","options":["The rule","The input","The response","The excitation"],"answer":2,"why":"`y[n]` is what comes out, the output or response."}
+]</script>
+</body>
+</html>

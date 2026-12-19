@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L25 Sketch From Pole-Zero Maps · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="25-sketch-from-pole-zero-maps" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 24</p>
+<p>This lab practises L17, L19 and L24.</p>
+<h2>Brief</h2>
+<p>Use the unit circle to sketch each response. Check a few exact values to make your sketch trustworthy.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>(a)            1 - a
+     H(z) = ------------        0 &lt; a &lt; 1
+             1 - a z^-1
+
+(b) pole-zero map
+    zeros (○) at  z = j  and  z = -j
+    poles (×) at  z = 0.5 + 0.5j  and  z = 0.5 - 0.5j</code></pre>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","title":"(b)","zeros":[[0,1],[0,-1]],"poles":[[0.5,0.5],[0.5,-0.5]],"texts":[[0.1,1.14,"j","start"],[0.1,-1.24,"−j","start"],[0.5,0.66,"0.5 + 0.5j"],[0.5,-0.75,"0.5 − 0.5j"]],"alt":"Pole-zero map with zeros at j and -j and poles at 0.5 plus or minus 0.5j"}</script></figure>
+<h2>Expected result</h2>
+<p>Two sketches from <code>-π</code> to <code>π</code>, symmetric about <code>θ = 0</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For (a), find the pole and zero, and `|H(θ)|`.","For (a), find the values at `θ = 0` and `θ = π`, then sketch.","For (b), mark where the magnitude is zero and where it should be large.","For (b), write `H(z)` with `K = 1`, find the values at `θ = 0`, `π/4` and `π`, then sketch."],
+"hints":["(a) has its pole on the positive real axis, so the peak is at `θ = 0`.","In (b), the zeros are at `θ = ±π/2`. The poles point towards `±π/4`."],
+"solution":{"code":"(a) pole at z = a, zero at z = 0\n\n    |H(θ)| = (1 - a) / sqrt(1 - 2a cos θ + a²)\n\n    |H(0)| = 1\n    |H(π)| = (1 - a)/(1 + a)\n\n(b)          1 + z^-2\n    H(z) = ---------------------\n            1 - z^-1 + 0.5 z^-2\n\n    |H(0)|   = 4\n    |H(π/4)| ≈ 3.9\n    |H(π/2)| = 0\n    |H(π)|   = 0.8","note":"(a) is a smooth hump: 1 at the centre, falling to `(1 - a)/(1 + a)` at `±π`. It favours low frequencies. (b) stays high from 0 to about `±π/4` (largest, about 4.5, near `±0.19π`), drops to zero at `±π/2`, then rises a little to 0.8 at `±π`.",
+"figs":[{"h":180,"axis":"left","x":[-3.35,3.35],"y":[0,1.25],"xt":[[-3.14159,"−π"],[0,"0"],[3.14159,"π"]],"yt":[1],"ylabel":"(a) drawn for a = 0.6","xlabel":"θ","resp":[{"gain":0.4,"b":[1],"a":[1,-0.6]}],"alt":"Sketch a: a smooth hump, 1 at 0 and falling towards plus and minus pi"},
+{"h":210,"axis":"left","x":[-3.35,3.35],"y":[0,5.2],"xt":[[-3.14159,"−π"],[-1.5708,"−π/2"],[-0.7854,"−π/4"],[0.7854,"π/4"],[1.5708,"π/2"],[3.14159,"π"]],"yt":[0.8,4],"ylabel":"(b)","xlabel":"θ","resp":[{"b":[1,0,1],"a":[1,-1,0.5]}],"alt":"Sketch b: high from 0 to about plus and minus pi over 4, zero at plus and minus pi over 2, 0.8 at plus and minus pi"}]}
+}</script>
+</body>
+</html>

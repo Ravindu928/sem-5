@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Recover the Signal · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="22-recover-the-signal">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 27–30</p>
+<p>This lab practises L18, L19, L20 and L21.</p>
+<h2>Brief</h2>
+<p>You follow a digital signal on its way out to a loudspeaker, then check how many bits it needs.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>(added examples)
+A) y[n] = {0, 3, 5, 3, 0}  for n = 0 … 4,   T = 1 ms
+B) D/A with fs = 8 kHz; look at f = 2 kHz and f = 4 kHz
+C) fs = 16 kHz, 10 bits per sample
+D) one minute of CD data: 16 bits, fs = 44.1 kHz, as in the notes' example</code></pre>
+<h2>Expected result</h2>
+<p>A list of five held values, four gains, one bit rate, one bit count and the name of a filter.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For A, give the zero-order hold output `ŷ(t)` for each time interval.","For B, find the gain `sin x / x` at both frequencies, with `x = ωT/2 = πf/fs`.","For B, find the gain the correcting filter needs at both frequencies.","For C, find the bit rate.","For D, find the number of bits.","Say which filter removes the steps from `ŷ(t)`."],
+"hints":["Each value lasts from `nT` to `(n+1)T`.","`x` is `π/4` at 2 kHz and `π/2` at 4 kHz. The correcting gain is `1` divided by the hold gain."],
+"solution":{"code":"1) 0–1 ms: 0,  1–2 ms: 3,  2–3 ms: 5,  3–4 ms: 3,  4–5 ms: 0\n\n2) 2 kHz: sin(π/4)/(π/4) ≈ 0.900  (about -0.9 dB)\n   4 kHz: sin(π/2)/(π/2) ≈ 0.637  (about -3.9 dB)\n\n3) 2 kHz: ≈ 1.11,   4 kHz: ≈ 1.57\n\n4) 16000 × 10 = 160,000 bits/s\n\n5) 16 × 44100 × 60 = 42,336,000 bits\n\n6) The low-pass reconstruction (anti-imaging) filter","note":"The hold loses more as the frequency rises, so the correcting filter must boost more there."}
+}</script>
+</body>
+</html>

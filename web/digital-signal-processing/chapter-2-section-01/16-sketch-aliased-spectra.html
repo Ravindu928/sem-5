@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Sketch Aliased Spectra · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="16-sketch-aliased-spectra">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 22, 26</p>
+<p>To sketch a digital spectrum, place copies of the analogue spectrum every <code>fs</code>. Where copies overlap, you have aliasing. Then label the axis with <code>θ</code>, where <code>f = fs</code> sits at <code>θ = 2π</code>.</p>
+
+<h2>Example 1, overlapping triangle</h2>
+<p><code>|X(f)|</code> is a triangle with peak 1 at 0, reaching zero at ±3 kHz. Sample at <code>fs = 2 kHz</code>.</p>
+<ul>
+<li>Copies of height <code>1/T</code> are centred at 0, ±2 kHz, ±4 kHz, …</li>
+<li>Each copy is 3 kHz wide on each side, so neighbours overlap heavily.</li>
+<li>The combined spectrum is a zigzag that peaks at <code>θ = 0, ±2π</code> and dips at <code>θ = ±π</code>.</li>
+</ul>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Analogue triangle spectrum from -3 to 3 kHz","h":140,"x":[-5,5],"y":[0,1.4],"xt":[-4,-3,-2,2,3,4],"yt":[1],"lines":[[[-3,0],[0,1],[3,0]]],"title":"|X(f)|","xlabel":"f (kHz)"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Dashed copies every 2 kHz and the bold zigzag sum, peaking at theta 0 and plus or minus 2 pi","h":230,"x":[-5,5],"y":[0,2.1],"xt":[[-4,"-4π · -4"],[-2,"-2π · -2"],[-1,"-π"],[0,"0"],[1,"π"],[2,"2π · 2"],[4,"4π · 4"]],"yt":[[1,"1/T"],[1.333,"4/3T"],[1.667,"5/3T"]],"dash":[[-5,0.667,-4,1],[-4,1,-1,0],[-5,0,-2,1],[-2,1,1,0],[-3,0,0,1],[0,1,3,0],[-1,0,2,1],[2,1,5,0],[1,0,4,1],[4,1,5,0.667],[3,0,5,0.667],[-5,0.667,-3,0]],"lines":[[[-4,1.667],[-3,1.333],[-2,1.667],[-1,1.333],[0,1.667],[1,1.333],[2,1.667],[3,1.333],[4,1.667]]],"title":"|X(θ)|","xlabel":"θ · f (kHz)"}</script></figure>
+<p class="note">Note: the figure in the notes marks <code>1/T</code> at the peak. <code>1/T</code> is the height of one copy. (added explanation) If the overlapping copies add directly, the peaks reach <code>5/(3T)</code> and the dips <code>4/(3T)</code>.</p>
+
+<h2>Example 2, a band-pass signal</h2>
+<pre data-lang="text"><code>|S(f)| = 3 - |f|    for 2 kHz &lt; |f| &lt; 3 kHz
+         0          otherwise                  (f in kHz)</code></pre>
+<p>The signal lives only between 2 and 3 kHz. Sample at <code>fs = 2 kHz</code>.</p>
+<pre data-lang="text"><code>fo = fk - k fs
+k =  1:  fo =  2 - 1(2) = 0,   fo =  3 - 1(2) =  1
+k = -1:  fo = -2 + 1(2) = 0,   fo = -3 + 1(2) = -1</code></pre>
+<p>The positive band lands on 0 to 1 kHz. The negative band lands on -1 to 0 kHz. Together they make a triangle of height <code>A/T</code> at <code>θ = 0</code>, falling to zero at <code>θ = ±π</code>. It repeats every <code>2π</code>. Here <code>A</code> is the value at <code>|f| = 2</code> (so <code>A = 1</code>). These copies do not overlap.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Analogue band-pass spectrum: slanted shapes at 2 to 3 kHz and -3 to -2 kHz, the negative one shaded","h":150,"x":[-4,4],"y":[0,1.4],"xt":[-3,-2,2,3],"yt":[[1,"A"]],"areas":[[[-3,0],[-2,1],[-2,0]]],"lines":[[[-3,0],[-2,1],[-2,0]],[[2,0],[2,1],[3,0]]],"dash":[[-2,1,2,1]],"title":"|S(f)|","xlabel":"f (kHz)"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Digital spectrum: triangles centred at theta 0 and plus or minus 2 pi; pieces from the negative band are shaded and each is labelled with k","h":190,"x":[-2.6,2.6],"y":[0,1.7],"xt":[[-2,"-2π"],[-1,"-π"],[0,"0"],[1,"π"],[2,"2π"]],"yt":[[1,"A/T"]],"areas":[[[-1,0],[0,1],[0,0]],[[1,0],[2,1],[2,0]]],"lines":[[[-2,0],[-2,1],[-1,0],[0,1],[0,0]],[[0,0],[0,1],[1,0],[2,1],[2,0]]],"texts":[[-1.6,0.8,"k=2"],[-0.5,0.8,"k=-1"],[0.5,0.8,"k=1"],[1.6,0.8,"k=-2"]],"title":"|S(θ)|","xlabel":"θ"}</script></figure>
+<p class="caption">Shaded pieces come from the negative band.</p>
+
+<h2>The steps</h2>
+<ol class="steps">
+<li>Draw the analogue spectrum.</li>
+<li>Shift it by every multiple <code>k fs</code>.</li>
+<li>Scale by <code>1/T</code>.</li>
+<li>Add where copies overlap.</li>
+<li>Mark <code>θ</code>: <code>fs/2</code> is <code>π</code>.</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Band-pass signal</td><td>A signal whose content sits in a band away from zero.</td></tr>
+<tr><td>Digital spectrum</td><td><code>|X(θ)|</code>, the spectrum of the sampled signal.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How far apart are the spectrum copies?","options":["`fs`","`fs/2`","`2fs`","`fmax`"],"answer":0,"why":"A copy appears at every multiple of `fs`."},
+{"q":"With `fs = 2 kHz`, what is `θ` at `f = 1 kHz`?","options":["`π/2`","`2π`","`π`","1"],"answer":2,"why":"1 kHz is `fs/2`."},
+{"q":"In example 2 with `k = 1`, where does 3 kHz land?","options":["3 kHz","1 kHz","-1 kHz","0 kHz"],"answer":1,"why":"`3 - 2 = 1` kHz."},
+{"q":"In example 1, why is there aliasing?","options":["The signal reaches 3 kHz, above `fs/2 = 1` kHz","The peak height is 1","The spectrum is symmetric","The signal is below 1 kHz"],"answer":0,"why":"Content above the folding frequency overlaps with neighbouring copies."}
+]</script>
+</body>
+</html>

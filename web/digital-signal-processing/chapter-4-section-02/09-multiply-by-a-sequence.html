@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Multiply by a Sequence · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="09-multiply-by-a-sequence" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6–7</p>
+<p>What happens if you multiply a signal by <code>a^n</code> or by <code>n</code>? Each has its own shortcut.</p>
+
+<h2>Multiply by an exponential</h2>
+<div class="math">a^n x[n]   ⇄   X(a^-1 z)     that is, X(z/a)</div>
+<p>A special case is multiplying by <code>e^(jnθ)</code>:</p>
+<div class="math">e^(jθn) x[n]   ⇄   X(e^(-jθ) z)</div>
+
+<h2>Multiply by n</h2>
+<p>This is called <strong>differentiation in the z-domain</strong>.</p>
+<div class="math">n x[n]   ⇄   -z · {d//dz} X(z)</div>
+
+<h2>Example: n times a^n</h2>
+<p>Find <code>G(z)</code> if <code>g[n] = n a^n</code> for <code>n ≥ 0</code> and <code>0</code> for <code>n &lt; 0</code>, where <code>a</code> is a constant.</p>
+<p>Let <code>x[n] = a^n</code>, so <code>X(z) = z/(z - a)</code>. Then:</p>
+<div class="math">{dX(z)//dz} = {-a//(z - a)²}
+
+G(z) = -z · {dX//dz} = -z · ( {-a//z² (1 - a z^-1)²} )
+
+     = {a z^-1//(1 - a z^-1)²}</div>
+<p>The ROC is <code>|z| &gt; |a|</code>, as listed in the transform table.</p>
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Transform</th></tr></thead>
+<tbody>
+<tr><td><code>a^n x[n]</code></td><td><code>X(z/a)</code></td></tr>
+<tr><td><code>e^(jθn) x[n]</code></td><td><code>X(e^(-jθ) z)</code></td></tr>
+<tr><td><code>n x[n]</code></td><td><code>-z dX(z)/dz</code></td></tr>
+</tbody>
+</table>
+<ol class="steps">
+<li>pick <code>x[n]</code></li>
+<li>write <code>X(z)</code></li>
+<li>differentiate</li>
+<li>multiply by <code>-z</code></li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Multiplication by exponential</td><td><code>a^n x[n]</code> transforms to <code>X(z/a)</code>.</td></tr>
+<tr><td>Differentiation in the z-domain</td><td><code>n x[n]</code> transforms to <code>-z dX(z)/dz</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the transform of `a^n x[n]`?","options":["`X(a z)`","`a X(z)`","`X(z/a)`","`z^(-a) X(z)`"],"answer":2,"why":"Multiplying by `a^n` replaces `z` with `a^-1 z`."},
+{"q":"What is the transform of `n x[n]`?","options":["`-z dX(z)/dz`","`z dX(z)/dz`","`n X(z)`","`-dX(z)/dz`"],"answer":0,"why":"This is the differentiation property. The `-z` is part of it."},
+{"q":"What is the transform of `n a^n u[n]`?","options":["`1 / (1 - a z^-1)`","`a z^-1 / (1 - a z^-1)`","`z^-1 / (1 - a z^-1)²`","`a z^-1 / (1 - a z^-1)²`"],"answer":3,"why":"Differentiating `z/(z - a)` and multiplying by `-z` gives this result."},
+{"q":"What is the transform of `e^(jθn) x[n]`?","options":["`X(e^(jθ) z)`","`X(e^(-jθ) z)`","`e^(jθ) X(z)`","`X(z - θ)`"],"answer":1,"why":"It is the exponential rule with `a = e^(jθ)`, so `a^-1 = e^(-jθ)`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Digital to Analogue · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="18-digital-to-analogue">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 27–28</p>
+<p>After processing, you often need an analogue signal again, for example to drive a loudspeaker or sound an alarm. That is the job of <strong>digital-to-analogue (D/A) conversion</strong>, also called signal recovery.</p>
+
+<h2>The chain</h2>
+<pre data-lang="text"><code>[DSP] → y[n] (8 or 12 bits) → [D/A] → ŷ(t) → [low-pass filter] → y(t)</code></pre>
+<p>The low-pass filter is the <strong>reconstruction</strong> or <strong>smoothing</strong> filter.</p>
+<p>A <strong>register</strong> (a small store) buffers the input of the D/A. It keeps the output the same until the next digital value arrives.</p>
+
+<h2>The staircase</h2>
+<p>The inputs to the D/A are a series of impulses. Each one is held for <code>T</code> seconds, so the output has a staircase shape. A D/A that does this is called a <strong>zero-order hold</strong>.</p>
+<p>The output approximates the analogue signal by rectangular pulses. Each pulse has the height of the matching signal value.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Stem plot of y[n] under a dashed curve","h":170,"x":[0,12.8],"y":[0,9],"wave":{"kind":"sin","off":4.5,"amp":3,"per":10,"from":0,"to":12,"dashed":true},"stemwave":{"kind":"sin","off":4.5,"amp":3,"per":10,"from":0,"to":12},"ylabel":"y[n]","xlabel":"n"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Staircase output of the zero-order hold under the same dashed curve","h":190,"x":[0,12.8],"y":[0,9],"wave":{"kind":"sin","off":4.5,"amp":3,"per":10,"from":0,"to":12,"dashed":true},"lines":[[[0,4.5],[1,4.5],[1,6.26],[2,6.26],[2,7.35],[3,7.35],[3,7.35],[4,7.35],[4,6.26],[5,6.26],[5,4.5],[6,4.5],[6,2.74],[7,2.74],[7,1.65],[8,1.65],[8,1.65],[9,1.65],[9,2.74],[10,2.74],[10,4.5],[11,4.5],[11,6.26],[12,6.26]]],"dims":[[1,0.7,2,0.7]],"texts":[[2.2,0.5,"T (sampling period)","start"]],"ylabel":"ŷ(t)","xlabel":"t"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>D/A converter (DAC)</td><td>Turns digital values into an analogue signal.</td></tr>
+<tr><td>Register</td><td>Holds the current digital input.</td></tr>
+<tr><td>Zero-order hold</td><td>Holds each value constant for <code>T</code> seconds.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What shape is the output of a zero-order hold D/A converter?","options":["A smooth sine","A series of thin impulses","A triangle wave","A staircase"],"answer":3,"why":"Each value is held for `T` seconds."},
+{"q":"Why is a register used at the D/A input?","options":["To keep the output the same until the next digital input","To remove high frequencies","To sample the analogue signal","To add noise"],"answer":0,"why":"It buffers the input."},
+{"q":"How long is each value held?","options":["`fs` seconds","`2T` seconds","`T` seconds","Forever"],"answer":2,"why":"One sampling period."},
+{"q":"What follows the D/A converter in the chain?","options":["An anti-aliasing filter and an A/D converter","A low-pass reconstruction filter","A quantiser","An encoder"],"answer":1,"why":"It smooths the staircase."}
+]</script>
+</body>
+</html>

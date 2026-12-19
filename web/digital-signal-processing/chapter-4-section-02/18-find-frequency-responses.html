@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Find Frequency Responses · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="18-find-frequency-responses" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 15–16</p>
+<p>This lab practises L17.</p>
+<h2>Brief</h2>
+<p>You will evaluate a transfer function on the unit circle, then read what kind of frequencies it keeps.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>         1 - a     1 + z^-1
+H(z) =  ------- · ------------        where 0 &lt; a &lt; 1
+           2       1 - a z^-1</code></pre>
+<h2>Expected result</h2>
+<p>A formula for <code>H(θ)</code> and <code>|H(θ)|</code>, two values, and a sketch.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `H(θ)`.","Write `|H(θ)|`.","Find `|H(0)|` and `|H(π)|`.","Sketch `|H(θ)|` from `-π` to `π` and say whether it favours low or high frequencies."],
+"hints":["Replace every `z^-1` with `e^(-jθ)`.","The size of a fraction is the size of the top over the size of the bottom. `|1 + e^(-jθ)| = sqrt(2 + 2 cos θ)`."],
+"solution":{"code":"         1 - a     1 + e^(-jθ)\nH(θ) =  ------- · --------------\n           2       1 - a e^(-jθ)\n\n           1 - a        sqrt(2 + 2 cos θ)\n|H(θ)| =  ------- · ----------------------------\n             2       sqrt(1 - 2a cos θ + a²)\n\n|H(0)| = (1 - a)/2 · 2/(1 - a) = 1\n|H(π)| = 0","note":"The curve starts at 1 at `θ = 0` and falls smoothly to 0 at `θ = ±π`. It favours low frequencies.",
+"figs":[{"h":190,"axis":"left","x":[-3.35,3.35],"y":[0,1.25],"xt":[[-3.14159,"−π"],[0,"0"],[3.14159,"π"]],"yt":[1],"ylabel":"|H(θ)| (drawn for a = 0.6)","xlabel":"θ","resp":[{"gain":0.2,"b":[1,1],"a":[1,-0.6]}],"alt":"Sketch of the magnitude response: 1 at 0, falling to 0 at plus and minus pi"}]}
+}</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Static or Dynamic · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="06-static-or-dynamic">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 9–10</p>
+<p>To analyse and design systems, it helps to sort them by their properties. This chapter uses five: static, time-invariant, linear, causal and stable.</p>
+
+<h2>A property must always hold</h2>
+<p>A system has a property only if the property holds for <strong>every</strong> possible input signal. If it holds for some inputs but not for others, the system does not have it.</p>
+<p class="note">Note: the notes print "holds for some input signals but for others". The word "not" is missing.</p>
+
+<h2>Static systems</h2>
+<p>A system is <strong>static</strong>, or <strong>memoryless</strong>, if its output at time <code>n</code> depends at most on the input sample at that same time. It does not use past or future samples.</p>
+<pre data-lang="text"><code>y[n] = a x[n]                    static
+y[n] = n x[n] + b x^3[n]         static</code></pre>
+<p>The second one has an <code>n</code> in it and a cube, but it still only uses <code>x[n]</code>.</p>
+
+<h2>Dynamic systems</h2>
+<p>A system that is not static is <strong>dynamic</strong>. It is a system <strong>with memory</strong>.</p>
+<pre data-lang="text"><code>y[n] = x[n] + 3 x[n-1]           dynamic (uses the past)
+
+         N
+y[n] =   Σ  x[n-k]               dynamic (uses up to N past samples)
+        k=0</code></pre>
+
+<table class="tbl">
+<thead><tr><th>System</th><th>Samples used</th><th>Kind</th></tr></thead>
+<tbody>
+<tr><td><code>y[n] = a x[n]</code></td><td><code>x[n]</code></td><td>static</td></tr>
+<tr><td><code>y[n] = n x[n] + b x^3[n]</code></td><td><code>x[n]</code></td><td>static</td></tr>
+<tr><td><code>y[n] = x[n] + 3 x[n-1]</code></td><td><code>x[n]</code>, <code>x[n-1]</code></td><td>dynamic</td></tr>
+<tr><td><code>y[n] = Σ(k=0..N) x[n-k]</code></td><td><code>x[n]</code> back to <code>x[n-N]</code></td><td>dynamic</td></tr>
+</tbody>
+</table>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":150,"alt":"On the n axis, a static system uses only the current sample while a dynamic system also reaches to past samples","els":[["t",30,22,"static","lbl","start"],["a",30,45,540,45],["dot",160,45],["dot",240,45],["dot",320,45],["shade",384,29,32,32],["dot",400,45],["dot",480,45],["t",400,22,"only x[n]","acc"],["t",30,92,"dynamic","lbl","start"],["a",30,115,540,115],["dot",160,115],["dot",240,115],["shade",224,99,32,32],["shade",304,99,32,32],["dot",320,115],["shade",384,99,32,32],["dot",400,115],["dot",480,115],["t",240,92,"past","acc"],["t",320,92,"past","acc"],["t",400,92,"x[n]","acc"],["t",240,145,"n-2"],["t",320,145,"n-1"],["t",400,145,"n"],["t",480,145,"n+1"]]}</script></figure>
+<p class="caption">Only today's sample: static.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Static (memoryless)</td><td>Output uses only the input at the same time.</td></tr>
+<tr><td>Dynamic</td><td>Output uses past or future samples. It has memory.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which system is static?","options":["`y[n] = x[n] + 3x[n-1]`","`y[n] = x[n-1]`","`y[n] = x[n] + x[n+1]`","`y[n] = n x[n] + b x^3[n]`"],"answer":3,"why":"It only uses `x[n]`, even though it multiplies by `n` and cubes."},
+{"q":"What is another word for a static system?","options":["Causal","Memoryless","Recursive","Bounded"],"answer":1,"why":"Static and memoryless mean the same here."},
+{"q":"A property holds for some inputs but not for others. What can you say?","options":["The system does not have the property","The system has the property","The system has half the property","The system is static"],"answer":0,"why":"A property must hold for every possible input."},
+{"q":"Why is `y[n] = x[n] + 3x[n-1]` dynamic?","options":["It has a coefficient of 3","It adds two numbers","It needs a past input sample","It is nonlinear"],"answer":2,"why":"`x[n-1]` must be remembered from the previous time."}
+]</script>
+</body>
+</html>

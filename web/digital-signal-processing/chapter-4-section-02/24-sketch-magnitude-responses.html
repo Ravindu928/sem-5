@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L24 Sketch Magnitude Responses · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="24-sketch-magnitude-responses" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 23–25</p>
+<p>You can sketch <code>|H(θ)|</code> without heavy algebra. Walk around the unit circle and watch how close you get to poles and zeros.</p>
+
+<h2>Two simple rules</h2>
+<ul>
+<li>Near a <strong>pole</strong> close to the circle, the magnitude is <strong>large</strong>.</li>
+<li>At a <strong>zero</strong> on the circle, the magnitude is <strong>zero</strong>.</li>
+</ul>
+
+<h2>Example 1</h2>
+<div class="math">H(z) = {1 + z^-1//(1 - 0.9 e^(jπ/4) z^-1)(1 - 0.9 e^(-jπ/4) z^-1)}</div>
+<p>It has a zero at <code>z = -1</code> and poles at <code>0.9 e^(±jπ/4)</code>. So the magnitude is zero at <code>θ = π</code> and large at <code>θ0 = ±π/4</code>, because the poles are close to the unit circle.</p>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","zeros":[[-1,0]],"poles":[[0.636,0.636],[0.636,-0.636]],"rays":[[0.636,0.636],[0.636,-0.636]],"alt":"Example 1: a zero at -1 and poles at radius 0.9, angles plus and minus pi over 4"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":230,"axis":"left","x":[-3.35,3.35],"y":[0,16],"xt":[[-3.14159,"−π"],[-0.7854,"−π/4"],[0.7854,"π/4"],[3.14159,"π"]],"ylabel":"|H(θ)|","xlabel":"θ","resp":[{"b":[1,1],"a":[1,-1.2728,0.81]}],"alt":"Two humps at plus and minus pi over 4, a dip at 0 and zero at plus and minus pi"}</script></figure>
+</div>
+
+<h2>Example 2</h2>
+<p>Zeros at <code>z = 1</code> and <code>z = -1</code>; poles at <code>±0.8j</code>. The response is zero at <code>θ = 0</code> and <code>±π</code>, and peaks at <code>±π/2</code>. Remember that <code>±π</code> is <code>±fs/2</code>.</p>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","zeros":[[1,0],[-1,0]],"poles":[[0,0.8],[0,-0.8]],"alt":"Example 2: zeros at 1 and -1, poles at plus and minus 0.8j"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":230,"axis":"left","x":[-3.35,3.35],"y":[0,6.5],"xt":[[-3.14159,"−π"],[-1.5708,"−π/2"],[1.5708,"π/2"],[3.14159,"π"]],"ylabel":"|H(θ)|","xlabel":"θ","resp":[{"b":[1,0,-1],"a":[1,0,0.64]}],"alt":"Zero at 0 and plus and minus pi, peaks at plus and minus pi over 2"}</script></figure>
+</div>
+
+<h2>Example 3</h2>
+<p>Zeros at <code>±j</code>; poles at <code>±0.5j</code>. The response is zero at <code>±π/2</code>, and high at <code>0</code> and <code>±π</code>.</p>
+<div class="pair wide-right">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","zeros":[[0,1],[0,-1]],"poles":[[0,0.5],[0,-0.5]],"alt":"Example 3: zeros at plus and minus j, poles at plus and minus 0.5j"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":340,"h":230,"axis":"left","x":[-3.35,3.35],"y":[0,2],"xt":[[-3.14159,"−π"],[-1.5708,"−π/2"],[1.5708,"π/2"],[3.14159,"π"]],"ylabel":"|H(θ)|","xlabel":"θ","resp":[{"b":[1,0,1],"a":[1,0,0.25]}],"alt":"High at 0 and plus and minus pi, zero notches at plus and minus pi over 2"}</script></figure>
+</div>
+<p class="note">Note: the PDF labels the y axis "dB" in examples 2 and 3. A true zero would be minus infinity in dB, so treat these as shape sketches of the magnitude. It also labels the left point of the circle <code>1</code>; it should be <code>-1</code>.</p>
+
+<h2>Chapter checklist</h2>
+<p>You should now know:</p>
+<ul>
+<li>the properties of z-transforms and how to use them,</li>
+<li>discrete convolution in the time and z domains,</li>
+<li>how to find the inverse z-transform from a transfer function,</li>
+<li>the difference between the z-transform and the Laplace transform, and when to use each,</li>
+<li>how to estimate frequency response from a transfer function,</li>
+<li>how to hand-calculate and plot magnitude and phase responses of simple transfer functions,</li>
+<li>the pole-zero description of a system,</li>
+<li>how to move between pole-zero diagram, transfer function and difference equation, and discuss stability,</li>
+<li>how to derive the resonance frequency equation for a complex pole pair.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Magnitude response sketch</td><td>A rough curve of <code>|H(θ)|</code> showing peaks and zeros.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does a zero on the unit circle at angle `θz` cause?","options":["A sharp peak at `θz`","Zero magnitude at `θz`","An unstable system","No change"],"answer":1,"why":"At that frequency `z = e^(jθz)` is exactly the zero, so `H = 0`."},
+{"q":"Poles at `0.9 e^(±jπ/4)` give a large response near:","options":["`θ = ±π/4`","`θ = 0` only","`θ = ±π`","`θ = ±3π/4`"],"answer":0,"why":"The poles are close to the circle at those angles."},
+{"q":"With zeros at `z = ±1` and poles at `±0.8j`, the response is zero at:","options":["`±π/2`","`±π/4`","Nowhere","`0` and `±π`"],"answer":3,"why":"`z = 1` is `θ = 0` and `z = -1` is `θ = ±π`."},
+{"q":"With zeros at `±j` and poles at `±0.5j`, the response is:","options":["Zero at 0, high at `±π/2`","Flat everywhere","Zero at `±π/2`, high at 0 and `±π`","Zero at `±π`, high at `±π/4`"],"answer":2,"why":"The zeros at `±j` sit on the circle at `±π/2`."}
+]</script>
+</body>
+</html>

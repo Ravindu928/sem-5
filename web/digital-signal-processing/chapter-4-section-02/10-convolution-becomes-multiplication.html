@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Convolution Becomes Multiplication · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="10-convolution-becomes-multiplication" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 7–8, 10</p>
+<p><strong>Convolution</strong>, written <code>*</code>, combines an input with a system to give the output. It is a long sum in time. With the z-transform it becomes a simple product.</p>
+
+<h2>The rule</h2>
+<div class="math">If    y[n] = x[n] * h[n]
+then  Y(z) = X(z) · H(z)</div>
+<p>For causal signals, convolution means:</p>
+<div class="math">y[n] = Σ[k,] x[k] h[n - k]</div>
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":460,"h":100,"wires":[[[20,45],[170,45]],[[290,45],[440,45]]],"boxes":[[230,45,120,"h[n], H(z)"]],"texts":[[80,32,"x[n]"],[80,68,"X(z)"],[380,32,"y[n]"],[380,68,"Y(z)"]],"alt":"Block diagram: input x[n], X(z) into a box h[n], H(z); output y[n], Y(z)"}</script></figure>
+<p class="note"><code>y = x * h</code> in time, <code>Y = X · H</code> in z.</p>
+
+<h2>Why it works</h2>
+<p>Both signals are causal, so write them with steps: <code>u[k]x[k]</code> and <code>u[n-k]h[n-k]</code>.</p>
+<div class="math">Z{x * h} = Σ[n=0,∞] { Σ[k=-∞,∞] u[k]x[k] · u[n-k]h[n-k] } z^(-n)</div>
+<p>Swap the two sums, then let <code>m = n - k</code>:</p>
+<div class="math">= Σ[k,] u[k]x[k] z^(-k) · { Σ[m,] u[m]h[m] z^(-m) }
+
+= Σ[k=0,∞] x[k] z^(-k)  ·  Σ[m=0,∞] h[m] z^(-m)
+
+= X(z) · H(z)</div>
+
+<h2>Example</h2>
+<p>Convolve <code>x1[n] = [1, -2, 1]</code> with <code>x2[n] = 1</code> for <code>0 ≤ n ≤ 5</code> (0 elsewhere).</p>
+<div class="math">X1(z) = 1 - 2z^-1 + z^-2
+X2(z) = 1 + z^-1 + z^-2 + z^-3 + z^-4 + z^-5
+
+Y(z)  = X1(z) · X2(z) = 1 - z^-1 - z^-6 + z^-7
+
+y[n]  = [1, -1, 0, 0, 0, 0, -1, 1]</div>
+<p>The last step is the <strong>inverse z-transform</strong>: you read each sample from its power of <code>z^-1</code>.</p>
+<p class="note">Note: the PDF writes <code>z^-1</code> twice in <code>X2(z)</code>. The second one should be <code>z^-2</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":150,"x":[-0.8,8],"y":[-2.4,1.8],"xt":[1,2,3,4,5,6,7],"yt":[-2,1],"ylabel":"x1[n]","stems":[[0,1],[1,-2],[2,1],[3,0],[4,0],[5,0],[6,0],[7,0]],"axis":"left","alt":"Stem plot of x1: 1, -2, 1"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":130,"x":[-0.8,8],"y":[0,1.4],"xt":[0,1,2,3,4,5,6,7],"yt":[1],"ylabel":"x2[n]","stems":[[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,0],[7,0]],"axis":"left","alt":"Stem plot of x2: six ones from n equals 0 to 5"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"h":160,"x":[-0.8,8],"y":[-1.6,1.6],"xt":[1,2,3,4,5,6,7],"yt":[-1,1],"ylabel":"y[n]","xlabel":"n","stems":[[0,1],[1,-1],[2,0],[3,0],[4,0],[5,0],[6,-1],[7,1]],"axis":"left","alt":"Stem plot of y: 1, -1, 0, 0, 0, 0, -1, 1"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Convolution <code>*</code></td><td>The operation that gives a system's output from its input and <code>h[n]</code>.</td></tr>
+<tr><td>Impulse response <code>h[n]</code></td><td>The signal that describes the system.</td></tr>
+<tr><td>Inverse z-transform</td><td>Recovering the sequence from its transform.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"If `y[n] = x[n] * h[n]`, what is `Y(z)`?","options":["`X(z) + H(z)`","`X(z) * H(z)` computed as a time sum","`X(z) · H(z)`","`X(z) / H(z)`"],"answer":2,"why":"Convolution in time is multiplication in the z-domain."},
+{"q":"In the example, what is `y[1]`?","options":["`-1`","`-2`","`0`","`1`"],"answer":0,"why":"The `z^-1` term of `Y(z)` has coefficient `-1`."},
+{"q":"(added example) What is `[1, 1] * [1, 1]`?","options":["`[1, 1]`","`[1, 2, 1]`","`[2, 2]`","`[1, 0, 1]`"],"answer":1,"why":"`(1 + z^-1)² = 1 + 2z^-1 + z^-2`."},
+{"q":"Which substitution is used in the proof?","options":["`z = e^(jθ)`","`n = -k`","`k = n + m`, with `m` negative only","`m = n - k`"],"answer":3,"why":"It separates the double sum into two independent sums."}
+]</script>
+</body>
+</html>

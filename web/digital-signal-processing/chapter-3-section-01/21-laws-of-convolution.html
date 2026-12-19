@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Laws of Convolution · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="21-laws-of-convolution">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 26–27</p>
+<p>Convolution follows three laws. Each one tells you something about how to connect systems.</p>
+
+<h2>Commutative law</h2>
+<pre data-lang="text"><code>x[n] * h[n] = h[n] * x[n]</code></pre>
+<p>The order of the two sequences does not matter.</p>
+
+<h2>Associative law</h2>
+<pre data-lang="text"><code>( x[n] * h1[n] ) * h2[n] = x[n] * ( h1[n] * h2[n] )</code></pre>
+<p>Two systems in series (<strong>cascade</strong>) act like one system with <code>h[n] = h1[n] * h2[n]</code>. You can also swap their order.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":220,"alt":"Cascade of h1 and h2 equals one block h1 * h2, which equals h2 then h1","els":[["a",20,40,110,40],["box",110,20,80,40,"h1"],["a",190,40,280,40],["box",280,20,80,40,"h2"],["a",360,40,460,40],["t",55,30,"x[n]"],["t",420,30,"y[n]"],["t",18,80,"≡","big"],["a",20,110,160,110],["box",160,90,150,40,"h1 * h2"],["a",310,110,460,110],["t",55,100,"x[n]"],["t",420,100,"y[n]"],["t",18,150,"≡","big"],["a",20,180,110,180],["box",110,160,80,40,"h2"],["a",190,180,280,180],["box",280,160,80,40,"h1"],["a",360,180,460,180],["t",55,170,"x[n]"],["t",420,170,"y[n]"]]}</script></figure>
+
+<h2>Distributive law</h2>
+<pre data-lang="text"><code>x[n] * ( h1[n] + h2[n] ) = x[n] * h1[n] + x[n] * h2[n]</code></pre>
+<p>Two systems side by side (<strong>parallel</strong>), with outputs added, act like one system with <code>h[n] = h1[n] + h2[n]</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":220,"alt":"Parallel h1 and h2 with added outputs equals one block h1 + h2","els":[["w",20,70,90,70],["dot",90,70],["w",90,30,90,110],["a",90,30,150,30],["box",150,10,80,40,"h1"],["a",230,30,320,30,320,56],["a",90,110,150,110],["box",150,90,80,40,"h2"],["a",230,110,320,110,320,84],["add",320,70],["a",334,70,460,70],["t",50,60,"x[n]"],["t",420,60,"y[n]"],["t",18,150,"≡","big"],["a",20,185,160,185],["box",160,165,150,40,"h1 + h2"],["a",310,185,460,185],["t",55,175,"x[n]"],["t",420,175,"y[n]"]]}</script></figure>
+<p class="caption">Series: convolve. Parallel: add.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Cascade (series)</td><td>The output of one system feeds the next.</td></tr>
+<tr><td>Parallel</td><td>The same input feeds two systems, and their outputs are added.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the overall `h[n]` of two systems in cascade?","options":["`h1[n] + h2[n]`","`h1[n] h2[n]`","`h1[n] * h2[n]`","`h1[n] - h2[n]`"],"answer":2,"why":"The associative law groups the two impulse responses by convolution."},
+{"q":"What is the overall `h[n]` of two systems in parallel?","options":["`h1[n] + h2[n]`","`h1[n] * h2[n]`","`h1[n] / h2[n]`","`x[n] * h1[n]`"],"answer":0,"why":"The distributive law says the responses add."},
+{"q":"What happens if you swap two LTI systems in series?","options":["The output is delayed","The overall response does not change","The output changes sign","The system becomes parallel"],"answer":1,"why":"Convolution is commutative and associative."},
+{"q":"Which law is `x * h = h * x`?","options":["Associative","Distributive","Time-invariant","Commutative"],"answer":3,"why":"It states that order can be swapped."}
+]</script>
+</body>
+</html>

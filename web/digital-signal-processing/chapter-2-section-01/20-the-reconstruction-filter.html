@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 The Reconstruction Filter · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="20-the-reconstruction-filter">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30</p>
+<p>The D/A output still is not the signal you want.</p>
+
+<h2>What is left over</h2>
+<p>The D/A output contains the wanted frequencies, plus unwanted high frequencies at multiples of the sampling frequency.</p>
+
+<h2>The job of the filter</h2>
+<p>The output filter smooths out the steps and so removes the unwanted high frequencies. It is called the <strong>reconstruction filter</strong> or <strong>anti-imaging filter</strong>. In general, its requirements are similar to those of the anti-aliasing filter.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"alt":"Staircase signal going into the filter","h":130,"x":[0,12.8],"y":[0,9],"lines":[[[0,4.5],[1,4.5],[1,6.26],[2,6.26],[2,7.35],[4,7.35],[4,6.26],[5,6.26],[5,4.5],[6,4.5],[6,2.74],[7,2.74],[7,1.65],[9,1.65],[9,2.74],[10,2.74],[10,4.5],[11,4.5],[11,6.26],[12,6.26]]],"title":"D/A output"}</script></figure>
+<div class="arrow">↓</div>
+<div class="box"><div class="node">Low-pass filter</div></div>
+<div class="arrow">↓</div>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Smooth curve coming out of the filter","h":130,"x":[0,12.8],"y":[0,9],"wave":{"kind":"sin","off":4.5,"amp":3,"per":10,"from":0,"to":12},"title":"filter output"}</script></figure>
+</div>
+
+<h2>The two filters</h2>
+<table class="tbl">
+<thead><tr><th>Filter</th><th>Where</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td>Anti-aliasing</td><td>Before the A/D</td><td>Band-limits the input to reduce aliasing.</td></tr>
+<tr><td>Reconstruction (anti-imaging)</td><td>After the D/A</td><td>Smooths the steps and removes high frequencies.</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Image</td><td>An unwanted spectrum copy at a multiple of <code>fs</code>.</td></tr>
+<tr><td>Anti-imaging filter</td><td>Another name for the reconstruction filter.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where do the unwanted components in the D/A output appear?","options":["At multiples of the sampling frequency","Only at 0 Hz","Only below the signal band","At multiples of the bit count"],"answer":0,"why":"Copies of the spectrum appear around multiples of `fs`."},
+{"q":"What kind of filter is the reconstruction filter?","options":["High-pass","Low-pass","An all-pass filter","A quantiser"],"answer":1,"why":"It keeps the wanted low frequencies and removes the high ones."},
+{"q":"Which filter has similar requirements to the reconstruction filter?","options":["The `x / sin x` digital filter","A high-pass filter","The sample and hold","The anti-aliasing filter"],"answer":3,"why":"The notes say their requirements are similar in general."},
+{"q":"What does the filter do to the steps of the D/A output?","options":["Makes them sharper","Counts them","Smooths them out","Doubles their height"],"answer":2,"why":"Removing high frequencies smooths the staircase."}
+]</script>
+</body>
+</html>

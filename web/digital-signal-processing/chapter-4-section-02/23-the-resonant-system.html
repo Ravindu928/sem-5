@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L23 The Resonant System · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="23-the-resonant-system" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 21–22</p>
+<p>A second order system with complex poles is <strong>resonant</strong>: it responds strongly near one frequency, <code>θ0</code>.</p>
+
+<h2>The system</h2>
+<p>The input goes into an adder. The output is delayed once and fed back with gain <code>-b1</code>, and delayed twice and fed back with gain <code>-b2</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":420,"h":250,"wires":[[[20,40],[97,40]],[[123,40],[400,40]],[[270,40],[270,68]],[[270,102],[270,153]],[[180,128],[110,128],[110,53]],[[180,215],[85,215],[85,90],[101,50]]],"plain":[[[270,128],[200,128]],[[270,187],[270,215],[200,215]]],"adders":[[110,40]],"boxes":[[270,85,56,"z⁻¹"],[270,170,56,"z⁻¹"]],"gains":[[190,128,"l","−b1"],[190,215,"l","−b2"]],"dots":[[270,40],[270,128]],"texts":[[45,30,"x[n]"],[378,30,"y[n]"]],"alt":"Block diagram: an adder whose output y[n] is delayed once and fed back with gain minus b1, and delayed twice and fed back with gain minus b2"}</script></figure>
+<div class="math">H(z) = {1//1 + b1 z^-1 + b2 z^-2} = {z²//z² + b1 z + b2}       (A)</div>
+<p>This is an <strong>all-pole</strong> system: it has only poles, not counting the zeros at the origin.</p>
+
+<h2>Write it using the poles</h2>
+<div class="math">p1 = r e^(jθ0) = r cos θ0 + j r sin θ0
+p2 = r e^(-jθ0) = r cos θ0 - j r sin θ0
+
+H(z) = {z²//(z - r e^(jθ0))(z - r e^(-jθ0))} = {z²//z² - 2r cos θ0 z + r²}       (B)</div>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","poles":[[0.636,0.636],[0.636,-0.636]],"rays":[[0.636,0.636],[0.636,-0.636]],"texts":[[0.3,0.08,"±θ0","start"],[0.2,0.42,"r"]],"alt":"Two poles at radius r and angles plus and minus theta 0"}</script></figure>
+
+<h2>Compare (A) and (B)</h2>
+<div class="math">b1 = -2r cos θ0
+b2 = r²
+
+so   cos θ0 = {-b1//2 sqrt(b2)}
+
+and  θ0 = 2π f0 / fs</div>
+<p><code>θ0</code> is the <strong>resonant frequency</strong>. <code>f0</code> is the same frequency in hertz.</p>
+<p class="note">Note: the PDF prints <code>z² + b1 z^-1 + b2</code> in one line. It should be <code>z² + b1 z + b2</code>.</p>
+
+<h2>Sharper poles, sharper peak</h2>
+<p>Here are four filters with nearly the same <code>θ0 = π/4</code>. You can work out <code>H(θ)</code> and its magnitude from (A).</p>
+<table class="tbl">
+<thead><tr><th>Filter</th><th>b1</th><th>b2 = r²</th><th>Peak height (about)</th></tr></thead>
+<tbody>
+<tr><td>I</td><td><code>-0.94</code></td><td><code>0.5</code></td><td>9 dB</td></tr>
+<tr><td>II</td><td><code>-1.16</code></td><td><code>0.7</code></td><td>13 dB</td></tr>
+<tr><td>III</td><td><code>-1.34</code></td><td><code>0.9</code></td><td>23 dB</td></tr>
+<tr><td>IV</td><td><code>-1.41</code></td><td><code>0.99</code></td><td>43 dB</td></tr>
+</tbody>
+</table>
+<p>As <code>r</code> gets closer to 1, the poles get closer to the unit circle. The peaks get taller and narrower.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":320,"axis":"left","x":[-3.35,3.35],"y":[-20,50],"xt":[[-3.14159,"−π"],[-0.7854,"−π/4"],[0,"0"],[0.7854,"π/4"],[3.14159,"π"]],"yt":[-20,0,10,20,30,40],"ylabel":"|H(θ)| in dB","xlabel":"θ","dash":[[0.7854,-20,0.7854,48],[-0.7854,-20,-0.7854,48]],"resp":[{"b":[1],"a":[1,-0.94,0.5],"db":true,"cls":"c1"},{"b":[1],"a":[1,-1.16,0.7],"db":true,"cls":"c2"},{"b":[1],"a":[1,-1.34,0.9],"db":true,"cls":"c3"},{"b":[1],"a":[1,-1.41,0.99],"db":true}],"texts":[[1.0,43,"IV","start"],[0.98,23,"III","start"],[1.02,14,"II","start"],[0.3,6,"I"]],"alt":"Four magnitude responses in dB peaking near plus and minus pi over 4; filter IV is the tallest and narrowest, then III, II and I"}</script></figure>
+<p class="note">Note: the peak heights are computed from formula (A) and agree with the PDF graph. The PDF arrow labelled IV points near 23 dB, but filter IV is the tallest curve.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Resonant frequency <code>θ0</code></td><td>The angle of the pole pair, where the response peaks.</td></tr>
+<tr><td>All-pole system</td><td>A system with poles only (apart from zeros at the origin).</td></tr>
+<tr><td>dB</td><td>Decibels, a logarithmic scale for magnitude.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `b2` in terms of the pole radius?","options":["`2r`","`r cos θ0`","`r²`","`-2r cos θ0`"],"answer":2,"why":"Comparing (A) with (B) gives `b2 = r²`."},
+{"q":"Which formula gives the resonant frequency?","options":["`cos θ0 = -b1/(2 sqrt(b2))`","`cos θ0 = -b2/(2b1)`","`cos θ0 = b1/b2`","`cos θ0 = -2 b1 sqrt(b2)`"],"answer":0,"why":"From `b1 = -2r cos θ0` and `r = sqrt(b2)`."},
+{"q":"What happens as `r` gets closer to 1?","options":["The peak gets lower and wider","The peak gets taller and narrower","The peak moves to `θ = π`","The poles turn into zeros"],"answer":1,"why":"Poles close to the unit circle make a sharp, high peak."},
+{"q":"(added example) A system has `b1 = 0` and `b2 = 0.81`. What is `θ0`?","options":["`0`","`π/4`","`π`","`π/2`"],"answer":3,"why":"`cos θ0 = 0`, so `θ0 = π/2`."}
+]</script>
+</body>
+</html>

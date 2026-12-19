@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Practise Fourier Transforms · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="11-practise-fourier-transforms">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–17</p>
+<p>This lab practises L9 and L10.</p>
+<h2>Brief</h2>
+<p>Apply the chapter results to three signals. You do not need to integrate again.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>(added examples)
+A) rectangular pulse: A = 3, τ = 2
+B) x(t) = cos(100πt)
+C) x(t) = e^(-3t) u(t)</code></pre>
+<h2>Expected result</h2>
+<p>A sinc formula with two numbers, a pair of impulses, and one magnitude with one angle.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For A, write `X(ω)`, its value at `ω = 0` and its first zero crossings.","For B, write `X(ω)` and say where its impulses are.","For C, find the magnitude and phase at `ω = 4`."],
+"hints":["A uses `Aτ sin(ωτ/2)/(ωτ/2)`. In B, read `ω1` from the signal.","For C, `|X| = 1/(a² + ω²)^(1/2)` and `arg X = -arctan(ω/a)` with `a = 3`."],
+"solution":{"code":"1) X(ω) = 6 sin(ω)/ω\n   X(0) = 6,  first zeros at ω = ±π\n\n2) X(ω) = π δ(ω - 100π) + π δ(ω + 100π)\n   impulses of size π at ±100π rad/s (±50 Hz)\n\n3) |X(4)| = 1/√(9 + 16) = 0.2\n   arg X(4) = -arctan(4/3) ≈ -53.1°","note":"Each answer is the standard pair with the numbers put in."}
+}</script>
+</body>
+</html>

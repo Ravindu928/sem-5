@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Classify Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="11-classify-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 9–14</p>
+<p>This lab practises L6, L7, L8, L9 and L10.</p>
+<h2>Brief</h2>
+<p>This is the exercise from the notes. For each system, decide: static or dynamic, linear or nonlinear, time-invariant or time variant, causal or noncausal, stable or unstable. Give one line of reason for each.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>(a)  y[n] = e^(a x[n])                 (a is a constant)
+(b)  y[n] = x[n] + n x[n+1]</code></pre>
+<p class="note">Note: the notes write (b) with round brackets, <code>y(n)</code>. It is a discrete-time system, so square brackets are used here.</p>
+<h2>Expected result</h2>
+<p>A table with five answers for each system.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Check which input samples each system needs. Answer \"static?\" and \"causal?\".","Test linearity with `a1 x1[n] + a2 x2[n]`.","Test time invariance by comparing `w[n]` with `y[n-k]`.","Test stability with a bounded input."],
+"hints":["For (a), try the input of all zeros. A linear system must then give zero.","For (b), try `x[n] = u[n]` and watch what happens as `n` grows."],
+"solution":{"code":"property          (a) e^(a x[n])             (b) x[n] + n x[n+1]\nstatic/dynamic    static: uses only x[n]     dynamic: uses x[n+1]\nlinear?           nonlinear                  linear\ntime-invariant?   time-invariant             time variant\ncausal?           causal                     noncausal\nstable?           stable                     unstable\n\nReasons\n(a) A zero input gives e^0 = 1, not 0, so it is nonlinear.\n    w[n] = e^(a x[n-k]) = y[n-k].\n    If |x[n]| ≤ M, then |y[n]| ≤ e^(|a|M).\n(b) Each term is a sample times a number that does not depend\n    on the input, so it is linear.\n    w[n] = x[n-k] + n x[n-k+1], but\n    y[n-k] = x[n-k] + (n-k) x[n-k+1].\n    With x[n] = u[n], y[n] = 1 + n for n ≥ 0,\n    which grows without limit.","note":"The notes give no answers, so these are worked out here."}
+}</script>
+</body>
+</html>

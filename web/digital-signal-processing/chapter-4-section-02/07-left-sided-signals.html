@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Left-Sided Signals · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="07-left-sided-signals" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6, 9–10</p>
+<p>Some signals go backwards in time. Their transforms converge <strong>inside</strong> a circle, not outside it.</p>
+
+<h2>Time reversal</h2>
+<div class="math">x[-n]   ⇄   X(1/z)    also written X(z^-1)</div>
+
+<h2>Example: the reversed step</h2>
+<p>Find the transform of <code>x[n] = u[-n]</code>. Start from the step, <code>u[n] ⇄ z/(z - 1)</code>, and replace <code>z</code> with <code>z^-1</code>.</p>
+<div class="math">u[-n]  ⇄  {z^-1//z^-1 - 1}  =  {1//1 - z}        ROC: |z| &lt; 1</div>
+
+<h2>Example: a left-sided exponential</h2>
+<p>Find <code>Y(z)</code> if <code>y[n] = -α^n u[-n - 1]</code>. The step <code>u[-n - 1]</code> is 1 only for <code>n ≤ -1</code>.</p>
+<div class="math">Y(z) = - Σ[n=-∞,-1] (α/z)^n  =  - Σ[k=1,∞] (z/α)^k  =  1 - Σ[k=0,∞] (z/α)^k</div>
+<p>The middle step uses <code>k = -n</code>. The sum converges if <code>|z/α| &lt; 1</code>, that is <code>|z| &lt; |α|</code>.</p>
+<div class="math">Y(z) = 1 - {1//1 - z α^-1} = {z//z - α}        ROC: |z| &lt; |α|</div>
+
+<h2>Same formula, different region</h2>
+<p><code>α^n u[n]</code> also gives <code>z/(z - α)</code>, but with ROC <code>|z| &gt; |α|</code>. So the formula alone does not identify the signal. You need the ROC too.</p>
+<p>In the z-plane, this <code>Y(z)</code> has a zero (where it is 0) at the origin and a pole at <code>z = α</code>. The ROC is the inside of the circle through the pole.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":170,"x":[-4.7,4.7],"y":[0,1.4],"xt":[-4,-3,-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"u[n+1]","xlabel":"n","stems":[[-4,0],[-3,0],[-2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[4,1]],"alt":"Stem plot of u[n+1]: 0 before n equals -1, 1 from n equals -1 on"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":300,"h":170,"x":[-4.7,4.7],"y":[0,1.4],"xt":[-4,-3,-2,-1,0,1,2,3,4],"yt":[1],"ylabel":"u[−(n+1)]","xlabel":"n","stems":[[-4,1],[-3,1],[-2,1],[-1,1],[0,0],[1,0],[2,0],[3,0],[4,0]],"alt":"Stem plot of u[-(n+1)]: 1 up to n equals -1, 0 after"}</script></figure>
+</div>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","unit":false,"circles":[1],"shade":"inside","zeros":[[0,0]],"poles":[[1,0]],"texts":[[-0.45,0.45,"ROC"],[1.05,0.18,"z = α","start"],[0.75,0.95,"radius |α|","start"]],"alt":"The z-plane with a circle of radius alpha, its inside shaded as the region of convergence, a zero at the origin and a pole at z equals alpha on the positive real axis"}</script></figure>
+<p class="caption">Left-sided signal: the ROC is inside the pole.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Time reversal</td><td><code>x[-n]</code> transforms to <code>X(z^-1)</code>.</td></tr>
+<tr><td>Left-sided signal</td><td>A signal that extends towards negative time.</td></tr>
+<tr><td>Zero</td><td>A value of <code>z</code> where the transform is 0.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the z-transform of `x[-n]`?","options":["`-X(z)`","`X(-z)`","`X(z^-1)`","`z^-1 X(z)`"],"answer":2,"why":"Time reversal replaces `z` with `1/z`."},
+{"q":"What is the ROC of `u[-n]`?","options":["`|z| < 1`","`|z| > 1`","All `z`","`|z| > 0.5`"],"answer":0,"why":"Reversing time turns \"outside the unit circle\" into \"inside\"."},
+{"q":"What is the ROC of `-α^n u[-n - 1]`?","options":["`|z| > |α|`","`|z| < |α|`","`|z| < 1` for any `α`","`|z| = |α|`"],"answer":1,"why":"The sum of `(z/α)^k` converges when `|z/α| < 1`."},
+{"q":"`α^n u[n]` and `-α^n u[-n - 1]` have the same formula `z/(z - α)`. What tells them apart?","options":["The position of the pole","The position of the zero","The linearity property","The region of convergence"],"answer":3,"why":"One converges outside `|α|`, the other inside."}
+]</script>
+</body>
+</html>

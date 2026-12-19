@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Poles and Stability · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="20-poles-and-stability" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 17, 21</p>
+<p>One glance at the poles tells you whether a system is stable.</p>
+
+<h2>The rule</h2>
+<p>For a <strong>stable</strong> system, all the poles must lie <strong>inside</strong> the unit circle. Zeros may lie inside, on, or outside it.</p>
+
+<h2>Stable and causal</h2>
+<p>A system that is both stable and causal must have all its poles inside the unit circle.</p>
+<p>A pole outside the circle contributes one of two things in the inverse transform:</p>
+<ul>
+<li>a right-sided <strong>increasing</strong> exponential, which is not stable, or</li>
+<li>a left-sided decaying exponential, which is not causal.</li>
+</ul>
+<p>So a stable and causal system cannot have a pole outside the circle.</p>
+
+<h2>Zeros do not matter here</h2>
+<p>(added example) A system with a zero at <code>z = 3</code> and a pole at <code>z = 0.5</code> is stable, when causal. A system with a zero at <code>z = 0.5</code> and a pole at <code>z = 3</code> is not.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","range":1.8,"title":"stable","shade":"inside","poles":[[0.5,0.4],[0.5,-0.4],[-0.4,0]],"zeros":[[-1.45,0]],"alt":"A stable system: all poles inside the unit circle and one zero outside"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","range":1.8,"title":"not stable","shade":"inside","poles":[[1.45,0],[-0.4,0.3],[-0.4,-0.3]],"zeros":[[0.4,0]],"alt":"A system that is not stable: one pole outside the unit circle"}</script></figure>
+</div>
+<p class="caption">Check the crosses, not the circles.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Stable system</td><td>Here: a causal system with all poles inside the unit circle.</td></tr>
+<tr><td>Causal</td><td>The response does not start before the input.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Where must the poles of a stable, causal system be?","options":["On the unit circle","Outside the unit circle","Inside the unit circle","On the real axis"],"answer":2,"why":"All poles must be inside the unit circle."},
+{"q":"Where may zeros be in a stable system?","options":["Inside, on, or outside the circle","Inside only","On the circle only","At the origin only"],"answer":0,"why":"The stability rule limits poles, not zeros."},
+{"q":"A right-sided signal from a pole outside the circle is:","options":["Decaying","Constant","Zero","An increasing exponential"],"answer":3,"why":"It grows without limit, so the system is not stable."},
+{"q":"(added example) Which causal system is stable?","options":["Poles at `0.9` and `1.2`","Poles at `0.9` and `-0.9`","Pole at `-1.5`","Pole at `2`, zero at `0.5`"],"answer":1,"why":"Both poles have size less than 1."}
+]</script>
+</body>
+</html>

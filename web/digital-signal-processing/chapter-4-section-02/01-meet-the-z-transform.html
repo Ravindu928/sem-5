@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Meet the z-Transform · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="01-meet-the-z-transform" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p>You already know how to describe signals in discrete time. The <strong>z-transform</strong> is a tool that turns a discrete-time signal into a function of a new variable, <code>z</code>. This makes systems much easier to study.</p>
+
+<h2>Two parallel worlds</h2>
+<p>There is an analogue (continuous-time) domain and a discrete-time domain. Sampling with <code>t = nT</code> takes you from the first to the second. <code>T</code> is the sampling period.</p>
+<ul>
+<li>In the analogue world, the <strong>Laplace transform</strong> turns <code>x(t)</code> into <code>X(s)</code>. Setting <code>s = jω</code> gives <code>X(ω)</code>. Here <code>ω</code> is analogue frequency.</li>
+<li>In the discrete world, the <strong>z-transform</strong> turns <code>x[n]</code> into <code>X(z)</code>. Setting <code>z = e^(jθ)</code> gives <code>X(e^(jθ))</code>. Here <code>θ</code> is digital frequency.</li>
+</ul>
+<div class="pair">
+<div class="box"><span class="label">Analogue (continuous time)</span>
+<div class="node"><code>x(t)</code></div><div class="arrow">↓ Laplace transform</div>
+<div class="node"><code>X(s)</code></div><div class="arrow">↓ <code>s = jω</code></div>
+<div class="node"><code>X(ω)</code></div></div>
+<div class="box"><span class="label">Discrete time</span>
+<div class="node"><code>x[n]</code></div><div class="arrow">↓ z-transform</div>
+<div class="node"><code>X(z)</code></div><div class="arrow">↓ <code>z = e^(jθ)</code></div>
+<div class="node"><code>X(e^(jθ))</code></div></div>
+</div>
+<p class="caption">Sampling, <code>t = nT</code>, takes you from the left column to the right one.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","kind":"s","shade":"left","title":"s-plane","texts":[[-0.75,0.7,"stable region"]],"alt":"The s-plane with axes sigma and j omega; the left half is shaded as the stable region"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"zplane","shade":"inside","title":"z-plane","texts":[[0,0.45,"stable region"],[-1.05,0.14,"θ = ±π","end"],[0.75,0.95,"|z| = 1","start"]],"dots":[[-1,0]],"alt":"The z-plane with the inside of the unit circle shaded as the stable region and theta equals plus or minus pi marked on the negative real axis"}</script></figure>
+</div>
+<p class="caption">Each analogue idea has a discrete-time partner.</p>
+
+<h2>Digital frequency</h2>
+<p>Digital frequency links the two worlds. <code>fa</code> is the analogue frequency and <code>fs</code> is the sampling frequency.</p>
+<div class="math">θ = ωa·T = 2π · fa / fs        -π ≤ θ ≤ π</div>
+
+<h2>What each transform is for</h2>
+<p>The main role of the <strong>Laplace transform</strong> in engineering is transient and stability analysis of causal <strong>LTI</strong> (linear time-invariant) systems described by differential equations.</p>
+<p>The main roles of the <strong>z-transform</strong> are:</p>
+<ul>
+<li>studying system characteristics,</li>
+<li>deriving computational structures to build discrete-time systems on computers,</li>
+<li>solving difference equations.</li>
+</ul>
+<p class="note">Note: the PDF prints "also used solve difference equations". It means "used to solve".</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>z-transform</td><td>A transform that turns a sequence <code>x[n]</code> into a function <code>X(z)</code>.</td></tr>
+<tr><td>Laplace transform</td><td>The continuous-time partner: turns <code>x(t)</code> into <code>X(s)</code>.</td></tr>
+<tr><td>Digital frequency <code>θ</code></td><td><code>θ = 2π·fa/fs</code>, between <code>-π</code> and <code>π</code>.</td></tr>
+<tr><td>LTI system</td><td>A linear time-invariant system.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which transform is used for a discrete-time signal `x[n]`?","options":["Laplace transform","z-transform","A derivative in `t`","The `s = jω` substitution"],"answer":1,"why":"The z-transform turns `x[n]` into `X(z)`. The Laplace transform is for `x(t)`."},
+{"q":"Which substitution takes `X(z)` to the digital frequency domain?","options":["`z = jω`","`z = sT`","`z = e^(jθ)`","`z = nT`"],"answer":2,"why":"Setting `z = e^(jθ)` gives `X(e^(jθ))`."},
+{"q":"How is digital frequency related to analogue frequency?","options":["`θ = 2π·fa/fs`","`θ = 2π·fs/fa`","`θ = fa·fs`","`θ = fa/(2π·fs)`"],"answer":0,"why":"`θ = ωa·T = 2π·fa/fs`, since `T = 1/fs`."},
+{"q":"Which of these is a main role of the z-transform?","options":["Sampling an analogue voltage","Solving differential equations in `t`","Removing the sampling period from a circuit","Deriving structures to implement discrete-time systems on computers"],"answer":3,"why":"The z-transform is used to study systems, derive computational structures and solve difference equations."}
+]</script>
+</body>
+</html>

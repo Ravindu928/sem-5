@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 The Fourier Transform · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="09-the-fourier-transform">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13–14</p>
+<p>To understand sampling, you need to see a signal by its frequencies. The <strong>Fourier transform (FT)</strong> moves a signal between the <strong>time domain</strong> and the <strong>frequency domain</strong>.</p>
+
+<h2>The transform pair</h2>
+<p>Most signals of practical importance are non-periodic (they do not repeat). For them:</p>
+<pre data-lang="text"><code>FT  :  X(ω) = ∫ x(t) e^(-jωt) dt              (-∞ to ∞)
+IFT :  x(t) = (1/2π) ∫ X(ω) e^(jωt) dω        (-∞ to ∞)</code></pre>
+<p>The FT turns <code>x(t)</code> into <code>X(ω)</code>. The inverse Fourier transform (IFT) turns <code>X(ω)</code> back into <code>x(t)</code>.</p>
+
+<h2>Fourier coefficients</h2>
+<p>A periodic signal can be written as a sum of cosines and sines (a Fourier series). Here <code>T</code> is the period of the signal, not a sampling period.</p>
+<pre data-lang="text"><code>x(t) = A0/2 + Σ { An cos(nω0t) + Bn sin(nω0t) }        (n = 1 … ∞)
+
+A0 = (2/T) ∫ x(t) dt
+An = (2/T) ∫ x(t) cos(nω0t) dt
+Bn = (2/T) ∫ x(t) sin(nω0t) dt          (all from -T/2 to T/2)</code></pre>
+
+<h2>A rectangular pulse</h2>
+<p>Let <code>x(t) = A</code> for <code>-τ/2 ≤ t ≤ τ/2</code>, and 0 elsewhere.</p>
+<pre data-lang="text"><code>X(ω) = ∫ A e^(-jωt) dt                      (-τ/2 to τ/2)
+     = -(A/jω) [ e^(-jωτ/2) - e^(jωτ/2) ]
+     = Aτ · sin(ωτ/2) / (ωτ/2)</code></pre>
+<p>The shape <code>sin x / x</code> is called the <strong>sinc function</strong>. The result is a continuous function of frequency. It crosses zero at <code>ω = ±2π/τ</code>, <code>±4π/τ</code>, …</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"alt":"Rectangular pulse of height A from minus tau over 2 to tau over 2","w":300,"h":200,"x":[-2,2],"y":[0,1.4],"xt":[[-1,"-τ/2"],[1,"τ/2"]],"yt":[[1,"A"]],"lines":[[[-1.9,0],[-1,0],[-1,1],[1,1],[1,0],[1.9,0]]],"ylabel":"x(t)","xlabel":"t"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Sinc curve with peak A tau at 0 and zeros at plus or minus 2 pi over tau and 4 pi over tau","w":300,"h":200,"x":[-3,3],"y":[-0.35,1.2],"xt":[[-2,"-4π/τ"],[-1,"-2π/τ"],[1,"2π/τ"],[2,"4π/τ"]],"yt":[[1,"Aτ"]],"smooth":[[[-3,0],[-2.75,0.082],[-2.5,0.127],[-2.25,0.1],[-2,0],[-1.75,-0.129],[-1.5,-0.212],[-1.25,-0.18],[-1,0],[-0.75,0.3],[-0.5,0.637],[-0.25,0.9],[0,1],[0.25,0.9],[0.5,0.637],[0.75,0.3],[1,0],[1.25,-0.18],[1.5,-0.212],[1.75,-0.129],[2,0],[2.25,0.1],[2.5,0.127],[2.75,0.082],[3,0]]],"ylabel":"X(ω)","xlabel":"ω"}</script></figure>
+</div>
+<p class="caption">A pulse in time is a sinc in frequency.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Fourier transform</td><td>Turns a time signal into its frequency representation.</td></tr>
+<tr><td>Inverse Fourier transform</td><td>Turns the frequency representation back into the time signal.</td></tr>
+<tr><td>Spectrum</td><td>The frequency representation of a signal.</td></tr>
+<tr><td>Sinc function</td><td>The shape <code>sin x / x</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is the Fourier transform?","options":["`X(ω) = ∫ x(t) e^(jωt) dω`","`X(ω) = (1/2π) ∫ x(t) dt`","`X(ω) = Σ x[n]`","`X(ω) = ∫ x(t) e^(-jωt) dt`"],"answer":3,"why":"The forward transform integrates over time with a negative exponent."},
+{"q":"What does the inverse Fourier transform give you?","options":["`x(t)` from `X(ω)`","`X(ω)` from `x(t)`","The sampling frequency","The quantisation error"],"answer":0,"why":"It goes from the frequency domain back to the time domain."},
+{"q":"What shape is the transform of a rectangular pulse?","options":["Another rectangle","A sinc function","A single impulse","A straight line"],"answer":1,"why":"The result is `Aτ sin(ωτ/2)/(ωτ/2)`."},
+{"q":"(added example) For a pulse with `A = 2` and `τ = 3`, what is the value at `ω = 0`?","options":["1.5","2","6","0"],"answer":2,"why":"The peak of the sinc is `Aτ = 6`."}
+]</script>
+</body>
+</html>

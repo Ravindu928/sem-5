@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Measure a Quantiser · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="08-measure-a-quantiser">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 8–13</p>
+<p>This lab practises L3, L5, L6 and L7.</p>
+<h2>Brief</h2>
+<p>You will size a converter and then do the chapter exercise: prove the general SQNR formula and use it for a cosine input.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>A) 12-bit bipolar A/D converter, input range ±10 V
+B) 3-bit quantised levels: 2, 5, 7, 0                 (added example)
+C) 8-bit converter with a sine wave input             (added example)
+D) Exercise: show that for a linear A/D converter
+   SQNR = 10 log Ps + 10.8 + 20 log L - 20 log R
+   where Ps = (1/N) Σ x²[n]  (n = 0 … N-1),
+   L = number of levels, R = dynamic range.
+   Then show SQNR = 6.02B + 1.76 dB for x(t) = A cos(2πft).</code></pre>
+<h2>Expected result</h2>
+<p>Numbers with units for A and C, four 3-bit words for B, and two short derivations for D.</p>
+<p class="note">Note: the solution on this page is <strong>not from the lecture notes</strong>. The notes give exercise D without an answer, and parts B and C are added examples. The answers are worked out from the chapter formulas.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For A, find `ΔV`, the largest error size and the noise power `ΔV²/12`.","For B, write the 3-bit binary code of each level.","For C, find the SQNR.","For D, prove the first formula.","For D, use it to reach `6.02B + 1.76`."],
+"hints":["Start D with `SQNR = 10 log (Ps / (ΔV²/12))` and `ΔV = R/L`.","For the cosine, `Ps = A²/2`, `R = 2A` and `L = 2^B`."],
+"solution":{"code":"1) ΔV = 20/4095 ≈ 4.88 mV\n   largest |e| = ΔV/2 ≈ 2.44 mV\n   noise power = ΔV²/12 ≈ 1.99 × 10^-6 V²\n\n2) 010, 101, 111, 000\n\n3) SQNR = 6.02 × 8 + 1.76 = 49.9 dB\n\n4) SQNR = 10 log ( Ps / (ΔV²/12) ),  ΔV = R/L\n        = 10 log ( 12 Ps L² / R² )\n        = 10 log Ps + 10 log 12 + 20 log L - 20 log R\n        = 10 log Ps + 10.8 + 20 log L - 20 log R\n\n5) SQNR = 10 log (A²/2) + 10.8 + 20 log 2^B - 20 log 2A\n        = 10 log ( (A²/2) / (4A²) ) + 10.8 + 20 B log 2\n        = 10 log (1/8) + 10.8 + 6.02B\n        = -9.03 + 10.79 + 6.02B\n        = 6.02B + 1.76 dB","note":"The amplitude `A` cancels, so the result depends only on the number of bits. Not from the lecture notes: the notes give the exercise without an answer, so this solution is worked out from the chapter formulas."}
+}</script>
+</body>
+</html>

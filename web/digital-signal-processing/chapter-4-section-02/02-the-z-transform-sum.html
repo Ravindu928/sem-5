@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 The z-Transform Sum · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="02-the-z-transform-sum" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3</p>
+<p>The z-transform is a sum. Each sample <code>x[n]</code> is multiplied by <code>z^(-n)</code>, and then everything is added.</p>
+
+<h2>The two-sided transform</h2>
+<div class="math">X(z) = Σ[n=-∞,∞] x[n] z^(-n)</div>
+<p><code>z</code> is a <strong>complex variable</strong>. You can write it as <code>z = r·e^(jθ)</code>, where <code>r</code> is its size and <code>θ</code> is the digital frequency.</p>
+<p>This sum runs over all <code>n</code>, so it is called the <strong>two-sided</strong> transform.</p>
+
+<h2>The one-sided transform</h2>
+<p>In <strong>causal</strong> systems, <code>x[n]</code> may be zero when <code>n &lt; 0</code>. Then the sum can start at zero. This is the <strong>one-sided</strong> transform.</p>
+<div class="math">X(z) = Σ[n=0,∞] x[n] z^(-n)</div>
+
+<h2>A small example</h2>
+<p>(added example) Take <code>x[n] = {2, 5, 3}</code> starting at <code>n = 0</code>, with zero everywhere else.</p>
+<div class="math">X(z) = 2 + 5z^-1 + 3z^-2</div>
+<p>The power of <code>z^-1</code> tells you which sample you are looking at.</p>
+<table class="tbl">
+<thead><tr><th>Sample</th><th>Time n</th><th>Term</th></tr></thead>
+<tbody>
+<tr><td><code>2</code></td><td><code>0</code></td><td><code>2</code></td></tr>
+<tr><td><code>5</code></td><td><code>1</code></td><td><code>5z^-1</code></td></tr>
+<tr><td><code>3</code></td><td><code>2</code></td><td><code>3z^-2</code></td></tr>
+</tbody>
+</table>
+<p class="caption">One sample, one term. The power records the time.</p>
+
+<h2>The sum may not finish</h2>
+<p>The z-transform is a <strong>power series</strong> with an infinite number of terms. So it may not converge (reach a finite value) for every value of <code>z</code>. The next page looks at this.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Complex variable</td><td>A variable with a size and an angle, <code>z = r·e^(jθ)</code>.</td></tr>
+<tr><td>Two-sided transform</td><td>The sum over all <code>n</code> from <code>-∞</code> to <code>∞</code>.</td></tr>
+<tr><td>One-sided transform</td><td>The sum from <code>n = 0</code> to <code>∞</code>.</td></tr>
+<tr><td>Power series</td><td>A sum of terms in powers of a variable.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What multiplies the sample `x[n]` in the z-transform?","options":["`z^n`","`n·z`","`z^(-n)`","`e^(-n)`"],"answer":2,"why":"The definition is `X(z) = Σ x[n] z^(-n)`."},
+{"q":"When can you use the one-sided transform?","options":["When `x[n]` is zero for `n < 0`","When `x[n]` is zero for `n > 0`","When `z` is a real number","Only when `x[n]` has two samples"],"answer":0,"why":"If there is nothing before `n = 0`, the sum can start at `n = 0`."},
+{"q":"(added example) What is `X(z)` for `x[n] = {4, 0, 7}` starting at `n = 0`?","options":["`4 + 7z^-1`","`4z + 7z^3`","`4z^-1 + 7z^-3`","`4 + 7z^-2`"],"answer":3,"why":"4 is at `n = 0` and 7 is at `n = 2`."},
+{"q":"Why might `X(z)` not exist for some values of `z`?","options":["`z` can only be an integer","The infinite series may not converge","`x[n]` is never causal","The one-sided sum has no terms"],"answer":1,"why":"An infinite power series does not converge for all values of `z`."}
+]</script>
+</body>
+</html>

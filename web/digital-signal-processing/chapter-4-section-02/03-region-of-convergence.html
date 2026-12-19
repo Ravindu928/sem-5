@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Region of Convergence · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="03-region-of-convergence" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3–4</p>
+<p>The <strong>region of convergence (ROC)</strong> is the set of values of <code>z</code> where the z-transform converges. Inside this region, <code>X(z)</code> is finite.</p>
+
+<h2>The step sequence</h2>
+<div class="math">x[n] = 1   for 0 ≤ n ≤ ∞
+x[n] = 0   for n &lt; 0</div>
+<p>Its transform is:</p>
+<div class="math">X(z) = Σ[n=0,∞] 1·z^(-n)  =  1 + z^-1 + z^-2 + ...</div>
+
+<h2>Add up the series</h2>
+<p>This is a <strong>geometric series</strong>: each term is the one before it times the same number, the <strong>common ratio</strong>. Here the ratio is <code>z^-1</code>. The series converges if <code>|z^-1| &lt; 1</code>, which means <code>|z| &gt; 1</code>.</p>
+<div class="math">X(z) = {1//1 - z^-1} = {z//z - 1}        ROC: |z| &gt; 1</div>
+
+<h2>Try two values</h2>
+<div class="math">z = 2     X(z) = 1 + 2^-1 + 2^-2 + ... = {1//1 - 2^-1} = 2      converges
+z = 0.5   X(z) = 1 + (1/2)^-1 + (1/2)^-2 + ... = 1 + 2 + 4 + ...   diverges</div>
+<p class="note">Note: the PDF prints the last shown power for <code>z = 0.5</code> as <code>-1</code> again. It should be <code>-2</code>.</p>
+
+<h2>The unit circle and the pole</h2>
+<p><code>|z| = 1</code> is a circle of radius 1 centred at the origin. It is called the <strong>unit circle</strong>. The step transform is valid everywhere <strong>outside</strong> it.</p>
+<p>The ROC is bounded by the circle <code>|z| = 1</code>. That radius is the radius of the <strong>pole</strong> of <code>X(z) = z/(z - 1)</code>. A pole is a value of <code>z</code> where <code>X(z)</code> becomes infinite.</p>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","range":1.7,"shade":"outside","rays":[[0.707,0.707]],"poles":[[1,0]],"texts":[[0.28,0.45,"r = 1"],[-1.1,1.3,"region of convergence"],[0.75,0.95,"|z| = 1","start"]],"alt":"The z-plane with everything outside the unit circle shaded as the region of convergence; the inside is left clear; a pole sits at z equals 1"}</script></figure>
+<p class="caption">For the step, X(z) converges only outside the unit circle.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Region of convergence (ROC)</td><td>The values of <code>z</code> for which <code>X(z)</code> converges.</td></tr>
+<tr><td>Geometric series</td><td>A series with a fixed ratio between terms.</td></tr>
+<tr><td>Unit circle</td><td>The circle <code>|z| = 1</code>.</td></tr>
+<tr><td>Pole</td><td>A value of <code>z</code> where <code>X(z)</code> is infinite.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the z-transform of the unit step?","options":["`1`","`z / (z + 1)`","`1 / (z - 1)`","`z / (z - 1)`"],"answer":3,"why":"The geometric series sums to `1/(1 - z^-1) = z/(z - 1)`."},
+{"q":"What is its ROC?","options":["`|z| > 1`","`|z| < 1`","All `z`","`|z| = 1` only"],"answer":0,"why":"The series converges only if `|z^-1| < 1`."},
+{"q":"What is `X(z)` for the step at `z = 2`?","options":["`1`","`2`","`4`","It diverges"],"answer":1,"why":"`1/(1 - 0.5) = 2`."},
+{"q":"What happens at `z = 0.5`?","options":["The sum equals 2","The sum equals 0.5","The sum grows without limit","The sum is zero"],"answer":2,"why":"The terms are `1, 2, 4, ...`, so the series diverges. `z = 0.5` is outside the ROC."}
+]</script>
+</body>
+</html>

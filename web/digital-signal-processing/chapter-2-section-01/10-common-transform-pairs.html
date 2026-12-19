@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Common Transform Pairs · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="10-common-transform-pairs">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 15–17</p>
+<p>A few transforms come up again and again.</p>
+
+<h2>The unit impulse</h2>
+<pre data-lang="text"><code>x(t) = δ(t)   →   X(ω) = ∫ δ(t) e^(-jωt) dt = 1</code></pre>
+<p>An impulse contains every frequency equally.</p>
+
+<h2>A complex exponential</h2>
+<pre data-lang="text"><code>FT{ e^(jω1t) } = ∫ e^(j(ω1-ω)t) dt = 2π δ(ω - ω1)</code></pre>
+<p>This uses <code>∫ e^(jωt) dt = 2πδ(ω)</code> and <code>δ(ω - ω1) = δ(ω1 - ω)</code>. The spectrum is one impulse of size <code>2π</code> at <code>ω1</code>.</p>
+
+<h2>A cosine</h2>
+<pre data-lang="text"><code>cos ω1t = ( e^(jω1t) + e^(-jω1t) ) / 2
+FT{ cos ω1t } = π δ(ω - ω1) + π δ(ω + ω1)</code></pre>
+<p>Two impulses of size <code>π</code>, at <code>+ω1</code> and <code>-ω1</code>.</p>
+
+<h2>A decaying exponential</h2>
+<p>Here <code>u(t)</code> is the unit step and <code>a &gt; 0</code>.</p>
+<pre data-lang="text"><code>x(t) = e^(-at) u(t)
+X(ω) = ∫ e^(-(a+jω)t) dt   (0 to ∞)   = 1 / (a + jω)
+
+|X(ω)|    = 1 / (a² + ω²)^(1/2)
+arg X(ω)  = -arctan(ω/a)</code></pre>
+<p><code>|X(ω)|</code> is the <strong>magnitude</strong> and <code>arg X(ω)</code> is the <strong>phase</strong>.</p>
+<table class="tbl">
+<thead><tr><th>Signal</th><th>Transform</th></tr></thead>
+<tbody>
+<tr><td><code>δ(t)</code></td><td><code>1</code></td></tr>
+<tr><td><code>e^(jω1t)</code></td><td><code>2πδ(ω-ω1)</code></td></tr>
+<tr><td><code>cos ω1t</code></td><td><code>πδ(ω-ω1) + πδ(ω+ω1)</code></td></tr>
+<tr><td><code>e^(-at)u(t)</code></td><td><code>1/(a+jω)</code></td></tr>
+</tbody>
+</table>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Spectrum of an impulse: a flat line at 1","h":140,"x":[-3,3],"y":[0,1.5],"yt":[1],"lines":[[[-2.7,1],[2.7,1]]],"title":"δ(t)","xlabel":"ω"}</script></figure>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"alt":"Spectrum of a complex exponential: one arrow of size 2 pi at omega 1","w":300,"h":180,"x":[-2,2],"y":[0,2.6],"xt":[[1,"ω1"]],"arrows":[[1,2]],"texts":[[1.15,2,"2π","start"]],"title":"e^(jω1t)","xlabel":"ω"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Spectrum of a cosine: two arrows of size pi at plus and minus omega 1","w":300,"h":180,"x":[-2,2],"y":[0,2.6],"xt":[[-1,"-ω1"],[1,"ω1"]],"arrows":[[-1,1],[1,1]],"texts":[[-1,1.2,"π"],[1,1.2,"π"]],"title":"cos ω1t","xlabel":"ω"}</script></figure>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Magnitude</td><td>The size of <code>X(ω)</code>.</td></tr>
+<tr><td>Phase</td><td>The angle of <code>X(ω)</code>.</td></tr>
+<tr><td>Complex exponential</td><td><code>e^(jω1t)</code>, a rotation at one frequency.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the Fourier transform of `δ(t)`?","options":["`δ(ω)`","1","`2π`","0"],"answer":1,"why":"The impulse picks out the value of `e^(-jωt)` at `t = 0`, which is 1."},
+{"q":"What is the spectrum of `cos ω1t`?","options":["One impulse of size `2π` at `ω1`","A flat line","A sinc function","Impulses of size `π` at `+ω1` and `-ω1`"],"answer":3,"why":"A cosine is the average of two complex exponentials."},
+{"q":"What is the transform of `e^(jω1t)`?","options":["`2πδ(ω - ω1)`","`πδ(ω + ω1)`","`1/(ω1 + jω)`","1"],"answer":0,"why":"It has a single frequency, `ω1`."},
+{"q":"What is the phase of `1/(a + jω)`?","options":["`arctan(a/ω)`","0","`-arctan(ω/a)`","`arctan(ω·a)`"],"answer":2,"why":"The denominator has angle `arctan(ω/a)`, and dividing makes it negative."}
+]</script>
+</body>
+</html>

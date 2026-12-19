@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Causal Systems · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="09-causal-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12–13</p>
+<p>A real-time system cannot use a sample that has not arrived yet. The word for this property is <strong>causal</strong>.</p>
+
+<h2>The definition</h2>
+<p>A system is <strong>causal</strong> if its output at any time <code>n</code> depends only on present and past inputs. It does not depend on future inputs. If it does use future inputs, it is <strong>noncausal</strong>.</p>
+<pre data-lang="text"><code>y[n] = x[n] - x[n-1]        causal
+y[n] = a x[n]               causal
+y[n] = x[n] + 3 x[n+4]      noncausal
+y[n] = x[-n]                noncausal</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":100,"alt":"Timeline with past, now and future; the future is not allowed","els":[["shade",25,35,230,40],["shade",305,35,225,40,"no"],["a",20,55,545,55],["dot",280,55],["t",140,25,"past"],["t",280,25,"now","acc"],["t",418,25,"future"],["t",418,93,"not allowed"],["t",140,93,"allowed"]]}</script></figure>
+
+<h2>The sneaky case</h2>
+<p><code>y[n] = x[-n]</code> has no plus sign, so check a negative time. Let <code>n = -1</code>. Then <code>y[-1] = x[1]</code>. The output at <code>n = -1</code> depends on the input at <code>n = 1</code>, which is in the future.</p>
+<p>(added explanation) The three sample averager from the previous lesson uses <code>x[n+1]</code>, so it is noncausal.</p>
+
+<h2>Causal sequences</h2>
+<p>The word also describes signals. A discrete-time <strong>sequence</strong> is causal if it is zero for <code>n &lt; 0</code>.</p>
+<pre data-lang="text"><code>y[n] = (2/3)^n u[n]</code></pre>
+<p>This sequence is causal. It also stays bounded (the next lesson explains that word).</p>
+<figure class="fig" data-fig><script type="application/json">{"h":180,"x":[-4,4.6],"y":[0,1.3],"xt":[-3,-2,-1,0,1,2,3],"yt":[1],"ylabel":"y[n]","title":"Causal and stable","stems":[[-3,0],[-2,0],[-1,0],[0,1],[1,0.667],[2,0.444],[3,0.296]],"texts":[[0,1.1,"1","start"],[1,0.77,"0.67"],[2,0.55,"0.44"],[3,0.4,"0.30"]],"alt":"Stem plot of (2/3)^n u[n]: zero for negative n, then 1, 0.67, 0.44, 0.30"}</script></figure>
+<p class="caption">Figure 3.9: <code>y[n] = (2/3)^n u[n]</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Causal system</td><td>Uses only present and past inputs.</td></tr>
+<tr><td>Noncausal system</td><td>Uses at least one future input.</td></tr>
+<tr><td>Causal sequence</td><td>A sequence that is zero for <code>n &lt; 0</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which system is noncausal?","options":["`y[n] = x[n] + 3 x[n+4]`","`y[n] = x[n] - x[n-1]`","`y[n] = a x[n]`","`y[n] = x[n-5]`"],"answer":0,"why":"`x[n+4]` is four samples in the future."},
+{"q":"Why is `y[n] = x[-n]` noncausal?","options":["It has a minus sign, which is never allowed","It is nonlinear","At `n = -1` the output needs `x[1]`, a future input","It is zero for `n < 0`"],"answer":2,"why":"For negative `n`, the needed input lies ahead in time."},
+{"q":"When is a sequence causal?","options":["When it is zero for `n > 0`","When it is zero for `n < 0`","When it is always positive","When it repeats"],"answer":1,"why":"A causal sequence has zero values before time zero."},
+{"q":"(added example) Which sequence is causal?","options":["`u[n+2]`","`u[-n]`","`x[n] = 1` for all `n`","`(0.5)^n u[n]`"],"answer":3,"why":"`u[n]` makes it zero for all negative `n`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 The Inverse z-Transform · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="14-the-inverse-z-transform" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12–13</p>
+<p>The <strong>inverse z-transform</strong> gets the sequence back from its transform.</p>
+<div class="math">x[n] = Z^-1{X(z)}</div>
+<p><code>Z^-1</code> means "inverse z-transform". <code>X(z)</code> is the z-transform of <code>x[n]</code>.</p>
+
+<h2>Three methods</h2>
+<ul>
+<li><strong>Partial fraction method</strong>: split <code>X(z)</code> into simple fractions you can look up.</li>
+<li><strong>Power series method</strong>.</li>
+<li><strong>Residue method</strong>: evaluating a contour integral.</li>
+</ul>
+<p>The notes work through the partial fraction method only.</p>
+
+<h2>Worked example, factor it</h2>
+<div class="math">X(z) = {z^-1//1 - 0.25z^-1 - 0.375z^-2} = {z//z² - 0.25z - 0.375} = {z//(z - 0.75)(z + 0.5)}</div>
+
+<h2>Split and look up</h2>
+<p>Keep one <code>z</code> outside, then split the rest.</p>
+<div class="math">X(z) = z [ {A//z - 0.75} + {B//z + 0.5} ]        A = 4/5,  B = -4/5
+
+X(z) = (4/5) {z//z - 0.75}  -  (4/5) {z//z + 0.5}</div>
+<p>Each piece is the pair <code>a^n ⇄ z/(z - a)</code>. So:</p>
+<div class="math">x[n] = (4/5) [ (0.75)^n - (-0.5)^n ],   n &gt; 0</div>
+<p>This assumes a causal (right-sided) signal. At <code>n = 0</code> the formula gives 0.</p>
+
+<h2>How to find A and B</h2>
+<p>(added example) To get <code>A</code>, cover the factor <code>(z - 0.75)</code> and put <code>z = 0.75</code> in what is left: <code>1/(0.75 + 0.5) = 4/5</code>. Do the same with <code>z = -0.5</code> for <code>B</code>: <code>1/(-0.5 - 0.75) = -4/5</code>.</p>
+<ol class="steps">
+<li>write in powers of <code>z</code></li>
+<li>factor the bottom</li>
+<li>keep <code>z</code> outside</li>
+<li>partial fractions</li>
+<li>look up each term</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Inverse z-transform</td><td>Recovering <code>x[n]</code> from <code>X(z)</code>.</td></tr>
+<tr><td>Partial fractions</td><td>Splitting one fraction into a sum of simpler ones.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the inverse z-transform give you?","options":["The sequence `x[n]`","The poles of `H(z)`","The frequency response","The sampling period"],"answer":0,"why":"It recovers the discrete-time sequence from `X(z)`."},
+{"q":"Which is NOT one of the three methods named?","options":["Partial fractions","Power series","The delay method","Residues"],"answer":2,"why":"The three are partial fractions, power series and residues."},
+{"q":"In the example, what are the factors of `z² - 0.25z - 0.375`?","options":["`(z + 0.75)(z - 0.5)`","`(z - 0.75)(z + 0.5)`","`(z - 0.25)(z - 0.375)`","`(z - 0.75)(z - 0.5)`"],"answer":1,"why":"Their product is `z² - 0.25z - 0.375`."},
+{"q":"In the example, what is `x[1]`?","options":["`0`","`0.25`","`0.8`","`1`"],"answer":3,"why":"`(4/5)(0.75 - (-0.5)) = (4/5)(1.25) = 1`."}
+]</script>
+</body>
+</html>

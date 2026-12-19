@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L25 Check for Stability · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="25-check-for-stability">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 32–33</p>
+<p>This lab practises L24, L10, L7 and L8.</p>
+<h2>Brief</h2>
+<p>Use the stability factor where you can. Task 3 is the exercise from the notes. Be careful: the <code>S</code> test is for LTI systems only.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>A)  y[n] = 0.8 y[n-1] + x[n]          (added example)
+B)  y[n] = -2 y[n-1] + x[n]           (added example)
+C)  y[n] = 2 x[n] - 0.5 x[n-1]
+D)  y[n] = n y[n-1] + x[n],   n ≥ 0,   y[-1] = 0</code></pre>
+<h2>Expected result</h2>
+<p>A value of <code>S</code> (or "infinite") with a decision for A to C, and three answers for D.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For A and B, write `h[n]`, find `S` and decide. (All systems start at rest.)","For C, write `h[n]`, find `S` and decide.","For D, check whether it is linear, time-invariant and BIBO stable."],
+"hints":["For `h[n] = a^n u[n]`, `S = 1 / (1 - |a|)` only when `|a| < 1`. For an FIR system, add the sizes of the coefficients.","For D, compare the response to `δ[n]` with the response to `δ[n-1]`, and try `x[n] = u[n]`."],
+"solution":{"code":"A)  h[n] = (0.8)^n u[n],   S = 1/(1 - 0.8) = 5        stable\nB)  h[n] = (-2)^n u[n],    S = 1 + 2 + 4 + … infinite  unstable\nC)  h[n] = 2δ[n] - 0.5δ[n-1],   S = 2 + 0.5 = 2.5      stable\n\nD)  linear: yes (zero initial condition, coefficient n does not depend on x)\n\n    response to δ[n]   :  1, 1, 2, 6, …\n    response to δ[n-1] :  0, 1, 2, 6, …\n    shifted response   :  0, 1, 1, 2, …     not equal → time variant\n\n    x[n] = u[n] gives y = 1, 2, 5, 16, …    unbounded → not BIBO stable","note":"D is not a linear time-invariant system, because it is time variant. So you cannot use one `h[n]` and `S`; a bounded input with an unbounded output settles it. The notes give no answer to D, so this is worked out here."}
+}</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Draw Difference Equations · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="03-draw-difference-equations">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5–6</p>
+<p>A system made of adders, multipliers and unit delays can always be described by a set of <strong>difference equations</strong>. Without delays they would be ordinary algebraic equations.</p>
+
+<h2>A pure delay</h2>
+<p>Two unit delays in a row give a delay of two samples.</p>
+<pre data-lang="text"><code>y[n] = x[n-2]</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":90,"alt":"x[n] through two unit delays gives y[n] = x[n-2]","els":[["a",20,50,130,50],["box",130,28,60,44,"T","dly"],["a",190,50,330,50],["box",330,28,60,44,"T","dly"],["a",390,50,545,50],["t",60,38,"x[n]"],["t",260,38,"x[n-1]"],["t",470,38,"y[n] = x[n-2]"]]}</script></figure>
+
+<h2>A weighted sum of inputs</h2>
+<pre data-lang="text"><code>y[n] = (1/2) x[n] + (1/4) x[n-1] + (1/4) x[n-2]</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":610,"h":230,"alt":"x[n], x[n-1] and x[n-2] are multiplied by 0.5, 0.25 and 0.25 and added","els":[["a",20,40,150,40],["box",150,18,60,44,"T","dly"],["a",210,40,350,40],["box",350,18,60,44,"T","dly"],["w",410,40,480,40,480,87],["dot",90,40],["w",90,40,90,87],["dot",280,40],["w",280,40,280,87],["mul",90,100,"d"],["mul",280,100,"d"],["mul",480,100,"d"],["a",480,113,480,140,520,140,520,161],["a",280,113,280,175,506,175],["a",90,113,90,205,520,205,520,189],["add",520,175],["a",534,175,595,175],["t",50,28,"x[n]"],["t",280,28,"x[n-1]"],["t",462,28,"x[n-2]"],["t",108,105,"0.5","lbl","start"],["t",298,105,"0.25","lbl","start"],["t",462,105,"0.25","lbl","end"],["t",575,165,"y[n]"]]}</script></figure>
+
+<h2>Using a past output</h2>
+<p>Here the output is delayed, scaled and fed back into the adder. This is called <strong>feedback</strong>.</p>
+<pre data-lang="text"><code>y[n] = x[n] + 0.25 y[n-1]</code></pre>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":170,"alt":"Feedback: y[n] passes through a unit delay and a multiplier 0.25 back into the adder","els":[["a",30,40,126,40],["add",140,40],["a",154,40,520,40],["dot",430,40],["w",430,40,430,120],["a",430,120,350,120],["box",290,100,60,40,"T","dly"],["a",290,120,233,120],["mul",220,120,"l"],["a",207,120,140,120,140,54],["t",60,28,"x[n]"],["t",495,28,"y[n]"],["t",262,110,"y[n-1]"],["t",220,155,"0.25"]]}</script></figure>
+
+<h2>The summation sign</h2>
+<p>The symbol <code>Σ</code> (sum) is a short way to write many terms.</p>
+<pre data-lang="text"><code>         4
+y[n]  =  Σ  x[n-k]  =  x[n] + x[n-1] + x[n-2] + x[n-3] + x[n-4]
+        k=0</code></pre>
+<p>(added explanation) Its diagram is a chain of four unit delays, with all five taps going into one adder.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":600,"h":200,"alt":"A chain of four unit delays with five taps into one adder","els":[["w",10,40,70,40],["box",70,18,60,44,"T","dly"],["w",130,40,190,40],["box",190,18,60,44,"T","dly"],["w",250,40,310,40],["box",310,18,60,44,"T","dly"],["w",370,40,430,40],["box",430,18,60,44,"T","dly"],["w",490,40,520,40],["dot",40,40],["dot",160,40],["dot",280,40],["dot",400,40],["a",40,40,40,140,266,140],["a",520,40,520,140,294,140],["a",160,40,160,100,270,132],["a",400,40,400,100,290,132],["a",280,40,280,126],["add",280,140],["a",280,154,280,188],["t",22,28,"x[n]"],["t",160,28,"x[n-1]"],["t",280,16,"x[n-2]"],["t",400,28,"x[n-3]"],["t",535,28,"x[n-4]"],["t",300,185,"y[n]","lbl","start"]]}</script></figure>
+<p class="caption">Delays taken from the input look forward. Delays taken from the output feed back.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Difference equation</td><td>An equation that links current and past samples.</td></tr>
+<tr><td>Feedback</td><td>Using a past output to form the current output.</td></tr>
+<tr><td><code>Σ</code></td><td>Sum of terms over a range of <code>k</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How many unit delays does `y[n] = x[n-2]` need in a chain?","options":["2","1","0","4"],"answer":0,"why":"Each unit delay gives one sample of delay."},
+{"q":"Which equation uses feedback?","options":["`y[n] = x[n-2]`","`y[n] = 0.5 x[n] + 0.25 x[n-1]`","`y[n] = x[n] + 0.25 y[n-1]`","`y[n] = x[n] + x[n-1]`"],"answer":2,"why":"It uses the past output `y[n-1]`."},
+{"q":"In `y[n] = 0.5x[n] + 0.25x[n-1] + 0.25x[n-2]`, what multiplies `x[n-2]`?","options":["`0.5`","`0.25`","`2`","`1`"],"answer":1,"why":"The coefficient of `x[n-2]` is `1/4`."},
+{"q":"How many terms are in the sum `Σ x[n-k]` for `k = 0` to `4`?","options":["4","3","8","5"],"answer":3,"why":"`k` takes the values 0, 1, 2, 3 and 4."}
+]</script>
+</body>
+</html>

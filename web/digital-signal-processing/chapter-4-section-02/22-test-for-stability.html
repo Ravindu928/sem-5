@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Test for Stability · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="22-test-for-stability" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 13, 19</p>
+<p>This lab practises L14, L19, L20 and L21.</p>
+<h2>Brief</h2>
+<p>You will invert one causal system and show when it is stable. Then you will write <code>H(z)</code> from a diagram.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Part A
+              1            a z^-1
+H(z) =  ------------  -  ------------        causal system
+         1 + a z^-1       1 + a z^-1
+
+Part B (pole-zero map)
+  zeros (○) at  z = j  and  z = -j   (on the unit circle)
+  poles (×) at  z = 0.5j  and  z = -0.5j</code></pre>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","title":"Part B","zeros":[[0,1],[0,-1]],"poles":[[0,0.5],[0,-0.5]],"texts":[[0.1,1.14,"j","start"],[0.1,-1.24,"−j","start"],[0.1,0.5,"0.5j","start"],[0.1,-0.56,"−0.5j","start"]],"alt":"Pole-zero map with zeros at j and -j on the unit circle and poles at 0.5j and -0.5j"}</script></figure>
+<h2>Expected result</h2>
+<p>A formula for <code>h[n]</code>, a short stability argument, and a transfer function with a constant <code>K</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find `h[n]` for Part A.","Show that the system in Part A is stable if `|a| < 1`.","Write `H(z)` for Part B in powers of `z^-1`.","Say whether the Part B system is stable, and why."],
+"hints":["Use `b^n u[n] ⇄ 1/(1 - b z^-1)` with `b = -a`. The `a z^-1` on top is a gain and a delay.","For Part B, multiply `(z - j)(z + j)` for the top and `(z - 0.5j)(z + 0.5j)` for the bottom."],
+"solution":{"code":"Part A\n  h[n] = (-a)^n u[n]  -  a (-a)^(n-1) u[n-1]\n       = (-a)^n u[n]  +  (-a)^n u[n-1]\n\n  so  h[0] = 1,  and  h[n] = 2(-a)^n  for n ≥ 1\n\n  H(z) = (1 - a z^-1)/(1 + a z^-1)   has one pole at z = -a\n\nPart B\n              z² + 1            1 + z^-2\n  H(z) = K ------------  =  K -------------\n            z² + 0.25          1 + 0.25 z^-2","note":"Part A: the pole `z = -a` is inside the unit circle when `|a| < 1`. Then `(-a)^n` decays to zero, so the system is stable. Part B: both poles have size 0.5, inside the unit circle, so the system is stable (taken as causal)."}
+}</script>
+</body>
+</html>

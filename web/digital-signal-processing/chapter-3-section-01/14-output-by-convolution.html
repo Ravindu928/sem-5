@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Output by Convolution · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="14-output-by-convolution">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 17, 19–21</p>
+<p>Once you know <code>h[n]</code>, you can find the output for <strong>any</strong> input. The tool is called <strong>convolution</strong>.</p>
+
+<h2>What convolution is</h2>
+<p>The <strong>convolution</strong> of two sequences <code>x[n]</code> and <code>y[n]</code> is written with <code>*</code> and defined as:</p>
+<pre data-lang="text"><code>x[n] * y[n] =  Σ x[k] y[n-k]              k from -∞ to ∞
+            =  Σ x[n-k] y[k]                                  (3.8)</code></pre>
+<p>The <code>*</code> is not ordinary multiplication. Convolution is <strong>commutative</strong>: <code>x[n] * y[n] = y[n] * x[n]</code>.</p>
+
+<h2>Build the output in three moves</h2>
+<pre data-lang="text"><code>δ[n]         ──H──▶  h[n]              definition
+δ[n-k]       ──H──▶  h[n-k]            time invariance
+x[k] δ[n-k]  ──H──▶  x[k] h[n-k]       linearity (scaling)</code></pre>
+<ol class="steps">
+<li><code>δ → h</code></li>
+<li>shift</li>
+<li>scale</li>
+<li>add</li>
+<li class="hl"><code>y = x * h</code></li>
+</ol>
+
+<h2>Add them all up</h2>
+<p>Every input is a weighted sum of shifted impulses (3.6). Because the system is linear, the output is the same weighted sum of shifted impulse responses.</p>
+<pre data-lang="text"><code>Σ x[k] δ[n-k]   ──H──▶   Σ x[k] h[n-k]                        (3.10)
+
+y[n] = x[n] * h[n]                                            (3.11)
+
+y[n] =  Σ x[k] h[n-k]  =  Σ h[k] x[n-k]                       (3.12)</code></pre>
+<p>The response to any input is the convolution of that input with the impulse response of the system.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":400,"h":80,"alt":"x[n] goes into a box labelled h[n] and y[n] comes out","els":[["a",20,45,150,45],["box",150,23,100,44,"h[n]"],["a",250,45,380,45],["t",80,32,"x[n]"],["t",320,32,"y[n]"]]}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Convolution <code>*</code></td><td>The sum <code>Σ x[k] h[n-k]</code>.</td></tr>
+<tr><td>Commutative</td><td>The order of the two sequences does not matter.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula gives the output of an LTI system?","options":["`y[n] = x[n] h[n]`","`y[n] = Σ x[k] h[n-k]`","`y[n] = Σ x[k] h[k]`","`y[n] = x[n] + h[n]`"],"answer":1,"why":"This is the convolution of input and impulse response."},
+{"q":"Which property lets you say `δ[n-k]` gives `h[n-k]`?","options":["Time invariance","Linearity","Causality","Stability"],"answer":0,"why":"A shifted input gives an equally shifted output."},
+{"q":"Which property lets you add the responses to all the scaled impulses?","options":["Time invariance","Causality","Stability","Linearity"],"answer":3,"why":"A linear system maps a weighted sum of inputs to the same weighted sum of outputs."},
+{"q":"What is `h[n] * x[n]` equal to?","options":["`h[n] x[n]`","`-x[n] * h[n]`","`x[n] * h[n]`","`h[n]`"],"answer":2,"why":"Convolution is commutative."}
+]</script>
+</body>
+</html>

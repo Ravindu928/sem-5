@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 The Delay Theorem · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="06-the-delay-theorem" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 5–6, 9</p>
+<p>A very important property of the z-transform is the <strong>delay theorem</strong>, also called the shifting property. Delaying a signal just multiplies its transform by a power of <code>z^-1</code>.</p>
+
+<h2>The rule</h2>
+<div class="math">x[n - k]   ⇄   z^(-k) X(z)</div>
+<p>For example:</p>
+<div class="math">Z{x[n - 1]} = z^-1 X(z)
+Z{x[n - 2]} = z^-2 X(z)</div>
+
+<h2>The unit delay box</h2>
+<p>A block that delays by one sample is called a <strong>unit delay</strong>. You can label it <code>z^-1</code> (working with <code>X(z)</code>) or <code>T</code> (one sample delay, working with <code>x[n]</code>). Both mean the same thing.</p>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":260,"h":120,"wires":[[[10,55],[100,55]],[[160,55],[250,55]]],"boxes":[[130,55,60,"z⁻¹"]],"texts":[[45,42,"x[n]"],[45,76,"X(z)"],[205,42,"x[n−1]"],[205,76,"z⁻¹ X(z)"],[130,108,"Unit delay","middle","acc"]],"alt":"Unit delay block labelled z to the minus 1: input x[n], X(z); output x[n-1], z to the minus 1 X(z)"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"sfg","w":260,"h":120,"wires":[[[10,55],[100,55]],[[160,55],[250,55]]],"boxes":[[130,55,60,"T"]],"texts":[[45,42,"x[n]"],[205,42,"x[n−1]"],[130,108,"One sample delay","middle","acc"]],"alt":"One sample delay block labelled T: input x[n], output x[n-1]"}</script></figure>
+</div>
+
+<h2>Example: a short pulse</h2>
+<p>Find <code>X(z)</code> if <code>x[n] = u[n] - u[n - 10]</code>.</p>
+<p>The signal is 1 from <code>n = 0</code> to <code>n = 9</code>, and 0 elsewhere.</p>
+<figure class="fig" data-fig><script type="application/json">{"h":160,"x":[-3,12.5],"y":[0,1.4],"xt":[-2,0,1,2,3,4,5,6,7,8,9,10,11],"yt":[1],"ylabel":"x[n] = u[n] − u[n−10]","xlabel":"n","stems":[[-2,0],[-1,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[8,1],[9,1],[10,0],[11,0]],"alt":"Stem plot with value 1 for n from 0 to 9 and 0 elsewhere"}</script></figure>
+<div class="math">X(z) = Σ[n=0,9] (1) z^(-n)  =  {1 - z^-10//1 - z^-1}</div>
+<p>(added example) The delay theorem gives the same answer: <code>1/(1 - z^-1) - z^-10/(1 - z^-1)</code>.</p>
+
+<h2>The finite sum formula</h2>
+<p>The pulse uses this useful formula:</p>
+<div class="math">S_N = 1 + z^-1 + z^-2 + ... + z^-(N-1) = {1 - z^-N//1 - z^-1}
+
+If N → ∞:   S = {1//1 - z^-1},   for |z^-1| &lt; 1</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Delay theorem</td><td><code>x[n - k]</code> transforms to <code>z^(-k) X(z)</code>.</td></tr>
+<tr><td>Unit delay</td><td>A block that delays a signal by one sample.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the z-transform of `x[n - 3]`?","options":["`z^3 X(z)`","`X(z) - 3`","`X(z - 3)`","`z^-3 X(z)`"],"answer":3,"why":"A delay of `k` multiplies the transform by `z^(-k)`."},
+{"q":"A block labelled `T` in a diagram means:","options":["Multiply by `T`","A delay of one sample","Add all samples","Reverse time"],"answer":1,"why":"`T` marks a one sample delay, the same as `z^-1`."},
+{"q":"How many nonzero samples does `u[n] - u[n - 10]` have?","options":["9","11","10","Infinitely many"],"answer":2,"why":"It is 1 for `n = 0` to `n = 9`."},
+{"q":"(added example) What is `1 + z^-1 + z^-2 + z^-3`?","options":["`(1 - z^-4) / (1 - z^-1)`","`(1 - z^-3) / (1 - z^-1)`","`1 / (1 - z^-4)`","`(1 - z^-1) / (1 - z^-4)`"],"answer":0,"why":"There are `N = 4` terms, so use `(1 - z^-N)/(1 - z^-1)`."}
+]</script>
+</body>
+</html>

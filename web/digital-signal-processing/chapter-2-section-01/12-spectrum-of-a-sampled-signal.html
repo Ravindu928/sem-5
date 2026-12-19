@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Spectrum of a Sampled Signal · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="12-spectrum-of-a-sampled-signal">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 17–18</p>
+<p>Sample <code>x(t)</code> every <code>T</code> seconds and you get <code>x[n]</code>. What happens to its spectrum?</p>
+
+<h2>Two frequencies</h2>
+<pre data-lang="text"><code>x(t), X(ω)  → [A/D converter] →  x[n], X(θ)
+
+t : time                 n : sample number
+ω : analogue frequency   θ : digital frequency
+θ = ωT = 2π fa/fs</code></pre>
+<p><code>X(ω)</code> is the analogue spectrum. <code>X(θ)</code> is the digital spectrum. <code>fa</code> is the analogue frequency in Hz.</p>
+
+<h2>The DTFT pair</h2>
+<p>For discrete-time signals you use the <strong>Discrete-Time Fourier Transform (DTFT)</strong>.</p>
+<pre data-lang="text"><code>DTFT  :  X(θ) = Σ x[n] e^(-jnθ)                  (n = -∞ … ∞)
+IDTFT :  x[n] = (1/2π) ∫ X(θ) e^(jnθ) dθ         (-π to π)
+
+where -π ≤ θ ≤ π</code></pre>
+
+<h2>Ideal sampling</h2>
+<p>Multiply the analogue signal <code>xa(t)</code> by a <strong>periodic impulse train</strong> <code>p(t)</code>: unit impulses every <code>T</code> seconds. You get impulses whose sizes match the signal at the sampling instants.</p>
+<p>Multiplication in time becomes <strong>convolution</strong> (a sliding combination) of the spectra. The spectrum of the impulse train is also a train of impulses, of size <code>1/T</code>, every <code>fs</code>.</p>
+<p><strong>In time:</strong> signal × impulse train = samples.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"alt":"The analogue signal xa(t)","h":130,"x":[-2,5],"y":[0,3],"smooth":[[[-1.6,0.8],[-0.8,1.5],[0,1.9],[1,1.6],[2,1.3],[3,1.7],[4,2.4]]],"title":"xa(t)"}</script></figure>
+<div class="arrow">×</div>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Impulse train p(t): unit impulses every T seconds","h":130,"x":[-2,5],"y":[0,1.5],"xt":[[-1,"-T"],[0,"0"],[1,"T"],[2,"2T"]],"arrows":[[-1,1],[0,1],[1,1],[2,1],[3,1],[4,1]],"ellipsis":0.4,"title":"p(t)"}</script></figure>
+<div class="arrow">=</div>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Samples x[nT]: impulses whose sizes follow the analogue signal","h":130,"x":[-2,5],"y":[0,3],"xt":[[-1,"-T"],[0,"0"],[1,"T"],[2,"2T"]],"arrows":[[-1,1.35],[0,1.9],[1,1.6],[2,1.3],[3,1.7],[4,2.4]],"title":"x[nT]"}</script></figure>
+</div>
+<p><strong>In frequency:</strong> spectrum * impulses = repeated spectrum.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"alt":"Triangular analogue spectrum from minus fs over 2 to fs over 2","h":130,"x":[-2.6,2.6],"y":[0,1.4],"xt":[[-0.5,"-fs/2"],[0.5,"fs/2"]],"lines":[[[-0.5,0],[0,1],[0.5,0]]],"title":"|Xa(f)|","xlabel":"f"}</script></figure>
+<div class="arrow">* (convolution)</div>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Spectrum of the impulse train: impulses of height 1 over T at every multiple of fs","h":150,"x":[-2.6,2.6],"y":[0,1.5],"xt":[[-2,"-2fs"],[-1,"-fs"],[0,"0"],[1,"fs"],[2,"2fs"]],"arrows":[[-2,1],[-1,1],[0,1],[1,1],[2,1]],"texts":[[0.1,1.1,"1/T","start"]],"title":"P(f)","xlabel":"f"}</script></figure>
+<div class="arrow">=</div>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Repeated triangles centred at 0, plus and minus fs and 2 fs","h":150,"x":[-2.6,2.6],"y":[0,1.4],"xt":[[-1,"-fs"],[-0.5,"-fs/2"],[0.5,"fs/2"],[1,"fs"]],"lines":[[[-2.5,0],[-2,1],[-1.5,0],[-1,1],[-0.5,0],[0,1],[0.5,0],[1,1],[1.5,0],[2,1],[2.5,0]]],"ellipsis":0.4,"title":"|X(f)|","xlabel":"f"}</script></figure>
+</div>
+<p class="caption">Sample in time, repeat in frequency.</p>
+
+<h2>The result</h2>
+<p>Using the inverse transforms in continuous and discrete time, you can show (see tutorial 2):</p>
+<pre data-lang="text"><code>X(θ) = (1/T) Σ X(ω + k·2π/T)          (k = -∞ … ∞)</code></pre>
+<p>So the spectrum of the sampled signal is <strong>copies</strong> of the analogue spectrum, scaled by <code>1/T</code>, at every multiple of <code>fs = 1/T</code> (that is, <code>ωs = 2π/T</code>).</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Digital frequency <code>θ</code></td><td><code>θ = ωT = 2π fa/fs</code>.</td></tr>
+<tr><td>DTFT</td><td>The Fourier transform for discrete-time signals.</td></tr>
+<tr><td>Impulse train</td><td>Unit impulses spaced <code>T</code> apart.</td></tr>
+<tr><td>Convolution</td><td>The operation on spectra that matches multiplication in time.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the spectrum of a sampled signal look like?","options":["The analogue spectrum, unchanged and appearing once","Copies of the analogue spectrum at multiples of `fs`","A single impulse at `fs`","A flat line"],"answer":1,"why":"Sampling repeats the spectrum every `fs`."},
+{"q":"What are analogue signal and impulse train combined with in the time domain?","options":["Multiplication","Addition","Subtraction","Division"],"answer":0,"why":"Ideal sampling multiplies them; their spectra are convolved."},
+{"q":"Over what range of `θ` is the inverse DTFT integral taken?","options":["`-∞` to `∞`","0 to `T`","`-π` to `π`","0 to `fs`"],"answer":2,"why":"The pair is given with `-π ≤ θ ≤ π`."},
+{"q":"By what factor are the copies scaled?","options":["`T`","`2π`","`T²`","`1/T`"],"answer":3,"why":"`X(θ) = (1/T) Σ X(ω + k·2π/T)`."}
+]</script>
+</body>
+</html>

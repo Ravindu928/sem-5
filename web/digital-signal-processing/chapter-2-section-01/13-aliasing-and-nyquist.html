@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Aliasing and Nyquist · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-2-section-01" data-page="13-aliasing-and-nyquist">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 19–21</p>
+<p><strong>Aliasing</strong> happens when you sample too slowly to capture the changes in a signal. If it happens, the original signal cannot be recovered.</p>
+
+<h2>The sampling theorem</h2>
+<p>The <strong>Nyquist sampling theorem</strong> says the sampling frequency <code>fs</code> should be at least twice the highest frequency <code>fc</code> in the signal.</p>
+<pre data-lang="text"><code>fs ≥ 2 fc</code></pre>
+<p>(Here <code>fc</code> is the highest frequency in the signal.)</p>
+
+<h2>Case 1, the theorem holds</h2>
+<p><code>X(ω) = 0</code> for <code>|ω| ≥ π/T</code> (that is, <code>|f| ≥ fs/2</code>). The copies sit side by side without overlapping. The digital spectrum is the same as the analogue spectrum (height <code>A/T</code> instead of <code>A</code>) and repeats every <code>fs</code>.</p>
+<pre data-lang="text"><code>fk = f0 + k fs        (k = ±1, ±2, ±3, …)
+-fs/2 ≤ f0 ≤ fs/2     (the fundamental region)</code></pre>
+<p><code>f0</code> is a frequency in the fundamental region. Each <code>fk</code> is its copy outside that region.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Case 1 analogue spectrum: a triangle of height A from minus pi over T to pi over T","h":140,"x":[-3.6,3.6],"y":[0,1.4],"xt":[[-1,"-π/T"],[1,"π/T"]],"yt":[[1,"A"]],"lines":[[[-3,0],[-1,0],[0,1],[1,0],[3,0]]],"title":"X(ω)","xlabel":"ω"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Case 1 digital spectrum: triangles of height A over T at theta equals -2 pi, 0 and 2 pi, touching but not overlapping","h":150,"x":[-3.6,3.6],"y":[0,1.4],"xt":[[-3,"-3π"],[-2,"-2π"],[-1,"-π"],[0,"0"],[1,"π"],[2,"2π"],[3,"3π"]],"yt":[[1,"A/T"]],"lines":[[[-3,0],[-2,1],[-1,0],[0,1],[1,0],[2,1],[3,0]]],"title":"X(θ)","xlabel":"θ"}</script></figure>
+<p>Figure 2.6 puts the <code>θ</code> and <code>f</code> scales together:</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Repeated spectrum with theta and f scales, the fundamental region from minus fs over 2 to fs over 2, and f0 and f1 = f0 + fs marked","h":200,"x":[-3.6,3.6],"y":[0,1.7],"xt":[[-2,"-2π · -fs"],[-1,"-π · -fs/2"],[1,"π · fs/2"],[2,"2π · fs"]],"lines":[[[-3,0],[-2,1],[-1,0],[0,1],[1,0],[2,1],[3,0]]],"stems":[[0.4,0.6],[2.4,0.6]],"texts":[[0.4,0.72,"f0"],[2.5,0.72,"f1 = f0 + 1·fs","start"],[0,1.55,"fundamental region"]],"dims":[[-1,1.3,1,1.3]],"title":"|X(θ)|","xlabel":"digital frequency θ · analogue frequency f"}</script></figure>
+
+<h2>Case 2, the copies overlap</h2>
+<p>Now the signal goes up to <code>ω = 3π/(2T)</code>, which is above <code>π/T</code>. The copy centred on <code>fs</code> <strong>folds over</strong> into the base band. The overlap is aliasing.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Case 2 analogue spectrum: a triangle from minus 3 pi over 2T to 3 pi over 2T","h":140,"x":[-3.6,3.6],"y":[0,1.4],"xt":[[-1.5,"-3π/2T"],[1.5,"3π/2T"]],"yt":[[1,"A"]],"lines":[[[-3,0],[-1.5,0],[0,1],[1.5,0],[3,0]]],"title":"X(ω)","xlabel":"ω"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Case 2 digital spectrum: copies at -2 pi, 0 and 2 pi overlap; the overlaps are shaded","h":170,"x":[-3.6,3.6],"y":[0,1.4],"xt":[[-2,"-2π"],[-1,"-π"],[0,"0"],[1,"π"],[2,"2π"]],"yt":[[1,"A/T"]],"areas":[[[-1.5,0],[-1,0.333],[-0.5,0]],[[0.5,0],[1,0.333],[1.5,0]]],"lines":[[[-3.5,0],[-2,1],[-0.5,0]],[[-1.5,0],[0,1],[1.5,0]],[[0.5,0],[2,1],[3.5,0]]],"texts":[[-1,0.45,"aliasing"],[1,0.45,"aliasing"]],"title":"X(θ)","xlabel":"θ"}</script></figure>
+<p>To avoid it, the analogue signal must be band-limited:</p>
+<pre data-lang="text"><code>X(ω) = 0 for |ω| ≥ π/T   →   |f| ≥ fs/2</code></pre>
+<p class="note">Note: the caption of Figure 2.7 says the highest frequency is "larger than the sampling frequency". In the figure it is larger than <strong>half</strong> the sampling frequency.</p>
+<p>(added) Try it: the highest frequency here is 3 kHz. Move <code>fs</code> and watch the copies.</p>
+<figure class="fig" data-fig><script type="application/json">{"alt":"Copies of a triangular spectrum with highest frequency 3 kHz, spaced by the chosen sampling frequency","h":180,"fmax":3,"x":[-10,10],"y":[0,1.3],"xt":[-9,-6,-3,0,3,6,9],"xlabel":"f (kHz)","slider":{"kind":"fs","label":"fs (kHz)","min":3,"max":10,"step":0.5,"value":5}}</script></figure>
+
+<h2>Remember</h2>
+<ul>
+<li><code>fs/2</code> corresponds to <code>θ = π</code>.</li>
+<li><code>fs/2</code> is the highest frequency that can be represented uniquely with sampling rate <code>fs</code>.</li>
+<li><code>fs/2</code> is called the <strong>folding frequency</strong>.</li>
+<li><code>θ = ωT = 2π fa/fs</code>.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Aliasing</td><td>Frequencies folding into other frequencies because of slow sampling.</td></tr>
+<tr><td>Folding frequency</td><td><code>fs/2</code>.</td></tr>
+<tr><td>Fundamental region</td><td><code>-fs/2</code> to <code>fs/2</code>.</td></tr>
+<tr><td>Band-limited</td><td>No content above a certain frequency.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When does aliasing occur?","options":["When the sampling rate is too low for the signal","When the sampling rate is very high","When the signal is quantised with many bits","When a filter removes high frequencies"],"answer":0,"why":"The spectrum copies overlap."},
+{"q":"What is `fs/2` called?","options":["Nyquist period","Digital frequency","Folding frequency","Bit rate"],"answer":2,"why":"Frequencies above it fold back."},
+{"q":"What value of `θ` corresponds to `f = fs/2`?","options":["`2π`","`π`","`π/2`","1"],"answer":1,"why":"`θ = 2π (fs/2)/fs = π`."},
+{"q":"(added example) A signal has highest frequency 4 kHz. Which sampling rate causes aliasing?","options":["8.5 kHz","10 kHz","16 kHz","6 kHz"],"answer":3,"why":"6 kHz is below `2 × 4 = 8` kHz."}
+]</script>
+</body>
+</html>

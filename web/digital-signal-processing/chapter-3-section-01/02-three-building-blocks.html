@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Three Building Blocks · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-3-section-01" data-page="02-three-building-blocks">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2–5</p>
+<p>Complex systems are built by connecting a few basic blocks. There are three: the adder, the constant multiplier and the unit delay.</p>
+
+<div class="trio">
+<figure class="fig"><div><figure data-fig><script type="application/json">{"type":"bd","w":200,"h":120,"alt":"Adder: x1[n] and x2[n] into a circle with a plus, y[n] out","els":[["a",15,40,86,40],["a",15,95,100,95,100,54],["add",100,40],["a",114,40,188,40],["t",45,30,"x1[n]"],["t",45,85,"x2[n]"],["t",160,30,"y[n]"]]}</script></figure></div><figcaption>Adder · memoryless</figcaption></figure>
+<figure class="fig"><div><figure data-fig><script type="application/json">{"type":"bd","w":200,"h":120,"alt":"Constant multiplier: a triangle labelled a between x[n] and y[n]","els":[["a",15,65,87,65],["mul",100,65,"r"],["a",113,65,188,65],["t",100,40,"a"],["t",45,55,"x[n]"],["t",160,55,"y[n]"]]}</script></figure></div><figcaption>Multiplier · memoryless</figcaption></figure>
+<figure class="fig"><div><figure data-fig><script type="application/json">{"type":"bd","w":200,"h":120,"alt":"Unit delay: a box labelled z^-1 between x[n] and y[n]","els":[["a",15,65,70,65],["box",70,45,60,40,"z^-1","dly"],["a",130,65,188,65],["t",40,55,"x[n]"],["t",163,55,"y[n]"]]}</script></figure></div><figcaption>Unit delay · needs memory</figcaption></figure>
+</div>
+
+<h2>The adder</h2>
+<p>An <strong>adder</strong> adds two sequences to form a new one, sample by sample.</p>
+<pre data-lang="text"><code>y[n] = x1[n] + x2[n]
+
+x1[n] = {  4, 5, -3 }        (n = 0, 1, 2)
+x2[n] = { -2, 4,  3 }
+y[n]  = {  2, 9,  0 }</code></pre>
+<p>You do not need to store either sequence to add them. So the adder is <strong>memoryless</strong>.</p>
+
+<h2>The constant multiplier</h2>
+<p>A <strong>constant multiplier</strong> scales every input sample by the same number <code>a</code>. It is also memoryless.</p>
+<pre data-lang="text"><code>y[n] = a x[n]
+
+x[n] = { 2,   -5,   6,   8 }      a = 0.1
+y[n] = { 0.2, -0.5, 0.6, 0.8 }</code></pre>
+
+<h2>The unit delay</h2>
+<p>A <strong>unit delay</strong> delays the signal by one sample: <code>y[n] = x[n-1]</code>. The sample <code>x[n-1]</code> is stored in memory at time <code>n-1</code> and read back at time <code>n</code>. So this block <strong>needs memory</strong>.</p>
+<p>It is written as a box labelled <code>T</code> (the sampling period) or <code>z^-1</code>.</p>
+<pre data-lang="text"><code>y[n] = x[n-1]
+
+n     :  -1   0   1   2   3   4   5   6
+x[n]  :   0   1   0   5   7  -2  -1   0
+y[n]  :       0   1   0   5   7  -2  -1</code></pre>
+<p>For example, <code>y[0] = x[-1] = 0</code> and <code>y[1] = x[0] = 1</code>.</p>
+<p>A combination of adders, multipliers and unit delays usually forms a more complex discrete-time system.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Adder</td><td>Adds two sequences sample by sample.</td></tr>
+<tr><td>Constant multiplier</td><td>Scales each sample by a fixed number.</td></tr>
+<tr><td>Unit delay</td><td>Delays a signal by one sample. Written <code>T</code> or <code>z^-1</code>.</td></tr>
+<tr><td>Memoryless</td><td>Needs no stored samples.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which basic block needs memory?","options":["The adder","The constant multiplier","The unit delay","None of them"],"answer":2,"why":"It must store `x[n-1]` and recall it at time `n`."},
+{"q":"`x1[n] = {4, 5, -3}` and `x2[n] = {-2, 4, 3}`. What is the adder output?","options":["`{2, 9, 0}`","`{6, 1, -6}`","`{-8, 20, -9}`","`{2, 9, 6}`"],"answer":0,"why":"Add sample by sample: `4-2`, `5+4`, `-3+3`."},
+{"q":"`x[n] = {2, -5, 6, 8}` goes through a multiplier with `a = 0.1`. What is `y[1]`?","options":["`-5`","`0.5`","`0.6`","`-0.5`"],"answer":3,"why":"`y[1] = 0.1 × x[1] = 0.1 × (-5)`."},
+{"q":"What does `z^-1` mean in a block diagram?","options":["Multiply by `-1`","Delay by one sample","Advance by one sample","Divide by `n`"],"answer":1,"why":"`T` and `z^-1` both denote a unit delay."}
+]</script>
+</body>
+</html>

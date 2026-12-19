@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 Poles and Zeros · Digital Signal Processing · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="digital-signal-processing" data-lesson="chapter-4-section-02" data-page="19-poles-and-zeros" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 16–18</p>
+<p>The <strong>zeros</strong> of <code>H(z)</code> are the values of <code>z</code> where <code>H(z) = 0</code>. The <strong>poles</strong> are the values of <code>z</code> where <code>H(z) = ∞</code>.</p>
+
+<h2>Factor the transfer function</h2>
+<p>If <code>H(z)</code> is a rational function (one polynomial over another):</p>
+<div class="math">H(z) = {Y(z)//X(z)} = {a0 + a1 z^-1 + ... + aM z^-M//1 + b1 z^-1 + ... + bL z^-L}
+
+     = a0 · {(z - z1)(z - z2) ... (z - zM)//(z - p1)(z - p2) ... (z - pL)}</div>
+<p><code>z1, z2, ...</code> are the zeros and <code>p1, p2, ...</code> are the poles. They can be real or complex. So <code>H(z)</code> is completely set by its poles and zeros, except for the constant <code>a0</code>.</p>
+<p class="note">Note: the factored form is exact when <code>M = L</code>. Otherwise extra poles or zeros sit at the origin.</p>
+
+<h2>The pole-zero diagram</h2>
+<p><code>×</code> marks a pole and <code>○</code> marks a zero. The unit circle <code>|z| = 1</code> is an important part of the diagram. From the positions you can infer the frequency response and how stable the system is.</p>
+<p>For example: poles at <code>0.5 ± 0.5j</code> and <code>0.75</code>, and a single zero at <code>-1</code>.</p>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","title":"A","poles":[[0.5,0.5],[0.5,-0.5],[0.75,0]],"zeros":[[-1,0]],"texts":[[0.5,0.66,"0.5 + 0.5j"],[0.5,-0.75,"0.5 − 0.5j"],[0.72,0.13,"0.75"]],"alt":"Pole-zero diagram A: poles at 0.5 plus 0.5j, 0.5 minus 0.5j and 0.75; a zero at -1"}</script></figure>
+
+<h2>From diagram to H(z)</h2>
+<p>A diagram has zeros at <code>±j</code> and poles at <code>0.5 ± 0.5j</code>. <code>K</code> is a constant the diagram cannot show.</p>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","title":"B","zeros":[[0,1],[0,-1]],"poles":[[0.5,0.5],[0.5,-0.5]],"texts":[[0.1,1.14,"j","start"],[0.1,-1.24,"−j","start"],[0.5,0.66,"0.5 + 0.5j"],[0.5,-0.75,"0.5 − 0.5j"]],"alt":"Pole-zero diagram B: zeros at j and -j; poles at 0.5 plus or minus 0.5j"}</script></figure>
+<div class="math">H(z) = {K (z - j1)(z + j1)//(z - 0.5 - 0.5j)(z - 0.5 + 0.5j)} = {K (1 + z^-2)//1 - z^-1 + 0.5 z^-2}</div>
+<p class="note">Note: the PDF prints the bottom as <code>1 - z^-1 - 0.5z^-2</code>. The sign of the last term should be <code>+</code>.</p>
+
+<h2>From H(z) to diagram</h2>
+<p><code>H(z) = z/(z - a)</code> has a zero at <code>z = 0</code> and a pole at <code>z = a</code>.</p>
+<p>Now take:</p>
+<div class="math">H(z) = {z^M - a^M//z^(M-1) (z - a)}</div>
+<p>The top has <code>M</code> zeros, spaced evenly on the circle <code>|z| = a</code>. One of them is at <code>z = a</code>. It <strong>cancels</strong> the pole at <code>z = a</code>. What is left has <code>M - 1</code> zeros and <code>M - 1</code> poles (all at the origin):</p>
+<div class="math">H(z) = {(z - z1)(z - z2) ... (z - z_(M-1))//z^(M-1)}</div>
+<p class="note">Note: the PDF prints the last factor as <code>(z - M)</code> and labels the origin "8 poles" for <code>M = 8</code>. After cancelling there are 7 zeros and 7 poles.</p>
+<figure class="fig" data-fig style="max-width:380px"><script type="application/json">{"type":"zplane","unit":false,"title":"C (M = 8)","circles":[1],"zeros":[[0.707,0.707],[0,1],[-0.707,0.707],[-1,0],[-0.707,-0.707],[0,-1],[0.707,-0.707]],"poles":[[0,0]],"texts":[[0.08,-0.25,"7 poles","start"],[1.02,0.14,"z = a","start"],[0.8,0.95,"|z| = a","start"]],"alt":"Pole-zero diagram C: seven zeros on the circle of radius a at angles 45, 90, 135, 180, 225, 270 and 315 degrees, no zero at z equals a, and seven poles at the origin"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Zero</td><td>A value of <code>z</code> where <code>H(z) = 0</code>.</td></tr>
+<tr><td>Pole</td><td>A value of <code>z</code> where <code>H(z) = ∞</code>.</td></tr>
+<tr><td>Rational function</td><td>One polynomial divided by another.</td></tr>
+<tr><td>Pole-zero cancellation</td><td>A zero and a pole at the same place remove each other.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a pole of `H(z)`?","options":["A value of `z` where `H(z) = 0`","A value of `z` where `H(z) = 1`","A value of `z` where `H(z) = ∞`","A point where `θ = π`"],"answer":2,"why":"Poles are where the transfer function blows up."},
+{"q":"(added example) Where are the zero and pole of `H(z) = (z + 2)/(z - 0.3)`?","options":["Zero at `-2`, pole at `0.3`","Zero at `2`, pole at `-0.3`","Zero at `0.3`, pole at `-2`","Zero at `-0.3`, pole at `2`"],"answer":0,"why":"The top is zero at `z = -2`; the bottom is zero at `z = 0.3`."},
+{"q":"What does the pole-zero diagram not tell you?","options":["Where the poles are","Where the zeros are","Whether poles are inside the unit circle","The constant gain"],"answer":3,"why":"`H(z)` is set by its poles and zeros except for the constant."},
+{"q":"In `(z^M - a^M)/(z^(M-1)(z - a))`, what happens at `z = a`?","options":["There is a double pole","The zero cancels the pole","There is a double zero","The system becomes unstable"],"answer":1,"why":"One root of the top is `a`, which removes the factor `(z - a)`."}
+]</script>
+</body>
+</html>
