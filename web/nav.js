@@ -1,6 +1,29 @@
 window.SITE = {
   modules: [
     {
+      name: "Analogue and Digital Communications",
+      slug: "analogue-and-digital-communications",
+      lessons: [
+        {
+          ch: 1, title: "Course Outline of Analogue and Digital Communications", slug: "lecture-1",
+          pages: [
+            { n: 1,  title: "The Course at a Glance",      slug: "01-the-course-at-a-glance",      type: "LESSON", min: 4, xp: 10 },
+            { n: 2,  title: "Four Learning Outcomes",      slug: "02-four-learning-outcomes",      type: "LESSON", min: 4, xp: 10 },
+            { n: 3,  title: "Analogue Modulation Topics",  slug: "03-analogue-modulation-topics",  type: "LESSON", min: 5, xp: 12 },
+            { n: 4,  title: "Digital Transmission Topics", slug: "04-digital-transmission-topics", type: "LESSON", min: 6, xp: 15 },
+            { n: 5,  title: "Random Signals and Noise",    slug: "05-random-signals-and-noise",    type: "LESSON", min: 5, xp: 12 },
+            { n: 6,  title: "Communication Under Noise",   slug: "06-communication-under-noise",   type: "LESSON", min: 5, xp: 12 },
+            { n: 7,  title: "Information Theory Topics",   slug: "07-information-theory-topics",   type: "LESSON", min: 4, xp: 10 },
+            { n: 8,  title: "Place Each Topic",            slug: "08-place-each-topic",            type: "LAB",    min: 7, xp: 22 },
+            { n: 9,  title: "Read the Hours Table",        slug: "09-read-the-hours-table",        type: "LESSON", min: 5, xp: 12 },
+            { n: 10, title: "How You Are Assessed",        slug: "10-how-you-are-assessed",        type: "LESSON", min: 4, xp: 10 },
+            { n: 11, title: "Work Out Your Mark",          slug: "11-work-out-your-mark",          type: "LAB",    min: 7, xp: 22 },
+            { n: 12, title: "Books for the Course",        slug: "12-books-for-the-course",        type: "LESSON", min: 4, xp: 10 }
+          ]
+        }
+      ]
+    },
+    {
       name: "Control systems",
       slug: "control-systems",
       lessons: [

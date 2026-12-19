@@ -278,6 +278,7 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 .bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font: 500 11px var(--mono); color: var(--muted); }
 .bars i { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; margin: 4px 0; }
 @media (max-width: 500px) { .cards { grid-template-columns: 1fr; } .bars { gap: 6px; padding-inline: 8px; } }
+.bars.focus i { background: var(--dim); } .bars.focus .hl i { background: var(--accent); } .bars.focus .hl { color: var(--accent); }
 /* block diagrams, three-card row, flip-and-slide table */
 .fig .blk { fill: var(--panel); stroke: var(--text); stroke-width: 1.6; }
 .fig .blk.dly { stroke: var(--accent); stroke-width: 2; }
