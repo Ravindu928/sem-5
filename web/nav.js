@@ -1,6 +1,58 @@
 window.SITE = {
   modules: [
     {
+      name: "Control systems",
+      slug: "control-systems",
+      lessons: [
+        {
+          ch: 1, title: "Introduction to Control Systems", slug: "lecture-1-intro",
+          pages: [
+            { n: 1,  title: "Your Course Plan",            slug: "01-your-course-plan",            type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "The Syllabus Topics",         slug: "02-the-syllabus-topics",         type: "LESSON", min: 5,  xp: 10 },
+            { n: 3,  title: "MATLAB and the Labs",         slug: "03-matlab-and-the-labs",         type: "LESSON", min: 4,  xp: 10 },
+            { n: 4,  title: "What Is a Control System",    slug: "04-what-is-a-control-system",    type: "LESSON", min: 6,  xp: 15 },
+            { n: 5,  title: "Parts of the Loop",           slug: "05-parts-of-the-loop",           type: "LESSON", min: 7,  xp: 15 },
+            { n: 6,  title: "Build the Control Loop",      slug: "06-build-the-control-loop",      type: "LAB",    min: 7,  xp: 25 },
+            { n: 7,  title: "Open Loop or Closed Loop",    slug: "07-open-loop-or-closed-loop",    type: "LESSON", min: 7,  xp: 15 },
+            { n: 8,  title: "Fix the Toaster",             slug: "08-fix-the-toaster",             type: "LAB",    min: 7,  xp: 25 },
+            { n: 9,  title: "Linear or Nonlinear",         slug: "09-linear-or-nonlinear",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 10, title: "Do Parameters Change",        slug: "10-do-parameters-change",        type: "LESSON", min: 6,  xp: 15 },
+            { n: 11, title: "Continuous or Discrete Time", slug: "11-continuous-or-discrete-time", type: "LESSON", min: 7,  xp: 15 },
+            { n: 12, title: "SISO and MIMO",               slug: "12-siso-and-mimo",               type: "LESSON", min: 5,  xp: 12 },
+            { n: 13, title: "Feedback and Feedforward",    slug: "13-feedback-and-feedforward",    type: "LESSON", min: 7,  xp: 15 },
+            { n: 14, title: "Digital Control Systems",     slug: "14-digital-control-systems",     type: "LESSON", min: 6,  xp: 15 },
+            { n: 15, title: "Classify Real Systems",       slug: "15-classify-real-systems",       type: "LAB",    min: 10, xp: 30 },
+            { n: 16, title: "The Laplace Transform",       slug: "16-the-laplace-transform",       type: "LESSON", min: 6,  xp: 15 },
+            { n: 17, title: "Read the Laplace Table",      slug: "17-read-the-laplace-table",      type: "LESSON", min: 7,  xp: 15 },
+            { n: 18, title: "Impulse, Step and Ramp",      slug: "18-impulse-step-and-ramp",       type: "LESSON", min: 6,  xp: 15 },
+            { n: 19, title: "Transform These Signals",     slug: "19-transform-these-signals",     type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
+          ch: 2, title: "The Concept of a Control System and Its Components", slug: "lecture-2",
+          pages: [
+            { n: 1,  title: "What a Control System Is",      slug: "01-what-a-control-system-is",      type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "Open and Closed Loops",         slug: "02-open-and-closed-loops",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 3,  title: "Control a Turntable",           slug: "03-control-a-turntable",           type: "LESSON", min: 6,  xp: 15 },
+            { n: 4,  title: "When to Use Feedback",          slug: "04-when-to-use-feedback",          type: "LESSON", min: 5,  xp: 12 },
+            { n: 5,  title: "Sort Real Systems",             slug: "05-sort-real-systems",             type: "LAB",    min: 7,  xp: 22 },
+            { n: 6,  title: "Error and the Comparator",      slug: "06-error-and-the-comparator",      type: "LESSON", min: 7,  xp: 18 },
+            { n: 7,  title: "Blocks in Two Domains",         slug: "07-blocks-in-two-domains",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Blocks in Series",              slug: "08-blocks-in-series",              type: "LESSON", min: 5,  xp: 12 },
+            { n: 9,  title: "Blocks in Parallel",            slug: "09-blocks-in-parallel",            type: "LESSON", min: 5,  xp: 12 },
+            { n: 10, title: "Combine the Blocks",            slug: "10-combine-the-blocks",            type: "LAB",    min: 7,  xp: 22 },
+            { n: 11, title: "Parts of a Feedback Loop",      slug: "11-parts-of-a-feedback-loop",      type: "LESSON", min: 7,  xp: 18 },
+            { n: 12, title: "Closed-Loop Transfer Function", slug: "12-closed-loop-transfer-function", type: "LESSON", min: 8,  xp: 20 },
+            { n: 13, title: "Solve Feedback Loops",          slug: "13-solve-feedback-loops",          type: "LAB",    min: 9,  xp: 25 },
+            { n: 14, title: "From Equation to Diagram",      slug: "14-from-equation-to-diagram",      type: "LESSON", min: 8,  xp: 20 },
+            { n: 15, title: "Move Points Past Blocks",       slug: "15-move-points-past-blocks",       type: "LESSON", min: 8,  xp: 20 },
+            { n: 16, title: "Reduce a Block Diagram",        slug: "16-reduce-a-block-diagram",        type: "LESSON", min: 8,  xp: 20 },
+            { n: 17, title: "Reduce One Yourself",           slug: "17-reduce-one-yourself",           type: "LAB",    min: 10, xp: 30 }
+          ]
+        }
+      ]
+    },
+    {
       name: "Database Systems",
       slug: "database-systems",
       lessons: [
@@ -50,6 +102,93 @@ window.SITE = {
             { n: 16, title: "Two Kinds of Systems",         slug: "16-two-kinds-of-systems",         type: "LESSON", min: 5,  xp: 12 },
             { n: 17, title: "Make a Difference Equation",   slug: "17-make-a-difference-equation",   type: "LESSON", min: 8,  xp: 20 },
             { n: 18, title: "Derive a High-Pass Filter",    slug: "18-derive-a-high-pass-filter",    type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
+          ch: 2, title: "Digital Signal Processing Fundamentals", slug: "chapter-2-section-01",
+          pages: [
+            { n: 1,  title: "Why Use DSP",                  slug: "01-why-use-dsp",                  type: "LESSON", min: 4,  xp: 10 },
+            { n: 2,  title: "The DSP Signal Chain",         slug: "02-the-dsp-signal-chain",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 3,  title: "Sample, Quantise, Encode",     slug: "03-sample-quantise-encode",       type: "LESSON", min: 6,  xp: 15 },
+            { n: 4,  title: "Quantiser Types and Codes",    slug: "04-quantiser-types-and-codes",    type: "LESSON", min: 7,  xp: 18 },
+            { n: 5,  title: "Step Size and Error",          slug: "05-step-size-and-error",          type: "LESSON", min: 7,  xp: 18 },
+            { n: 6,  title: "Quantisation Noise and SQNR",  slug: "06-quantisation-noise-and-sqnr",  type: "LESSON", min: 8,  xp: 20 },
+            { n: 7,  title: "Six Decibels Per Bit",         slug: "07-six-decibels-per-bit",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Measure a Quantiser",          slug: "08-measure-a-quantiser",          type: "LAB",    min: 10, xp: 30 },
+            { n: 9,  title: "The Fourier Transform",        slug: "09-the-fourier-transform",        type: "LESSON", min: 7,  xp: 18 },
+            { n: 10, title: "Common Transform Pairs",       slug: "10-common-transform-pairs",       type: "LESSON", min: 7,  xp: 18 },
+            { n: 11, title: "Practise Fourier Transforms",  slug: "11-practise-fourier-transforms",  type: "LAB",    min: 9,  xp: 25 },
+            { n: 12, title: "Spectrum of a Sampled Signal", slug: "12-spectrum-of-a-sampled-signal", type: "LESSON", min: 8,  xp: 20 },
+            { n: 13, title: "Aliasing and Nyquist",         slug: "13-aliasing-and-nyquist",         type: "LESSON", min: 8,  xp: 20 },
+            { n: 14, title: "Find the Nyquist Rate",        slug: "14-find-the-nyquist-rate",        type: "LESSON", min: 7,  xp: 18 },
+            { n: 15, title: "Find Aliased Frequencies",     slug: "15-find-aliased-frequencies",     type: "LESSON", min: 8,  xp: 20 },
+            { n: 16, title: "Sketch Aliased Spectra",       slug: "16-sketch-aliased-spectra",       type: "LESSON", min: 8,  xp: 20 },
+            { n: 17, title: "Solve Aliasing Problems",      slug: "17-solve-aliasing-problems",      type: "LAB",    min: 10, xp: 30 },
+            { n: 18, title: "Digital to Analogue",          slug: "18-digital-to-analogue",          type: "LESSON", min: 5,  xp: 12 },
+            { n: 19, title: "Aperture Distortion",          slug: "19-aperture-distortion",          type: "LESSON", min: 8,  xp: 20 },
+            { n: 20, title: "The Reconstruction Filter",    slug: "20-the-reconstruction-filter",    type: "LESSON", min: 4,  xp: 10 },
+            { n: 21, title: "Calculate Bit Rates",          slug: "21-calculate-bit-rates",          type: "LESSON", min: 6,  xp: 15 },
+            { n: 22, title: "Recover the Signal",           slug: "22-recover-the-signal",           type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
+          ch: 3, title: "Discrete-Time Systems", slug: "chapter-3-section-01",
+          pages: [
+            { n: 1,  title: "What a System Does",            slug: "01-what-a-system-does",              type: "LESSON", min: 4,  xp: 10 },
+            { n: 2,  title: "Three Building Blocks",         slug: "02-three-building-blocks",           type: "LESSON", min: 7,  xp: 15 },
+            { n: 3,  title: "Draw Difference Equations",     slug: "03-draw-difference-equations",       type: "LESSON", min: 7,  xp: 16 },
+            { n: 4,  title: "Three Structure Forms",         slug: "04-three-structure-forms",           type: "LESSON", min: 8,  xp: 20 },
+            { n: 5,  title: "Diagrams and Equations",        slug: "05-diagrams-and-equations",          type: "LAB",    min: 10, xp: 30 },
+            { n: 6,  title: "Static or Dynamic",             slug: "06-static-or-dynamic",               type: "LESSON", min: 5,  xp: 12 },
+            { n: 7,  title: "Time Invariance",               slug: "07-time-invariance",                 type: "LESSON", min: 7,  xp: 18 },
+            { n: 8,  title: "Linear Systems",                slug: "08-linear-systems",                  type: "LESSON", min: 8,  xp: 20 },
+            { n: 9,  title: "Causal Systems",                slug: "09-causal-systems",                  type: "LESSON", min: 6,  xp: 15 },
+            { n: 10, title: "Bounded Input, Bounded Output", slug: "10-bounded-input-bounded-output",    type: "LESSON", min: 6,  xp: 15 },
+            { n: 11, title: "Classify Systems",              slug: "11-classify-systems",                type: "LAB",    min: 10, xp: 30 },
+            { n: 12, title: "Signals as Impulses",           slug: "12-signals-as-impulses",             type: "LESSON", min: 7,  xp: 18 },
+            { n: 13, title: "The Impulse Response",          slug: "13-the-impulse-response",            type: "LESSON", min: 8,  xp: 20 },
+            { n: 14, title: "Output by Convolution",         slug: "14-output-by-convolution",           type: "LESSON", min: 7,  xp: 18 },
+            { n: 15, title: "Finite Impulse Response",       slug: "15-finite-impulse-response",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 16, title: "Infinite Impulse Response",     slug: "16-infinite-impulse-response",       type: "LESSON", min: 7,  xp: 18 },
+            { n: 17, title: "Find Impulse Responses",        slug: "17-find-impulse-responses",          type: "LAB",    min: 9,  xp: 28 },
+            { n: 18, title: "Convolve Short Sequences",      slug: "18-convolve-short-sequences",        type: "LESSON", min: 8,  xp: 20 },
+            { n: 19, title: "Convolution in Pictures",       slug: "19-convolution-in-pictures",         type: "LESSON", min: 7,  xp: 18 },
+            { n: 20, title: "Compute Convolutions",          slug: "20-compute-convolutions",            type: "LAB",    min: 9,  xp: 28 },
+            { n: 21, title: "Laws of Convolution",           slug: "21-laws-of-convolution",             type: "LESSON", min: 6,  xp: 15 },
+            { n: 22, title: "Cascade Two Systems",           slug: "22-cascade-two-systems",             type: "LESSON", min: 8,  xp: 20 },
+            { n: 23, title: "Solve a System Response",       slug: "23-solve-a-system-response",         type: "LAB",    min: 10, xp: 30 },
+            { n: 24, title: "Stability From h[n]",           slug: "24-stability-from-impulse-response", type: "LESSON", min: 8,  xp: 20 },
+            { n: 25, title: "Check for Stability",           slug: "25-check-for-stability",             type: "LAB",    min: 9,  xp: 28 }
+          ]
+        },
+        {
+          ch: 4, title: "Introduction to z-Transform", slug: "chapter-4-section-02",
+          pages: [
+            { n: 1,  title: "Meet the z-Transform",               slug: "01-meet-the-z-transform",                type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "The z-Transform Sum",                slug: "02-the-z-transform-sum",                 type: "LESSON", min: 5,  xp: 12 },
+            { n: 3,  title: "Region of Convergence",              slug: "03-region-of-convergence",               type: "LESSON", min: 7,  xp: 18 },
+            { n: 4,  title: "Delta and Geometric Signals",        slug: "04-delta-and-geometric-signals",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 5,  title: "Cosine and Sine",                    slug: "05-cosine-and-sine",                     type: "LESSON", min: 7,  xp: 18 },
+            { n: 6,  title: "The Delay Theorem",                  slug: "06-the-delay-theorem",                   type: "LESSON", min: 6,  xp: 15 },
+            { n: 7,  title: "Left-Sided Signals",                 slug: "07-left-sided-signals",                  type: "LESSON", min: 8,  xp: 20 },
+            { n: 8,  title: "Build z-Transforms",                 slug: "08-build-z-transforms",                  type: "LAB",    min: 10, xp: 30 },
+            { n: 9,  title: "Multiply by a Sequence",             slug: "09-multiply-by-a-sequence",              type: "LESSON", min: 7,  xp: 18 },
+            { n: 10, title: "Convolution Becomes Multiplication", slug: "10-convolution-becomes-multiplication",  type: "LESSON", min: 7,  xp: 18 },
+            { n: 11, title: "The Transfer Function",              slug: "11-the-transfer-function",               type: "LESSON", min: 7,  xp: 18 },
+            { n: 12, title: "Convolve and Read Diagrams",         slug: "12-convolve-and-read-diagrams",          type: "LAB",    min: 10, xp: 30 },
+            { n: 13, title: "The Transform Tables",               slug: "13-the-transform-tables",                type: "LESSON", min: 6,  xp: 15 },
+            { n: 14, title: "The Inverse z-Transform",            slug: "14-the-inverse-z-transform",             type: "LESSON", min: 7,  xp: 18 },
+            { n: 15, title: "Invert a z-Transform",               slug: "15-invert-a-z-transform",                type: "LAB",    min: 9,  xp: 28 },
+            { n: 16, title: "From s-Plane to z-Plane",            slug: "16-from-s-plane-to-z-plane",             type: "LESSON", min: 6,  xp: 15 },
+            { n: 17, title: "Frequency Response",                 slug: "17-frequency-response",                  type: "LESSON", min: 8,  xp: 20 },
+            { n: 18, title: "Find Frequency Responses",           slug: "18-find-frequency-responses",            type: "LAB",    min: 10, xp: 30 },
+            { n: 19, title: "Poles and Zeros",                    slug: "19-poles-and-zeros",                     type: "LESSON", min: 8,  xp: 20 },
+            { n: 20, title: "Poles and Stability",                slug: "20-poles-and-stability",                 type: "LESSON", min: 5,  xp: 15 },
+            { n: 21, title: "Complex Pole Pairs",                 slug: "21-complex-pole-pairs",                  type: "LESSON", min: 8,  xp: 20 },
+            { n: 22, title: "Test for Stability",                 slug: "22-test-for-stability",                  type: "LAB",    min: 10, xp: 30 },
+            { n: 23, title: "The Resonant System",                slug: "23-the-resonant-system",                 type: "LESSON", min: 8,  xp: 20 },
+            { n: 24, title: "Sketch Magnitude Responses",         slug: "24-sketch-magnitude-responses",          type: "LESSON", min: 8,  xp: 20 },
+            { n: 25, title: "Sketch From Pole-Zero Maps",         slug: "25-sketch-from-pole-zero-maps",          type: "LAB",    min: 10, xp: 30 }
           ]
         }
       ]

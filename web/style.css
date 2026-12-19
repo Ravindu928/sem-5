@@ -259,6 +259,65 @@ code { background: var(--card); border: 1px solid var(--border); border-radius: 
 .tok.hl b { border-color: var(--accent); border-radius: 6px; }
 .tok.hl small { color: var(--accent); }
 .scroll { overflow-x: auto; }
+.fig .area { fill: var(--accent); fill-opacity: .25; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 2; }
+
+/* clickable block chain: each block is a <details> that shows its function */
+.chain { display: flex; flex-direction: column; margin: 16px 0; }
+.chain .sigline { text-align: center; font: 500 12px var(--mono); color: var(--accent); padding: 3px 0; }
+.chain details { border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 8px 14px; }
+.chain details[open] { border-color: var(--accent); }
+.chain summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+.chain details p { margin: 6px 0 2px; font-size: 14px; }
+
+/* small fact cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+.cards div { background: var(--card); border: 1px solid var(--border); border-top: 2px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--text); }
+
+/* bar chart */
+.bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; margin: 16px 0 0; padding: 12px 14px 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.bars div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font: 500 11px var(--mono); color: var(--muted); }
+.bars i { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; margin: 4px 0; }
+@media (max-width: 500px) { .cards { grid-template-columns: 1fr; } .bars { gap: 6px; padding-inline: 8px; } }
+/* block diagrams, three-card row, flip-and-slide table */
+.fig .blk { fill: var(--panel); stroke: var(--text); stroke-width: 1.6; }
+.fig .blk.dly { stroke: var(--accent); stroke-width: 2; }
+.fig .head.bd { fill: var(--text); }
+.fig .dash.none { fill: none; }
+.fig .shade { fill: var(--accent-soft); stroke: none; }
+.fig .shade.no { fill: var(--error-soft); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.trio .fig { margin: 0; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+.trio .fig figcaption { font: 500 11px var(--mono); color: var(--muted); margin-top: 6px; }
+.slide { border-collapse: collapse; margin: 0 auto; font: 500 13px var(--mono); }
+.slide th { padding: 0 10px; color: var(--muted); font-weight: 500; text-align: right; white-space: nowrap; }
+.slide td { min-width: 34px; height: 32px; text-align: center; border: 1px solid var(--border); color: var(--muted); }
+.slide td.on { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+.reading p.slide-sum { text-align: center; font: 500 14px var(--mono); margin: 10px 0 2px; }
+@media (max-width: 700px) { .trio { grid-template-columns: 1fr; } }
+
+/* ---------- maths blocks, z-plane and block diagrams ---------- */
+.math { margin: 16px 0; padding: 12px 16px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+  font: 400 13.5px/1.7 var(--mono); color: var(--text); }
+.math > div { white-space: pre; width: max-content; padding: 4px 0; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; }
+.frac > span { padding: 0 6px; }
+.frac > span + span { border-top: 1px solid var(--muted); }
+code:has(> .frac) { display: inline-block; vertical-align: middle; } /* the chip grows to hold a stacked fraction */
+.sum { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 4px; }
+.sum b { font-size: 20px; font-weight: 400; }
+.sum small { font-size: 10px; }
+sup, sub { line-height: 0; }
+.fig .ring { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fig .ring.dashed { stroke: var(--dim); stroke-dasharray: 4 3; }
+.fig .pole { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.fig .zero { fill: var(--card); stroke: var(--text); stroke-width: 2; }
+.fig .zblk { fill: var(--panel); stroke: var(--accent); stroke-width: 1.4; }
+.fig .dash-line { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.fig .sig.c1 { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1.5; }
+.fig .sig.c2 { stroke: var(--muted); stroke-width: 1.5; }
+.fig .sig.c3 { stroke: var(--text); stroke-width: 1.5; }
+.pair.wide-right { grid-template-columns: 2fr 3fr; }
+@media (max-width: 700px) { .pair.wide-right { grid-template-columns: 1fr; } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
