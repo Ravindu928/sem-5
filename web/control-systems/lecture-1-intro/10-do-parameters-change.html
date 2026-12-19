@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Do Parameters Change · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="10-do-parameters-change">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 17</p>
+<p>The third question is about time. Does the system behave the same way today as it did yesterday?</p>
+
+<h2>Time-invariant systems</h2>
+<p>In a <strong>time-invariant</strong> system, the system parameters stay constant over time. Its characteristics are stable, so it is predictable and easier to analyse. A parameter is a value that describes the system itself, such as a gain. (added explanation)</p>
+<p>Examples:</p>
+<ul>
+<li><strong>HVAC</strong>: keeps temperature constant with fixed control parameters.</li>
+<li><strong>Audio volume control</strong>: adjusts volume with unchanging control behaviour.</li>
+<li><strong>Hydraulic pressure control</strong>: keeps pressure stable without parameter changes.</li>
+</ul>
+
+<h2>Time-variant systems</h2>
+<p>In a <strong>time-variant</strong> system, the parameters change over time because of external factors. The control must adapt. This improves performance in dynamic environments.</p>
+<p>Examples:</p>
+<ul>
+<li><strong>Aircraft flight control</strong>: parameters change across flight stages.</li>
+<li><strong>Autonomous vehicles</strong>: control strategy changes with road and driving conditions.</li>
+</ul>
+
+<h2>A test with a delay</h2>
+<p>The slide shows two paths for the same input <code>x(t)</code>:</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":170,"alt":"Path 1 passes x(t) through the system and then delays the output. Path 2 delays x(t) first and then passes it through the system. Are the two outputs the same?","els":[["t",10,20,"Path 1","acc","start"],["a",10,45,90,45],["box",90,25,100,40,"System"],["a",190,45,260,45],["box",260,25,100,40,"Delay To","dly"],["a",360,45,450,45],["t",45,37,"x(t)"],["t",225,37,"y(t)"],["t",405,37,"y(t - To)"],["t",10,100,"Path 2","acc","start"],["a",10,125,90,125],["box",90,105,100,40,"Delay To","dly"],["a",190,125,260,125],["box",260,105,100,40,"System"],["a",360,125,450,125],["t",45,117,"x(t)"],["t",225,117,"x(t - To)"],["t",405,117,"output"],["t",485,90,"same?","acc"]]}</script></figure>
+<p>If both paths give the same output, the system is time-invariant. In other words, delaying the input only delays the output. (added explanation)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Time-invariant</td><td>System parameters stay constant over time</td></tr>
+<tr><td>Time-variant</td><td>System parameters change over time</td></tr>
+<tr><td>Time delay</td><td>The same signal, arriving later by <code>To</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What stays constant in a time-invariant system?","options":["The input","The output","The system parameters","The time"],"answer":2,"why":"Inputs and outputs can change. The parameters of the system do not."},
+{"q":"Which is given as a time-variant example?","options":["Aircraft flight control","Audio volume control","Hydraulic pressure control","HVAC with fixed parameters"],"answer":0,"why":"Flight control adjusts its parameters across flight stages."},
+{"q":"Why do parameters change in a time-variant system?","options":["The diagram is drawn differently","The system has no controller","The input is constant","External factors, so the system needs to adapt"],"answer":3,"why":"The slide says parameters change over time due to external factors."},
+{"q":"In a time-invariant system, what happens if you delay the input by `To`?","options":["The output doubles","The output is the same as before, delayed by `To`","The output becomes zero","The output arrives earlier"],"answer":1,"why":"The system behaves the same at any time, so only the timing of the output moves."}
+]</script>
+</body>
+</html>

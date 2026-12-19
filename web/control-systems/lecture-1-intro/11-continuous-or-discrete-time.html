@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Continuous or Discrete Time · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="11-continuous-or-discrete-time">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 18–19</p>
+<p>The fourth question is about signals. Are they defined at every moment, or only at fixed moments?</p>
+
+<h2>Continuous-time control</h2>
+<p>A <strong>continuous-time</strong> control system works with smooth, uninterrupted signals. It adjusts its inputs all the time to keep the system stable and performing well. It is used in real-time jobs where constant feedback is essential. For example, PID controllers regulate continuous processes such as temperature and speed.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":520,"h":70,"alt":"x(t) into a continuous system gives y(t)","els":[["a",80,35,150,35],["box",150,13,220,44,"Continuous System"],["a",370,35,440,35],["t",50,39,"x(t)"],["t",470,39,"y(t)"]]}</script></figure>
+<p>Applications:</p>
+<ul>
+<li><strong>Aerospace navigation and control</strong>: aircraft and spacecraft maneuvering.</li>
+<li><strong>Power systems</strong>: power factor correction, frequency and voltage regulation.</li>
+<li><strong>Robotics</strong>: motion control and real-time behaviour changes.</li>
+</ul>
+
+<h2>Discrete-time control</h2>
+<p>A <strong>discrete-time</strong> control system processes signals at fixed time intervals. It is used in digital systems, automation and communication networks. Its controllers study system behaviour using <strong>difference equations</strong>, which link the current value of a signal to earlier values.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":520,"h":70,"alt":"x[n] into a discrete system gives y[n]","els":[["a",80,35,150,35],["box",150,13,220,44,"Discrete System"],["a",370,35,440,35],["t",50,39,"x[n]"],["t",470,39,"y[n]"]]}</script></figure>
+<p>Applications:</p>
+<ul>
+<li><strong>Flight control and navigation</strong>: precision and stability in aircraft.</li>
+<li><strong>Signal processing</strong>: telecommunications, image and audio processing.</li>
+<li><strong>Robotics</strong>: coordinated movement and task execution.</li>
+<li><strong>Digital communication</strong>: channel equalization, error correction and modulation.</li>
+</ul>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":150,"x":[0,20],"y":[-1.3,1.3],"title":"Continuous signal","wave":{"kind":"sin","amp":1,"per":10,"from":0,"to":20},"alt":"Continuous signal: a smooth curve"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":560,"h":150,"x":[0,20],"y":[-1.3,1.3],"title":"Discrete signal","stemwave":{"kind":"sin","amp":1,"per":10,"from":0,"to":19},"alt":"Discrete signal: the same shape as separate stems with dots"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Continuous-time signal</td><td>A signal defined at every moment, written <code>x(t)</code></td></tr>
+<tr><td>Discrete-time signal</td><td>A signal given at fixed time intervals, written <code>x[n]</code></td></tr>
+<tr><td>Difference equation</td><td>An equation that relates samples of a signal at different steps</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How does a discrete-time system process signals?","options":["Only once","At fixed time intervals","Without any pause","Only when a person presses a button"],"answer":1,"why":"Discrete-time systems work at fixed intervals, not continuously."},
+{"q":"Which tool do discrete-time controllers use to analyse behaviour?","options":["Difference equations","Truth tables","Circuit colour codes","Pie charts"],"answer":0,"why":"The slide says controllers analyse behaviour using difference equations."},
+{"q":"Which notation shows a discrete-time output?","options":["`y(t)`","`Y(s)`","`y[n]`","`x(t)`"],"answer":2,"why":"Square brackets with `n` mark a signal that exists at numbered steps."},
+{"q":"Which describes a continuous-time signal?","options":["Separate dots","A list of whole numbers","A signal with only two values","A smooth, uninterrupted curve over time"],"answer":3,"why":"Continuous-time systems operate with smooth and uninterrupted signals."}
+]</script>
+</body>
+</html>

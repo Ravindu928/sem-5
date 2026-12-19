@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Read the Laplace Table · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="17-read-the-laplace-table" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 23</p>
+<p>You do not have to solve the integral every time. A table lists common pairs. Read from <code>f(t)</code> to <code>F(s)</code> to transform. Read from <code>F(s)</code> to <code>f(t)</code> to invert.</p>
+
+<h2>The pairs you meet first</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>f(t)</th><th>F(s)</th></tr></thead>
+<tbody>
+<tr><td><code>1</code></td><td><code>1/s</code></td></tr>
+<tr><td><code>e^(at)</code></td><td><code>1/(s - a)</code></td></tr>
+<tr><td><code>t^n</code>, n = 1, 2, 3, ...</td><td><code>n!/s^(n+1)</code></td></tr>
+<tr><td><code>sin(at)</code></td><td><code>a/(s² + a²)</code></td></tr>
+<tr><td><code>cos(at)</code></td><td><code>s/(s² + a²)</code></td></tr>
+<tr><td><code>sinh(at)</code></td><td><code>a/(s² - a²)</code></td></tr>
+<tr><td><code>cosh(at)</code></td><td><code>s/(s² - a²)</code></td></tr>
+<tr><td><code>e^(at) sin(bt)</code></td><td><code>b/((s - a)² + b²)</code></td></tr>
+<tr><td><code>e^(at) cos(bt)</code></td><td><code>(s - a)/((s - a)² + b²)</code></td></tr>
+<tr><td><code>t^n e^(at)</code></td><td><code>n!/(s - a)^(n+1)</code></td></tr>
+</tbody>
+</table></div>
+<p>For <code>f(t) = sin(3t)</code>, set <code>a = 3</code> and get <code>F(s) = 3/(s² + 9)</code>. (added example)</p>
+<div class="tokens">
+<div class="tok"><b>sin(at)</b><small>function</small></div>
+<div class="tok hl"><b>a</b><small>sine: a on top</small></div>
+<div class="tok"><b>cos(at)</b><small>function</small></div>
+<div class="tok hl"><b>s</b><small>cosine: s on top</small></div>
+</div>
+<p class="caption">Both share the bottom s² + a². Only the numerator differs.</p>
+
+<h2>Shifts, derivatives and integrals</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>f(t)</th><th>F(s)</th></tr></thead>
+<tbody>
+<tr><td><code>u_c(t) = u(t - c)</code> (Heaviside function)</td><td><code>e^(-cs)/s</code></td></tr>
+<tr><td><code>δ(t - c)</code> (Dirac delta function)</td><td><code>e^(-cs)</code></td></tr>
+<tr><td><code>u_c(t) f(t - c)</code></td><td><code>e^(-cs) F(s)</code></td></tr>
+<tr><td><code>u_c(t) g(t)</code></td><td><code>e^(-cs) L{g(t + c)}</code></td></tr>
+<tr><td><code>e^(ct) f(t)</code></td><td><code>F(s - c)</code></td></tr>
+<tr><td><code>f(ct)</code></td><td><code>(1/c) F(s/c)</code></td></tr>
+<tr><td><code>t^n f(t)</code></td><td><code>(-1)^n F⁽ⁿ⁾(s)</code></td></tr>
+<tr><td><code>(1/t) f(t)</code></td><td><code>∫ from s to ∞ of F(u) du</code></td></tr>
+<tr><td><code>∫ from 0 to t of f(v) dv</code></td><td><code>F(s)/s</code></td></tr>
+<tr><td><code>∫ from 0 to t of f(t - τ) g(τ) dτ</code></td><td><code>F(s) G(s)</code></td></tr>
+<tr><td><code>f(t + T) = f(t)</code> (periodic)</td><td><code>(∫ from 0 to T of e^(-st) f(t) dt) / (1 - e^(-sT))</code></td></tr>
+<tr><td><code>f'(t)</code></td><td><code>sF(s) - f(0)</code></td></tr>
+<tr><td><code>f''(t)</code></td><td><code>s²F(s) - s f(0) - f'(0)</code></td></tr>
+<tr><td><code>f⁽ⁿ⁾(t)</code></td><td><code>sⁿF(s) - s^(n-1) f(0) - s^(n-2) f'(0) - ... - s f^(n-2)(0) - f^(n-1)(0)</code></td></tr>
+</tbody>
+</table></div>
+
+<h2>The rest of the table</h2>
+<div class="chain"><details><summary>Show the other 13 pairs</summary>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>f(t)</th><th>F(s)</th></tr></thead>
+<tbody>
+<tr><td><code>t^p</code>, p &gt; -1</td><td><code>Γ(p + 1)/s^(p+1)</code></td></tr>
+<tr><td><code>√t</code></td><td><code>√π / (2 s^(3/2))</code></td></tr>
+<tr><td><code>t^(n - 1/2)</code>, n = 1, 2, 3, ...</td><td><code>1·3·5···(2n - 1) √π / (2^n s^(n + 1/2))</code></td></tr>
+<tr><td><code>t sin(at)</code></td><td><code>2as/(s² + a²)²</code></td></tr>
+<tr><td><code>t cos(at)</code></td><td><code>(s² - a²)/(s² + a²)²</code></td></tr>
+<tr><td><code>sin(at) - at cos(at)</code></td><td><code>2a³/(s² + a²)²</code></td></tr>
+<tr><td><code>sin(at) + at cos(at)</code></td><td><code>2as²/(s² + a²)²</code></td></tr>
+<tr><td><code>cos(at) - at sin(at)</code></td><td><code>s(s² - a²)/(s² + a²)²</code></td></tr>
+<tr><td><code>cos(at) + at sin(at)</code></td><td><code>s(s² + 3a²)/(s² + a²)²</code></td></tr>
+<tr><td><code>sin(at + b)</code></td><td><code>(s sin(b) + a cos(b))/(s² + a²)</code></td></tr>
+<tr><td><code>cos(at + b)</code></td><td><code>(s cos(b) - a sin(b))/(s² + a²)</code></td></tr>
+<tr><td><code>e^(at) sinh(bt)</code></td><td><code>b/((s - a)² - b²)</code></td></tr>
+<tr><td><code>e^(at) cosh(bt)</code></td><td><code>(s - a)/((s - a)² - b²)</code></td></tr>
+</tbody>
+</table></div>
+</details></div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Transform pair</td><td>An <code>f(t)</code> and its matching <code>F(s)</code></td></tr>
+<tr><td>Heaviside function</td><td>The unit step, here delayed by <code>c</code></td></tr>
+<tr><td>Dirac delta function</td><td>The impulse, here delayed by <code>c</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the Laplace transform of `e^(at)`?","options":["`1/(s + a)`","`1/(s - a)`","`a/s`","`s/(s - a)`"],"answer":1,"why":"The table gives `1/(s - a)`. Watch the minus sign."},
+{"q":"Which function has the transform `s/(s² + a²)`?","options":["`sin(at)`","`sinh(at)`","`cos(at)`","`cosh(at)`"],"answer":2,"why":"Cosine has `s` on top. Sine has `a` on top."},
+{"q":"What is `L{f'(t)}`?","options":["`sF(s) - f(0)`","`F(s)/s`","`sF(s) + f(0)`","`F(s - 1)`"],"answer":0,"why":"A derivative becomes multiplication by `s`, minus the starting value."},
+{"q":"What happens to `F(s)` when you multiply `f(t)` by `e^(ct)`?","options":["It is divided by `s`","It is multiplied by `e^(-cs)`","It stays the same","It shifts to `F(s - c)`"],"answer":3,"why":"The table gives `L{e^(ct) f(t)} = F(s - c)`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Control a Turntable · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="03-control-a-turntable" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 5–6</p>
+<p><strong>Design objective:</strong> design a system for turntable speed control, so that the actual speed of rotation is within a specified percentage of the desired speed.</p>
+
+<h2>The open-loop design</h2>
+<p>A battery and a variable resistor give a <strong>speed setting</strong> voltage. A dc amplifier boosts it and drives a dc motor, which turns the turntable.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":630,"h":100,"els":[["a",5,45,145,45],["box",145,25,105,40,"Amplifier"],["a",250,45,285,45],["box",285,25,95,40,"dc motor"],["a",380,45,415,45],["box",415,25,105,40,"Turntable"],["a",520,45,625,45],["t",70,33,"Desired speed"],["t",70,63,"(voltage)"],["t",575,33,"Actual speed"],["t",197,86,"control device","acc"],["t",332,86,"actuator","acc"],["t",467,86,"process","acc"]],"alt":"Open-loop turntable: desired speed voltage, amplifier (control device), dc motor (actuator), turntable (process), actual speed"}</script></figure>
+<p>Nothing checks the actual speed.</p>
+
+<h2>The closed-loop design</h2>
+<p>Now a <strong>tachometer</strong> (a sensor that measures rotation speed) is added to the motor shaft. Its signal is subtracted from the speed setting.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":640,"h":160,"els":[["a",5,45,116,45],["add",130,45],["a",144,45,170,45],["box",170,25,105,40,"Amplifier"],["a",275,45,295,45],["box",295,25,95,40,"dc motor"],["a",390,45,410,45],["box",410,25,105,40,"Turntable"],["a",515,45,635,45],["dot",535,45],["w",535,45,535,130],["a",535,130,420,130],["box",220,110,200,40,"Tachometer (sensor)"],["a",220,130,130,130,130,59],["t",55,33,"Desired speed"],["t",588,33,"Actual speed"],["t",109,66,"+","acc"],["t",147,76,"−","acc"]],"alt":"Closed-loop turntable: the tachometer measures the speed and its signal is subtracted from the desired speed at a summing point before the amplifier"}</script></figure>
+<p>The symbol <code>Σ</code> marks the summing point. It works out desired minus measured.</p>
+
+<table class="tbl">
+<thead><tr><th>Role</th><th>Open loop</th><th>Closed loop</th></tr></thead>
+<tbody>
+<tr><td>Control device</td><td>Amplifier</td><td>Amplifier</td></tr>
+<tr><td>Actuator</td><td>dc motor</td><td>dc motor</td></tr>
+<tr><td>Process</td><td>Turntable</td><td>Turntable</td></tr>
+<tr><td>Sensor</td><td>none</td><td>Tachometer</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Control device</td><td>Here the dc amplifier.</td></tr>
+<tr><td>Actuator</td><td>The part that produces the motion, here the dc motor.</td></tr>
+<tr><td>Sensor</td><td>The part that measures the output.</td></tr>
+<tr><td>Tachometer</td><td>A sensor for rotation speed.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In the turntable system, what is the process?","options":["The battery","The dc amplifier","The turntable","The tachometer"],"answer":2,"why":"The turntable is what is being controlled."},
+{"q":"What does the dc motor do?","options":["It is the actuator","It is the sensor","It sets the desired speed","It is the summing point"],"answer":0,"why":"The motor is labelled as the actuator."},
+{"q":"Which part is added to make the loop closed?","options":["A second amplifier","A larger battery","A second turntable","A tachometer with a summing point"],"answer":3,"why":"The tachometer measures the speed and the summing point compares it with the setting."},
+{"q":"In what form is the desired speed given to the system?","options":["As a mass","As a voltage","As a temperature","As a count of turns typed in"],"answer":1,"why":"The diagram shows \"Desired speed (voltage)\"."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Solve Feedback Loops · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="13-solve-feedback-loops" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 18–19</p>
+<p>This lab practises L11 and L12.</p>
+<h2>Brief</h2>
+<p>The forward path is <code>G(s) = {10//s+2}</code>. Find <code>M(s)</code> for four kinds of feedback. (added example)</p>
+<h2>Starter</h2>
+<div class="math">G(s) = {10//s+2}
+(a) H = 1,   feedback subtracted
+(b) H = 0.5, feedback subtracted
+(c) H = 0.5, feedback added
+(d) H = 0</div>
+<h2>Expected result</h2>
+<p>Each answer is a single fraction of the form <code>{10//s + number}</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write the loop transfer function `GH` for (b).","Find `M(s)` for (a) to (d).","Say which case is unity feedback and which is open loop."],
+"hints":["Use `{G//1 + GH}` for subtracted and `{G//1 - GH}` for added feedback.","Multiply the top and bottom of the big fraction by `(s+2)`."],
+"solution":{"code":"GH for (b) = 5/(s+2)\n\n(a) M = 10/(s+2+10) = 10/(s+12)     unity feedback\n(b) M = 10/(s+2+5)  = 10/(s+7)\n(c) M = 10/(s+2-5)  = 10/(s-3)      positive feedback\n(d) M = 10/(s+2)                    open loop","note":"Only the number added to `s` changes. It is `2`, plus or minus `10H`."}
+}</script>
+</body>
+</html>

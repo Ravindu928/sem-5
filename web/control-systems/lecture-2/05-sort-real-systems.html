@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Sort Real Systems · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="05-sort-real-systems" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 2–7</p>
+<p>This lab practises L1, L2, L3 and L4.</p>
+<h2>Brief</h2>
+<p>For each system, decide whether it is open loop or closed loop. Then name the input, the process and the output. All scenarios are (added example), except cruise control, which appears on slide 15.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>1. A bread toaster that heats for a fixed time set on a dial.
+2. A room heater with a thermostat that reads the room temperature.
+3. A car cruise control that reads the speedometer and commands the engine.
+4. A garden sprinkler on a timer. It does not sense the soil.</code></pre>
+<h2>Expected result</h2>
+<p>Systems 1 and 4 are open loop. Systems 2 and 3 are closed loop.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Mark each system `open` or `closed`.","For each, write the input, process and output.","For each closed-loop system, name what does the measuring.","It starts to rain on system 4. Say what happens and why."],
+"hints":["Ask: does the system measure its own output?","A timer counts time. It does not measure toast colour or soil wetness."],
+"solution":{"code":"1. open    input: dial setting        process: heating the bread   output: toast colour\n2. closed  input: set temperature     process: the room            output: room temperature   sensor: thermostat\n3. closed  input: chosen speed        process: engine and car      output: actual speed       sensor: speedometer\n4. open    input: timer setting       process: watering the soil   output: soil wetness","note":"The sprinkler keeps watering in the rain. Rain is a disturbance, and an open-loop system has no feedback to notice it."}
+}</script>
+</body>
+</html>

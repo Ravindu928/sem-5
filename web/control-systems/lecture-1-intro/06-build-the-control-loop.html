@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Build the Control Loop · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="06-build-the-control-loop">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 10–11</p>
+<p>This lab practises L4 and L5.</p>
+<h2>Brief</h2>
+<p>You get the items of an air conditioner in mixed order. Put each one in its place in the loop. This shows you can use the general diagram on a real device.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Items:
+  a) Temperature you set on the AC
+  b) Microcontroller
+  c) The AC cooling the room
+  d) Real room temperature
+  e) Temperature sensor
+  f) Difference between the set and measured temperature
+
+Loop:
+            +
+[ 1 ] ----&gt;( 2 )----&gt; [ 3 ] ----&gt; [ 4 ] ----&gt; [ 5 ]
+             ^ -                                |
+             +------------[ 6 ]&lt;----------------+</code></pre>
+<p>This is an added exercise built on the AC example in the slides.</p>
+<h2>Expected result</h2>
+<p>Every box has one item, the circle is named, and both signals are named correctly.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Match items a) to e) to boxes 1, 3, 4, 5 and 6.","Name the circle marked 2.","Say which signal item f) is, and between which two boxes it travels.","Name the signal that travels from box 3 to box 4."],
+"hints":["Start with the two ends of the top line: what you want, and what you really get.","The circle does not decide anything. It only compares two values."],
+"solution":{"code":"1 = a) set temperature      (input / reference signal)\n2 = error detector\n3 = b) microcontroller      (controller)\n4 = c) AC cooling the room  (process / plant)\n5 = d) real room temperature (output)\n6 = e) temperature sensor   (feedback element)\nf) = error signal, from circle 2 to the controller (box 3)\nBox 3 to box 4 = actuating signal","note":"The input is what you want and the output is what you get. The sensor brings the output back, the error detector finds the difference, and the controller acts on it."}
+}</script>
+</body>
+</html>

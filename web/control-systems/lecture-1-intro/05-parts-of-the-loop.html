@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Parts of the Loop · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="05-parts-of-the-loop">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 10–11</p>
+<p>Most control systems can be drawn as blocks joined by signals. Think of an air conditioner (AC) as you read.</p>
+
+<h2>The basic components</h2>
+<ul>
+<li><strong>Input (reference signal)</strong>: the output you want, set by the user. For example, the temperature you set on the AC.</li>
+<li><strong>Controller</strong>: processes the input and decides the action. For example, a microcontroller or a PID controller.</li>
+<li><strong>Process (plant or system)</strong>: the thing being controlled. For example, a motor or a robotic arm.</li>
+<li><strong>Output</strong>: the actual response of the system. For example, the temperature the AC gives.</li>
+<li><strong>Feedback</strong>: information sent back to adjust control. For example, a temperature sensor in the AC.</li>
+</ul>
+
+<h2>The general diagram</h2>
+<p>The <strong>error detector</strong> compares the input with the feedback signal. The input enters with a <code>+</code> sign and the feedback with a <code>-</code> sign. The result is the <strong>error signal</strong>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":220,"alt":"Input and feedback signal meet at the error detector. The error signal goes to the controller, the actuating signal goes to the plant, and the output returns through the feedback elements.","els":[["a",15,70,86,70],["add",100,70],["a",114,70,200,70],["box",200,50,100,40,"Controller"],["a",300,70,390,70],["box",390,50,80,40,"Plant"],["a",470,70,565,70],["dot",510,70],["a",510,70,510,170,400,170],["box",220,150,180,40,"Feedback Elements"],["a",220,170,100,170,100,84],["t",40,58,"Input"],["t",80,60,"+","acc"],["t",114,100,"−","acc"],["t",157,48,"Error"],["t",157,62,"signal"],["t",345,48,"Actuating"],["t",345,62,"signal"],["t",535,58,"Output"],["t",100,30,"Error detector","acc"],["t",163,192,"Feedback signal"]]}</script></figure>
+
+<h2>Follow one signal round</h2>
+<ol>
+<li>You set the input.</li>
+<li>The error detector subtracts the feedback signal from it.</li>
+<li>The controller reads the error signal and produces the actuating signal.</li>
+<li>The plant responds and gives the output.</li>
+<li>The feedback elements send information about the output back to the error detector.</li>
+</ol>
+<p>With an AC set to 24 degrees in a room at 30 degrees, there is a large error, so the controller asks for cooling. (added example)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Reference signal</td><td>The desired output, set by the user</td></tr>
+<tr><td>Plant</td><td>The process or system being controlled</td></tr>
+<tr><td>Error detector</td><td>The point that compares input and feedback</td></tr>
+<tr><td>Error signal</td><td>Input minus feedback</td></tr>
+<tr><td>Actuating signal</td><td>The signal from the controller to the plant</td></tr>
+<tr><td>Feedback elements</td><td>The parts that send output information back</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is another name for the input of a control system?","options":["Reference signal","Error signal","Actuating signal","Feedback signal"],"answer":0,"why":"The input, or reference signal, is the desired output set by the user."},
+{"q":"What is the plant?","options":["The sensor","The set value","The process or system being controlled","The signal sent back"],"answer":2,"why":"Plant is another word for the process or system under control, such as a motor."},
+{"q":"In the general diagram, which signal goes from the controller to the plant?","options":["Error signal","Actuating signal","Feedback signal","Reference signal"],"answer":1,"why":"The controller takes the error signal and sends the actuating signal to the plant."},
+{"q":"In an AC, what is the temperature sensor an example of?","options":["The reference input","The plant","The output","Feedback"],"answer":3,"why":"It sends information about the actual temperature back to adjust control."}
+]</script>
+</body>
+</html>

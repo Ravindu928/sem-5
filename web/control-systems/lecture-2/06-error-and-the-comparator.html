@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Error and the Comparator · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="06-error-and-the-comparator" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 8–9</p>
+<p>In <strong>feedback control</strong>, the variable being controlled is measured and compared with a target value. The system then changes an input so that the <strong>error</strong> gets as small as possible.</p>
+
+<h2>The error detector</h2>
+<p>The <strong>error detector</strong> produces a signal which is the difference between the reference input and the feedback signal.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":150,"els":[["a",5,40,106,40],["add",120,40],["a",134,40,180,40],["box",180,20,115,40,"Controller"],["a",295,40,340,40],["box",340,20,95,40,"Process"],["a",435,40,570,40],["dot",490,40],["w",490,40,490,120],["a",490,120,345,120],["box",230,100,115,40,"Feedback"],["a",230,120,120,120,120,54],["t",50,28,"Reference"],["t",530,28,"Output"],["t",99,60,"+","acc"],["t",137,70,"−","acc"]],"alt":"Feedback loop: the reference and the feedback signal meet at the error detector, then controller, process and output"}</script></figure>
+<div class="math">e(t) = r(t) - y(t)        E(s) = R(s) - Y(s)</div>
+<p class="note">Note: slide 8 prints <code>Error = Output - Desired Output</code>. That has the opposite sign to the comparator equations on slide 9 and to the definition above (reference minus feedback). This page uses <code>e = r - y</code>. Check with your lecturer if it matters in an exam.</p>
+
+<h2>Signs on the comparator</h2>
+<p>The <strong>comparator</strong> (also called a summing point) adds its inputs using the sign written next to each arrow.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":120,"els":[["a",25,50,96,50],["add",110,50],["a",124,50,200,50],["a",110,110,110,64],["t",45,40,"r(t)"],["t",135,108,"y(t)"],["t",88,41,"+","acc"],["t",125,82,"−","acc"],["t",360,55,"e(t) = r(t) − y(t)","big"]],"alt":"Comparator with plus r and minus y: e of t equals r of t minus y of t"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":120,"els":[["a",25,50,96,50],["add",110,50],["a",124,50,200,50],["a",110,110,110,64],["t",45,40,"r(t)"],["t",135,108,"y(t)"],["t",88,41,"+","acc"],["t",125,82,"+","acc"],["t",360,55,"e(t) = r(t) + y(t)","big"]],"alt":"Comparator with plus r and plus y: e of t equals r of t plus y of t"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":135,"els":[["a",25,65,96,65],["add",110,65],["a",124,65,200,65],["a",110,10,110,51],["a",110,125,110,79],["t",45,55,"r₁(t)"],["t",138,20,"r₂(t)"],["t",135,123,"y(t)"],["t",88,56,"+","acc"],["t",125,44,"+","acc"],["t",125,97,"−","acc"],["t",360,70,"e(t) = r₁(t) + r₂(t) − y(t)","big"]],"alt":"Comparator with plus r1, plus r2 and minus y: e of t equals r1 of t plus r2 of t minus y of t"}</script></figure>
+</div>
+<div class="math">inputs: +r, -y
+  e(t) = r(t) - y(t)              E(s) = R(s) - Y(s)
+inputs: +r, +y
+  e(t) = r(t) + y(t)              E(s) = R(s) + Y(s)
+inputs: +r_1, +r_2, -y
+  e(t) = r_1(t) + r_2(t) - y(t)     E(s) = R_1(s) + R_2(s) - Y(s)</div>
+<p>The same signs apply in time (<code>t</code>) and in the Laplace domain (<code>s</code>).</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Error</td><td>The gap between the target and the measured value.</td></tr>
+<tr><td>Error detector</td><td>The part that produces the difference signal.</td></tr>
+<tr><td>Comparator</td><td>A summing point that adds signals with signs.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A comparator has `+r(t)` and `-y(t)` as inputs. What comes out?","options":["`r(t) + y(t)`","`y(t) - r(t)`","`r(t)·y(t)`","`r(t) - y(t)`"],"answer":3,"why":"Each input is added with its own sign."},
+{"q":"Inputs are `+R_1(s)`, `+R_2(s)` and `-Y(s)`. What is `E(s)`?","options":["`R_1(s) + R_2(s) - Y(s)`","`R_1(s) - R_2(s) - Y(s)`","`R_1(s) + R_2(s) + Y(s)`","`Y(s) - R_1(s) - R_2(s)`"],"answer":0,"why":"Two inputs have plus signs and `Y(s)` has a minus sign."},
+{"q":"What does feedback control try to do with the error?","options":["Make it as large as possible","Keep it constant","Minimize it","Ignore it"],"answer":2,"why":"It manipulates an input to the system to minimize the error."},
+{"q":"What does the error detector compare?","options":["Two processes","The reference input and the feedback signal","The controller and the process","The time and Laplace domains"],"answer":1,"why":"Its output is the difference between those two signals."}
+]</script>
+</body>
+</html>

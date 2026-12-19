@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Reduce One Yourself · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="17-reduce-one-yourself" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 26–29</p>
+<p>This lab practises L16.</p>
+<h2>Brief</h2>
+<p>Find <code>{C(s)//R(s)}</code> in symbols, then put in numbers. Use the procedure step by step. (added example)</p>
+<h2>Starter</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":630,"h":200,"els":[["a",4,70,36,70],["add",50,70],["w",64,70,110,70],["dot",110,70],["a",110,70,110,40,160,40],["box",160,22,60,36,"G₁"],["a",110,70,110,100,160,100],["box",160,82,60,36,"G₂"],["a",220,40,270,40,270,56],["a",220,100,270,100,270,84],["add",270,70],["a",284,70,336,70],["add",350,70],["a",364,70,400,70],["box",400,52,60,36,"G₃"],["a",460,70,625,70],["dot",520,70],["w",520,70,520,140],["a",520,140,460,140],["box",400,122,60,36,"H₁"],["a",400,140,350,140,350,84],["dot",560,70],["w",560,70,560,185],["a",560,185,50,185,50,84],["t",18,58,"R"],["t",600,58,"C"],["t",38,52,"S1"],["t",250,92,"S2"],["t",338,52,"S3"],["t",30,86,"+","acc"],["t",62,100,"−","acc"],["t",284,49,"+","acc"],["t",284,100,"+","acc"],["t",322,64,"+","acc"],["t",364,100,"−","acc"]],"alt":"R into summing point S1, G1 and G2 in parallel into S2, then S3, G3, output C, with H1 subtracted at S3 and unity feedback subtracted at S1"}</script></figure>
+<div class="math">G_1 = 1     G_2 = 2     G_3 = {1//s+1}     H_1 = 2</div>
+<h2>Expected result</h2>
+<div class="math">{C(s)//R(s)} = {3//s+6}</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Combine the parallel blocks.","Reduce the minor loop made by `G_3` and `H_1`.","Combine what is left in the forward path.","Close the outer loop. It has `H = 1`.","Put in the numbers."],
+"hints":["The outer loop is unity negative feedback, so the result is `{F//1 + F}`, where `F` is the whole forward path.","`F = (G_1 + G_2) · {G_3//1 + G_3 H_1}`."],
+"solution":{"code":"Parallel:     G₁ + G₂\nMinor loop:   G₃ / (1 + G₃ H₁)\nForward path: F = (G₁ + G₂) G₃ / (1 + G₃ H₁)\nOuter loop:   C/R = F / (1 + F)\n                  = (G₁ + G₂) G₃ / (1 + G₃ H₁ + (G₁ + G₂) G₃)\n\nNumbers:      (3/(s+1)) / (1 + 2/(s+1) + 3/(s+1))\n              = 3/(s+6)","note":"Reduce from the inside out. The last step is always the outermost loop."}
+}</script>
+</body>
+</html>

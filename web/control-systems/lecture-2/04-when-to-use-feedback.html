@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 When to Use Feedback · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="04-when-to-use-feedback" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 7</p>
+<p>Feedback helps, but it also brings a risk. You should know both.</p>
+
+<h2>What feedback gives you</h2>
+<p>Feedback makes the system response relatively <strong>insensitive</strong> to:</p>
+<ul>
+<li><strong>external disturbances</strong> (outside things that push the output off), and</li>
+<li><strong>internal variations</strong> in system parameters (the parts themselves changing).</li>
+</ul>
+
+<h2>What it costs</h2>
+<p><strong>Stability</strong> is a major problem in closed-loop systems. The system may tend to <strong>overcorrect</strong> errors. That can cause <strong>oscillations</strong> (repeated swinging) of constant or changing amplitude.</p>
+
+<h2>How to choose</h2>
+<ul>
+<li>If there are no disturbances, it is advisable to use <strong>open-loop</strong> control.</li>
+<li>Closed-loop control has advantages only when there are unpredictable disturbances and/or unpredictable variations.</li>
+</ul>
+<table class="tbl">
+<thead><tr><th></th><th>Open loop</th><th>Closed loop</th></tr></thead>
+<tbody>
+<tr><td>Uses feedback</td><td>no</td><td>yes</td></tr>
+<tr><td>Handles disturbances</td><td>poorly</td><td>relatively well</td></tr>
+<tr><td>Stability risk</td><td>not the main concern</td><td>major concern</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Disturbance</td><td>An outside effect that changes the output.</td></tr>
+<tr><td>Parameter variation</td><td>A change inside the system's own parts.</td></tr>
+<tr><td>Stability</td><td>Whether the system settles instead of swinging away.</td></tr>
+<tr><td>Oscillation</td><td>A repeated swinging of the output.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does feedback make the system relatively insensitive to?","options":["The reference input","External disturbances and internal parameter variations","The sensor reading","The controller settings only"],"answer":1,"why":"This is the main benefit of feedback."},
+{"q":"What is a major problem of closed-loop systems?","options":["They cannot use a sensor","They never respond to the input","Stability","They only work without disturbances"],"answer":2,"why":"A closed-loop system may overcorrect and oscillate."},
+{"q":"There are no disturbances. Which is advised?","options":["Open-loop control","Closed-loop control","Two feedback loops","Positive feedback"],"answer":0,"why":"Without disturbances, open-loop control is advisable."},
+{"q":"What can overcorrecting errors cause?","options":["A loss of the reference signal","A change from closed loop to open loop","A zero output at all times","Oscillations of constant or changing amplitude"],"answer":3,"why":"Each correction overshoots, so the output keeps swinging."}
+]</script>
+</body>
+</html>

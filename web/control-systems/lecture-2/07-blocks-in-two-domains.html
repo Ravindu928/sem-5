@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Blocks in Two Domains · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="07-blocks-in-two-domains" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 10</p>
+<p>A <strong>block diagram</strong> is a picture of a system. You can draw it in the <strong>time domain</strong> (signals change with <code>t</code>) or in the <strong>Laplace domain</strong> (signals are written with <code>s</code>).</p>
+
+<h2>The pieces of a diagram</h2>
+<ul>
+<li><strong>Functional block</strong>: each element of the practical system is shown as a block.</li>
+<li><strong>Branch</strong>: a line showing the connection between blocks.</li>
+<li><strong>Arrow</strong>: on each branch, to show the direction of signal flow.</li>
+<li><strong>Summing point</strong>: compares different signals.</li>
+</ul>
+
+<h2>Time and Laplace</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":500,"h":150,"els":[["t",70,20,"Time domain","acc"],["a",70,48,210,48],["box",210,28,120,40,"g(x, u)"],["a",330,48,470,48],["t",130,40,"u(t)"],["t",410,40,"x(t)"],["t",82,100,"Laplace domain","acc"],["a",70,128,210,128],["box",210,108,120,40,"G(s)"],["a",330,128,470,128],["t",130,120,"U(s)"],["t",410,120,"X(s)"]],"alt":"Time domain: u(t) into g(x, u) gives x(t). Laplace domain: U(s) into G(s) gives X(s)"}</script></figure>
+
+<h2>The transfer function</h2>
+<p>In the Laplace domain, the output is the input times the block:</p>
+<div class="math">X(s) = G(s) U(s)
+
+G(s) = {X(s)//U(s)}</div>
+<p><code>G(s)</code> is the <strong>transfer function</strong>: output divided by input.</p>
+<div class="tokens">
+<span class="tok"><b>U(s)</b><small>input</small></span>
+<span class="tok hl"><b>G(s)</b><small>transfer function</small></span>
+<span class="tok"><b>X(s)</b><small>output</small></span>
+</div>
+<p class="caption">In the s-domain, a block simply multiplies.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Functional block</td><td>A box for one element of the system.</td></tr>
+<tr><td>Branch</td><td>A connecting line that carries a signal.</td></tr>
+<tr><td>Summing point</td><td>Where signals are compared.</td></tr>
+<tr><td>Transfer function</td><td>Output over input in the Laplace domain.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is `G(s)` for a block with input `U(s)` and output `X(s)`?","options":["`{U(s)//X(s)}`","`{X(s)//U(s)}`","`X(s)·U(s)`","`X(s) - U(s)`"],"answer":1,"why":"`X(s) = G(s)U(s)`, so `G(s) = {X(s)//U(s)}`."},
+{"q":"What does the arrow on a branch show?","options":["The size of the signal","The sign of the signal","The direction of signal flow","The type of block"],"answer":2,"why":"Arrows indicate which way the signal travels."},
+{"q":"`G(s) = 5` and `U(s) = {2//s}`. What is `X(s)`?","options":["`{10//s}`","`{5//2s}`","`{2//5s}`","`5 + {2//s}`"],"answer":0,"why":"`X(s) = G(s)U(s) = {10//s}`. (added example)"},
+{"q":"What does a functional block represent?","options":["A line between two points","The direction of flow","The comparison of two signals","One element of the practical system"],"answer":3,"why":"Each element of the real system gets its own block."}
+]</script>
+</body>
+</html>

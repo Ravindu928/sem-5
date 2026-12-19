@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Combine the Blocks · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="10-combine-the-blocks" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 11–14</p>
+<p>This lab practises L8 and L9.</p>
+<h2>Brief</h2>
+<p>Reduce the diagram to one transfer function <code>{X(s)//U(s)}</code>. Work from the inside out. (added example)</p>
+<h2>Starter</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":540,"h":170,"els":[["w",10,85,110,85],["dot",110,85],["a",110,85,110,40,170,40],["box",170,20,70,40,"G₁"],["a",240,40,290,40],["box",290,20,70,40,"G₂"],["a",360,40,430,40,430,71],["a",110,85,110,130,170,130],["box",170,110,190,40,"G₃"],["a",360,130,430,130,430,99],["add",430,85],["a",444,85,530,85],["t",45,73,"U(s)"],["t",495,73,"X(s)"],["t",446,62,"+","acc"],["t",446,117,"+","acc"]],"alt":"U(s) splits into G1 then G2 on the top path and G3 on the bottom path; both are added to give X(s)"}</script></figure>
+<div class="math">G_1 = 2      G_2 = {1//s+3}      G_3 = {4//s+3}</div>
+<h2>Expected result</h2>
+<p>A single block:</p>
+<div class="math">{6//s+3}</div>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the two blocks in series and combine them.","Find the two paths in parallel and combine them.","Write `{X(s)//U(s)}` in its simplest form."],
+"hints":["`G_1` and `G_2` are on the same path, one after the other.","The two paths have the same denominator, so add the numerators."],
+"solution":{"code":"Series:    G₁ G₂ = 2/(s+3)\nParallel:  G₁ G₂ + G₃ = 2/(s+3) + 4/(s+3)\nX(s)/U(s) = 6/(s+3)","note":"Series blocks multiply first. The result is then in parallel with `G_3`, so they add."}
+}</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Classify Real Systems · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="15-classify-real-systems">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 12–22</p>
+<p>This lab practises L7, L9, L10, L11, L12, L13 and L14.</p>
+<h2>Brief</h2>
+<p>One system can belong to several classes at once. Read each description and pick the class it asks about. Use only what the description tells you.</p>
+<h2>Starter</h2>
+<pre data-lang="text" style="white-space:pre-wrap"><code>S1. A street light turns on for 6 hours every night. It does not check anything.
+S2. A heater measures room temperature and corrects its own power.
+S3. A device has output y = 4u. (u is its input)
+S4. A device has output y = u * u.
+S5. A drone's control values are changed as its battery and payload change.
+S6. A controller reads a sensor once every 10 ms and computes on a microprocessor.
+S7. A robot arm takes three motor commands and reports three joint angles.
+S8. A boiler controller measures the incoming cold water and adds heat before the tank cools.</code></pre>
+<p>These scenarios are added examples.</p>
+<h2>Expected result</h2>
+<p>One clear class for each question, with a one-line reason.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["S1 and S2: open loop or closed loop?","S3 and S4: linear or nonlinear? Test each with inputs 1 and 2.","S5: time-variant or time-invariant?","S6: continuous-time or discrete-time? Is it digital?","S7: SISO or MIMO?","S8: feedback or feedforward?"],
+"hints":["Ask one question at a time: does it look at the output, does superposition hold, do parameters change, when are signals read, how many inputs and outputs, what does it measure.","For S3 and S4, compare the output for input 3 with the output for 1 plus the output for 2."],
+"solution":{"code":"S1  open loop       it never checks the result\nS2  closed loop     it measures the output and corrects itself\nS3  linear          y(1) + y(2) = 4 + 8 = 12 = y(3)\nS4  nonlinear       y(1) + y(2) = 1 + 4 = 5, but y(3) = 9\nS5  time-variant    its parameters change over time\nS6  discrete-time and digital   fixed intervals, microprocessor\nS7  MIMO            three inputs and three outputs\nS8  feedforward     it measures the disturbance and acts first","note":"Each class answers a different question, so a single device can be, for example, closed loop, digital, discrete-time and MIMO at the same time."}
+}</script>
+</body>
+</html>

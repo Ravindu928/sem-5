@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Open Loop or Closed Loop · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="07-open-loop-or-closed-loop">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 12–14</p>
+<p>Control systems can be classified in seven ways:</p>
+<ol>
+<li>Open loop or closed loop</li>
+<li>Linear or nonlinear</li>
+<li>Time-variant or time-invariant</li>
+<li>Continuous-time or discrete-time</li>
+<li>SISO or MIMO</li>
+<li>Feedback or feedforward</li>
+<li>Digital control systems</li>
+</ol>
+<p>The first one asks a simple question. Does the system look at its own output?</p>
+
+<h2>Open loop</h2>
+<p><strong>Open loop</strong> systems (non-feedback systems) work without considering the output. The controller sends commands and the system responds, with no feedback.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":70,"alt":"Open loop: input to controller to controlled process to output, with no return path","els":[["a",65,35,120,35],["box",120,15,110,40,"Controller"],["a",230,35,280,35],["box",280,15,180,40,"Controlled Process"],["a",460,35,500,35],["t",35,39,"Input"],["t",530,39,"Output"]]}</script></figure>
+<p>Examples:</p>
+<ul>
+<li><strong>Toaster</strong>: runs for a set time and does not adjust for how brown the toast is.</li>
+<li><strong>Washing machine</strong>: runs fixed cycles without sensing the water or clothes.</li>
+<li><strong>Traffic signals</strong>: use pre-set timing, not live traffic feedback.</li>
+<li><strong>Electric oven</strong>: heats for the time or temperature you set, without adjusting.</li>
+</ul>
+
+<h2>Closed loop</h2>
+<p><strong>Closed loop</strong> systems (feedback control systems) keep watching the output and adjust it using feedback. The controller changes its action based on live feedback. This improves stability, accuracy and adaptability.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":160,"alt":"Closed loop: input to compare point to controller to system to output, with the output returning through a sensor","els":[["a",65,45,111,45],["add",125,45],["a",139,45,190,45],["box",190,25,110,40,"Controller"],["a",300,45,350,45],["box",350,25,100,40,"System"],["a",450,45,500,45],["dot",475,45],["a",475,45,475,125,340,125],["box",240,105,100,40,"Sensor","dly"],["a",240,125,125,125,125,59],["t",35,49,"Input"],["t",530,49,"Output"],["t",125,20,"compare"],["t",100,35,"+","acc"],["t",140,75,"−","acc"],["t",290,157,"return path (feedback)","acc"]]}</script></figure>
+<p>Examples:</p>
+<ul>
+<li><strong>Thermostat</strong> in heating: adjusts heating from temperature feedback.</li>
+<li><strong>Autopilot</strong> in aircraft: corrects flight path errors by itself.</li>
+<li><strong>Robotics and automated manufacturing</strong>: uses live position feedback for precision.</li>
+<li><strong>Cruise control</strong>: adjusts the throttle to hold the set speed.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Open loop</td><td>A system that works without looking at its output</td></tr>
+<tr><td>Closed loop</td><td>A system that uses feedback to adjust its output</td></tr>
+<tr><td>Feedback</td><td>Information about the output sent back to the controller</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What makes a system open loop?","options":["It has a sensor on the output","It works without considering the output","It has two inputs","It runs on a computer"],"answer":1,"why":"An open loop system has no feedback from the output."},
+{"q":"Which of these is an open loop system?","options":["Autopilot","Cruise control","Toaster","Heating thermostat"],"answer":2,"why":"A toaster runs for a set time and does not check the toast."},
+{"q":"What does a closed loop system use to adjust its output?","options":["Feedback","A longer timer","A bigger input","Random changes"],"answer":0,"why":"Closed loop systems monitor the output and correct it using feedback."},
+{"q":"Which block appears on the return path of the closed loop diagram?","options":["Controller","Input","Timer","Sensor"],"answer":3,"why":"The sensor measures the output and sends it back to the comparison point."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Linear or Nonlinear · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="09-linear-or-nonlinear">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 15–16</p>
+<p>The second question is about the relationship between input and output. Is it linear?</p>
+
+<h2>Linear systems</h2>
+<p>A <strong>linear</strong> control system keeps a linear relationship between input and output. The principle of <strong>superposition</strong> holds: the response to several inputs together equals the sum of the responses to each input alone. Linear systems are easier to analyse and design with mathematics.</p>
+<pre data-lang="text"><code>If  u1 gives y1  and  u2 gives y2
+then  u1 + u2  gives  y1 + y2</code></pre>
+<p>For <code>y = 3u</code>: an input of 2 gives 6, an input of 4 gives 12, and an input of 6 gives 18, which is 6 + 12. (added example)</p>
+<p>Examples:</p>
+<ul>
+<li><strong>HVAC</strong> (heating, ventilation and air conditioning): controls temperature linearly from the user input.</li>
+<li><strong>Electric motor speed control</strong>: speed changes in proportion to input voltage.</li>
+<li><strong>Robot position control</strong>: moves arms precisely according to control signals.</li>
+<li><strong>Voltage regulation</strong> in power systems: keeps the supply voltage stable.</li>
+</ul>
+
+<h2>Nonlinear systems</h2>
+<p>A <strong>nonlinear</strong> control system has a complex, nonlinear relationship between input and output. Nonlinear equations govern it, so analysis and control are harder. You need it when a linear approximation is not good enough, especially in highly dynamic or chaotic systems.</p>
+<p>For <code>y = u * u</code>: inputs 2 and 3 give 4 and 9, but input 5 gives 25, not 13. Superposition fails. (added example)</p>
+<p>Examples:</p>
+<ul>
+<li><strong>Chaos theory</strong>: controlling systems with unpredictable behaviour in uncertain environments.</li>
+<li><strong>Biological systems</strong>: regulating enzyme reactions and genetic networks.</li>
+<li><strong>Aerospace maneuvering</strong>: keeping aircraft stable in changing flight conditions.</li>
+<li><strong>Flexible robots</strong>: adapting to nonlinear behaviour in parts that bend.</li>
+</ul>
+<div class="pair">
+<figure class="fig" data-fig><script type="application/json">{"w":260,"h":200,"x":[-3,3],"y":[-3,3],"ylabel":"output","xlabel":"input (linear)","lines":[[[-2.5,-2.5],[2.5,2.5]]],"alt":"Linear: a straight line through the origin"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"w":260,"h":200,"x":[-3,3],"y":[-3,3],"ylabel":"output","xlabel":"input (nonlinear)","smooth":[[[-2.5,-2.6],[-1.5,-0.6],[0,0],[1.5,0.6],[2.5,2.6]]],"alt":"Nonlinear: a curve"}</script></figure>
+</div>
+<p class="caption">Output against input. (added visual)</p>
+
+<h2>The diagrams in the lecture</h2>
+<p>The linear slide shows a state space block diagram. Input <code>u(t)</code> passes through <code>B(t)</code>, an integrator turns <code>ẋ(t)</code> into <code>x(t)</code>, <code>A(t)</code> feeds <code>x(t)</code> back, <code>C(t)</code> leads to the output, and <code>D(t)</code> connects the input straight to the output. You will study this form later in the course.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":200,"alt":"State space block diagram with B(t), integrator, A(t) feedback, C(t) and a direct D(t) path","els":[["a",15,90,75,90],["dot",45,90],["box",75,70,60,40,"B(t)"],["a",135,90,166,90],["add",180,90],["a",194,90,260,90],["box",260,70,60,40,"∫ dt"],["a",320,90,400,90],["dot",355,90],["box",400,70,60,40,"C(t)"],["a",460,90,496,90],["add",510,90],["a",524,90,570,90],["a",355,90,355,160,290,160],["box",230,140,60,40,"A(t)"],["a",230,160,180,160,180,104],["a",45,90,45,30,260,30],["box",260,10,60,40,"D(t)"],["a",320,30,510,30,510,76],["t",22,80,"u(t)"],["t",222,80,"ẋ(t)"],["t",375,80,"x(t)"]]}</script></figure>
+<p>The nonlinear slide shows a feedback loop: Reference → compare → Controller → System → System output, with a Sensor sending the measured output back.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Linear system</td><td>Input and output have a linear relationship</td></tr>
+<tr><td>Superposition</td><td>Response to a sum of inputs equals the sum of the responses</td></tr>
+<tr><td>Nonlinear system</td><td>Input and output have a nonlinear relationship</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the principle of superposition say?","options":["The output is always equal to the input","The response to multiple inputs is the sum of the individual responses","Only one input can act at a time","The output never changes with time"],"answer":1,"why":"This is the property that linear systems have."},
+{"q":"Why are linear systems popular in design?","options":["They need no input","They never need feedback","They are easier to analyse and design mathematically","They exist only in biology"],"answer":2,"why":"The slides say linear systems are easier to analyse and design."},
+{"q":"When do you need nonlinear control?","options":["When linear approximations are not good enough","When there is only one input","When the system is switched off","When superposition holds"],"answer":0,"why":"Highly dynamic or chaotic systems cannot be described well by a linear model."},
+{"q":"Which system obeys superposition? (added example)","options":["`y = u * u`","`y = sin(u)`","`y = u * u * u`","`y = 5u`"],"answer":3,"why":"Multiplying by a constant keeps sums: 5(u1 + u2) equals 5u1 + 5u2."}
+]</script>
+</body>
+</html>

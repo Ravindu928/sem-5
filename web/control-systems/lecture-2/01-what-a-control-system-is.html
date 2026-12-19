@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 What a Control System Is · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="01-what-a-control-system-is" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 2</p>
+<p>You want something to behave in a certain way: a motor to turn at one speed, a room to stay at one temperature. A <strong>control system</strong> is built to do that.</p>
+
+<h2>The definition</h2>
+<p>A <strong>control system</strong> is an interconnection of components forming a system configuration that will provide a desired system response.</p>
+<p>In plain words: parts are connected so that the whole thing does what you want.</p>
+
+<h2>The three basic parts</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":460,"h":80,"els":[["a",20,40,170,40],["box",170,20,120,40,"Process"],["a",290,40,440,40],["t",90,28,"Input"],["t",370,28,"Output"]],"alt":"Block diagram: input goes into the process block, which gives the output"}</script></figure>
+<ul>
+<li><strong>Input</strong> (also called the reference signal): the desired output set by the user.</li>
+<li><strong>Process</strong> (also called the plant or system): the system being controlled.</li>
+<li><strong>Output</strong>: the actual response of the system.</li>
+</ul>
+
+<h2>Desired and actual</h2>
+<p>The input is what you <strong>want</strong>. The output is what you <strong>get</strong>. A good control system keeps these two close.</p>
+<ol class="steps">
+<li>Input (what you want)</li>
+<li>Process (what is controlled)</li>
+<li>Output (what you get)</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Control system</td><td>Connected components that give a desired response.</td></tr>
+<tr><td>Reference signal</td><td>The input: the desired output set by the user.</td></tr>
+<tr><td>Plant</td><td>Another name for the process being controlled.</td></tr>
+<tr><td>Output</td><td>The actual response of the system.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a control system?","options":["Any machine that uses electricity","An interconnection of components that will provide a desired system response","A single sensor that reads a value","A program that stores measurements"],"answer":1,"why":"The definition is about connected components working to give a desired response."},
+{"q":"What is the reference signal?","options":["The actual response of the system","The system being controlled","The desired output set by the user","A disturbance from outside"],"answer":2,"why":"The input, or reference signal, says what you want the output to be."},
+{"q":"Which word means the same as \"process\" here?","options":["Plant","Reference","Output","Branch"],"answer":0,"why":"The process is also called the plant or system."},
+{"q":"A motor should spin at 100 rpm but spins at 95 rpm. What is 95 rpm?","options":["The input","The plant","The reference signal","The output"],"answer":3,"why":"The output is the actual response. (added example)"}
+]</script>
+</body>
+</html>

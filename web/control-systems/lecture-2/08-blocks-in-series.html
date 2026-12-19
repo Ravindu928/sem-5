@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Blocks in Series · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="08-blocks-in-series" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 11–12</p>
+<p>Two blocks are in <strong>series</strong> when the output of the first is the input of the second. You want one block <code>G(s)</code> that does the job of both.</p>
+
+<h2>The diagram</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":520,"h":80,"els":[["a",10,40,110,40],["box",110,20,100,40,"G₁(s)"],["a",210,40,310,40],["box",310,20,100,40,"G₂(s)"],["a",410,40,510,40],["t",60,28,"U(s)"],["t",260,28,"A(s)"],["t",460,28,"X(s)"]],"alt":"Series connection: U(s) into G1(s), giving A(s), into G2(s), giving X(s)"}</script></figure>
+<p class="note">Note: the slide titles say "<code>G(s)</code> and <code>G_2(s)</code>". The diagrams show <code>G_1(s)</code> and <code>G_2(s)</code>, which is what is meant.</p>
+
+<h2>Work it out</h2>
+<div class="math">X(s) = A(s) G_2(s)
+A(s) = U(s) G_1(s)
+X(s) = G_1(s) G_2(s) U(s)
+
+G(s) = {X(s)//U(s)} = G_1(s) G_2(s)</div>
+<p><strong>Blocks in series multiply.</strong></p>
+<p>Before and after: two boxes in a row become one box.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":520,"h":80,"els":[["a",10,40,180,40],["box",180,20,160,40,"G₁(s) G₂(s)","dly"],["a",340,40,510,40],["t",90,28,"U(s)"],["t",430,28,"X(s)"]],"alt":"One equivalent block G1(s) G2(s) from U(s) to X(s)"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Series connection</td><td>One block feeds straight into the next.</td></tr>
+<tr><td>Equivalent block</td><td>One block with the same input-output behaviour.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the overall transfer function of `G_1` and `G_2` in series?","options":["`G_1 + G_2`","`{G_1//G_2}`","`G_1 G_2`","`G_1 - G_2`"],"answer":2,"why":"The first output is multiplied again by the second block."},
+{"q":"In the series diagram, what is `A(s)`?","options":["`U(s) G_1(s)`","`U(s) G_2(s)`","`X(s) G_1(s)`","`G_1(s) G_2(s)`"],"answer":0,"why":"`A(s)` is the output of the first block."},
+{"q":"`G_1 = 3` and `G_2 = {1//s}`. What is `G`?","options":["`3 + {1//s}`","`{3//s}`","`{s//3}`","`3s`"],"answer":1,"why":"Multiply them: `3 · {1//s}`. (added example)"},
+{"q":"When are two blocks in series?","options":["When both get the same input","When their outputs are added","When one is on the feedback path","When the output of one is the input of the next"],"answer":3,"why":"The signal passes through one block and then the other."}
+]</script>
+</body>
+</html>

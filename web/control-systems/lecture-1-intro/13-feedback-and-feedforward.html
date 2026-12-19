@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Feedback and Feedforward · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="13-feedback-and-feedforward">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 21</p>
+<p>A <strong>disturbance</strong> is something unwanted from outside that pushes the output away, such as an open window in a heated room. (added explanation) The sixth question is how the system deals with it.</p>
+
+<h2>Feedback control</h2>
+<p>In a <strong>feedback</strong> control system, the output depends on feedback signals. The system processes these signals and uses them as inputs for adjustments. The slide adds that it includes resistors, transistors and electrical components.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":190,"alt":"Feedback: the input and the measured output go into the feedback controller, which sends a manipulated input to the process. A disturbance enters the process.","els":[["a",55,45,90,45],["box",90,20,205,50,"Feedback Controller","dly"],["a",195,70,195,145,370,145],["box",370,125,100,40,"Process"],["a",470,145,560,145],["dot",515,145],["a",515,145,515,45,295,45],["a",420,85,420,125],["t",30,49,"Input"],["t",420,77,"Disturbance"],["t",280,137,"manipulated input"],["t",540,135,"Output"],["t",400,35,"from the output","acc"]]}</script></figure>
+<p>Two kinds:</p>
+<ul>
+<li><strong>Positive feedback</strong> enhances the system response, for example in audio amplifiers.</li>
+<li><strong>Negative feedback</strong> stabilizes the system, for example in temperature control and cruise control.</li>
+</ul>
+
+<h2>Feedforward control</h2>
+<p>A <strong>feedforward</strong> control system acts before a disturbance affects the controlled variable. It measures the disturbance directly and adjusts in advance.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":180,"alt":"Feedforward: the disturbance goes both to the feed forward controller and into the process. The controller sends a manipulated input to the process.","els":[["a",55,55,80,55],["box",80,30,240,50,"Feed Forward Controller","dly"],["a",420,25,420,125],["dot",420,55],["a",420,55,320,55],["a",205,80,205,145,370,145],["box",370,125,100,40,"Process"],["a",470,145,560,145],["t",30,59,"Input"],["t",420,17,"Disturbance"],["t",290,137,"manipulated input"],["t",535,135,"Output"],["t",370,45,"measured","acc"]]}</script></figure>
+<ul>
+<li>It rejects disturbances before they affect the system.</li>
+<li>It is often used together with feedback control for better accuracy.</li>
+<li>It is sensitive to modeling errors, because it needs precise knowledge of the system.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Disturbance</td><td>An outside effect on the process</td></tr>
+<tr><td>Manipulated input</td><td>The input the controller changes to steer the process</td></tr>
+<tr><td>Positive feedback</td><td>Feedback that enhances the response</td></tr>
+<tr><td>Negative feedback</td><td>Feedback that stabilizes the system</td></tr>
+<tr><td>Feedforward</td><td>Acting on a measured disturbance before it has an effect</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does a feedforward controller measure to act early?","options":["The output after it changes","The disturbance","The price of the parts","The error signal only"],"answer":1,"why":"It measures disturbances directly and makes adjustments before they matter."},
+{"q":"Which kind of feedback stabilizes a system?","options":["Negative feedback","Positive feedback","No feedback","Feedforward"],"answer":0,"why":"Negative feedback stabilizes, as in temperature and cruise control."},
+{"q":"What is a weakness of feedforward control?","options":["It can never be combined with feedback","It acts only after the output changes","It has no controller","It is sensitive to modeling errors"],"answer":3,"why":"It needs precise knowledge of the system."},
+{"q":"Why use feedforward together with feedback?","options":["To remove the process","To stop measuring anything","To improve accuracy","To make the system open loop"],"answer":2,"why":"The slide says feedforward is often used alongside feedback for improved accuracy."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Closed-Loop Transfer Function · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="12-closed-loop-transfer-function" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 18–19</p>
+<p>The <strong>closed-loop transfer function</strong> <code>M(s)</code> replaces the whole loop with one block. You can write it using only <code>G(s)</code> and <code>H(s)</code>.</p>
+
+<h2>Three equations from the diagram</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":160,"els":[["a",10,50,126,50],["add",140,50],["a",154,50,290,50],["box",290,30,90,40,"G(s)"],["a",380,50,570,50],["dot",470,50],["w",470,50,470,130],["a",470,130,380,130],["box",290,110,90,40,"H(s)"],["a",290,130,140,130,140,64],["t",60,38,"R(s)"],["t",220,38,"U(s)"],["t",530,38,"Y(s)"],["t",215,120,"B(s)"],["t",119,40,"+","acc"],["t",157,82,"−","acc"]],"alt":"Feedback loop with G(s) forward and H(s) in the subtracted feedback path"}</script></figure>
+<div class="math">Y(s) = G(s) U(s)
+B(s) = H(s) Y(s)
+U(s) = R(s) - B(s)</div>
+
+<h2>Solve for Y over R</h2>
+<p>Put the last two into the first:</p>
+<div class="math">Y(s) = G(s)R(s) - G(s)H(s)Y(s)
+Y(s) (1 + G(s)H(s)) = G(s)R(s)
+
+M(s) = {Y(s)//R(s)} = {G(s)//1 + G(s)H(s)}</div>
+<p class="note">Note: slide 19 prints <code>Y(s) = G(s)R(s) - G(s)H(s)</code> with the last <code>Y(s)</code> missing. The line above has it restored.</p>
+
+<h2>Positive feedback</h2>
+<p>When the comparator <strong>adds</strong> the feedback, it is called <strong>positive feedback</strong>. The sign in the bottom line changes:</p>
+<div class="math">M(s) = {G(s)//1 - G(s)H(s)}</div>
+<p>When it subtracts, as in the diagram above, the bottom line has <code>+</code>. (This is usually called negative feedback.) (added example)</p>
+
+<h2>Two special cases</h2>
+<ul>
+<li><code>H = 1</code>: a <strong>unity feedback</strong> loop.</li>
+<li><code>H = 0</code>: the system is <strong>open loop</strong>. Then <code>M(s) = G(s)</code>. (added example)</li>
+</ul>
+<div class="tokens">
+<span class="tok"><b>G(s)</b><small>on top: forward path</small></span>
+<span class="tok"><b>/</b><small>over</small></span>
+<span class="tok"><b>1</b><small>one</small></span>
+<span class="tok hl"><b>+</b><small>flips to - for positive feedback</small></span>
+<span class="tok"><b>G(s)H(s)</b><small>loop transfer function</small></span>
+</div>
+<p class="caption">Forward over one plus loop.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Closed-loop transfer function</td><td><code>M(s) = {Y(s)//R(s)}</code>.</td></tr>
+<tr><td>Positive feedback</td><td>The comparator adds the feedback signal.</td></tr>
+<tr><td>Unity feedback</td><td>A loop with <code>H = 1</code>.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"With the feedback subtracted, what is `M(s)`?","options":["`{G//1 - GH}`","`{GH//1 + G}`","`{G//1 + GH}`","`{1//1 + GH}`"],"answer":2,"why":"Solving `Y(1 + GH) = GR` gives this."},
+{"q":"What changes with positive feedback?","options":["The bottom becomes `1 - GH`","The top becomes `-G`","`H` moves to the top","Nothing"],"answer":0,"why":"Adding the feedback flips the sign in the denominator."},
+{"q":"What is a unity feedback loop?","options":["`G = 1`","`H = 0`","`GH = 0`","`H = 1`"],"answer":3,"why":"Unity means the feedback transfer function is one."},
+{"q":"What is the system when `H = 0`?","options":["Unity feedback","Open loop","Positive feedback","A parallel connection"],"answer":1,"why":"Nothing returns to the comparator."}
+]</script>
+</body>
+</html>

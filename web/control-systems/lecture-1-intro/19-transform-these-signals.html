@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 Transform These Signals · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="19-transform-these-signals" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 23–25</p>
+<p>This lab practises L16, L17 and L18.</p>
+<h2>Brief</h2>
+<p>Find each transform by matching a row of the table. You do not need to solve any integral. This is the last practice of the chapter.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Transform to F(s):
+  1) u(t)
+  2) t u(t)
+  3) e^(3t)
+  4) sin(2t)
+  5) t^3
+  6) e^(2t) cos(3t)
+  7) δ(t - 2)
+  8) u(t - 4)
+
+Invert to f(t):
+  9)  s/(s² + 25)
+  10) 4/(s² + 16)
+  11) 1/(s + 5)</code></pre>
+<p>These exercises are added examples that use the table from the slides.</p>
+<h2>Expected result</h2>
+<p>Eight functions of <code>s</code> and three functions of <code>t</code>.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For each of 1) to 8), write the table pair you use and the values of `a`, `b`, `c` or `n`.","Write each `F(s)`.","For 9) to 11), find the pair whose `F(s)` has the same shape, then write `f(t)`."],
+"hints":["`n!` means `n × (n-1) × ... × 1`, so `3! = 6`.","In 11), write `s + 5` as `s - (-5)` to find `a`."],
+"solution":{"code":"1) 1/s\n2) 1/s²                    (t^n with n = 1)\n3) 1/(s - 3)               (a = 3)\n4) 2/(s² + 4)              (a = 2)\n5) 6/s^4                   (n = 3, 3! = 6)\n6) (s - 2)/((s - 2)² + 9)  (a = 2, b = 3)\n7) e^(-2s)                 (c = 2)\n8) e^(-4s)/s               (c = 4)\n9)  cos(5t)                (a = 5)\n10) sin(4t)                (a = 4)\n11) e^(-5t)                (a = -5)","note":"Match the shape first, then read off the constants. An `s` on top points to cosine, and a constant on top points to sine."}
+}</script>
+</body>
+</html>

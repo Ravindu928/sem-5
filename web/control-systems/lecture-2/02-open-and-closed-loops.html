@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Open and Closed Loops · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="02-open-and-closed-loops" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 3–4</p>
+<p>Does the system look at what it actually produced? That one question splits control systems into two kinds.</p>
+
+<h2>Open loop</h2>
+<p>An <strong>open-loop control system</strong> uses an <strong>actuating device</strong> (the part that drives the process) to control the process directly, <strong>without using feedback</strong>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":610,"h":80,"els":[["a",5,40,185,40],["box",185,20,170,40,"Actuating Device"],["a",355,40,400,40],["box",400,20,100,40,"Process"],["a",500,40,600,40],["t",95,28,"Desired output response"],["t",550,28,"Output"]],"alt":"Open-loop diagram: desired output response, actuating device, process, output"}</script></figure>
+<p>The signal only moves forward.</p>
+
+<h2>Closed loop</h2>
+<p>A <strong>closed-loop control system</strong> measures the output and feeds that signal back. It compares it with the desired input (the reference or command).</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":610,"h":150,"els":[["shade",115,62,415,80],["a",5,40,65,40],["box",65,20,115,40,"Comparison"],["a",180,40,210,40],["box",210,20,115,40,"Controller"],["a",325,40,360,40],["box",360,20,95,40,"Process"],["a",455,40,600,40],["dot",520,40],["w",520,40,520,115],["a",520,115,365,115],["box",225,95,140,40,"Measurement"],["a",225,115,122,115,122,60],["t",35,28,"Desired"],["t",565,28,"Output"],["t",470,104,"return path","acc"]],"alt":"Closed-loop diagram: desired input, comparison, controller, process, output, with a highlighted return path through a measurement block back to the comparison"}</script></figure>
+<p class="caption">No return path: open loop. Return path: closed loop.</p>
+<p><strong>Feedback</strong> means sending a measurement of the output back towards the input.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Open loop</td><td>Control without using feedback.</td></tr>
+<tr><td>Closed loop</td><td>Control that measures the output and compares it with the input.</td></tr>
+<tr><td>Actuating device</td><td>The part that drives the process.</td></tr>
+<tr><td>Feedback</td><td>The measured output sent back for comparison.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is missing from an open-loop system?","options":["A process","An input","Feedback","An actuating device"],"answer":2,"why":"An open-loop system controls the process directly without using feedback."},
+{"q":"In a closed-loop system, what is compared with the desired input?","options":["The feedback of the measured output","The size of the controller","The name of the process","The input with itself"],"answer":0,"why":"The output is measured, fed back and compared with the reference."},
+{"q":"Which block sits on the return path of the closed-loop diagram?","options":["Process","Controller","Comparison","Measurement"],"answer":3,"why":"The measurement block takes the output and sends it back to the comparison."},
+{"q":"Which chain describes an open-loop system?","options":["Desired response → process → measurement → comparison","Desired response → actuating device → process → output","Output → comparison → controller → input","Desired response → comparison → controller → process → measurement"],"answer":1,"why":"The open-loop chain only runs forward."}
+]</script>
+</body>
+</html>

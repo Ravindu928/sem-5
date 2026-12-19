@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Blocks in Parallel · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="09-blocks-in-parallel" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 13–14</p>
+<p>Two blocks are in <strong>parallel</strong> when both get the same input and their outputs are combined at a summing point.</p>
+
+<h2>The diagram</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":170,"els":[["w",10,85,110,85],["dot",110,85],["a",110,85,110,40,220,40],["a",110,85,110,130,220,130],["box",220,20,100,40,"G₁(s)"],["box",220,110,100,40,"G₂(s)"],["a",320,40,450,40,450,71],["a",320,130,450,130,450,99],["add",450,85],["a",464,85,570,85],["t",45,73,"U(s)"],["t",98,106,"P","acc"],["t",165,32,"A₁(s)"],["t",165,148,"A₁(s)"],["t",380,32,"A₂(s)"],["t",380,148,"A₃(s)"],["t",530,73,"X(s)"],["t",466,62,"+","acc"],["t",466,117,"+","acc"]],"alt":"Parallel connection: U(s) splits at point P into G1(s) and G2(s), whose outputs are added at a summing point to give X(s)"}</script></figure>
+<p><code>P</code> is a <strong>branch point</strong>: the signal splits, and each path gets the whole signal.</p>
+
+<h2>Work it out</h2>
+<div class="math">A_1(s) = U(s)
+A_2(s) = A_1(s) G_1(s)
+A_3(s) = A_1(s) G_2(s)
+X(s)  = A_2(s) + A_3(s)
+X(s)  = U(s) (G_1(s) + G_2(s))
+
+G(s)  = {X(s)//U(s)} = G_1(s) + G_2(s)</div>
+<p><strong>Blocks in parallel add.</strong> If a sign at the summing point were <code>-</code>, that term would be subtracted. (added example)</p>
+<p>Before and after: the two-path picture becomes one box.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":520,"h":80,"els":[["a",10,40,165,40],["box",165,20,190,40,"G₁(s) + G₂(s)","dly"],["a",355,40,510,40],["t",85,28,"U(s)"],["t",435,28,"X(s)"]],"alt":"One equivalent block G1(s) plus G2(s) from U(s) to X(s)"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Parallel connection</td><td>Same input, outputs combined at a summing point.</td></tr>
+<tr><td>Branch point</td><td>A point where one signal splits into two paths.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the overall transfer function of `G_1` and `G_2` in parallel with `+` signs?","options":["`G_1 G_2`","`{G_1//1 + G_2}`","`{G_1//G_2}`","`G_1 + G_2`"],"answer":3,"why":"Both act on the same input and the results are added."},
+{"q":"`U(s)` splits at point `P`. What does each branch carry?","options":["`U(s)`","`{U(s)//2}`","`2U(s)`","`X(s)`"],"answer":0,"why":"`A_1(s) = U(s)` on both branches. The signal is not shared out."},
+{"q":"`G_1 = {2//s}` and `G_2 = {3//s}`. What is the parallel result?","options":["`{6//s^2}`","`{5//s}`","`{2//3}`","`{5//2s}`"],"answer":1,"why":"Add them: `{2//s} + {3//s} = {5//s}`. (added example)"},
+{"q":"What joins the two outputs?","options":["A branch point","A third block in series","A summing point","A sensor"],"answer":2,"why":"The summing point forms `X(s) = A_2(s) + A_3(s)`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Parts of a Feedback Loop · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="11-parts-of-a-feedback-loop" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 15–17</p>
+<p>A feedback control system is also known as a <strong>closed-loop system</strong>. The controlled variable is fed back and compared with the reference input. The comparison gives an error signal, which is used to drive the system.</p>
+
+<h2>The standard loop</h2>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":160,"els":[["a",10,50,126,50],["add",140,50],["a",154,50,290,50],["box",290,30,90,40,"G(s)"],["a",380,50,570,50],["dot",470,50],["w",470,50,470,130],["a",470,130,380,130],["box",290,110,90,40,"H(s)"],["a",290,130,140,130,140,64],["t",60,38,"R(s)"],["t",60,68,"r(t)"],["t",220,38,"U(s)"],["t",220,68,"u(t)"],["t",530,38,"Y(s)"],["t",530,68,"y(t)"],["t",215,120,"B(s), b(t)"],["t",119,40,"+","acc"],["t",157,82,"−","acc"]],"alt":"Standard feedback loop: R(s) into a summing point, U(s) into G(s), output Y(s), fed back through H(s) as B(s) and subtracted"}</script></figure>
+<p>A necessary part of every feedback control system is an <strong>output sensor</strong>. It converts the output signal to a quantity with the <strong>same units</strong> as the reference input, so the two can be compared.</p>
+<p>Tap a label to see its name.</p>
+<div class="chain">
+<details><summary><code>R(s)</code></summary><p>reference input (command)</p></details>
+<details><summary><code>U(s)</code></summary><p>actuating signal</p></details>
+<details><summary><code>G(s)</code></summary><p>forward-path transfer function</p></details>
+<details><summary><code>Y(s)</code></summary><p>output (controlled variable)</p></details>
+<details><summary><code>H(s)</code></summary><p>feedback transfer function</p></details>
+<details><summary><code>B(s)</code></summary><p>feedback signal</p></details>
+</div>
+
+<h2>The names</h2>
+<table class="tbl">
+<thead><tr><th>Symbol</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td><code>r(t)</code>, <code>R(s)</code></td><td>reference input (command)</td></tr>
+<tr><td><code>y(t)</code>, <code>Y(s)</code></td><td>output (controlled variable)</td></tr>
+<tr><td><code>b(t)</code>, <code>B(s)</code></td><td>feedback signal</td></tr>
+<tr><td><code>u(t)</code>, <code>U(s)</code></td><td>actuating signal. It equals the error signal <code>e(t)</code>, <code>E(s)</code> when <code>H(s) = 1</code></td></tr>
+<tr><td><code>G(s)</code></td><td>forward-path transfer function</td></tr>
+<tr><td><code>H(s)</code></td><td>feedback transfer function</td></tr>
+<tr><td><code>G(s)H(s)</code> = <code>L(s)</code></td><td>loop transfer function</td></tr>
+<tr><td><code>M(s) = {Y(s)//R(s)}</code></td><td>closed-loop (system) transfer function</td></tr>
+</tbody>
+</table>
+
+<h2>A real loop, cruise control</h2>
+<p>The reference <code>r</code> comes from the cruise control lever. The speed <code>y</code> comes from the speedometer. A small computer sends the command <code>u</code> to the engine.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":580,"h":100,"els":[["box",10,10,150,36,"Lever"],["box",10,58,150,36,"Speedometer"],["a",160,28,235,28,235,42,260,42],["a",160,76,235,76,235,62,260,62],["box",260,30,120,44,"Computer"],["a",380,52,460,52],["box",460,30,110,44,"Engine"],["t",200,20,"r"],["t",200,68,"y"],["t",420,42,"u"]],"alt":"Cruise control: the lever gives r and the speedometer gives y to a computer, which sends u to the engine"}</script></figure>
+<pre data-lang="text"><code>program CruiseControl
+repeat
+   r = getReferenceMeasurement
+   y = getSpeedMeasurement
+   u = K*(r-y);
+   sendCommandToEngine(u)
+end</code></pre>
+<p><code>K*(r-y)</code> is a constant <code>K</code> times the error. If the car is too slow, <code>r - y</code> is positive, so the engine gets a positive command.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Output sensor</td><td>Converts the output to the units of the reference.</td></tr>
+<tr><td>Forward path</td><td>The path from the error to the output, <code>G(s)</code>.</td></tr>
+<tr><td>Loop transfer function</td><td><code>L(s) = G(s)H(s)</code>.</td></tr>
+<tr><td>Actuating signal</td><td><code>u</code>, the signal that drives the forward path.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the loop transfer function?","options":["`G(s) + H(s)`","`G(s)H(s)`","`{G(s)//H(s)}`","`{Y(s)//R(s)}`"],"answer":1,"why":"`L(s) = G(s)H(s)`."},
+{"q":"Why does a feedback system need an output sensor?","options":["To make the output larger","To create the reference input","To remove the summing point","To convert the output to the same units as the reference input"],"answer":3,"why":"Only quantities with the same units can be compared."},
+{"q":"When is the actuating signal equal to the error signal?","options":["When `H(s) = 1`","When `G(s) = 0`","When `R(s) = 0`","Always"],"answer":0,"why":"With `H = 1`, `u = r - y`, which is the error."},
+{"q":"In the cruise control program, what is `y`?","options":["The engine command","The chosen speed","The measured speed","The constant gain"],"answer":2,"why":"`y = getSpeedMeasurement`."}
+]</script>
+</body>
+</html>

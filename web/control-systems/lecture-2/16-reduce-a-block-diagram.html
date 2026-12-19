@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Reduce a Block Diagram · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-2" data-page="16-reduce-a-block-diagram" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 26–29</p>
+<p><strong>Block diagram reduction</strong> means shrinking a diagram, one rule at a time, until one block is left.</p>
+
+<h2>The procedure</h2>
+<ol>
+<li>Reduce the blocks connected in series.</li>
+<li>Reduce the blocks connected in parallel.</li>
+<li>Reduce the minor (inner) feedback loops.</li>
+<li>Try to shift branch points towards the right and summing points towards the left.</li>
+<li>Repeat steps 1 to 4 until a simple form is obtained.</li>
+<li>Obtain the transfer function of the overall system.</li>
+</ol>
+
+<h2>Example 01, the diagram</h2>
+<p>Find <code>{C(s)//R(s)}</code>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":640,"h":220,"els":[["a",4,60,36,60],["add",50,60],["a",64,60,91,60],["add",105,60],["a",119,60,145,60],["box",145,42,55,36,"G₁"],["a",200,60,225,60],["box",225,42,55,36,"G₂"],["w",280,60,320,60],["dot",320,60],["a",320,60,360,60],["box",360,42,55,36,"G₃"],["a",415,60,491,60],["add",505,60],["a",519,60,635,60],["dot",560,60],["a",320,60,320,20,360,20],["box",360,2,55,36,"G₄"],["a",415,20,505,20,505,46],["w",320,60,320,130],["a",320,130,235,130],["box",180,112,55,36,"H₁"],["a",180,130,105,130,105,74],["w",560,60,560,190],["a",560,190,345,190],["box",290,172,55,36,"H₂"],["a",290,190,50,190,50,74],["t",18,48,"R(s)"],["t",605,48,"C(s)"],["t",38,42,"S1"],["t",93,42,"S2"],["t",535,82,"S3"],["t",33,75,"+","acc"],["t",62,90,"+","acc"],["t",84,54,"+","acc"],["t",118,90,"−","acc"],["t",483,54,"+","acc"],["t",519,40,"+","acc"]],"alt":"Original diagram: R(s), summing points S1 and S2, G1, G2, then G3 in parallel with G4 into S3, giving C(s), with H1 subtracted at S2 and H2 added at S1"}</script></figure>
+<p><code>H_1</code> is subtracted. <code>H_2</code> is added. (The <code>+</code> on the <code>G_4</code> input of <code>S3</code> is implied by the slide's result.)</p>
+
+<h2>Series, then parallel</h2>
+<ul>
+<li>Step 1: <code>G_1</code> and <code>G_2</code> are in series, giving <code>G_1 G_2</code>.</li>
+<li>Step 2: <code>G_3</code> and <code>G_4</code> are in parallel, giving <code>G_3 + G_4</code>.</li>
+</ul>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":640,"h":180,"els":[["a",4,40,36,40],["add",50,40],["a",64,40,91,40],["add",105,40],["a",119,40,160,40],["box",160,22,100,36,"G₁G₂"],["a",260,40,360,40],["dot",310,40],["box",360,22,120,36,"G₃ + G₄"],["a",480,40,635,40],["dot",550,40],["w",310,40,310,100],["a",310,100,245,100],["box",190,82,55,36,"H₁"],["a",190,100,105,100,105,54],["w",550,40,550,155],["a",550,155,345,155],["box",290,137,55,36,"H₂"],["a",290,155,50,155,50,54],["t",18,28,"R"],["t",605,28,"C"],["t",33,55,"+","acc"],["t",62,70,"+","acc"],["t",84,34,"+","acc"],["t",118,70,"−","acc"]],"alt":"After series and parallel: blocks G1 G2 and G3 plus G4, with the H1 inner loop and H2 outer loop"}</script></figure>
+
+<h2>Close the loops</h2>
+<p>The inner loop (<code>G_1 G_2</code> with <code>H_1</code>) is negative feedback:</p>
+<div class="math">{G_1 G_2//1 + G_1 G_2 H_1}</div>
+<p>Put it in series with <code>G_3 + G_4</code>:</p>
+<div class="math">{G_1 G_2 (G_3 + G_4)//1 + G_1 G_2 H_1}</div>
+<p>The outer loop with <code>H_2</code> is <strong>positive</strong> feedback, so use <code>1 - GH</code>. The result is:</p>
+<div class="math">{C(s)//R(s)} = {G_1 G_2 (G_3 + G_4)//1 + G_1 G_2 H_1 - G_1 G_2 (G_3 + G_4) H_2}</div>
+<p>Move the slider to replay the whole reduction.</p>
+<figure class="fig" data-fig><script type="application/json">{"slider":{"kind":"stepper","label":"Step","min":1,"max":5,"step":1,"value":1,"frames":[
+{"text":"1 of 5: original","fig":{"type":"bd","w":640,"h":220,"els":[["a",4,60,36,60],["add",50,60],["a",64,60,91,60],["add",105,60],["a",119,60,145,60],["box",145,42,55,36,"G₁"],["a",200,60,225,60],["box",225,42,55,36,"G₂"],["w",280,60,320,60],["dot",320,60],["a",320,60,360,60],["box",360,42,55,36,"G₃"],["a",415,60,491,60],["add",505,60],["a",519,60,635,60],["dot",560,60],["a",320,60,320,20,360,20],["box",360,2,55,36,"G₄"],["a",415,20,505,20,505,46],["w",320,60,320,130],["a",320,130,235,130],["box",180,112,55,36,"H₁"],["a",180,130,105,130,105,74],["w",560,60,560,190],["a",560,190,345,190],["box",290,172,55,36,"H₂"],["a",290,190,50,190,50,74],["t",18,48,"R(s)"],["t",605,48,"C(s)"],["t",33,75,"+","acc"],["t",62,90,"+","acc"],["t",84,54,"+","acc"],["t",118,90,"−","acc"],["t",483,54,"+","acc"],["t",519,40,"+","acc"]],"alt":"Original diagram"}},
+{"text":"2 of 5: series done","fig":{"type":"bd","w":640,"h":220,"els":[["a",4,60,36,60],["add",50,60],["a",64,60,91,60],["add",105,60],["a",119,60,165,60],["box",165,42,100,36,"G₁G₂","dly"],["w",265,60,320,60],["dot",320,60],["a",320,60,360,60],["box",360,42,55,36,"G₃"],["a",415,60,491,60],["add",505,60],["a",519,60,635,60],["dot",560,60],["a",320,60,320,20,360,20],["box",360,2,55,36,"G₄"],["a",415,20,505,20,505,46],["w",320,60,320,130],["a",320,130,235,130],["box",180,112,55,36,"H₁"],["a",180,130,105,130,105,74],["w",560,60,560,190],["a",560,190,345,190],["box",290,172,55,36,"H₂"],["a",290,190,50,190,50,74],["t",18,48,"R(s)"],["t",605,48,"C(s)"],["t",33,75,"+","acc"],["t",62,90,"+","acc"],["t",84,54,"+","acc"],["t",118,90,"−","acc"],["t",483,54,"+","acc"],["t",519,40,"+","acc"]],"alt":"G1 and G2 combined into G1 G2"}},
+{"text":"3 of 5: parallel done","fig":{"type":"bd","w":640,"h":180,"els":[["a",4,40,36,40],["add",50,40],["a",64,40,91,40],["add",105,40],["a",119,40,160,40],["box",160,22,100,36,"G₁G₂"],["a",260,40,360,40],["dot",310,40],["box",360,22,120,36,"G₃ + G₄","dly"],["a",480,40,635,40],["dot",550,40],["w",310,40,310,100],["a",310,100,245,100],["box",190,82,55,36,"H₁"],["a",190,100,105,100,105,54],["w",550,40,550,155],["a",550,155,345,155],["box",290,137,55,36,"H₂"],["a",290,155,50,155,50,54],["t",18,28,"R"],["t",605,28,"C"],["t",33,55,"+","acc"],["t",62,70,"+","acc"],["t",84,34,"+","acc"],["t",118,70,"−","acc"]],"alt":"G3 and G4 combined into G3 plus G4"}},
+{"text":"4 of 5: inner loop done","fig":{"type":"bd","w":640,"h":160,"els":[["a",4,45,36,45],["add",50,45],["a",64,45,110,45],["box",110,18,200,54,"","dly"],["t",210,39,"G₁G₂","big"],["w",135,45,285,45],["t",210,64,"1 + G₁G₂H₁","big"],["a",310,45,360,45],["box",360,27,120,36,"G₃ + G₄"],["a",480,45,635,45],["dot",550,45],["w",550,45,550,135],["a",550,135,345,135],["box",290,117,55,36,"H₂"],["a",290,135,50,135,50,59],["t",18,33,"R"],["t",605,33,"C"],["t",33,60,"+","acc"],["t",62,75,"+","acc"]],"alt":"Inner loop closed: G1 G2 over 1 plus G1 G2 H1, then G3 plus G4, with H2 added back"}},
+{"text":"5 of 5: one block","fig":{"type":"bd","w":640,"h":90,"els":[["a",10,45,130,45],["box",130,15,380,60,"","dly"],["t",320,37,"G₁G₂(G₃ + G₄)","big"],["w",150,45,490,45],["t",320,66,"1 + G₁G₂H₁ − G₁G₂(G₃ + G₄)H₂","big"],["a",510,45,630,45],["t",65,33,"R(s)"],["t",575,33,"C(s)"]],"alt":"One block: G1 G2 times G3 plus G4, over 1 plus G1 G2 H1 minus G1 G2 times G3 plus G4 times H2"}}
+]}}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Block diagram reduction</td><td>Simplifying a diagram to one equivalent block.</td></tr>
+<tr><td>Minor loop</td><td>A feedback loop inside a larger loop.</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What do you reduce first in the procedure?","options":["The outer loop","Blocks in series","The summing points","The overall transfer function"],"answer":1,"why":"Step 1 is to reduce blocks connected in series."},
+{"q":"In Example 01, how do `G_3` and `G_4` combine?","options":["`G_3 G_4`","`{G_3//1 + G_4}`","`G_3 - G_4`","`G_3 + G_4`"],"answer":3,"why":"They are in parallel, so they add."},
+{"q":"Why is there a minus before `G_1 G_2 (G_3 + G_4) H_2`?","options":["Because `H_2` is added at `S1`, which is positive feedback","Because `H_2` is subtracted at `S1`","Because `G_4` is subtracted","Because series blocks subtract"],"answer":0,"why":"Positive feedback gives `1 - GH` in the denominator."},
+{"q":"Which way does step 4 try to move summing points?","options":["Down","Towards the right","Towards the left","They are never moved"],"answer":2,"why":"Branch points go right and summing points go left."}
+]</script>
+</body>
+</html>

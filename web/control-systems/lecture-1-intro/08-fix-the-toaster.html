@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Fix the Toaster · Control systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="control-systems" data-lesson="lecture-1-intro" data-page="08-fix-the-toaster">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">Slides · 13–14</p>
+<p>This lab practises L7.</p>
+<h2>Brief</h2>
+<p>A toaster runs for a set time, so the toast can come out too pale or burnt. Redesign it so that it uses feedback.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Input (time setting) --&gt; Controller (timer) --&gt; Heater and bread --&gt; Toast</code></pre>
+<p>The starting toaster is from the slides. The redesign is an added exercise.</p>
+<h2>Expected result</h2>
+<p>A loop where the toast is measured, compared with the wanted result, and the heating changes because of that difference.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Say why the starting toaster is open loop.","Choose what the toaster should measure.","Draw the new loop with a sensor and a comparison point.","Name the input, controller, process, output and feedback of your design."],
+"hints":["The user does not really want \"2 minutes\". The user wants a certain level of browning.","Add a sensor that reads the colour of the toast and send its signal back to a comparison point."],
+"solution":{"code":"Wanted browning --> ( compare ) --> Controller --> Heater and bread --> Toast\n                        ^                                                 |\n                        +----------------- Colour sensor <----------------+","note":"The old toaster never checks the toast, so it is open loop. In the new design the input is the wanted browning, the process is the heater and bread, the output is the toast colour, and the colour sensor gives the feedback. The controller stops heating when the measured colour matches the wanted colour."}
+}</script>
+</body>
+</html>
