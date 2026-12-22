@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Packets and Cables · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="13-packets-and-cables" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 28</p>
+<p>This lab practises L10, L11 and L12.</p>
+<h2>Brief</h2>
+<p>This is Exercise 3 from the lecture. In each problem, write down <code>n</code> and <code>p</code> before you calculate.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Problem 1. A communication system transmits packets of 10 bits. Each bit is independently
+received in error with probability 0.01. A packet is acceptable if it contains no more
+than 1 bit error.
+
+Problem 2. A bridge has 8 independently functioning support cables. Each cable has a
+probability of 0.02 of failing under extreme wind.</code></pre>
+<h2>Expected result</h2>
+<p>Two answers for the packets and three for the bridge.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the probability that a packet is acceptable.","If 100 packets are sent, find the expected number of acceptable packets.","For the bridge, find the probability that exactly one cable fails.","Find the probability that at least two cables fail.","Find the mean and variance of the number of failing cables."],
+"hints":["\"No more than 1 error\" means `X = 0` or `X = 1`.","For task 2, each packet is a new trial with success probability equal to your answer to task 1.","\"At least two\" is one minus the chance of zero or one."],
+"solution":{"math":"Problem 1.  X = number of bit errors ~ Binomial(10, 0.01)\nP(X = 0) = 0.99^10 ≈ 0.9044\nP(X = 1) = 10 (0.01)(0.99)^9 ≈ 0.0914\nP(acceptable) = P(X ≤ 1) ≈ 0.9957\nExpected acceptable packets = 100 × 0.9957 ≈ 99.57\n\nProblem 2.  Y = number of failing cables ~ Binomial(8, 0.02)\nP(Y = 0) = 0.98^8 ≈ 0.8508\nP(Y = 1) = 8 (0.02)(0.98)^7 ≈ 0.1389\nP(Y ≥ 2) = 1 − 0.8508 − 0.1389 ≈ 0.0103\nE(Y)   = 8 × 0.02 = 0.16\nVar(Y) = 8 × 0.02 × 0.98 = 0.1568","note":"Task 2 uses the binomial mean twice: once inside a packet, and once across the 100 packets."}
+}</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Combinations · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="15-combinations">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 38–40</p>
+<p>Sometimes you only care who is chosen, not in which order. That is a combination.</p>
+
+<h2>Combinations</h2>
+<p>A <strong>combination</strong> is a selection of objects where order does not matter. The number of combinations of <code>n</code> objects taken <code>r</code> at a time is:</p>
+<pre data-lang="text"><code>nCr = (n choose r) = n! / (r! (n − r)!)</code></pre>
+<p>Example: from 10 concrete cubes, 3 are selected for testing. How many different groups can be formed?</p>
+<pre data-lang="text"><code>10C3 = 10! / (3! 7!) = 120</code></pre>
+
+<h2>Permutation or combination?</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th><span aria-label="Property"></span></th><th>Permutations</th><th>Combinations</th></tr></thead>
+<tbody>
+<tr><td>Order</td><td>matters</td><td>does not matter</td></tr>
+<tr><td>Examples</td><td>arranging tasks on an assembly line, assigning passwords to devices</td><td>selecting samples for testing, choosing team members</td></tr>
+<tr><td>Formula</td><td><code>n! / (n−r)!</code></td><td><code>n! / (r! (n−r)!)</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Probability by counting</h2>
+<p>When outcomes are equally likely:</p>
+<pre data-lang="text"><code>P(A) = number of ways A can occur / total number of outcomes</code></pre>
+<p>Example: a lot has 8 good and 4 defective components. Three are selected at random. What is the probability that exactly 1 is defective?</p>
+<p>Choose 1 of the 4 defective, and 2 of the 8 good. Divide by all ways to choose 3 of 12.</p>
+<pre data-lang="text"><code>P = (4C1 × 8C2) / 12C3 = (4 × 28) / 220 = 112 / 220 ≈ 0.509</code></pre>
+
+<figure class="fig">
+<svg viewBox="0 0 560 140" role="img" aria-label="8 green good parts and 4 red defective parts. A group of 3 is picked with 1 red and 2 green.">
+<g class="pt hl"><circle cx="30" cy="40" r="12"/><circle cx="65" cy="40" r="12"/><circle cx="100" cy="40" r="12"/><circle cx="135" cy="40" r="12"/><circle cx="170" cy="40" r="12"/><circle cx="205" cy="40" r="12"/><circle cx="240" cy="40" r="12"/><circle cx="275" cy="40" r="12"/></g>
+<g class="bad"><circle cx="30" cy="90" r="12"/><circle cx="65" cy="90" r="12"/><circle cx="100" cy="90" r="12"/><circle cx="135" cy="90" r="12"/></g>
+<text x="152" y="128" text-anchor="middle">8 good (green), 4 defective (red)</text>
+<path d="M310 65H375" class="wire"/><path d="M385 65L373 59V71Z" class="head bd"/><text x="347" y="54" class="acc" text-anchor="middle">pick 3</text>
+<rect x="400" y="35" width="140" height="60" rx="30" class="wire"/>
+<circle cx="430" cy="65" r="12" class="bad"/><circle cx="470" cy="65" r="12" class="pt hl"/><circle cx="510" cy="65" r="12" class="pt hl"/>
+<text x="470" y="118" text-anchor="middle">1 red, 2 green</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Combination</td><td>A selection where order does not matter</td></tr>
+<tr><td><code>nCr</code></td><td>Number of ways to choose <code>r</code> objects from <code>n</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which task is a combination problem?","options":["Arranging tasks on an assembly line","Assigning passwords to devices","Selecting samples for testing","Ranking runners in a race"],"answer":2,"why":"For a test sample, only which items are chosen matters."},
+{"q":"What is `10C3`?","options":["120","720","30","1000"],"answer":0,"why":"`10! / (3! 7!) = 120`."},
+{"q":"From 8 good and 4 defective parts you pick 3. Which counts the ways to get exactly 1 defective?","options":["`4C1 + 8C2`","`4C1 × 8C2`","`12C1`","`4C3`"],"answer":1,"why":"You need 1 defective and 2 good, so you multiply the two counts."},
+{"q":"How is `nCr` related to `nPr`?","options":["`nCr = nPr × r!`","They are always equal","`nCr = nPr − r`","`nCr = nPr / r!`"],"answer":3,"why":"The formula for `nCr` has an extra `r!` in the denominator, which removes the ordering."}
+]</script>
+</body>
+</html>

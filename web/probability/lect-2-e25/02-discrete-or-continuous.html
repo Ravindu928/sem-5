@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Discrete or Continuous · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="02-discrete-or-continuous" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6–7</p>
+<p>Random variables come in two types: <strong>discrete</strong> and <strong>continuous</strong>. The type decides which tools you use. This chapter is about the discrete type.</p>
+
+<h2>Two families</h2>
+<p>A <strong>discrete</strong> random variable can take only distinct, separate values. You usually <strong>count</strong> it. (added note)</p>
+<p>A <strong>continuous</strong> random variable is something you usually <strong>measure</strong>, such as a length or a time. (added note)</p>
+<figure class="fig">
+<svg viewBox="0 0 560 240" role="img" aria-label="Tree: random variables split into discrete, drawn as separate bars that get shorter from left to right, and continuous, drawn as a smooth bell-shaped curve.">
+<rect x="195" y="10" width="170" height="34" rx="6" class="zblk"/><text class="big" x="280" y="32" text-anchor="middle">Random Variables</text>
+<path d="M280 44V60M140 60H420M140 60V76M420 60V76" class="wire"/>
+<rect x="80" y="76" width="120" height="34" rx="6" class="zblk"/><text class="big" x="140" y="98" text-anchor="middle">Discrete</text>
+<rect x="360" y="76" width="120" height="34" rx="6" class="zblk"/><text class="big" x="420" y="98" text-anchor="middle">Continuous</text>
+<g class="pt hl"><rect x="78" y="132" width="16" height="90"/><rect x="108" y="152" width="16" height="70"/><rect x="138" y="170" width="16" height="52"/><rect x="168" y="188" width="16" height="34"/><rect x="198" y="204" width="16" height="18"/></g>
+<path d="M65 222H230" class="ax"/><path d="M340 222H500" class="ax"/>
+<path d="M345 220C385 218 390 138 420 138C450 138 455 218 495 220" class="sig"/>
+</svg>
+</figure>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Discrete</th><th>Continuous</th></tr></thead>
+<tbody>
+<tr><td>Number of sales</td><td>Length</td></tr>
+<tr><td>Number of calls</td><td>Depth</td></tr>
+<tr><td>Shares of stock</td><td>Volume</td></tr>
+<tr><td>People in line</td><td>Time</td></tr>
+<tr><td>Mistakes per page</td><td>Weight</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>In engineering</h2>
+<ul>
+<li>Discrete: number of defective items in a batch; number of vehicle arrivals at a toll booth.</li>
+<li>Continuous: time to failure of a component (h); compressive strength of concrete (MPa).</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Discrete random variable</td><td>Takes only distinct values</td></tr>
+<tr><td>Continuous random variable</td><td>A measured quantity, such as length or time</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which one is a discrete random variable?","options":["The weight of a beam","The time to failure of a component","The number of defective items in a batch","The depth of a river"],"answer":2,"why":"You count defective items: 0, 1, 2 and so on."},
+{"q":"Which one is a continuous random variable?","options":["Compressive strength of concrete in MPa","Number of calls","Mistakes per page","People in line"],"answer":0,"why":"Strength is measured, not counted."},
+{"q":"Which picture matches a discrete distribution?","options":["One smooth curve","Separate bars at distinct values","A single straight line","A shaded circle"],"answer":1,"why":"A discrete variable has separate values, so each value gets its own bar."},
+{"q":"\"Number of vehicle arrivals at a toll booth\" is:","options":["Continuous, because time passes","Not a random variable","Continuous, because there can be many vehicles","Discrete, because you count vehicles"],"answer":3,"why":"The count takes only separate whole values."}
+]</script>
+</body>
+</html>

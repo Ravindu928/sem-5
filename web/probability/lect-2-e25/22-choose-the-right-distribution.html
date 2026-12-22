@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L22 Choose the Right Distribution · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="22-choose-the-right-distribution" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 45–46</p>
+<p>You now know four distributions. The hardest part of a question is often choosing the right one.</p>
+
+<h2>The core ideas</h2>
+<ul>
+<li>A <strong>random variable</strong> maps outcomes to numbers. Its values are determined by chance.</li>
+<li>A <strong>discrete distribution</strong> has <code>0 ≤ P(x) ≤ 1</code> and <code>Σ P(x) = 1</code>.</li>
+<li><strong>Mean</strong>: <code>E(X) = Σ x P(x)</code>.</li>
+<li><strong>Variance</strong>: <code>Var(X) = E(X²) − [E(X)]²</code>.</li>
+</ul>
+
+<h2>The four distributions</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Distribution</th><th>pmf</th><th>Parameters</th></tr></thead>
+<tbody>
+<tr><td>Bernoulli</td><td><code>p^x (1 - p)^(1 - x)</code></td><td><code>p</code></td></tr>
+<tr><td>Binomial</td><td><code>{n¦x} p^x (1 - p)^(n - x)</code></td><td><code>n, p</code></td></tr>
+<tr><td>Poisson</td><td><code>{e^(-λ) λ^x//x!}</code></td><td><code>λ</code></td></tr>
+<tr><td>Hypergeometric</td><td><code>{{K¦x} {N − K¦n − x}//{N¦n}}</code></td><td><code>N, K, n</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The Bernoulli line is a short form: put in <code>x = 0</code> to get <code>1 − p</code>, and <code>x = 1</code> to get <code>p</code>.</p>
+
+<h2>Which one?</h2>
+<ul>
+<li>One trial with two outcomes: <strong>Bernoulli</strong>.</li>
+<li>Successes in <code>n</code> independent trials (BINS): <strong>Binomial</strong>.</li>
+<li>Event counts in a fixed interval with a constant average rate <code>λ</code>: <strong>Poisson</strong>.</li>
+<li>Successes in a sample drawn <strong>without</strong> replacement from a finite population: <strong>Hypergeometric</strong>.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 560 290" role="img" aria-label="Decision flow. Counting events in an interval at an average rate: yes gives Poisson. Otherwise, sampling without replacement from a finite population: yes gives Hypergeometric. Otherwise, only one trial: yes gives Bernoulli, no gives Binomial, after checking BINS.">
+<g class="zblk"><rect x="10" y="12" width="350" height="46" rx="8"/><rect x="10" y="100" width="350" height="46" rx="8"/><rect x="10" y="188" width="350" height="46" rx="8"/></g>
+<text x="185" y="31" class="big" text-anchor="middle">Counting events in an interval</text><text x="185" y="49" class="big" text-anchor="middle">at an average rate?</text>
+<text x="185" y="119" class="big" text-anchor="middle">Sampling without replacement</text><text x="185" y="137" class="big" text-anchor="middle">from a finite population?</text>
+<text x="185" y="216" class="big" text-anchor="middle">Only one trial?</text>
+<path d="M360 35H410M360 123H410M360 211H410M185 58V92M185 146V180M185 234V263H410" class="wire"/>
+<path d="M418 35L408 30V40ZM418 123L408 118V128ZM418 211L408 206V216ZM418 263L408 258V268ZM185 100L180 90H190ZM185 188L180 178H190Z" class="head bd"/>
+<text x="385" y="28" class="acc" text-anchor="middle">yes</text><text x="385" y="116" class="acc" text-anchor="middle">yes</text><text x="385" y="204" class="acc" text-anchor="middle">yes</text>
+<text x="205" y="80">no</text><text x="205" y="168">no</text><text x="290" y="256" text-anchor="middle">no (check BINS)</text>
+<g class="zblk"><rect x="420" y="18" width="134" height="34" rx="17"/><rect x="420" y="106" width="134" height="34" rx="17"/><rect x="420" y="194" width="134" height="34" rx="17"/><rect x="420" y="246" width="134" height="34" rx="17"/></g>
+<text x="487" y="40" class="big" text-anchor="middle">Poisson</text><text x="487" y="128" class="big" text-anchor="middle">Hypergeometric</text><text x="487" y="216" class="big" text-anchor="middle">Bernoulli</text><text x="487" y="268" class="big" text-anchor="middle">Binomial</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Parameter</td><td>A number that fixes the exact shape of a distribution</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"\"Count the faulty chips when 10 are drawn without replacement from a box of 100.\" Which distribution? (added example)","options":["Binomial","Poisson","Hypergeometric","Bernoulli"],"answer":2,"why":"The sample is drawn without replacement from a finite population."},
+{"q":"\"Count the emails a server receives in one minute, at a steady average rate.\" Which distribution? (added example)","options":["Poisson","Binomial","Hypergeometric","Bernoulli"],"answer":0,"why":"It is an event count in a fixed interval with a constant average rate."},
+{"q":"\"Count the heads in 20 independent coin tosses.\" Which distribution? (added example)","options":["Bernoulli","Binomial","Poisson","Hypergeometric"],"answer":1,"why":"There is a fixed number of independent trials with the same `p`."},
+{"q":"Which distribution has only the parameter `λ`?","options":["Bernoulli","Binomial","Hypergeometric","Poisson"],"answer":3,"why":"The average rate `λ` alone defines a Poisson distribution."}
+]</script>
+</body>
+</html>

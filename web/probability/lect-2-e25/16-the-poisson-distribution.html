@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 The Poisson Distribution · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="16-the-poisson-distribution" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 32–33, 36</p>
+<p>Sometimes there is no fixed number of trials. You only know how often something happens on average. Then you can use the Poisson distribution.</p>
+
+<h2>When it applies</h2>
+<p>The <strong>Poisson distribution</strong> models the number of times an event occurs in a fixed interval of time, length, area or volume, when:</p>
+<ul>
+<li>events occur <strong>independently</strong> of one another,</li>
+<li>the <strong>average rate</strong> <code>λ</code> (mean number of events per interval) is <strong>constant</strong>, and</li>
+<li>two events cannot occur at exactly the same instant.</li>
+</ul>
+<div class="math">P(X = x) = {e^(−λ) λ^x//x!},     x = 0, 1, 2, …</div>
+<div class="tokens">
+<span class="tok hl"><b>e<sup>−λ</sup></b><small>fixed by λ</small></span>
+<span class="tok"><b>λ<sup>x</sup></b><small>rate to the power x</small></span>
+<span class="tok"><b>x!</b><small>divide by the factorial</small></span>
+</div>
+<p class="caption">One number, λ, describes the whole distribution.</p>
+<p><code>e ≈ 2.71828</code> is the base of the natural logarithm. <code>x!</code> means <code>x × (x − 1) × … × 1</code>, and <code>0! = 1</code>. (added note)</p>
+
+<h2>Mean, variance and examples</h2>
+<p>For <code>X ~ Poisson(λ)</code>:</p>
+<div class="math">E(X) = λ          Var(X) = λ</div>
+<p>Engineering examples:</p>
+<ul>
+<li>Vehicles arriving at a toll booth per minute.</li>
+<li>Defects per square metre of sheet metal.</li>
+<li>Bit errors per transmitted packet.</li>
+<li>Calls received by a technical helpline per hour.</li>
+<li>Failures of a component during a fixed operating period.</li>
+</ul>
+
+<h2>Toll booth example</h2>
+<p>Vehicles arrive at an average rate of <code>λ = 4</code> per minute. Assume a Poisson process.</p>
+<p>Exactly 3 in a minute:</p>
+<div class="math">P(X = 3) = {e^(−4) 4³//3!} = {0.0183 × 64//6} ≈ 0.1954</div>
+<p>(With the rounded 0.0183 you get 0.1952. The value 0.1954 comes from the unrounded <code>e^(-4)</code>.)</p>
+<p>Fewer than 2:</p>
+<div class="math">P(X &lt; 2) = P(0) + P(1) = e^(−4) + 4 e^(−4) = 5 e^(−4) ≈ 0.0916</div>
+<p>Mean and variance: <code>E(X) = λ = 4</code> and <code>Var(X) = λ = 4</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>λ</code></td><td>Average number of events per interval</td></tr>
+<tr><td>Poisson process</td><td>Events that happen independently at a constant average rate</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"For `X ~ Poisson(λ)`, what are the mean and variance?","options":["Mean `λ`, variance `λ²`","Mean `λ`, variance `λ`","Mean `λ²`, variance `λ`","Mean `{1//λ}`, variance `λ`"],"answer":1,"why":"In a Poisson distribution both equal `λ`."},
+{"q":"Which is not a condition of the Poisson distribution?","options":["There is a fixed number of trials `n`","Events occur independently","The average rate is constant","Two events cannot occur at exactly the same instant"],"answer":0,"why":"A fixed `n` belongs to the binomial distribution."},
+{"q":"What is `P(X = 0)` for `X ~ Poisson(λ)`?","options":["0","`λ`","`e^(-λ)`","`1 − λ`"],"answer":2,"why":"With `x = 0`, `λ^0 = 1` and `0! = 1`."},
+{"q":"\"Fewer than 2\" means you add:","options":["`P(0) + P(1) + P(2)`","`P(1) + P(2)`","`P(2)` only","`P(0) + P(1)`"],"answer":3,"why":"Fewer than 2 does not include 2."}
+]</script>
+</body>
+</html>

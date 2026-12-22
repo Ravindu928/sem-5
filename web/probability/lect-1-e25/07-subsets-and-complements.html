@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Subsets and Complements · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="07-subsets-and-complements">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 22–24</p>
+<p>Events are sets of outcomes. So you can relate them like sets. Start with two ideas: "inside" and "not".</p>
+
+<h2>Subset (sub-event)</h2>
+<p><code>A</code> is a <strong>subset</strong> of <code>B</code>, written <code>A ⊆ B</code>, if every member of <code>A</code> is also a member of <code>B</code>. If <code>A</code> happens, then <code>B</code> happens too.</p>
+<p>Three coin tosses:</p>
+<pre data-lang="text"><code>A = one head           = {TTH, THT, HTT}
+B = at least one head  = {TTH, THT, HTT, THH, HTH, HHT, HHH}
+A ⊆ B</code></pre>
+
+<h2>Complement</h2>
+<p>The <strong>complement</strong> of <code>A</code>, written <code>Ā</code>, contains all outcomes in <code>S</code> that are not in <code>A</code>.</p>
+<pre data-lang="text"><code>P(Ā) = 1 − P(A)</code></pre>
+<p>Three coin tosses with <code>A = {TTH, THT, HTT}</code>:</p>
+<pre data-lang="text"><code>Ā = {TTT, THH, HTH, HHT, HHH}
+P(A) = 3/8,   P(Ā) = 5/8</code></pre>
+
+<div class="pair">
+<figure class="fig">
+<svg viewBox="0 0 240 170" role="img" aria-label="Circle A fully inside circle B, inside a box S">
+<rect x="6" y="6" width="228" height="158" rx="6" class="wire"/><text x="18" y="24">S</text>
+<circle cx="124" cy="88" r="66" class="ring"/><text x="124" y="40" class="big" text-anchor="middle">B</text>
+<circle cx="124" cy="100" r="34" class="zblk"/><text x="124" y="105" class="big" text-anchor="middle">A</text>
+</svg>
+<figcaption>A ⊆ B</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 240 170" role="img" aria-label="Circle A with everything outside it in box S shaded and labelled A complement">
+<path fill-rule="evenodd" class="area" d="M6 6H234V164H6ZM70 85a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z"/>
+<rect x="6" y="6" width="228" height="158" class="wire"/><text x="18" y="24">S</text>
+<circle cx="120" cy="85" r="50" class="ring"/><text x="120" y="90" class="big" text-anchor="middle">A</text>
+<text x="204" y="40" class="big" text-anchor="middle">Ā</text>
+</svg>
+<figcaption>shaded: Ā</figcaption>
+</figure>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Subset <code>A ⊆ B</code></td><td>Every outcome of <code>A</code> is also in <code>B</code></td></tr>
+<tr><td>Complement <code>Ā</code></td><td>All outcomes in <code>S</code> that are not in <code>A</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"If `A ⊆ B` and `A` happens, then:","options":["`B` cannot happen","`B` also happens","`B` happens half of the time","`A` is the complement of `B`"],"answer":1,"why":"Every outcome of `A` is also an outcome of `B`."},
+{"q":"If `P(A) = 3/8`, then `P(Ā)` is:","options":["3/8","1/8","1","5/8"],"answer":3,"why":"`P(Ā) = 1 − 3/8 = 5/8`."},
+{"q":"In three coin tosses, what is the complement of \"at least one head\"?","options":["`{TTT}`","`{HHH}`","`{TTH, THT, HTT}`","The empty event"],"answer":0,"why":"The only outcome without any head is `TTT`."},
+{"q":"What is `P(A) + P(Ā)`?","options":["0","0.5","1","It depends on `A`"],"answer":2,"why":"`P(Ā) = 1 − P(A)`, so the two always add to 1."}
+]</script>
+</body>
+</html>

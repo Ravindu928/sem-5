@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Bernoulli Trials · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="08-bernoulli-trials" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 14, 16–19</p>
+<p>The rest of the chapter covers four discrete distributions: Bernoulli, Binomial, Poisson and Hypergeometric. For each one you learn the conditions, the pmf, the mean and variance, and engineering examples. The simplest one is Bernoulli.</p>
+
+<h2>Two outcomes only</h2>
+<p>When a procedure has only <strong>two possible outcomes</strong>, it is called a <strong>Bernoulli experiment</strong> or <strong>Bernoulli trial</strong>. You choose one outcome as "success" and the other as "failure". <code>X</code> is the number of successes.</p>
+<p>Engineering examples:</p>
+<ul>
+<li>A manufactured component passes or fails a quality inspection.</li>
+<li>A communication bit is received correctly or in error.</li>
+<li>A structural element withstands a load or fails.</li>
+<li>A circuit breaker operates or does not operate when triggered.</li>
+</ul>
+<p>Other typical trials: tossing a coin, rolling a die, passing a test or not. A die has six faces, so it is a Bernoulli trial only when you group the faces into "success" and "failure". (added note)</p>
+
+<h2>The pmf</h2>
+<p><code>X</code> can be only 0 ("failure") or 1 ("success"). The probabilities are fixed but usually unknown. <code>p</code> is the probability of success and <code>1 − p</code> is the probability of failure, where <code>0 &lt; p &lt; 1</code>.</p>
+<div class="math">P(X = x) = 1 − p    when x = 0
+           p        when x = 1</div>
+<div class="bars" role="img" aria-label="Two bars: x = 0 with height 1 minus p, labelled failure, and x = 1 with height p, labelled success. Drawn for p equal to one third.">
+<div><span>1 − p</span><i style="height:60%"></i><span>x = 0 · failure</span></div>
+<div><span>p</span><i style="height:30%"></i><span>x = 1 · success</span></div>
+</div>
+<p class="caption">Heights drawn for p = 1/3.</p>
+<p>This is the <strong>Bernoulli probability distribution</strong>, and <code>X</code> is a <strong>Bernoulli random variable</strong>.</p>
+<p>Worked example: a fair die is tossed. Let <code>X = 1</code> only if the first toss shows a 4 or a 5.</p>
+<div class="math">p = P(4 or 5) = {2//6} = {1//3}        so X follows Bernoulli(1/3)</div>
+
+<h2>Mean and variance</h2>
+<p>For <code>X ~ Bernoulli(p)</code> (read <code>~</code> as "follows"):</p>
+<div class="math">E(X) = p          Var(X) = p(1 − p)</div>
+<p>Engineering example: a component is defective (<code>X = 1</code>) with probability <code>p = 0.08</code>.</p>
+<div class="math">E(X) = 0.08       Var(X) = 0.08 × 0.92 = 0.0736</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Bernoulli trial</td><td>A procedure with exactly two possible outcomes</td></tr>
+<tr><td><code>p</code></td><td>Probability of success</td></tr>
+<tr><td><code>X ~ Bernoulli(p)</code></td><td><code>X</code> follows a Bernoulli distribution with success probability <code>p</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What makes a procedure a Bernoulli trial?","options":["It is repeated many times","It has exactly two possible outcomes","Both outcomes have probability 0.5","It uses a coin"],"answer":1,"why":"Two outcomes are enough. Their probabilities do not have to be equal."},
+{"q":"What values can a Bernoulli random variable take?","options":["Any whole number","1 and 2","Any number from 0 to 1","0 and 1"],"answer":3,"why":"0 stands for failure and 1 stands for success."},
+{"q":"For `X ~ Bernoulli(p)`, what is `Var(X)`?","options":["`p(1 − p)`","`p`","`1 − p`","`p²`"],"answer":0,"why":"The mean is `p` and the variance is `p(1 − p)`."},
+{"q":"A fair die is tossed and success means \"4 or 5\". What is `p`?","options":["`{1//6}`","`{1//2}`","`{1//3}`","`{2//3}`"],"answer":2,"why":"Two of the six faces are successes: `{2//6} = {1//3}`."}
+]</script>
+</body>
+</html>

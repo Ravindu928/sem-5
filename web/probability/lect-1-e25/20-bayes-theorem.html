@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Bayes' Theorem · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="20-bayes-theorem">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 47–50</p>
+<p>You found a defective item. Which line did it come from? Bayes' theorem works backwards from the result to the cause.</p>
+
+<h2>The theorem</h2>
+<p>For a partition <code>B1, …, Bn</code> and an event <code>A</code> with <code>P(A) &gt; 0</code>:</p>
+<pre data-lang="text"><code>P(Bj | A) = P(A | Bj) P(Bj) / Σ P(A | Bi) P(Bi)</code></pre>
+<p>The bottom part is the total probability <code>P(A)</code>.</p>
+<ul>
+<li><strong>Prior</strong> <code>P(Bj)</code>: your initial belief.</li>
+<li><strong>Likelihood</strong> <code>P(A | Bj)</code>: how likely the evidence is if <code>Bj</code> is true.</li>
+<li><strong>Posterior</strong> <code>P(Bj | A)</code>: your updated belief.</li>
+</ul>
+
+<h2>Where did the defect come from?</h2>
+<p>Line 1 makes 60% of items (2% defective). Line 2 makes 40% (5% defective). From before, <code>P(D) = 0.032</code>. A defective item is found.</p>
+<pre data-lang="text"><code>P(L1 | D) = P(D | L1) P(L1) / P(D) = (0.02)(0.60) / 0.032 = 0.012 / 0.032 = 0.375
+P(L2 | D) = P(D | L2) P(L2) / P(D) = (0.05)(0.40) / 0.032 = 0.020 / 0.032 = 0.625</code></pre>
+<p>Line 1 makes more items (60%). But a defective item more likely came from Line 2 (62.5%), because Line 2 has a higher defect rate.</p>
+
+<h2>Is there really a crack?</h2>
+<p>A structural health monitoring sensor detects cracks:</p>
+<pre data-lang="text"><code>P(detect | crack)    = 0.95
+P(detect | no crack) = 0.02   (false alarm rate)
+P(crack)             = 0.01   (prior)</code></pre>
+<p>The sensor alarms. What is the probability that a crack is really there?</p>
+<pre data-lang="text"><code>P(crack | alarm) = (0.95)(0.01) / [(0.95)(0.01) + (0.02)(0.99)]
+                 = 0.0095 / (0.0095 + 0.0198)
+                 ≈ 0.324</code></pre>
+<p>Only about 32%, even with a good sensor. Cracks are rare, so many alarms are false.</p>
+
+<ol class="steps">
+<li>Prior 0.01</li>
+<li>Evidence: alarm</li>
+<li class="hl">Posterior 0.324</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 560 90" role="img" aria-label="All alarms split into true alarms 0.0095 and false alarms 0.0198">
+<rect x="10" y="26" width="175" height="36" class="area"/><rect x="185" y="26" width="365" height="36" class="zblk"/>
+<g text-anchor="middle"><text x="97" y="17" class="acc">true alarms</text><text x="367" y="17">false alarms</text><text x="97" y="80">0.0095</text><text x="367" y="80">0.0198</text></g>
+</svg>
+<figcaption>all alarms</figcaption>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Prior</td><td>Probability before seeing the evidence</td></tr>
+<tr><td>Likelihood</td><td>Probability of the evidence given a cause</td></tr>
+<tr><td>Posterior</td><td>Probability after seeing the evidence</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the prior?","options":["The probability after the evidence","The false alarm rate","The initial belief `P(Bj)`","The total probability `P(A)`"],"answer":2,"why":"The prior is what you believe before you see any evidence."},
+{"q":"A defective item is found in the two-line example. `P(L2 | D)` is:","options":["0.625","0.40","0.375","0.05"],"answer":0,"why":"0.020 / 0.032 = 0.625."},
+{"q":"What goes in the denominator of Bayes' theorem?","options":["The prior only","The total probability of the evidence","The number of causes","The posterior"],"answer":1,"why":"It is `Σ P(A | Bi) P(Bi)`, which equals `P(A)`."},
+{"q":"Why is `P(crack | alarm)` only about 0.324?","options":["The sensor misses most cracks","The sensor never alarms","The false alarm rate is 95%","Cracks are rare, so false alarms are a large share of all alarms"],"answer":3,"why":"False alarms (0.0198) are about twice as frequent as true alarms (0.0095)."}
+]</script>
+</body>
+</html>

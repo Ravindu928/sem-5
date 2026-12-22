@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 The Probability Mass Function · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="03-the-probability-mass-function" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 8–10</p>
+<p>Not every table of numbers is a probability distribution. There are three rules to check.</p>
+
+<h2>The three conditions</h2>
+<ol>
+<li>The random variable is <strong>discrete</strong>. It has only distinct values.</li>
+<li>The <strong>probability mass function</strong> (<strong>pmf</strong>) gives the probability of each value, and each probability is between 0 and 1.</li>
+<li>All the probabilities add up to 1.</li>
+</ol>
+<div class="math">0 ≤ P(X = x) = P(x) ≤ 1
+
+Σ P(X = x) = 1      (sum over all x)</div>
+<p><code>P(x)</code> is a short way to write <code>P(X = x)</code>.</p>
+
+<h2>See it as bars</h2>
+<div class="bars" role="img" aria-label="Bar chart: P(0) 0.10, P(1) 0.25, P(2) 0.35, P(3) 0.20, P(4) 0.10">
+<div><span>0.10</span><i style="height:20%"></i><span>x = 0</span></div>
+<div><span>0.25</span><i style="height:50%"></i><span>x = 1</span></div>
+<div><span>0.35</span><i style="height:70%"></i><span>x = 2</span></div>
+<div><span>0.20</span><i style="height:40%"></i><span>x = 3</span></div>
+<div><span>0.10</span><i style="height:20%"></i><span>x = 4</span></div>
+</div>
+<p class="caption">The bar heights add up to 1.</p>
+<div class="math">0.10 + 0.25 + 0.35 + 0.20 + 0.10 = 1.00</div>
+
+<h2>Example: grade distribution</h2>
+<p>In a typical elementary statistics course, the grades (after drops and withdrawals) are spread like this.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Grade</th><th>Numeric value</th><th>Probability</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>4</td><td>0.1253</td></tr>
+<tr><td>B</td><td>3</td><td>0.3419</td></tr>
+<tr><td>C</td><td>2</td><td>0.4218</td></tr>
+<tr><td>D</td><td>1</td><td>0.0812</td></tr>
+<tr><td>E</td><td>0</td><td>0.0298</td></tr>
+<tr class="hl"><td>Total</td><td></td><td>1.0000</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>0.1253 + 0.3419 + 0.4218 + 0.0812 + 0.0298 = 1.0000</code>, and every probability is between 0 and 1. So this is a valid discrete probability distribution.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>pmf</td><td>Probability mass function: gives <code>P(X = x)</code> for each value <code>x</code></td></tr>
+<tr><td>Σ</td><td>"Add up all of these"</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What must all the probabilities in a discrete distribution add up to?","options":["0","The number of values","100","1"],"answer":3,"why":"The third condition says `Σ P(X = x) = 1`."},
+{"q":"Which value can never be a probability?","options":["0","1.2","1","0.0298"],"answer":1,"why":"A probability must be from 0 to 1."},
+{"q":"A table has probabilities `0.5, 0.3, 0.3`. Is it a valid distribution?","options":["No, because the sum is 1.1","Yes, because each value is below 1","Yes, because there are three values","No, because two values are equal"],"answer":0,"why":"Each value is fine on its own, but the sum must be exactly 1."},
+{"q":"What does `pmf` stand for?","options":["Possible mean factor","Probability mean formula","Probability mass function","Population measure function"],"answer":2,"why":"The probability mass function gives the probability of each discrete value."}
+]</script>
+</body>
+</html>

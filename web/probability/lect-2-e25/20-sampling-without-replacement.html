@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L20 Sampling Without Replacement · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="20-sampling-without-replacement" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 41–43</p>
+<p>You take a part from a box and do not put it back. The mix left in the box has changed. So the trials are <strong>not independent</strong>, and the binomial model does not apply.</p>
+
+<h2>The pmf</h2>
+<p>The <strong>hypergeometric distribution</strong> models the number of "successes" in a sample of size <code>n</code> drawn <strong>without replacement</strong> from a finite population of size <code>N</code> that contains <code>K</code> successes.</p>
+<div class="math">P(X = x) = {{K¦x} · {N − K¦n − x}//{N¦n}}
+
+max(0, n − (N − K)) ≤ x ≤ min(n, K)</div>
+<p>Top: ways to pick <code>x</code> successes, times ways to pick the other <code>n − x</code> from the non-successes. Bottom: ways to pick any sample of <code>n</code>. (added note)</p>
+
+<h2>Mean and variance</h2>
+<p>For <code>X ~ Hypergeometric(N, K, n)</code>:</p>
+<div class="math">E(X)   = n {K//N}
+Var(X) = n {K//N} (1 − {K//N}) {N − n//N − 1}</div>
+<p>Engineering examples:</p>
+<ul>
+<li>Defective items in a sample drawn without replacement from a lot.</li>
+<li>Non-conforming components in an inspection batch.</li>
+<li>Faulty resistors in a sample from a warehouse bin.</li>
+</ul>
+
+<h2>Resistor lot example</h2>
+<p>A lot has <code>N = 20</code> resistors, of which <code>K = 5</code> are defective. You draw <code>n = 4</code> without replacement.</p>
+<figure class="fig">
+<svg viewBox="0 0 560 170" role="img" aria-label="A box of 20 dots, 5 coloured as defective. An arrow takes 4 dots out.">
+<rect x="20" y="20" width="230" height="120" rx="10" class="wire"/>
+<g class="bad"><circle cx="50" cy="44" r="10"/><circle cx="90" cy="44" r="10"/><circle cx="130" cy="44" r="10"/><circle cx="170" cy="44" r="10"/><circle cx="210" cy="44" r="10"/></g>
+<g class="pt hl"><circle cx="50" cy="68" r="10"/><circle cx="90" cy="68" r="10"/><circle cx="130" cy="68" r="10"/><circle cx="170" cy="68" r="10"/><circle cx="210" cy="68" r="10"/><circle cx="50" cy="92" r="10"/><circle cx="90" cy="92" r="10"/><circle cx="130" cy="92" r="10"/><circle cx="170" cy="92" r="10"/><circle cx="210" cy="92" r="10"/><circle cx="50" cy="116" r="10"/><circle cx="90" cy="116" r="10"/><circle cx="130" cy="116" r="10"/><circle cx="170" cy="116" r="10"/><circle cx="210" cy="116" r="10"/></g>
+<text x="135" y="162" text-anchor="middle">N = 20, K = 5 (red)</text>
+<path d="M265 80H370" class="wire"/><path d="M380 80L368 74V86Z" class="head bd"/><text x="320" y="68" class="acc" text-anchor="middle">take n = 4</text>
+<rect x="392" y="55" width="150" height="50" rx="25" class="wire"/>
+<g class="zero"><circle cx="420" cy="80" r="10"/><circle cx="452" cy="80" r="10"/><circle cx="484" cy="80" r="10"/><circle cx="516" cy="80" r="10"/></g>
+<text x="467" y="128" text-anchor="middle">sample of 4</text>
+</svg>
+</figure>
+<div class="math">P(X = 2) = {{5¦2} {15¦2}//{20¦4}} = {10 × 105//4845} ≈ 0.2167
+
+E(X)   = 4 · {5//20} = 1
+Var(X) = 4 · {5//20} · {15//20} · {16//19} ≈ 0.6316</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Without replacement</td><td>A drawn item is not put back</td></tr>
+<tr><td><code>N</code></td><td>Population size</td></tr>
+<tr><td><code>K</code></td><td>Number of successes in the population</td></tr>
+<tr><td><code>n</code></td><td>Sample size</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When do you use the hypergeometric distribution instead of the binomial?","options":["When there are more than two outcomes","When you sample without replacement from a finite population","When you only know an average rate","When `n = 1`"],"answer":1,"why":"Without replacement, the trials are not independent."},
+{"q":"In `Hypergeometric(N, K, n)`, what is `K`?","options":["The sample size","The population size","The number of successes in the sample","The number of successes in the population"],"answer":3,"why":"`x` counts successes in the sample. `K` counts them in the whole population."},
+{"q":"What is `E(X)`?","options":["`{n K//N}`","`{n N//K}`","`{K//n}`","`n p (1 − p)`"],"answer":0,"why":"It is the sample size times the share of successes in the population."},
+{"q":"A lot of 20 has 5 defective items and you draw 4. What is the expected number defective?","options":["4","5","1","0.25"],"answer":2,"why":"`4 × {5//20} = 1`."}
+]</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L19 Total Probability · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="19-total-probability">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 45–46</p>
+<p>A factory has several machines. Each has its own defect rate. What is the defect rate of the whole factory?</p>
+
+<h2>Partition of the sample space</h2>
+<p>Let <code>B1, B2, …, Bn</code> be events that are <strong>mutually exclusive</strong> (no two happen together) and <strong>exhaustive</strong> (together they cover all of <code>S</code>). This is called a <strong>partition</strong> of <code>S</code>.</p>
+<p>Then for any event <code>A</code>:</p>
+<pre data-lang="text"><code>P(A) = Σ P(A | Bi) × P(Bi)      (sum for i = 1 to n)
+     = P(A | B1) P(B1) + P(A | B2) P(B2) + ···</code></pre>
+<p><code>Σ</code> means "add up". In engineering, <code>Bi</code> can mean "machine i produced the item" and <code>A</code> can mean "the item is defective".</p>
+
+<h2>Two production lines</h2>
+<p>Line 1 makes 60% of items with a 2% defect rate. Line 2 makes 40% with a 5% defect rate. <code>D</code> means "defective".</p>
+<pre data-lang="text"><code>P(D) = P(D | L1) P(L1) + P(D | L2) P(L2)
+     = (0.02)(0.60) + (0.05)(0.40)
+     = 0.012 + 0.020
+     = 0.032</code></pre>
+<p>So 3.2% of all items are defective.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 560 230" role="img" aria-label="Probability tree. L1 with 0.60 then D with 0.02 gives 0.012. L2 with 0.40 then D with 0.05 gives 0.020.">
+<path d="M30 115L180 60M30 115L180 170" class="brk" style="stroke-width:2"/>
+<path d="M220 60L370 30M220 170L370 140" class="brk" style="stroke-width:2"/>
+<path d="M220 60L370 90M220 170L370 200" class="ax"/>
+<circle cx="30" cy="115" r="4" class="pt"/>
+<g text-anchor="middle"><text x="200" y="65" class="big">L1</text><text x="200" y="175" class="big">L2</text>
+<text x="95" y="76" class="acc">0.60</text><text x="95" y="166" class="acc">0.40</text>
+<text x="290" y="34" class="acc">0.02</text><text x="290" y="144" class="acc">0.05</text>
+<text x="290" y="92">not D</text><text x="290" y="202">not D</text>
+<text x="388" y="35" class="big">D</text><text x="388" y="145" class="big">D</text></g>
+<text x="420" y="35" class="acc">0.012</text><text x="420" y="145" class="acc">0.020</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Exhaustive</td><td>The events together cover the whole sample space</td></tr>
+<tr><td>Partition</td><td>Mutually exclusive and exhaustive events</td></tr>
+<tr><td>Law of total probability</td><td>Add <code>P(A | Bi) P(Bi)</code> over the partition</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A partition of `S` consists of events that are:","options":["Independent and equally likely","Mutually exclusive and exhaustive","Subsets of each other","Impossible"],"answer":1,"why":"They do not overlap and together they cover all of `S`."},
+{"q":"Line 1: 60% of items, 2% defective. Line 2: 40%, 5% defective. The overall defect rate is:","options":["7%","3.5%","1%","3.2%"],"answer":3,"why":"0.012 + 0.020 = 0.032. You must weight each rate by the line's share."},
+{"q":"In the law of total probability, each defect rate is multiplied by:","options":["The probability of that source","The number of defects","The other line's defect rate","`P(A)`"],"answer":0,"why":"Each term is `P(A | Bi) × P(Bi)`."},
+{"q":"In the example, what does `P(D | L2)` equal?","options":["0.40","0.02","0.05","0.020 × 0.40"],"answer":2,"why":"It is the defect rate of Line 2."}
+]</script>
+</body>
+</html>

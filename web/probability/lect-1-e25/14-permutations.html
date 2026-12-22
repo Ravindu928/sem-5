@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Permutations · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="14-permutations">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 36–37</p>
+<p>When order matters, "A then B" is different from "B then A".</p>
+
+<h2>Permutations</h2>
+<p>A <strong>permutation</strong> is an ordered arrangement of objects. The number of permutations of <code>n</code> distinct objects taken <code>r</code> at a time is:</p>
+<pre data-lang="text"><code>nPr = n! / (n − r)!</code></pre>
+<p>Example: a production line has 5 stations. In how many ways can 3 different tasks be assigned to 3 of the stations?</p>
+<pre data-lang="text"><code>5P3 = 5! / (5 − 3)! = 120 / 2 = 60</code></pre>
+
+<h2>Permutations with repetition</h2>
+<p>Sometimes some objects look the same. Suppose there are <code>n</code> objects where <code>n1</code> are alike, <code>n2</code> are alike, and so on up to <code>nk</code>. The number of distinct permutations is:</p>
+<pre data-lang="text"><code>n! / (n1! n2! ··· nk!)</code></pre>
+<p>Example (signal encoding): how many distinct 6-bit sequences contain exactly 2 ones and 4 zeros?</p>
+<pre data-lang="text"><code>6! / (2! 4!) = 720 / (2 × 24) = 15</code></pre>
+
+<figure class="fig">
+<svg viewBox="0 0 560 110" role="img" aria-label="Five stations. Three tasks are placed one by one with 5, 4 and 3 choices, giving 60.">
+<g class="zblk"><rect x="10" y="10" width="90" height="46" rx="8"/><rect x="122" y="10" width="90" height="46" rx="8"/><rect x="234" y="10" width="90" height="46" rx="8"/></g>
+<g class="wire"><rect x="346" y="10" width="90" height="46" rx="8"/><rect x="458" y="10" width="90" height="46" rx="8"/></g>
+<g text-anchor="middle"><text x="55" y="38" class="big">task 1</text><text x="167" y="38" class="big">task 2</text><text x="279" y="38" class="big">task 3</text><text x="391" y="38">free</text><text x="503" y="38">free</text>
+<text x="55" y="76" class="acc">5 choices</text><text x="167" y="76" class="acc">4 choices</text><text x="279" y="76" class="acc">3 choices</text>
+<text x="280" y="102" class="big">5 × 4 × 3 = 60</text></g>
+</svg>
+<figcaption>one station per task (added example of the same result)</figcaption>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Permutation</td><td>An ordered arrangement</td></tr>
+<tr><td><code>nPr</code></td><td>Number of ordered arrangements of <code>r</code> objects from <code>n</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In a permutation:","options":["Order does not matter","Order matters","Objects are always identical","You must use all `n` objects"],"answer":1,"why":"A permutation is an ordered arrangement."},
+{"q":"What is `5P3`?","options":["10","15","60","125"],"answer":2,"why":"`5! / 2! = 120 / 2 = 60`."},
+{"q":"How many distinct 6-bit sequences have exactly 2 ones and 4 zeros?","options":["15","30","64","720"],"answer":0,"why":"`6! / (2! 4!) = 15`."},
+{"q":"Why do you divide by `n1!`, `n2!`, …?","options":["To make the answer a probability","Because order never matters","To count only the first object","Because swapping identical objects gives nothing new"],"answer":3,"why":"Arrangements that differ only by swapping alike objects are the same."}
+]</script>
+</body>
+</html>

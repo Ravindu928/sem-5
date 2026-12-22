@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Independent Events · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="17-independent-events">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 42–43</p>
+<p>Sometimes knowing that one event happened tells you nothing about another. Such events are independent.</p>
+
+<h2>Definition</h2>
+<p>Events <code>A</code> and <code>B</code> are <strong>independent</strong> if the occurrence of one does not affect the probability of the other:</p>
+<pre data-lang="text"><code>P(A ∩ B) = P(A) × P(B)</code></pre>
+<p>This is the same as saying:</p>
+<pre data-lang="text"><code>P(B | A) = P(B)   and   P(A | B) = P(A)</code></pre>
+<p>Example: two components operate independently. Component 1 fails with probability 0.01 and component 2 with probability 0.02.</p>
+<pre data-lang="text"><code>P(both fail) = 0.01 × 0.02 = 0.0002</code></pre>
+
+<h2>Independent or dependent?</h2>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th class="good">Independent</th><th class="bad">Dependent</th></tr></thead>
+<tbody>
+<tr><td><code>P(A ∩ B) = P(A) P(B)</code></td><td><code>P(A ∩ B) ≠ P(A) P(B)</code></td></tr>
+<tr><td>Coin tosses</td><td>Drawing cards without replacement</td></tr>
+<tr><td>Independent component failures</td><td>Cascading system failures</td></tr>
+<tr><td>Sampling with replacement</td><td>Sampling without replacement</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>With replacement</strong> means you put the item back before the next draw. <strong>Cascading</strong> means one failure causes the next.</p>
+<div class="note">Do not mix this up with mutually exclusive events. Mutually exclusive means both cannot happen, so <code>P(A ∩ B) = 0</code>.</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Independent events</td><td>One does not change the probability of the other</td></tr>
+<tr><td>Dependent events</td><td>One changes the probability of the other</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which condition shows that `A` and `B` are independent?","options":["`P(A ∩ B) = 0`","`P(A ∩ B) = P(A) × P(B)`","`P(A ∪ B) = P(A) + P(B)`","`P(A) = P(B)`"],"answer":1,"why":"This is the definition of independence."},
+{"q":"Which is a dependent case?","options":["Tossing a coin twice","Sampling with replacement","Two components that fail independently","Drawing cards without replacement"],"answer":3,"why":"Removing a card changes what can be drawn next."},
+{"q":"Two independent components fail with probabilities 0.01 and 0.02. `P(both fail)` is:","options":["0.0002","0.03","0.002","0.0298"],"answer":0,"why":"0.01 × 0.02 = 0.0002."},
+{"q":"If `A` and `B` are independent, then `P(A | B)` equals:","options":["`P(B)`","`P(A ∩ B)`","`P(A)`","0"],"answer":2,"why":"Knowing `B` does not change the probability of `A`."}
+]</script>
+</body>
+</html>

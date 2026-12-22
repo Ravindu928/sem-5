@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Sensors and Concrete Cubes · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="15-sensors-and-concrete-cubes" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30–31</p>
+<p>This lab practises L10, L11 and L12.</p>
+<h2>Brief</h2>
+<p>These are the two extra binomial engineering problems. Both ask for "at least" a number of successes, so you add several terms.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Problem 1: Reliability of a redundant system.
+A safety system uses n = 6 independent sensors. Each sensor detects a hazardous
+condition with probability p = 0.90. The system alarms if at least 4 sensors detect
+the condition.
+
+Problem 2: Concrete cube strength acceptance.
+A concrete supplier tests n = 12 cubes from a batch. Each cube independently meets the
+specified strength with probability p = 0.85. The batch is accepted if at least 10
+cubes meet the specification.</code></pre>
+<h2>Expected result</h2>
+<p>Two named distributions, three probabilities, one mean and one variance.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["State the distribution of `X`, the number of sensors that detect the condition.","Find the probability that the system alarms.","Find `E(X)` and `Var(X)`.","For the cubes, define a binomial variable and state its parameters.","Find the probability that the batch is accepted.","Find the probability that exactly 9 cubes meet the specification."],
+"hints":["\"At least 4 of 6\" means 4, 5 or 6.","\"At least 10 of 12\" means 10, 11 or 12."],
+"solution":{"math":"Problem 1.  X ~ Binomial(6, 0.90)\nP(X = 4) ≈ 0.0984\nP(X = 5) ≈ 0.3543\nP(X = 6) ≈ 0.5314\nP(alarm) = P(X ≥ 4) ≈ 0.9842\nE(X) = 6 × 0.9 = 5.4      Var(X) = 6 × 0.9 × 0.1 = 0.54\n\nProblem 2.  W = number of cubes that meet the strength ~ Binomial(12, 0.85)\nP(W = 10) ≈ 0.2924\nP(W = 11) ≈ 0.3012\nP(W = 12) ≈ 0.1422\nP(accepted) = P(W ≥ 10) ≈ 0.7358\nP(W = 9) ≈ 0.1720","note":"Six sensors with 90% detection each give a system that alarms about 98% of the time. That is why engineers add redundancy."}
+}</script>
+</body>
+</html>

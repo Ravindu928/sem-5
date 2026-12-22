@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Multiplication and Factorials · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="13-multiplication-and-factorials">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 33–35</p>
+<p>Classical probability needs counting. Listing every outcome is slow. These tools count for you.</p>
+
+<h2>The multiplication rule</h2>
+<p>The <strong>fundamental counting principle</strong>: suppose one operation can be done in <code>n1</code> ways, a second in <code>n2</code> ways, and so on up to a <code>k</code>-th in <code>nk</code> ways. Then the number of ways to do the whole sequence is:</p>
+<pre data-lang="text"><code>n1 × n2 × ··· × nk</code></pre>
+<p>Example: a digital system uses a 4-bit binary code. How many different codes are possible?</p>
+<pre data-lang="text"><code>2 × 2 × 2 × 2 = 2^4 = 16</code></pre>
+
+<h2>Factorial notation</h2>
+<p>For a positive integer <code>n</code>, <code>n!</code> (read "n factorial") is:</p>
+<pre data-lang="text"><code>n! = n × (n−1) × (n−2) × ··· × 2 × 1
+0! = 1   (by convention)</code></pre>
+<pre data-lang="text"><code>4! = 4 × 3 × 2 × 1 = 24
+5! = 120
+6! = 720</code></pre>
+
+<figure class="fig">
+<svg viewBox="0 0 560 100" role="img" aria-label="Four bit slots with 2 choices each, multiplied to 16">
+<g class="zblk"><rect x="10" y="26" width="90" height="46" rx="8"/><rect x="130" y="26" width="90" height="46" rx="8"/><rect x="250" y="26" width="90" height="46" rx="8"/><rect x="370" y="26" width="90" height="46" rx="8"/></g>
+<g text-anchor="middle"><text x="55" y="17">bit 1</text><text x="175" y="17">bit 2</text><text x="295" y="17">bit 3</text><text x="415" y="17">bit 4</text>
+<text x="55" y="54" class="big">2</text><text x="175" y="54" class="big">2</text><text x="295" y="54" class="big">2</text><text x="415" y="54" class="big">2</text>
+<text x="55" y="90">choices</text><text x="175" y="90">choices</text><text x="295" y="90">choices</text><text x="415" y="90">choices</text>
+<text x="115" y="54" class="big">×</text><text x="235" y="54" class="big">×</text><text x="355" y="54" class="big">×</text><text x="478" y="54" class="big">=</text><text x="520" y="54" class="acc" style="font-size:20px">16</text></g>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Multiplication rule</td><td>Multiply the number of ways for each step</td></tr>
+<tr><td>Factorial <code>n!</code></td><td>Product of all whole numbers from <code>n</code> down to 1</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How many different 4-bit codes are there?","options":["8","16","4","24"],"answer":1,"why":"Each bit has 2 choices, so 2^4 = 16."},
+{"q":"What is `4!`?","options":["10","16","120","24"],"answer":3,"why":"4 × 3 × 2 × 1 = 24."},
+{"q":"What is `0!`?","options":["1","0","Undefined","10"],"answer":0,"why":"By convention, `0! = 1`."},
+{"q":"A machine has 3 settings for speed and 5 for heat. How many setting pairs are there? (added example)","options":["8","125","15","30"],"answer":2,"why":"By the multiplication rule, 3 × 5 = 15."}
+]</script>
+</body>
+</html>

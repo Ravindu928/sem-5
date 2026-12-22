@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L17 Scale the Poisson Rate · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="17-scale-the-poisson-rate" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 34–35</p>
+<p>The rate you are given may be per 1 square metre, but the question asks about 2. You must scale the rate first.</p>
+
+<h2>The proportional rule</h2>
+<p>If events occur at a constant average rate <code>λ</code> per <strong>unit interval</strong>, then for an interval of length <code>t</code> units:</p>
+<div class="math">X ~ Poisson(λt)
+
+P(X = x) = {e^(−λt) (λt)^x//x!},     x = 0, 1, 2, …</div>
+
+<h2>Key idea</h2>
+<p>The mean number of events is <strong>proportional to the length of the interval</strong>.</p>
+<div class="math">E(X) = Var(X) = λt</div>
+
+<h2>Sheet panel example</h2>
+<p>Defects occur at <code>λ = 0.5</code> per m². For a 2 m² panel, the mean is <code>0.5 × 2 = 1</code>.</p>
+<figure class="fig">
+<svg viewBox="0 0 560 160" role="img" aria-label="A 1 square metre panel with an average of 0.5 defects and a 2 square metre panel with an average of 1 defect.">
+<rect x="70" y="20" width="100" height="100" rx="6" class="zblk"/>
+<rect x="290" y="20" width="200" height="100" rx="6" class="zblk"/>
+<path d="M390 20V120" class="dash"/>
+<g class="bad"><circle cx="105" cy="60" r="6" class="faded"/><circle cx="340" cy="75" r="6"/></g>
+<text x="120" y="140" text-anchor="middle">1 m²: average 0.5 defects</text>
+<text x="390" y="140" text-anchor="middle">2 m²: average 1 defect</text>
+</svg>
+<figcaption>Double the interval, double the mean.</figcaption>
+</figure>
+<div class="math">X ~ Poisson(1)
+P(X = 2) = {e^(−1) 1²//2!} ≈ 0.1839</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Unit interval</td><td>The interval size the rate <code>λ</code> is given for</td></tr>
+<tr><td><code>t</code></td><td>Length of your interval, in those units</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"A rate is 3 per hour. What is the mean for 4 hours? (added example)","options":["3","7","0.75","12"],"answer":3,"why":"`λt = 3 × 4 = 12`."},
+{"q":"For an interval of length `t`, what is `Var(X)`?","options":["`λ`","`λt`","`λt²`","`t`"],"answer":1,"why":"Both the mean and the variance equal `λt`."},
+{"q":"Defects occur at 0.5 per m². What is `λt` for a 2 m² panel?","options":["1","0.25","2.5","0.5"],"answer":0,"why":"`0.5 × 2 = 1`."},
+{"q":"A rate is 6 per hour. What is the mean for 10 minutes? (added example)","options":["60","6","1","0.6"],"answer":2,"why":"10 minutes is `{1//6}` of an hour, and `6 × {1//6} = 1`."}
+]</script>
+</body>
+</html>

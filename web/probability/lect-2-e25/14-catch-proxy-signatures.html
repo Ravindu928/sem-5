@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 Catch Proxy Signatures · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="14-catch-proxy-signatures" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 29</p>
+<p>This lab practises L10, L11 and L12.</p>
+<h2>Brief</h2>
+<p>This is Exercise 4 from the lecture. You test a claim about a signing rate with real-looking numbers. You need a calculator or a spreadsheet for the last parts.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>In an MC3020 lecture at the Faculty of Engineering, University of Jaffna, there are
+191 registered students. On Tuesday, 1st December, 156 students were physically
+present, but 171 signatures were collected on the attendance sheet. This means 15
+students signed on behalf of absent friends (proxy signatures).
+
+Assume that each present student independently signs a proxy signature with
+probability q = 0.10. Let Y = number of proxy signatures among the present students.</code></pre>
+<div class="note">Note: in this exercise <code>q</code> is the chance of a proxy signature (the "success"), not the chance of failure.</div>
+<h2>Expected result</h2>
+<p>A named distribution with <code>n</code> and <code>p</code>, a mean, a variance, two probabilities and a short conclusion.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["State the distribution of `Y` and write its pmf.","Find `E(Y)` and `Var(Y)`.","Find the probability of exactly 15 proxy signatures.","Find the probability of at least 15 proxy signatures.","Using task 4, say whether 15 proxy signatures suggest that the rate is higher than 10%."],
+"hints":["Only the present students can sign for a friend, so `n` is 156, not 191.","`P(Y ≥ 15) = 1 - P(Y ≤ 14)`. In a spreadsheet, `=1-BINOM.DIST(14, 156, 0.1, TRUE)`. (added example)","Compare 15 with the expected value."],
+"solution":{"math":"Y ~ Binomial(156, 0.10)\nP(Y = y) = {156¦y} (0.1)^y (0.9)^(156 − y),   y = 0, 1, …, 156\n\nE(Y)   = 156 × 0.1 = 15.6\nVar(Y) = 156 × 0.1 × 0.9 = 14.04\n\nP(Y = 15) ≈ 0.1064\nP(Y ≥ 15) = 1 − P(Y ≤ 14) ≈ 0.6027","note":"No. A result of 15 or more happens about 60% of the time when the rate is 10%. Also, 15 is a little below the expected 15.6. The data give no sign that the rate is higher than 10%."}
+}</script>
+</body>
+</html>

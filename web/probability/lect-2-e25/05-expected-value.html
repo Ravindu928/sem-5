@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Expected Value · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="05-expected-value" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 11</p>
+<p>If you repeat an experiment many times, what value do you get on average? The <strong>expected value</strong> answers that.</p>
+
+<h2>The formula</h2>
+<p>The <strong>mean</strong>, or <strong>expected value</strong>, of a discrete random variable <code>X</code> with pmf <code>P(x)</code> is:</p>
+<div class="math">μ = E(X) = Σ x · P(x)</div>
+<p>Multiply each value by its probability. Then add the results. The expected value is the long-run average of <code>X</code> over repeated trials.</p>
+
+<h2>Example: expected number of defects</h2>
+<p>A quality-control engineer inspects batches of 5 components. <code>X</code> is the number of defective components in a batch.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>x</th><th>P(x)</th><th>x · P(x)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.30</td><td>0.00</td></tr>
+<tr><td>1</td><td>0.35</td><td>0.35</td></tr>
+<tr><td>2</td><td>0.20</td><td>0.40</td></tr>
+<tr><td>3</td><td>0.10</td><td>0.30</td></tr>
+<tr><td>4</td><td>0.05</td><td>0.20</td></tr>
+<tr class="hl"><td>Total</td><td></td><td>1.25</td></tr>
+</tbody>
+</table>
+</div>
+<div class="math">μ = E(X) = (0)(0.30) + (1)(0.35) + (2)(0.20) + (3)(0.10) + (4)(0.05)
+         = 1.25</div>
+<p>On average, a batch has 1.25 defective components. No single batch has 1.25 defects. It is an average. (added note)</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Expected value <code>E(X)</code></td><td>The long-run average value of <code>X</code></td></tr>
+<tr><td><code>μ</code></td><td>Symbol for the mean</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How do you find `E(X)`?","options":["Add all the values of `x`","Add all the probabilities","Multiply each `x` by `P(x)` and add the results","Take the `x` with the biggest `P(x)`"],"answer":2,"why":"`E(X) = Σ x · P(x)`."},
+{"q":"What does the expected value tell you?","options":["The long-run average of `X`","The value you will get on the next trial","The largest value of `X`","How spread out `X` is"],"answer":0,"why":"It is the average over many repeated trials."},
+{"q":"`X` is 0 with probability 0.5 and 10 with probability 0.5. What is `E(X)`? (added example)","options":["10","0.5","0","5"],"answer":3,"why":"`0 × 0.5 + 10 × 0.5 = 5`."},
+{"q":"In the defect example, what is `E(X)`?","options":["1","1.25","2","0.35"],"answer":1,"why":"The products `x · P(x)` add up to 1.25."}
+]</script>
+</body>
+</html>

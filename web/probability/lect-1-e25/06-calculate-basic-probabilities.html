@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Calculate Basic Probabilities · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="06-calculate-basic-probabilities">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 14, 21</p>
+<p>This lab practises L2, L3, L4 and L5.</p>
+<h2>Brief</h2>
+<p>Solve these problems from Exercises 1 and 2 of the lecture. For each one, decide first which approach fits: subjective, relative frequency or classical.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>a) A fair coin is tossed twice.
+b) A batch of 1,000 resistors contains 25 defective units. One is selected at random.
+c) A concrete cube fails in compression with probability 0.08. 50 cubes are tested.
+d) A fair six-sided die is rolled once.
+e) 18 of 600 sensors produced in a day are found to be faulty.</code></pre>
+<h2>Expected result</h2>
+<p>Exact fractions or decimals between 0 and 1 for each probability, an expected number of failures, and a short justified example for task 6.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For (a), write the sample space and find the probability of at least one head.","For (b), find the probability that the resistor is (i) defective and (ii) non-defective.","For (c), find how many failures you expect on average, and say which probability approach you used.","For (d), find P(odd number), P(number > 4) and P(number is 7).","For (e), estimate the probability that a randomly chosen sensor is faulty.","Give an example from your own engineering field where a subjective estimate is needed. Explain why the frequency and classical methods cannot be used."],
+"hints":["\"At least one head\" means one head or two heads.","For (c), turn `P(A) ≈ s / n` around: `s ≈ n × P(A)`. For P(number is 7), ask whether 7 is in the sample space."],
+"solution":{"code":"1. S = {HH, HT, TH, TT}\n   P(at least one head) = 3/4 = 0.75\n2. P(defective)     = 25/1000 = 0.025\n   P(non-defective) = 975/1000 = 0.975\n3. s ≈ n × P = 50 × 0.08 = 4 failures\n   Approach: relative frequency\n4. P(odd)  = |{1,3,5}| / 6 = 1/2\n   P(> 4)  = |{5,6}| / 6 = 1/3\n   P(7)    = 0 (impossible event)\n5. P(faulty) ≈ 18/600 = 0.03\n6. Sample answer: the chance that a brand new bridge design passes its first load test.\n   No past trials of this design exist (no frequency), and pass and fail are not known\n   to be equally likely (no classical method).","note":"Tasks 1, 2 and 4 use the classical approach. Tasks 3 and 5 use relative frequency. Task 6 is open: any example works if repeated trials are impossible and the outcomes are not equally likely."}
+}</script>
+</body>
+</html>

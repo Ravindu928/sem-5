@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Trace Faults with Bayes · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="21-trace-faults-with-bayes">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 32, 51</p>
+<p>This lab practises L19 and L20.</p>
+<h2>Brief</h2>
+<p>These are the problems from Exercise 7, plus the machine problem from Exercise 4. First find the total probability, then use Bayes' theorem.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Problem 1:  Three suppliers provide 50%, 30% and 20% of components,
+            with defect rates 1%, 2% and 4%.
+
+Problem 2:  A test detects a fault with probability 0.90 when the fault is present.
+            Its false positive rate is 0.05. The prior fault probability is 0.02.
+
+Problem 3:  Machine A makes 60% of products (2% defective).
+            Machine B makes 40% (5% defective).</code></pre>
+<h2>Expected result</h2>
+<p>An overall rate, three posterior probabilities that add to 1, and two more posterior probabilities.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For problem 1, find the overall defect rate.","A component is defective. Find the probability that it came from each supplier.","For problem 2, find the probability that a fault is present given a positive test.","For problem 3, a randomly selected item is defective. Find the probability it was made by Machine A."],
+"hints":["Multiply each share by its rate, then add.","Each posterior is one of those products divided by the total. In problem 2, \"no fault\" has probability 0.98."],
+"solution":{"code":"1. P(D) = (0.01)(0.50) + (0.02)(0.30) + (0.04)(0.20)\n        = 0.005 + 0.006 + 0.008 = 0.019\n\n2. P(S1 | D) = 0.005 / 0.019 ≈ 0.263\n   P(S2 | D) = 0.006 / 0.019 ≈ 0.316\n   P(S3 | D) = 0.008 / 0.019 ≈ 0.421\n\n3. P(fault | positive) = (0.90)(0.02) / [(0.90)(0.02) + (0.05)(0.98)]\n                       = 0.018 / (0.018 + 0.049) = 0.018 / 0.067 ≈ 0.269\n\n4. P(D) = (0.02)(0.60) + (0.05)(0.40) = 0.032\n   P(A | D) = 0.012 / 0.032 = 0.375","note":"Supplier 3 delivers the fewest components but is the most likely source of a defective one. In problem 2, a positive test still means the fault is present only about 27% of the time."}
+}</script>
+</body>
+</html>

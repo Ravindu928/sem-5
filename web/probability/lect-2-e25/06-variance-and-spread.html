@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Variance and Spread · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="06-variance-and-spread" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12</p>
+<p>The mean tells you the centre. It does not tell you how far the values spread around it. Variance and standard deviation do that.</p>
+
+<h2>Variance</h2>
+<p>The <strong>variance</strong> of <code>X</code> is:</p>
+<div class="math">σ² = Var(X) = E(X²) − [E(X)]²
+            = Σ x² P(x) − μ²</div>
+<p><code>E(X²)</code> means: square each value first, then multiply by its probability, then add.</p>
+
+<h2>Standard deviation</h2>
+<p>The <strong>standard deviation</strong> is the square root of the variance.</p>
+<div class="math">σ = √σ²</div>
+
+<h2>The defect example again</h2>
+<p>We had <code>x = 0, 1, 2, 3, 4</code> with <code>P(x) = 0.30, 0.35, 0.20, 0.10, 0.05</code> and <code>μ = 1.25</code>.</p>
+<div class="math">E(X²) = (0)²(0.30) + (1)²(0.35) + (2)²(0.20) + (3)²(0.10) + (4)²(0.05) = 2.85
+
+σ² = 2.85 − (1.25)² = 2.85 − 1.5625 = 1.2875
+
+σ = √1.2875 ≈ 1.135</div>
+<ol class="steps">
+<li>Find μ</li>
+<li>Find E(X²)</li>
+<li>Subtract μ² to get σ²</li>
+<li>Take the square root to get σ</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Variance <code>σ²</code></td><td>A measure of spread around the mean</td></tr>
+<tr><td>Standard deviation <code>σ</code></td><td>The square root of the variance</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which formula gives the variance?","options":["`E(X²) − [E(X)]²`","`[E(X)]² − E(X²)`","`E(X²) − E(X)`","`√E(X²)`"],"answer":0,"why":"Variance is the mean of the squares minus the square of the mean."},
+{"q":"If `σ² = 4`, what is `σ`? (added example)","options":["16","4","2","8"],"answer":2,"why":"`σ = √4 = 2`."},
+{"q":"In the defect example, what is `E(X²)`?","options":["1.5625","2.85","1.2875","1.25"],"answer":1,"why":"Adding `x² · P(x)` for every value gives 2.85."},
+{"q":"To find `E(X²)`, what do you do with each value?","options":["Square the probability","Square `x · P(x)`","Square the final mean","Square `x`, then multiply by `P(x)`"],"answer":3,"why":"Only the value is squared. The probability stays as it is."}
+]</script>
+</body>
+</html>

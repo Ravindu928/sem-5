@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Conditional Probability · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="11-conditional-probability">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30–31</p>
+<p>Sometimes you already know something happened. That changes what is still possible.</p>
+
+<h2>A smaller sample space</h2>
+<p>A "conditional" reduces or changes the sample space. You compute probabilities using the reduced sample space.</p>
+<p><code>P(B | A)</code> means "the probability of B given A".</p>
+<pre data-lang="text"><code>P(B | A) = P(A ∩ B) / P(A),   where P(A) &gt; 0</code></pre>
+
+<h2>Coin toss example</h2>
+<p>Exactly one head occurred, so <code>A = {TTH, THT, HTT}</code>. What is the probability that the third toss is a head?</p>
+<p>Only these three outcomes remain possible. Only <code>TTH</code> has a head in the third toss.</p>
+<pre data-lang="text"><code>P(head in 3rd | one head) = 1/3</code></pre>
+
+<h2>Component failure example</h2>
+<p>In a batch:</p>
+<pre data-lang="text"><code>P(H) = 0.02      (heat failure)
+P(V) = 0.03      (vibration failure)
+P(H ∩ V) = 0.005</code></pre>
+<p>A component has failed due to heat. What is the probability it also failed due to vibration?</p>
+<pre data-lang="text"><code>P(V | H) = P(V ∩ H) / P(H) = 0.005 / 0.02 = 0.25</code></pre>
+<p>Compare: without the information, <code>P(V) = 0.03</code>. Knowing about the heat failure raises it to 0.25.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 560 70" role="img" aria-label="Eight coin outcomes. TTH, THT and HTT remain, TTH is highlighted.">
+<g class="faded"><rect x="8" y="14" width="62" height="42" rx="6" class="wire"/><rect x="284" y="14" width="62" height="42" rx="6" class="wire"/><rect x="353" y="14" width="62" height="42" rx="6" class="wire"/><rect x="422" y="14" width="62" height="42" rx="6" class="wire"/><rect x="491" y="14" width="62" height="42" rx="6" class="wire"/>
+<g text-anchor="middle"><text x="39" y="40" class="big">TTT</text><text x="315" y="40" class="big">THH</text><text x="384" y="40" class="big">HTH</text><text x="453" y="40" class="big">HHT</text><text x="522" y="40" class="big">HHH</text></g></g>
+<rect x="77" y="14" width="62" height="42" rx="6" class="area" style="stroke-width:2.5;stroke-dasharray:none"/>
+<rect x="146" y="14" width="62" height="42" rx="6" class="wire"/><rect x="215" y="14" width="62" height="42" rx="6" class="wire"/>
+<g text-anchor="middle"><text x="108" y="40" class="big">TTH</text><text x="177" y="40" class="big">THT</text><text x="246" y="40" class="big">HTT</text></g>
+</svg>
+<figcaption>1 of 3</figcaption>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Conditional probability <code>P(B | A)</code></td><td>Probability of <code>B</code> when you know <code>A</code> happened</td></tr>
+<tr><td>Reduced sample space</td><td>Only the outcomes still possible after <code>A</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `P(B | A)` mean?","options":["Probability of `A` and `B`","Probability of `A` given `B`","Probability of `B` given that `A` happened","Probability of `A` or `B`"],"answer":2,"why":"The event after the bar is the one you know happened."},
+{"q":"Which formula is correct?","options":["`P(B | A) = P(A ∩ B) / P(A)`","`P(B | A) = P(A ∩ B) / P(B)`","`P(B | A) = P(A) / P(B)`","`P(B | A) = P(A ∪ B) / P(A)`"],"answer":0,"why":"You divide the overlap by the probability of the known event."},
+{"q":"`P(H) = 0.02` and `P(H ∩ V) = 0.005`. What is `P(V | H)`?","options":["0.005","0.4","0.025","0.25"],"answer":3,"why":"0.005 / 0.02 = 0.25."},
+{"q":"In three tosses with exactly one head, what is the probability that the third toss is the head?","options":["1/8","1/3","1/2","3/8"],"answer":1,"why":"The reduced sample space has 3 outcomes and only `TTH` qualifies."}
+]</script>
+</body>
+</html>

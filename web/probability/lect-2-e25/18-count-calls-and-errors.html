@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L18 Count Calls and Errors · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="18-count-calls-and-errors" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 37–38</p>
+<p>This lab practises L16 and L17.</p>
+<h2>Brief</h2>
+<p>These are Exercises 5 and 6 from the lecture. Before each calculation, check that your rate matches the interval in the question.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Exercise 5
+1. A communication link has bit errors at an average rate of λ = 2 per packet.
+2. A sheet-metal panel has on average λ = 0.5 defects per square metre.
+3. A technical helpline receives on average 6 calls per hour.
+
+Exercise 6
+Incoming phone calls to a telecom call centre occur randomly at an average rate of
+1.8 calls per hour. The number of calls follows a Poisson distribution.
+Let X = number of calls received in a given hour.</code></pre>
+<h2>Expected result</h2>
+<p>One pmf and six probabilities.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the probability of exactly 0 errors in a packet.","Find the probability that a 2 m² panel has exactly 2 defects.","Find the probability of exactly 4 calls to the helpline in a given hour.","For the call centre, state the distribution of `X` and write its pmf.","Find the probability of exactly 4 calls in an hour.","Find the probability of at least 2 calls in an hour.","Find the probability of exactly 2 calls in a day (24 hours)."],
+"hints":["\"At least 2\" is `1 - P(0) - P(1)`.","For a whole day, the mean is `1.8 × 24`."],
+"solution":{"math":"Exercise 5\n1. P(X = 0) = e^(−2) ≈ 0.1353\n2. λt = 0.5 × 2 = 1,  P(X = 2) = {e^(−1)//2} ≈ 0.1839\n3. P(X = 4) = {e^(−6) 6^4//4!} ≈ 0.1339\n\nExercise 6\nX ~ Poisson(1.8),  P(X = x) = {e^(−1.8) 1.8^x//x!}\nP(X = 4) ≈ 0.0723\nP(X ≥ 2) = 1 − e^(−1.8) − 1.8 e^(−1.8) ≈ 0.5372\nOne day: λt = 1.8 × 24 = 43.2\nP(2 calls in a day) = {e^(−43.2) (43.2)²//2!} ≈ 1.6 × 10^(−16)","note":"The last answer is almost zero. That makes sense: you expect about 43 calls in a day, so only 2 is practically impossible."}
+}</script>
+</body>
+</html>

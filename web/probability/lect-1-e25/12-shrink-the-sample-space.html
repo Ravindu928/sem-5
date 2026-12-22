@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Shrink the Sample Space · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="12-shrink-the-sample-space">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 30–32</p>
+<p>This lab practises L11.</p>
+<h2>Brief</h2>
+<p>Find probabilities when you already know something happened. Use <code>P(B | A) = P(A ∩ B) / P(A)</code>.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>A structural engineer inspects 200 beams.
+30 have cracks, 20 have corrosion, and 10 have both.</code></pre>
+<h2>Expected result</h2>
+<p>Fractions between 0 and 1. Tasks 2 and 3 give different answers.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Write `P(cracks)` and `P(cracks ∩ corrosion)`.","A beam has cracks. Find the probability that it also has corrosion.","A beam has corrosion. Find the probability that it also has cracks. (added example)","Three coins are tossed and you know at least one head occurred. Find the probability of three heads. (added example)"],
+"hints":["\"Given\" tells you which group becomes your new sample space.","In task 2, look only at the 30 cracked beams. How many of them are corroded?"],
+"solution":{"code":"1. P(cracks) = 30/200 = 0.15,   P(cracks ∩ corrosion) = 10/200 = 0.05\n2. P(corrosion | cracks) = 0.05 / 0.15 = 1/3\n3. P(cracks | corrosion) = 0.05 / 0.10 = 1/2\n4. Reduced space has 7 outcomes (all except TTT).  P(HHH | at least one head) = 1/7","note":"The order matters: `P(B | A)` and `P(A | B)` divide by different numbers."}
+}</script>
+</body>
+</html>

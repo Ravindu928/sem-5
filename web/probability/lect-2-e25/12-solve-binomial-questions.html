@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Solve Binomial Questions · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="12-solve-binomial-questions" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 26–27</p>
+<p>Exam questions use a few common phrases. Each one tells you which probabilities to add.</p>
+
+<h2>Mean and variance</h2>
+<p>For <code>X ~ Binomial(n, p)</code>:</p>
+<div class="math">E(X) = np          Var(X) = np(1 − p) = npq</div>
+
+<h2>Quality control example</h2>
+<p>A production line makes resistors. Each one is defective with probability 0.05. You take a random sample of 20. So <code>X ~ Binomial(20, 0.05)</code>.</p>
+<p>Exactly 2 defective:</p>
+<div class="math">P(X = 2) = {20¦2} (0.05)² (0.95)^18 ≈ 0.1887</div>
+<p>At most 2 defective means 0, 1 or 2:</p>
+<div class="math">P(X ≤ 2) = 0.3585 + 0.3774 + 0.1887 ≈ 0.9246</div>
+<p>The three terms are <code>P(X = 0)</code>, <code>P(X = 1)</code> and <code>P(X = 2)</code>.</p>
+<div class="note">Note: the slide shows 0.9246, the sum of the rounded terms. Without early rounding the value is 0.9245.</div>
+<p>Expected number and standard deviation:</p>
+<div class="math">E(X) = 20(0.05) = 1
+σ = √(20 × 0.05 × 0.95) ≈ 0.975</div>
+
+<h2>Read the words</h2>
+<ul>
+<li>"Exactly 2": <code>P(X = 2)</code>.</li>
+<li>"At most 2": <code>P(X ≤ 2)</code>.</li>
+<li>"At least 2": <code>P(X ≥ 2) = 1 − P(X = 0) − P(X = 1)</code>. (added note)</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 560 190" role="img" aria-label="Number lines from 0 to 20. Exactly 2 highlights one point, at most 2 highlights 0, 1 and 2, at least 2 highlights 2 to 20.">
+<text x="8" y="34" class="big">exactly 2</text><text x="8" y="89" class="big">at most 2</text><text x="8" y="144" class="big">at least 2</text>
+<path d="M120 30H540M120 85H540M120 140H540" class="ax"/>
+<circle cx="160" cy="30" r="6" class="pt hl"/>
+<g class="pt hl"><circle cx="120" cy="85" r="6"/><circle cx="140" cy="85" r="6"/><circle cx="160" cy="85" r="6"/></g>
+<rect x="154" y="134" width="392" height="12" rx="6" class="area"/><circle cx="160" cy="140" r="6" class="pt hl"/><circle cx="540" cy="140" r="6" class="pt hl"/>
+<path d="M120 164V172M140 164V172M160 164V172M320 164V172M540 164V172" class="ax"/>
+<text x="120" y="185" text-anchor="middle">0</text><text x="140" y="185" text-anchor="middle">1</text><text x="160" y="185" text-anchor="middle">2</text><text x="320" y="185" text-anchor="middle">10</text><text x="540" y="185" text-anchor="middle">20</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>At most <code>k</code></td><td><code>k</code> or fewer</td></tr>
+<tr><td>At least <code>k</code></td><td><code>k</code> or more</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"For `X ~ Binomial(n, p)`, what is `E(X)`?","options":["`p`","`npq`","`{n//p}`","`np`"],"answer":3,"why":"The mean number of successes is `n` times `p`."},
+{"q":"What does `P(X ≤ 2)` include?","options":["`X = 2` only","`X = 0, 1, 2`","`X = 0, 1`","`X = 2` and above"],"answer":1,"why":"\"At most 2\" means 2 or fewer."},
+{"q":"For `n = 20` and `p = 0.05`, what is `E(X)`?","options":["1","0.95","2","0.05"],"answer":0,"why":"`20 × 0.05 = 1`."},
+{"q":"Which gives \"at least 1\" success? (added example)","options":["`P(X = 1)`","`1 − P(X = 1)`","`1 − P(X = 0)`","`P(X = 0) + P(X = 1)`"],"answer":2,"why":"The only case left out is zero successes."}
+]</script>
+</body>
+</html>

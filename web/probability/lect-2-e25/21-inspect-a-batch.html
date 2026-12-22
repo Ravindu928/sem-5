@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L21 Inspect a Batch · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="21-inspect-a-batch" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 44</p>
+<p>This lab practises L20.</p>
+<h2>Brief</h2>
+<p>This is Exercise 7 from the lecture. Write down <code>N</code>, <code>K</code> and <code>n</code> for each problem first.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Problem 1. A batch of 30 components contains 6 faulty ones. A sample of 5 is drawn
+without replacement.
+
+Problem 2. A warehouse bin contains 50 steel bolts, of which 8 are undersized. A sample
+of 10 is taken without replacement.</code></pre>
+<h2>Expected result</h2>
+<p>Three probabilities and one mean.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the probability that exactly 1 component is faulty.","Find the probability that none are faulty.","Find the mean number of faulty components in the sample.","Find the probability that at most 1 bolt is undersized."],
+"hints":["In problem 1, `N = 30`, `K = 6`, `n = 5`.","\"At most 1\" means `P(0) + P(1)`."],
+"solution":{"math":"Problem 1.  N = 30, K = 6, n = 5\nP(X = 1) = {{6¦1} {24¦4}//{30¦5}} = {6 × 10626//142506} ≈ 0.4474\nP(X = 0) = {{6¦0} {24¦5}//{30¦5}} = {42504//142506} ≈ 0.2983\nE(X) = 5 × {6//30} = 1\n\nProblem 2.  N = 50, K = 8, n = 10\nP(Y = 0) = {{42¦10}//{50¦10}} ≈ 0.1432\nP(Y = 1) = {{8¦1} {42¦9}//{50¦10}} ≈ 0.3473\nP(Y ≤ 1) ≈ 0.4905","note":"There is about a 49% chance that a sample of 10 bolts has at most one undersized bolt."}
+}</script>
+</body>
+</html>

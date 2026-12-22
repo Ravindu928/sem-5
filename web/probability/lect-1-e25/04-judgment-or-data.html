@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Judgment or Data · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="04-judgment-or-data">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 15–18</p>
+<p>There are three ways to get a probability:</p>
+<ol>
+<li><strong>Subjective:</strong> personal judgment.</li>
+<li><strong>Relative frequency:</strong> data from experiments.</li>
+<li><strong>Classical:</strong> equally likely outcomes.</li>
+</ol>
+<p>This page covers the first two. The next page covers the third.</p>
+
+<h2>Subjective probability</h2>
+<p>The probability of event <code>A</code> is estimated using one person's <strong>judgment</strong> of the relevant circumstances.</p>
+<p>Example: a senior project engineer estimates a 70% chance that a newly designed bridge will pass its load test on the first attempt. The estimate comes from experience with similar designs and materials.</p>
+<p>It is useful when repeatable experiments are impossible. It is common in expert elicitation (asking experts), risk assessment and design reviews.</p>
+
+<h2>Relative frequency</h2>
+<p>Do (or observe) a procedure <code>n</code> times. Let <code>s</code> be the number of times event <code>A</code> actually happens. Then:</p>
+<pre data-lang="text"><code>P(A) ≈ s / n</code></pre>
+<p>Engineering uses:</p>
+<ul>
+<li>Reliability testing: failures out of <code>n</code> tests.</li>
+<li>Quality control: defects out of <code>n</code> items inspected.</li>
+<li>Traffic engineering: vehicle arrivals in a time interval.</li>
+</ul>
+<p>As <code>n</code> gets very large, the relative frequency gets closer to the true probability. This is the <strong>Law of Large Numbers</strong>.</p>
+
+<h2>Worked examples</h2>
+<p><strong>Component failure rate.</strong> 2,500 electronic components were tested under accelerated stress. 75 failed within 1,000 hours.</p>
+<pre data-lang="text"><code>P(failure within 1000 h) ≈ 75 / 2500 = 0.03</code></pre>
+<p>So about 3% of components are expected to fail within 1,000 hours.</p>
+<p><strong>Vehicle accidents, 2009.</strong></p>
+<pre data-lang="text"><code>P(accident death) ≈ 33,800 / 10,800,000 ≈ 0.0031</code></pre>
+
+<div class="trio">
+<div class="box dbms"><span class="label">Subjective</span>personal judgment</div>
+<div class="box dbms"><span class="label">Relative Frequency</span>empirical data</div>
+<div class="box"><span class="label">Classical</span>equal likelihood</div>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Subjective probability</td><td>An estimate from personal judgment</td></tr>
+<tr><td>Relative frequency</td><td><code>s / n</code>, how often the event happened in <code>n</code> tries</td></tr>
+<tr><td>Law of Large Numbers</td><td>As <code>n</code> grows, <code>s / n</code> approaches the true probability</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"An engineer says a new bridge design has a 70% chance of passing, based on experience. Which approach is this?","options":["Classical","Subjective","Relative frequency","Counting"],"answer":1,"why":"The value comes from personal judgment, not from repeated trials."},
+{"q":"75 of 2,500 components fail. What is the estimated failure probability?","options":["0.3","0.003","0.75","0.03"],"answer":3,"why":"75 / 2500 = 0.03."},
+{"q":"In `P(A) ≈ s / n`, what is `s`?","options":["The number of times `A` happened","The size of the sample space","The number of times the procedure was done","The number of times `A` did not happen"],"answer":0,"why":"`s` counts the occurrences of `A` and `n` counts all the tries."},
+{"q":"What happens to `s / n` as `n` becomes very large?","options":["It becomes 1","It becomes 0","It approaches the true probability","It becomes a subjective estimate"],"answer":2,"why":"This is the Law of Large Numbers."}
+]</script>
+</body>
+</html>

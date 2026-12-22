@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Events and Probability Rules · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="03-events-and-probability-rules">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 12–13</p>
+<p>You usually do not care about the whole sample space. You care about some outcomes in it. Those are called events.</p>
+
+<h2>Events</h2>
+<ul>
+<li><strong>Event:</strong> any subset (part) of a sample space. Written <code>A ⊆ S</code>.</li>
+<li><strong>Simple event:</strong> each individual element of a sample space.</li>
+<li><strong>Compound event:</strong> any event that includes two or more simple events.</li>
+</ul>
+<p>Think of one die roll. It is a system with 6 states.</p>
+<pre data-lang="text"><code>S = {1, 2, 3, 4, 5, 6}
+Simple event:   rolling a 4
+Compound event: rolling an even number {2, 4, 6}</code></pre>
+
+<h2>Probability and its axioms</h2>
+<p><strong>Probability</strong> is a notion of chance or likelihood. <code>P(A)</code> means "the probability of event A".</p>
+<p><strong>Axioms</strong> are basic rules that are always true:</p>
+<pre data-lang="text"><code>1. 0 ≤ P(A) ≤ 1 for any event A
+2. P(S) = 1   (the sample space is certain)
+3. P(∅) = 0   (the impossible event has probability zero)</code></pre>
+<p><code>∅</code> is the empty event: nothing in it, so it cannot happen.</p>
+<p>In reliability work, <code>P(failure) = 0</code> means perfect reliability. <code>P(failure) = 1</code> means certain failure.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 560 80" role="img" aria-label="Probability scale from 0, impossible, to 1, certain">
+<path d="M70 35H490M70 25V45M490 25V45" class="wire"/>
+<circle cx="70" cy="35" r="5" class="pt hl"/><circle cx="490" cy="35" r="5" class="pt hl"/>
+<text x="70" y="17" class="big" text-anchor="middle">0</text><text x="490" y="17" class="big" text-anchor="middle">1</text>
+<text x="70" y="66" class="acc" text-anchor="middle">impossible (∅)</text><text x="490" y="66" class="acc" text-anchor="middle">certain (S)</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Event</td><td>Any subset of the sample space</td></tr>
+<tr><td>Simple event</td><td>A single outcome</td></tr>
+<tr><td>Compound event</td><td>Two or more simple events together</td></tr>
+<tr><td>Probability</td><td>A measure of chance or likelihood, from 0 to 1</td></tr>
+<tr><td><code>∅</code></td><td>The impossible (empty) event</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is a compound event for one die roll?","options":["Rolling a 1","Rolling a 4","Rolling a 6","Rolling an even number"],"answer":3,"why":"\"Even\" contains three simple events: 2, 4 and 6."},
+{"q":"Which value can never be a probability?","options":["0","1.2","0.5","1"],"answer":1,"why":"A probability must be between 0 and 1."},
+{"q":"What is `P(S)`?","options":["0","0.5","1","The number of outcomes"],"answer":2,"why":"Some outcome in the sample space must happen, so it is certain."},
+{"q":"A component has `P(failure) = 0`. This means:","options":["Perfect reliability","Certain failure","It fails half of the time","Nothing is known about it"],"answer":0,"why":"A probability of zero means the failure is impossible."}
+]</script>
+</body>
+</html>

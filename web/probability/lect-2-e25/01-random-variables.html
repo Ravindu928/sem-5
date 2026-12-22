@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Random Variables · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="01-random-variables" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3–5</p>
+<p>Many experiments end in words, such as "heads, tails". Maths works better with numbers. A random variable gives each outcome a number.</p>
+
+<h2>What is a random variable?</h2>
+<p>A <strong>random variable</strong> is a quantitative variable whose values are decided by <strong>chance</strong>. "Quantitative" means its values are numbers.</p>
+<p>We use a capital letter, like <code>X</code>, to name the random variable. We use small letters, like <code>x_1, x_2, …</code>, to list its possible values. Each value has a probability, written <code>P(x_i)</code>.</p>
+
+<h2>Toss a coin twice</h2>
+<p>You toss a coin twice. Let <code>X</code> be the <strong>number of heads</strong>. The <strong>sample space</strong> <code>S</code> is the set of all possible outcomes. <code>H</code> means heads and <code>T</code> means tails.</p>
+<pre data-lang="text"><code>S = {TT, TH, HT, HH}</code></pre>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Outcome</th><th>Probability</th><th>X</th></tr></thead>
+<tbody>
+<tr><td>TT</td><td><code>{1//4}</code></td><td>0</td></tr>
+<tr><td>TH</td><td><code>{1//4}</code></td><td>1</td></tr>
+<tr><td>HT</td><td><code>{1//4}</code></td><td>1</td></tr>
+<tr><td>HH</td><td><code>{1//4}</code></td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>The probability distribution</h2>
+<p>Now group the outcomes by the value of <code>X</code>. The result is the <strong>probability distribution</strong> of <code>X</code>.</p>
+<figure class="fig">
+<svg viewBox="0 0 560 250" role="img" aria-label="Outcomes TT, TH, HT, HH map to the numbers 0, 1, 1, 2. TH and HT merge into x equals 1, giving probabilities one quarter, one half and one quarter.">
+<text x="60" y="16" text-anchor="middle">outcome</text><text x="290" y="16" text-anchor="middle">x</text><text x="460" y="16" text-anchor="middle">P(X = x)</text>
+<g class="zblk"><rect x="20" y="30" width="80" height="34" rx="6"/><rect x="20" y="86" width="80" height="34" rx="6"/><rect x="20" y="142" width="80" height="34" rx="6"/><rect x="20" y="198" width="80" height="34" rx="6"/></g>
+<text class="big" x="60" y="52" text-anchor="middle">TT</text><text class="big" x="60" y="108" text-anchor="middle">TH</text><text class="big" x="60" y="164" text-anchor="middle">HT</text><text class="big" x="60" y="220" text-anchor="middle">HH</text>
+<path d="M100 47H262" class="wire"/><path d="M270 47L260 42V52Z" class="head bd"/>
+<path d="M100 103L262 133" class="brk"/><path d="M100 159L262 137" class="brk"/><path d="M270 135L259 128L258 140Z" class="head hl"/>
+<path d="M100 215H262" class="wire"/><path d="M270 215L260 210V220Z" class="head bd"/>
+<g class="zblk"><circle cx="290" cy="47" r="18"/><circle cx="290" cy="135" r="18"/><circle cx="290" cy="215" r="18"/></g>
+<text class="big" x="290" y="52" text-anchor="middle">0</text><text class="big" x="290" y="140" text-anchor="middle">1</text><text class="big" x="290" y="220" text-anchor="middle">2</text>
+<path d="M310 47H400M310 135H400M310 215H400" class="dash-line"/>
+<text class="big" x="460" y="52" text-anchor="middle">1/4</text><text class="acc" x="460" y="140" text-anchor="middle">1/4 + 1/4 = 1/2</text><text class="big" x="460" y="220" text-anchor="middle">1/4</text>
+</svg>
+<figcaption>TH and HT merge into x = 1.</figcaption>
+</figure>
+<table class="tbl">
+<thead><tr><th>x</th><th>P(X = x)</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>{1//4}</code></td></tr>
+<tr class="hl"><td>1</td><td><code>{1//2}</code></td></tr>
+<tr><td>2</td><td><code>{1//4}</code></td></tr>
+</tbody>
+</table>
+<p>Notice that <code>X = 1</code> happens in two ways: <code>TH</code> or <code>HT</code>. So you add them: <code>P(X = 1) = P(TH) + P(HT) = {1//4} + {1//4} = {1//2}</code>.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Random variable</td><td>A numeric variable whose value is decided by chance</td></tr>
+<tr><td>Sample space</td><td>The set of all possible outcomes</td></tr>
+<tr><td>Probability distribution</td><td>The list of values of <code>X</code> with their probabilities</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What decides the value of a random variable?","options":["The person doing the experiment","Chance","A fixed formula only","The order of the alphabet"],"answer":1,"why":"A random variable is a quantitative variable whose values are determined by chance."},
+{"q":"How do we usually name the random variable and its values?","options":["Capital letter for the variable, small letters for its values","Small letter for the variable, capital letters for its values","Both with capital letters","Both with numbers"],"answer":0,"why":"`X` is the random variable and `x_1, x_2, …` are the values it can take."},
+{"q":"A coin is tossed twice and `X` is the number of heads. What is `X` for the outcome `HT`?","options":["0","2","`{1//2}`","1"],"answer":3,"why":"`HT` contains exactly one head."},
+{"q":"In the same experiment, what is `P(X = 1)`?","options":["`{1//4}`","`{3//4}`","`{1//2}`","1"],"answer":2,"why":"Two outcomes, `TH` and `HT`, give one head. `{1//4} + {1//4} = {1//2}`."}
+]</script>
+</body>
+</html>

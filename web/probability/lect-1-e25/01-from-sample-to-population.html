@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 From Sample to Population · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="01-from-sample-to-population">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3–7</p>
+<p>Engineers often cannot test everything. You test a few items and then say something about all of them. This idea is called inferential statistics.</p>
+
+<h2>Inferential statistics</h2>
+<p><strong>Inferential statistics</strong> means drawing conclusions about a population based on information from a sample of the population.</p>
+<p>The <strong>population</strong> is the whole group you care about. A <strong>sample</strong> is the part of it you actually look at.</p>
+<p>It involves two steps:</p>
+<ul>
+<li>Gather data on a sample of a population.</li>
+<li>Analyze this data to make <strong>inferences</strong> (conclusions) about the entire population.</li>
+</ul>
+
+<h2>Why probability matters</h2>
+<p>When you make inferences about unknown population values from sample data, you need to understand <strong>likelihood</strong>, or <strong>probability</strong>. Engineers use it everywhere:</p>
+<ul>
+<li>Reliability engineering: probability of component failure.</li>
+<li>Structural design: probability of failure under load.</li>
+<li>Signal processing: probability of detection vs. false alarm.</li>
+<li>Manufacturing: probability of defect-free production.</li>
+<li>Traffic engineering: probability of congestion at intersections.</li>
+</ul>
+
+<h2>Two examples</h2>
+<p><strong>Concrete cube testing.</strong> A civil engineer tests 500 concrete cubes from a batch of 10,000 cubes. 15 fail to meet the required compressive strength of 30 MPa.</p>
+<pre data-lang="text"><code>Sample:          500 cubes tested
+Observation:     15 failures (15 / 500 = 3%)
+Inference:       about 3% of the whole batch may be below standard
+Recommendation:  further testing or batch rejection</code></pre>
+<p><strong>Steel rebar demand.</strong> A project manager looks at the steel rebar used in the last five weeks.</p>
+<pre data-lang="text"><code>120, 135, 128, 142, 138 tonnes
+Average: x̄ = 132.6 tonnes/week
+Goal:    estimate demand for the coming week
+Action:  place orders to avoid delays</code></pre>
+<p>Both use sample data to infer population behavior. This is statistical reasoning.</p>
+
+<h2>Two directions of reasoning</h2>
+<p><strong>Probabilistic reasoning:</strong> you know the population, and you predict the sample. Example: the defect rate of resistors from a plant is known to be 2%. What is the probability that the first resistor tested is defective?</p>
+<p><strong>Statistical reasoning:</strong> you observe a sample, and you estimate the population. Example: the defect rate is unknown. You sample 200 resistors and use the observed defect rate to estimate the population defect rate.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 560 210" role="img" aria-label="Probability goes from the population to the sample. Statistics goes from the sample back to the population.">
+<ellipse cx="120" cy="105" rx="100" ry="70" class="zblk"/><text x="120" y="110" class="big" text-anchor="middle">Population</text>
+<ellipse cx="450" cy="105" rx="75" ry="50" class="zblk"/><text x="450" y="110" class="big" text-anchor="middle">Sample</text>
+<path d="M195 58 Q300 5 405 62" class="wire"/><path d="M405 62L394 60L399 52Z" class="head bd"/>
+<text x="300" y="24" class="acc" text-anchor="middle">Probability</text>
+<path d="M405 148 Q300 205 195 152" class="wire"/><path d="M195 152L206 154L201 162Z" class="head bd"/>
+<text x="300" y="200" class="acc" text-anchor="middle">Statistics</text>
+</svg>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Population</td><td>The whole group you want to learn about</td></tr>
+<tr><td>Sample</td><td>The part of the population you observe</td></tr>
+<tr><td>Inference</td><td>A conclusion about the population drawn from a sample</td></tr>
+<tr><td>Probabilistic reasoning</td><td>Know the population, predict the sample</td></tr>
+<tr><td>Statistical reasoning</td><td>Observe the sample, estimate the population</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does inferential statistics do?","options":["Tests every item in a population","Draws conclusions about a population from a sample","Removes defective items from a batch","Lists all the items in a sample"],"answer":1,"why":"It uses information from a sample to conclude something about the whole population."},
+{"q":"In the concrete cube example, what is the sample?","options":["The 500 cubes tested","The 10,000 cubes in the batch","The 15 cubes that failed","The required strength of 30 MPa"],"answer":0,"why":"The sample is the part actually tested, which is 500 cubes."},
+{"q":"A plant's defect rate is known to be 2%. You ask how likely the first tested resistor is defective. This is:","options":["Statistical reasoning","Demand forecasting","Probabilistic reasoning","Gathering a population"],"answer":2,"why":"The population is known and you predict what a sample will show."},
+{"q":"The average of `120, 135, 128, 142, 138` tonnes is:","options":["128.0","135.0","142.0","132.6"],"answer":3,"why":"The sum is 663 and 663 / 5 = 132.6."}
+]</script>
+</body>
+</html>

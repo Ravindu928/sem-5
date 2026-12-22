@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Check a Distribution · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="04-check-a-distribution" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4–5, 8–10</p>
+<p>This lab practises L1, L2 and L3.</p>
+<h2>Brief</h2>
+<p>You are the checker. Use the three conditions to test each table. Then build one distribution yourself. All the data here is new. (added example)</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Table A:   x = 0, 1, 2, 3      P(x) = 0.2, 0.3, 0.4, 0.1
+Table B:   x = 0, 1, 2         P(x) = 0.5, 0.4, 0.2
+Table C:   x = 0, 1, 2         P(x) = -0.1, 0.6, 0.5
+Table D:   x = 1, 2, 3, 4      P(x) = 0.15, 0.25, k, 0.20
+
+Experiment: a fair coin is tossed twice. Y = number of tails.</code></pre>
+<h2>Expected result</h2>
+<p>A verdict with a reason for A, B and C, a value for <code>k</code>, and a table of <code>y</code> with <code>P(Y = y)</code> that adds to 1.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Say whether tables A, B and C are valid. Give the reason.","Find `k` so that table D is valid.","Write the probability distribution of `Y`."],
+"hints":["Check two things for each table: every value is from 0 to 1, and the sum is 1.","For `Y`, list `HH, HT, TH, TT` and count the tails in each."],
+"solution":{"math":"A: valid. All values are between 0 and 1, and the sum is 1.0.\nB: not valid. The sum is 1.1.\nC: not valid. The sum is 1.0, but −0.1 is negative.\nD: k = 1 − (0.15 + 0.25 + 0.20) = 0.40\n\ny          0     1     2\nP(Y = y)   1/4   1/2   1/4","note":"Table C shows that a sum of 1 is not enough. Every single probability must also be between 0 and 1."}
+}</script>
+</body>
+</html>

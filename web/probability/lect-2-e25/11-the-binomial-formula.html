@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 The Binomial Formula · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-2-e25" data-page="11-the-binomial-formula" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 22, 25–26</p>
+<p>Once you know a situation is binomial, one formula gives every probability.</p>
+
+<h2>The pmf</h2>
+<div class="math">P(X = x) = {n¦x} p^x (1 − p)^(n − x),     x = 0, 1, 2, …, n</div>
+<p><code>X</code> is a <strong>binomial random variable</strong>. Write <code>q = 1 − p</code> for the probability of failure.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>n</code></td><td>Number of independent trials</td></tr>
+<tr><td><code>p</code></td><td>Probability of success in each trial</td></tr>
+<tr><td><code>x</code></td><td>Number of successes, <code>0 ≤ x ≤ n</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>{n¦x} = {n!//x! (n − x)!}</code> counts the ways to pick which <code>x</code> trials are the successes. The slides also write it as <code>nCx</code>. <code>n!</code> means <code>n × (n − 1) × … × 1</code>. (added note)</p>
+
+<h2>The three parts</h2>
+<div class="tokens">
+<span class="tok hl"><b><span class="binom"><span>n</span><span>x</span></span></b><small>ways</small></span>
+<span class="tok"><b>p<sup>x</sup></b><small>successes</small></span>
+<span class="tok"><b>q<sup>n − x</sup></b><small>failures</small></span>
+</div>
+<ul>
+<li><code>{n¦x}</code>: the number of ways of getting the result you want.</li>
+<li><code>p^x</code>: the probability of getting the required number of successes.</li>
+<li><code>q^(n - x)</code>: the probability of getting the required number of failures.</li>
+</ul>
+<p>Multiply the three together.</p>
+
+<h2>Flip a coin three times</h2>
+<p><code>P(H) = 0.5</code> and <code>P(T) = 1 − 0.5 = 0.5</code>. A head on one flip does not change <code>P(H)</code> on the next.</p>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Heads x</th><th>Outcomes</th><th>Probability</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>TTT</td><td><code>{1//8}</code></td><td><code>{3¦0} (0.5)^0 (0.5)^3</code></td></tr>
+<tr><td>1</td><td>HTT, THT, TTH</td><td><code>{3//8}</code></td><td><code>{3¦1} (0.5)^1 (0.5)^2</code></td></tr>
+<tr><td>2</td><td>HHT, HTH, THH</td><td><code>{3//8}</code></td><td><code>{3¦2} (0.5)^2 (0.5)^1</code></td></tr>
+<tr><td>3</td><td>HHH</td><td><code>{1//8}</code></td><td><code>{3¦3} (0.5)^3 (0.5)^0</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>{3¦1} = 3</code> because one head can fall in any of three places.</p>
+<div class="bars" role="img" aria-label="Bar chart for x from 0 to 3 with heights 1/8, 3/8, 3/8, 1/8">
+<div><span>1/8</span><i style="height:23%"></i><span>x = 0</span></div>
+<div><span>3/8</span><i style="height:70%"></i><span>x = 1</span></div>
+<div><span>3/8</span><i style="height:70%"></i><span>x = 2</span></div>
+<div><span>1/8</span><i style="height:23%"></i><span>x = 3</span></div>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>{n¦x}</code></td><td>Number of ways to choose <code>x</code> items from <code>n</code></td></tr>
+<tr><td><code>q</code></td><td>Probability of failure, <code>1 − p</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"In `{n¦x} p^x q^(n - x)`, what does `q^(n - x)` stand for?","options":["The number of ways","The probability of the successes","The probability of the failures","The number of trials"],"answer":2,"why":"There are `n − x` failures, each with probability `q`."},
+{"q":"If `p = 0.2`, what is `q`? (added example)","options":["0.8","0.2","5","1.2"],"answer":0,"why":"`q = 1 − p = 0.8`."},
+{"q":"A fair coin is flipped 3 times. What is `P(X = 2)` for `X` = number of heads?","options":["`{1//8}`","`{2//3}`","`{1//4}`","`{3//8}`"],"answer":3,"why":"Three of the eight outcomes have two heads: `HHT, HTH, THH`."},
+{"q":"Which values can `x` take in `Binomial(n, p)`?","options":["Only 0 and 1","0, 1, 2, …, n","1, 2, 3, … with no upper limit","Any number from 0 to `p`"],"answer":1,"why":"You cannot have more successes than trials."}
+]</script>
+</body>
+</html>

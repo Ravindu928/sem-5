@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Count the Arrangements · Probability · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="probability" data-lesson="lect-1-e25" data-page="16-count-the-arrangements">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 41</p>
+<p>This lab practises L13, L14 and L15.</p>
+<h2>Brief</h2>
+<p>These are the problems from Exercise 5. For each one, ask: does order matter, and are any items alike?</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>a) A digital system uses 5-bit codes.
+b) 4 engineers are selected from 12 for a design team.
+c) 6 different tasks are arranged in a sequence on an assembly line.
+d) 8-bit strings with exactly 3 ones.</code></pre>
+<h2>Expected result</h2>
+<p>Four whole numbers, each with the method you used.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["How many distinct 5-bit codes are possible?","In how many ways can the team be selected?","In how many ways can the tasks be arranged?","How many distinct 8-bit strings contain exactly 3 ones?"],
+"hints":["The tools are: multiplication rule, `nCr`, factorial, and permutations with repetition.","A team has no order. An 8-bit string with 3 ones has 3 alike ones and 5 alike zeros."],
+"solution":{"code":"1. 2^5 = 32                                   (multiplication rule)\n2. 12C4 = 12! / (4! 8!) = 495                 (combination)\n3. 6! = 720                                   (permutation of all 6)\n4. 8! / (3! 5!) = 56                          (permutations with repetition)","note":"Task 4 also equals `8C3`: you choose which 3 positions hold the ones."}
+}</script>
+</body>
+</html>
