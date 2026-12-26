@@ -345,7 +345,7 @@
       h += '<div class="lab-sec"><h3>' + T("Solution") + "</h3>";
       if (solState === 0) h += '<button type="button" class="btn" id="sol">' + T("Show solution") + "</button>";
       else if (solState === 1) h += '<div class="confirm">' + T("Try the tasks and hints first. Show the full solution anyway?") + '<br><button type="button" class="btn" id="solyes">' + T("Yes, show it") + '</button><button type="button" class="btn" id="solno">' + T("Cancel") + '</button></div>';
-      else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + D.solution.math.split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
+      else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + (D.solution.math === true ? D.solution.code : D.solution.math).split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
       h += "</div>";
       h += '<div style="text-align:center"><button type="button" class="btn primary" id="done"' + (finished ? " disabled" : "") + ">" + T(finished ? "Lab done ✓" : "Mark lab done") + "</button></div>";
       var checks = Array.prototype.map.call(box.querySelectorAll(".tasks input"), function (c) { return c.checked; });
@@ -482,6 +482,7 @@
     if (c.wave) { var wp = [], from = c.wave.from, to = c.wave.to; for (var i = 0; i <= 160; i++) { var v = from + (to - from) * i / 160; wp.push([v, waveAt(c.wave, v)]); } s += sPath(poly(map(wp)), c.wave.dashed ? "sig dashed" : "sig"); }
     if (c.humps) { var hu = c.humps; seq(hu.from, hu.to).forEach(function (n) { var hp = []; for (var j = 0; j <= 30; j++) { var u = -1 + j / 15; hp.push([n + u * hu.half, hu.h * Math.sqrt(Math.max(0, 1 - u * u))]); } s += sPath(poly(map(hp)), "sig") + sLine(X(n), Y(0), X(n), Y(hu.h), "dash"); }); }
     (c.lines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig"); });
+    (c.curves || []).forEach(function (p) { s += sPath(poly(map(p.pts)), p.cls); });
     (c.dlines || []).forEach(function (p) { s += sPath(poly(map(p)), "sig dashed"); });
     (c.smooth || []).forEach(function (p) { s += sPath(smoothPath(map(p)), "sig"); });
     /* frequency responses: |H| from the coefficients of z^0, z^-1, z^-2 ... on top (b) and bottom (a); db plots 20·log10 */
@@ -607,7 +608,7 @@
     });
     return s + "</svg>";
   }
-  function figSvg(c) { return subLabels(c.type === "am" ? amSvg(c) : c.type === "circuit" ?circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c)); }
+  function figSvg(c) { return subLabels(c.type === "envdet" ? envdetSvg(c) : c.type === "detector" ? detectorSvg(c) : c.type === "am" ? amSvg(c) : c.type === "circuit" ?circuitSvg(c) : c.type === "block" ? blockSvg(c) : c.type === "bd" ? bdSvg(c) : c.type === "zplane" ? zplaneSvg(c) : c.type === "sfg" ? sfgSvg(c) : plotSvg(c)); }
   /* f_{c} in a figure label becomes a subscript (not for use in alt text) */
   function subLabels(s) { return s.replace(/_\{([^}]*)\}/g, '<tspan dy="3" font-size="9">$1</tspan><tspan dy="-3">&#8203;</tspan>'); }
   /* plot slider kinds: each returns the label text and, optionally, a plot config */
@@ -774,6 +775,78 @@
     return { text: "µ = " + v.toFixed(1) + " · sidebands " + (2 * side).toFixed(3) + " Pc · total " + total.toFixed(3) + " Pc", html: s + "</svg>" };
   };
 
+  /* envelope detector: output = input while it is above the decaying capacitor voltage, otherwise the decayed voltage.
+     message 1 + depth·cos(2πx), carrier fc, time constant rc; show lists the curves: "am", "env", "out", "ideal" */
+  function detectorRun(c) {
+    var n = 2400, x1 = c.span || 2, d = c.depth === undefined ? 0.5 : c.depth, fall = Math.exp(-x1 / n / (c.rc || 0.1));
+    var r = { am: [], env: [], out: [], over: 0 }, v = 0;
+    for (var i = 0; i <= n; i++) {
+      var x = x1 * i / n, e = 1 + d * Math.cos(2 * Math.PI * x), a = e * Math.cos(2 * Math.PI * (c.fc || 24) * x);
+      v = Math.max(a, v * fall); r.over = Math.max(r.over, v - e);
+      r.am.push([x, a]); r.env.push([x, e]); r.out.push([x, v]);
+    }
+    r.ideal = r.env;
+    return r;
+  }
+  function envdetSvg(c) {
+    var r = detectorRun(c), cfg = {}, show = c.show || ["am", "env", "out"], W = c.w || 560;
+    var cls = { am: "sig car", env: "sig env", out: "sig out", ideal: "sig" };
+    for (var key in c) cfg[key] = c[key];
+    cfg.x = [0, c.span || 2]; cfg.curves = show.map(function (s) { return { pts: r[s], cls: cls[s] }; });
+    var svg = plotSvg(cfg), x = W - 22, names = c.names || {}, leg = "";
+    show.slice().reverse().forEach(function (s) {
+      if (!names[s]) return;
+      leg += sText(x, 12, names[s], "lbl", "end"); x -= names[s].length * 7.3 + 6;
+      leg += sLine(x - 20, 8, x, 8, cls[s]); x -= 36;
+    });
+    return svg.replace("</svg>", leg + "</svg>");
+  }
+  FRAMES.envdet = function (c, v) {
+    var cfg = {}; for (var key in c) cfg[key] = c[key];
+    cfg.rc = v;
+    var cycles = v * (c.fc || 24), what = detectorRun(cfg).over > 0.02 ? "too large: clipping" : cycles < 2 ? "too small: ripple" : "suitable compromise";
+    return { text: "RL C = " + cycles.toFixed(1) + " carrier periods · " + what, html: envdetSvg(cfg) };
+  };
+  /* envelope detector circuit. mode "charge" / "discharge" lights up one loop; without it every part is labelled.
+     parts: true adds buttons that highlight a part */
+  var DET_PARTS = [["src", "AM input"], ["rs", "R_{s}"], ["d", "Diode"], ["c", "C"], ["rl", "R_{L}"]];
+  function detectorSvg(c) {
+    var m = c.mode, W = m ? 320 : 440, xs = m ? 40 : 100, xr = m ? 62 : 140, xd = m ? 158 : 222, xc = m ? 215 : 300, xl = m ? 275 : 375, T = 50, G = 170;
+    var A = m === "discharge" ? " off" : m ? " hot" : "", B = m === "charge" ? " off" : m ? " hot" : "", C = m ? " hot" : "";
+    function part(id, cls, body) { return '<g class="part' + cls + '" data-part="' + id + '">' + body + "</g>"; }
+    function wire(d, cls) { return '<g class="part' + cls + '">' + sPath(d, "wire") + "</g>"; }
+    function box(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" class="hit"/>'; }
+    var s = svgOpen(W, 200, c.alt);
+    s += wire("M" + xs + " 90V" + T + "H" + xr + "M" + (xr + 40) + " " + T + "H" + (xd - 12) + "M" + (xd + 12) + " " + T + "H" + xc + "M" + xs + " 130V" + G + "H" + xc, A);
+    s += wire("M" + xc + " " + T + "H" + xl + "V80M" + xl + " 140V" + G + "H" + xc, B);
+    s += part("src", A, box(xs - 24, 86, 48, 48) + '<circle cx="' + xs + '" cy="110" r="20" class="wire"/>' + sPath("M" + (xs - 11) + " 110q5.5 -14 11 0t11 0", "wire") + (m ? "" : sText(xs - 26, 114, "AM input", "lbl", "end")));
+    s += part("rs", A, box(xr, T - 34, 40, 48) + sPath("M" + xr + " " + T + "l4 -9l8 18l8 -18l8 18l8 -18l4 9", "wire") + sText(xr + 20, T - 18, "R_{s}"));
+    s += part("d", A, box(xd - 20, T - 34, 40, 50) + (m === "discharge" ?
+      sPath("M" + (xd - 12) + " " + T + "L" + (xd + 9) + " " + (T - 14), "wire") + sDot(xd - 12, T, "node", 3) + sDot(xd + 12, T, "node", 3) + sText(xd, T + 22, "diode OFF") :
+      sPath("M" + (xd - 12) + " " + (T - 12) + "V" + (T + 12) + "L" + (xd + 12) + " " + T + "Z", "wire solid") + sPath("M" + (xd + 12) + " " + (T - 13) + "V" + (T + 13), "wire") + sText(xd, T - 18, m ? "r_{f} (diode)" : "Diode")));
+    s += part("c", C, box(xc - 22, 84, 44, 52) + sPath("M" + xc + " " + T + "V104M" + xc + " 114V" + G + "M" + (xc - 16) + " 104H" + (xc + 16) + "M" + (xc - 16) + " 114H" + (xc + 16), "wire") + sText(xc - 22, 113, "C", "lbl", "end"));
+    s += part("rl", B, box(xl - 14, 78, 48, 64) + sPath("M" + xl + " 80l-9 5l18 10l-18 10l18 10l-18 10l18 10l-9 5", "wire") + sText(xl + 16, 114, "R_{L}", "lbl", "start"));
+    s += sDot(xc, T, "node", 3) + sDot(xc, G, "node", 3);
+    if (!m) s += sText(xl + 10, T - 14, "Output v_{C}(t)", "acc", "end") + sDot(xl, T, "pt hl", 4);
+    if (m === "charge") s += sHead(xd + 34, T, xd + 46, T, "head hl") + sHead(xc, 70, xc, 84, "head hl") + sHead(xd, G, xd - 12, G, "head hl");
+    if (m === "discharge") s += sHead(xc + 24, T, xc + 38, T, "head hl") + sHead(xl, 60, xl, 74, "head hl") + sHead(xc + 38, G, xc + 24, G, "head hl");
+    if (c.title) s += sText(W / 2, 194, c.title, "acc");
+    return s + "</svg>";
+  }
+  function partButtons(fig) {
+    var row = document.createElement("div"), pinned = null; row.className = "parts";
+    row.innerHTML = DET_PARTS.map(function (p) { return '<button type="button" class="btn" data-part="' + p[0] + '" aria-pressed="false">' + p[1].replace(/_\{(.*?)\}/, "<sub>$1</sub>") + "</button>"; }).join("");
+    fig.appendChild(row);
+    var all = Array.prototype.slice.call(fig.querySelectorAll("[data-part]"));
+    function light(id) { all.forEach(function (e) { var on = e.getAttribute("data-part") === id; e.classList.toggle("on", on); if (e.tagName === "BUTTON") e.setAttribute("aria-pressed", String(on)); }); }
+    all.forEach(function (e) {
+      var id = e.getAttribute("data-part");
+      e.addEventListener("mouseenter", function () { light(id); });
+      e.addEventListener("mouseleave", function () { light(pinned); });
+      e.addEventListener("click", function () { pinned = pinned === id ? null : id; light(pinned); });
+    });
+  }
+
   /* slider figures: shift a sequence by k, change the base of an exponential, or any FRAMES kind */
   function sliderFig(fig, c) {
     var sl = c.slider, id = "sl" + Math.random().toString(36).slice(2, 7);
@@ -804,6 +877,7 @@
       var c; try { c = JSON.parse($("script", fig).textContent); } catch (e) { return; }
       if (c.slider) sliderFig(fig, c);
       else fig.innerHTML = figSvg(c);
+      if (c.parts) partButtons(fig);
     });
   }
 

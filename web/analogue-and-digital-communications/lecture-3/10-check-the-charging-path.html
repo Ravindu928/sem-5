@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Check the Charging Path · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="10-check-the-charging-path" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 9–10</p>
+<p>Now you test a real design. This page checks the charging path. The next page checks the discharge path.</p>
+
+<h2>The design</h2>
+<div class="math">R_s = 75 Ω        r_f = 25 Ω        C = 0.01 µF = 10^-8 F
+f_c = 20 kHz      R_L = 10 kΩ       W = 1 kHz</div>
+<p>The full question asks for:</p>
+<ul>
+<li>(a) the charging time constant,</li>
+<li>(b) the carrier period,</li>
+<li>(c) whether charging is fast enough,</li>
+<li>(d) the discharging time constant,</li>
+<li>(e) the shortest message period,</li>
+<li>(f) whether the discharge time constant meets the detector requirement.</li>
+</ul>
+<p>This page does (a) to (c).</p>
+
+<h2>Charging time constant</h2>
+<div class="math">τ_(charge) = (R_s + r_f) C
+       = (75 + 25)(10^-8)
+       = 1 µs</div>
+<p>The approximation is fine here, because <code>R_L = 10 kΩ</code> is much larger than <code>R_s + r_f = 100 Ω</code>. (added note)</p>
+
+<h2>Carrier period and verdict</h2>
+<div class="math">T_c = {1//20000} = 50 µs</div>
+<p>Since <code>1 µs ≪ 50 µs</code>, the capacitor charges rapidly compared with the carrier period.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":130,"els":[["shade",20,30,10.4,24,"tau"],["t",20,20,"τ_{charge} = 1 µs","acc","start"],["shade",20,90,520,24],["t",20,80,"T_{c} = 50 µs","acc","start"]],"alt":"Two bars to scale: the charging time constant of 1 µs is a sliver, the carrier period of 50 µs is fifty times longer"}</script></figure>
+<p class="caption">Charging takes 1/50 of a carrier cycle.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>T_c</code></td><td>Carrier period, <code>{1//f_c}</code></td></tr>
+<tr><td><code>µs</code></td><td>Microsecond, one millionth of a second</td></tr>
+<tr><td><code>µF</code></td><td>Microfarad, one millionth of a farad</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which resistances set the charging time here?","options":["`R_L` only","`R_s + r_f`","`R_s + R_L`","`r_f` only"],"answer":1,"why":"The capacitor charges through the source resistance and the diode."},
+{"q":"What is `τ_(charge)` for `R_s = 75 Ω`, `r_f = 25 Ω` and `C = 10^-8 F`?","options":["100 µs","0.75 µs","50 µs","1 µs"],"answer":3,"why":"`(75 + 25) × 10^-8 = 10^-6 s`, which is 1 µs."},
+{"q":"What is the period of a 20 kHz carrier?","options":["50 µs","20 µs","5 µs","500 µs"],"answer":0,"why":"`{1//20000} = 0.00005 s`, which is 50 µs."},
+{"q":"Why is charging fast enough in this design?","options":["1 µs is much larger than 50 µs","`R_L` is smaller than `R_s`","1 µs is much smaller than 50 µs","`W` is larger than `f_c`"],"answer":2,"why":"The charging time constant is far shorter than one carrier period."}
+]</script>
+</body>
+</html>

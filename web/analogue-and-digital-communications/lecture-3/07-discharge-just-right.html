@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Discharge Just Right · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="07-discharge-just-right" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6</p>
+<p>Charging should be fast. Discharging is different. It must be neither too fast nor too slow.</p>
+
+<h2>The discharge time constant</h2>
+<p>While the diode is OFF, the capacitor discharges through the load resistor:</p>
+<div class="math">τ_(discharge) = R_L C</div>
+
+<h2>Two jobs at once</h2>
+<p>The capacitor must:</p>
+<ul>
+<li><strong>keep</strong> its voltage between carrier peaks, and</li>
+<li>still <strong>follow</strong> the message envelope when it falls.</li>
+</ul>
+<p>So <code>R_L C</code> has a lower limit and an upper limit:</p>
+<div class="math">{1//f_c}  ≪  R_L C  ≪  {1//W}</div>
+
+<h2>Read the two sides</h2>
+<ul>
+<li>Left side, <code>{1//f_c} ≪ R_L C</code>: the discharge is much slower than one carrier cycle. The voltage does not drop much between peaks.</li>
+<li>Right side, <code>R_L C ≪ {1//W}</code>: the discharge is much faster than the quickest change in the message. The output can follow the envelope down.</li>
+</ul>
+<p><code>{1//W}</code> is the period of the highest message frequency.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"bd","w":560,"h":150,"els":[["shade",200,40,160,80],["a",30,80,540,80],["w",110,70,110,90],["t",110,62,"1/f_{c}","big"],["t",110,108,"carrier period"],["w",280,70,280,90],["t",280,62,"R_{L}C","big"],["t",280,108,"safe zone"],["w",450,70,450,90],["t",450,62,"1/W","big"],["t",450,108,"shortest message period"],["t",110,136,"too fast: ripple","bad"],["t",450,136,"too slow: clipping","bad"]],"alt":"A time scale from left to right: the carrier period 1/fc, a highlighted safe zone holding RL C, and the shortest message period 1/W. Left of the zone is too fast and gives ripple. Right of the zone is too slow and gives clipping."}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>τ_(discharge)</code></td><td><code>R_L C</code>, sets how fast the capacitor drains</td></tr>
+<tr><td><code>{1//f_c}</code></td><td>Carrier period</td></tr>
+<tr><td><code>{1//W}</code></td><td>Period of the highest message frequency</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is the discharge time constant?","options":["`(R_s + r_f) C`","`R_s C`","`R_L C`","`{R_L//C}`"],"answer":2,"why":"With the diode OFF, the capacitor discharges only through `R_L`."},
+{"q":"Which condition is correct?","options":["`{1//f_c} ≪ R_L C ≪ {1//W}`","`{1//W} ≪ R_L C ≪ {1//f_c}`","`R_L C ≪ {1//f_c}`","`R_L C ≫ {1//W}`"],"answer":0,"why":"`R_L C` must sit between the carrier period and the shortest message period."},
+{"q":"Why must `R_L C` be much larger than `{1//f_c}`?","options":["So the capacitor charges faster","So the capacitor keeps its voltage between carrier peaks","So the message becomes overmodulated","So the diode never conducts"],"answer":1,"why":"A slow discharge means only a small drop before the next peak arrives."},
+{"q":"Why must `R_L C` be much smaller than `{1//W}`?","options":["So the carrier frequency rises","So the capacitor never loses charge","So `R_s` can be ignored","So the output can follow a falling envelope"],"answer":3,"why":"The capacitor must discharge fast enough to keep up with the envelope."}
+]</script>
+</body>
+</html>

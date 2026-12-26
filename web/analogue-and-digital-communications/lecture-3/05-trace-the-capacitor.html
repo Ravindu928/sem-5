@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Trace the Capacitor · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="05-trace-the-capacitor" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4–5</p>
+<p>This lab practises L4.</p>
+<h2>Brief</h2>
+<p>You follow one cycle of the detector with numbers. This shows how much the output drops between two peaks and when the diode turns ON again.</p>
+<h2>Starter</h2>
+<p>(added example)</p>
+<div class="math">R_L = 10 kΩ
+C  = 0.01 µF = 10^-8 F
+v_C(t_0) = 1.5 V        (diode has just switched OFF)
+Next carrier peak: 1.45 V, about 50 µs later
+e^(-0.5)  ≈ 0.607
+e^(-0.05) ≈ 0.951</div>
+<h2>Expected result</h2>
+<p><code>R_L C</code> is 100 µs and <code>v_C</code> falls to about 0.91 V, so the diode conducts again. With 100 kΩ, <code>v_C</code> falls only to about 1.43 V, so the drop is much smaller.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the time constant `R_L C`.","Find `v_C` 50 µs after `t_0`, if the diode stays OFF.","Say whether the diode conducts on the next carrier peak, and why.","Change `R_L` to 100 kΩ. Find `v_C` after 50 µs again.","Compare the two results. Which one has the smaller drop?"],
+"hints":["Multiply ohms by farads to get seconds.","Use `v_C(t) = v_C(t_0) · e^(−(t − t_0)/(R_L C))` with `t − t_0 = 50 µs`.","The diode conducts when the input is higher than the capacitor voltage."],
+"solution":{"math":true,"code":"1) R_L C = 10000 × 10^-8 = 10^-4 s = 100 µs\n2) v_C = 1.5 × e^(-50/100) = 1.5 × 0.607 ≈ 0.91 V\n3) Yes. The next peak (1.45 V) is above 0.91 V, so the diode conducts\n   and tops up the capacitor.\n4) R_L C = 100000 × 10^-8 = 1000 µs\n   v_C = 1.5 × e^(-50/1000) = 1.5 × 0.951 ≈ 1.43 V\n5) 100 kΩ gives the smaller drop (about 0.07 V instead of 0.59 V).","note":"A larger `R_L C` holds the voltage better between peaks. But the next peak in step 4 (1.45 V) is only just above 1.43 V. If the peaks fell faster than this, the capacitor could not keep up. You will meet this problem in L8."}
+}</script>
+</body>
+</html>

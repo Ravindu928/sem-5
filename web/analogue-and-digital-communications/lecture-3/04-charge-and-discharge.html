@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Charge and Discharge · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="04-charge-and-discharge" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 4–5</p>
+<p>The detector works by filling the capacitor at each carrier peak and then letting it drain slowly. This happens again and again.</p>
+
+<h2>The four steps</h2>
+<ol>
+<li>The input rises above the capacitor voltage. The diode <strong>conducts</strong> (switches ON). The capacitor charges rapidly towards the positive carrier peak.</li>
+<li>The input falls below the capacitor voltage. The diode switches <strong>OFF</strong>. It isolates the capacitor from the source.</li>
+<li>Between charging intervals, the capacitor <strong>discharges</strong> gradually through <code>R_L</code>.</li>
+<li>A later carrier peak exceeds the capacitor voltage. The diode conducts again and tops up the charge.</li>
+</ol>
+
+<h2>The discharge equation</h2>
+<p>While the diode is OFF, the capacitor voltage falls along an exponential curve:</p>
+<div class="math">v_C(t) = v_C(t_0) · e^(−(t − t_0)/(R_L C))</div>
+<ul>
+<li><code>t_0</code> is the instant the diode switches OFF.</li>
+<li><code>v_C(t_0)</code> is the capacitor voltage at that instant.</li>
+<li><code>R_L C</code> sets how fast the voltage falls. A larger <code>R_L C</code> means a slower fall.</li>
+</ul>
+
+<h2>Following the envelope</h2>
+<p>Repeated charging and discharging make the output follow the envelope.</p>
+<p>Look at the graph. The output jumps up at each carrier peak and then slides down a little. These small teeth stay close to the true envelope.</p>
+<ol class="steps">
+<li>Diode ON, charge</li>
+<li>Diode OFF</li>
+<li>Discharge through <code>R_L</code></li>
+<li>Diode ON again</li>
+</ol>
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","h":300,"left":44,"depth":0.5,"fc":24,"rc":0.1,"y":[-1.6,1.8],"xt":[0.5,1,1.5,2],"yt":[-1.5,-1,-0.5,0.5,1,1.5],"names":{"am":"AM carrier","env":"True envelope","out":"Capacitor output"},"xlabel":"time","alt":"Capacitor output drawn over a fast AM carrier. It rises to each positive peak and decays until the next one, so it stays close to the dashed true envelope between 0.5 and 1.5."}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Conduct</td><td>The diode is ON and lets current flow</td></tr>
+<tr><td>Discharge</td><td>The capacitor loses charge and its voltage falls</td></tr>
+<tr><td><code>t_0</code></td><td>The instant the diode switches OFF</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"When does the diode conduct?","options":["When the input falls below the capacitor voltage","Only when the input is negative","When the input rises above the capacitor voltage","All the time"],"answer":2,"why":"The diode switches ON when the input is higher than the capacitor voltage."},
+{"q":"What happens when the diode switches OFF?","options":["The capacitor is isolated from the source and discharges through `R_L`","The capacitor charges from the source","The capacitor voltage drops to zero at once","The load resistor is disconnected"],"answer":0,"why":"With the diode OFF, the only discharge path is the load resistor."},
+{"q":"Which expression describes the voltage during discharge?","options":["`v_C(t_0) · e^(+(t − t_0)/(R_L C))`","`v_C(t_0) − R_L C`","`v_C(t_0) · cos(2π f_c t)`","`v_C(t_0) · e^(−(t − t_0)/(R_L C))`"],"answer":3,"why":"The capacitor voltage decays exponentially with time constant `R_L C`."},
+{"q":"Why does the output follow the envelope?","options":["The diode stays ON all the time","The capacitor charges and discharges again and again","The resistor creates a new carrier","The capacitor holds its first peak for ever"],"answer":1,"why":"Each peak tops up the capacitor, and the slow discharge lets the voltage come down when the peaks get smaller."}
+]</script>
+</body>
+</html>

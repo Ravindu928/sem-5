@@ -42,6 +42,23 @@ window.SITE = {
           ]
         },
         {
+          ch: 3, title: "AM Demodulation Using an Envelope Detector", slug: "lecture-3",
+          pages: [
+            { n: 1,  title: "Recover the Message",      slug: "01-recover-the-message",         type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "When Detection Works",     slug: "02-when-detection-works",        type: "LESSON", min: 4,  xp: 10 },
+            { n: 3,  title: "Meet the Circuit",         slug: "03-meet-the-circuit",            type: "LESSON", min: 5,  xp: 10 },
+            { n: 4,  title: "Charge and Discharge",     slug: "04-charge-and-discharge",        type: "LESSON", min: 7,  xp: 15 },
+            { n: 5,  title: "Trace the Capacitor",      slug: "05-trace-the-capacitor",         type: "LAB",    min: 8,  xp: 25 },
+            { n: 6,  title: "Charge Fast Enough",       slug: "06-charge-fast-enough",          type: "LESSON", min: 5,  xp: 15 },
+            { n: 7,  title: "Discharge Just Right",     slug: "07-discharge-just-right",        type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Ripple and Clipping",      slug: "08-ripple-and-clipping",         type: "LESSON", min: 7,  xp: 15 },
+            { n: 9,  title: "Diagnose the Output",      slug: "09-diagnose-the-output",         type: "LAB",    min: 8,  xp: 25 },
+            { n: 10, title: "Check the Charging Path",  slug: "10-check-the-charging-path",     type: "LESSON", min: 5,  xp: 15 },
+            { n: 11, title: "Check the Discharge Path", slug: "11-check-the-discharge-path",    type: "LESSON", min: 6,  xp: 15 },
+            { n: 12, title: "Test a New Detector",      slug: "12-test-a-new-detector",         type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
           ch: 4, title: "AM Limitations and DSB-SC Modulation", slug: "lecture-4",
           pages: [
             { n: 1,  title: "Recover the AM Message",     slug: "01-recover-the-am-message",     type: "LESSON", min: 6,  xp: 15 },

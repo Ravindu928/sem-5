@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 When Detection Works · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="02-when-detection-works" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p>An envelope detector is simple, but it does not work on every AM signal. Two things must be true.</p>
+
+<h2>A much faster carrier</h2>
+<p>The carrier frequency must be much higher than the message bandwidth:</p>
+<div class="math">f_c ≫ W</div>
+<p><code>W</code> is the highest frequency in the message. <code>≫</code> means "much larger than".</p>
+<p>When the carrier is much faster, its peaks come close together. The outline is then easy to follow. (added note)</p>
+
+<h2>No overmodulation</h2>
+<p>The AM signal must not be <strong>overmodulated</strong>. For a sinusoidal message (a single sine or cosine wave), this means:</p>
+<div class="math">μ &lt; 1</div>
+<p><code>μ</code> is the <strong>modulation index</strong>. It tells you how deep the modulation is. (added note)</p>
+<p>If the signal is overmodulated, the outline of the signal no longer has the shape of the message. A detector that follows the outline then gives the wrong shape. (added note)</p>
+<table class="tbl">
+<thead><tr><th>Condition</th><th>Written as</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td>Fast carrier</td><td><code>f_c ≫ W</code></td><td>Carrier much higher than the highest message frequency</td></tr>
+<tr><td>No overmodulation</td><td><code>μ &lt; 1</code> (sinusoidal AM)</td><td>The envelope keeps the shape of the message</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>W</code></td><td>The highest message frequency (message bandwidth)</td></tr>
+<tr><td>Overmodulation</td><td>Modulation so deep that the envelope no longer matches the message</td></tr>
+<tr><td><code>μ</code></td><td>Modulation index</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does `W` stand for here?","options":["The carrier frequency","The highest message frequency","The output power","The load resistance"],"answer":1,"why":"`W` is the highest frequency in the message."},
+{"q":"Which condition must the carrier frequency satisfy?","options":["`f_c ≫ W`","`f_c = W`","`f_c ≪ W`","`f_c \u003c 1`"],"answer":0,"why":"The carrier must be much higher in frequency than the message bandwidth."},
+{"q":"For sinusoidal AM, which modulation index suits an envelope detector?","options":["`μ = 2`","`μ = 1.5`","`μ = 0.6`","Any value of `μ`"],"answer":2,"why":"Successful operation needs `μ \u003c 1`, so there is no overmodulation."},
+{"q":"A sinusoidal AM signal has `μ = 1.3`. What is the problem?","options":["The carrier is too slow","The message frequency is too low","The load resistor is missing","The signal is overmodulated"],"answer":3,"why":"`μ` is larger than 1, so the signal is overmodulated and the detector cannot recover the message correctly."}
+]</script>
+</body>
+</html>

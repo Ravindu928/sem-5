@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Diagnose the Output · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="09-diagnose-the-output" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 7–8</p>
+<p>This lab practises L7 and L8 (and L2).</p>
+<h2>Brief</h2>
+<p>You are given four designs. Use the limits on <code>R_L C</code> and the conditions for detection to predict what each output looks like.</p>
+<h2>Starter</h2>
+<p>(added example)</p>
+<div class="math">Shared values: f_c = 20 kHz, W = 1 kHz, C = 0.01 µF
+
+Design P:  R_L = 1 kΩ     μ = 0.5
+Design Q:  R_L = 500 kΩ   μ = 0.5
+Design R:  R_L = 20 kΩ    μ = 0.5
+Design S:  R_L = 20 kΩ    μ = 1.3</div>
+<h2>Expected result</h2>
+<p>P has large ripple. Q has diagonal clipping. R is suitable. S is overmodulated, so the detector fails even though its <code>R_L C</code> is fine.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Work out `{1//f_c}` and `{1//W}`.","Work out `R_L C` for each design.","Label each design: large ripple, diagonal clipping, suitable, or overmodulated.","For P and Q, say whether `R_L` should go up or down."],
+"hints":["`{1//20000} s` is 50 µs. Now do the same for `W`.","`R_L C` must lie between those two times. Also check `μ`."],
+"solution":{"math":true,"code":"{1//f_c} = 50 µs\n{1//W}  = 1000 µs\n\nP: R_L C = 1000 × 10^-8   = 10 µs    → below 50 µs    → large ripple   (raise R_L)\nQ: R_L C = 500000 × 10^-8 = 5000 µs  → above 1000 µs  → diagonal clipping (lower R_L)\nR: R_L C = 20000 × 10^-8  = 200 µs   → 50 \u003c 200 \u003c 1000 → suitable\nS: R_L C = 200 µs, but μ = 1.3 > 1  → overmodulated","note":"The time constant is only one of the checks. The AM signal itself must also satisfy `μ \u003c 1`. R is 4 times the carrier period and 5 times smaller than `{1//W}`, so expect a little ripple, as in any real detector."}
+}</script>
+</body>
+</html>

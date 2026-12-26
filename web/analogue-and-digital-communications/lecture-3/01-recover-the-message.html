@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 Recover the Message · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="01-recover-the-message" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 2</p>
+<p>A radio signal carries your message on a fast wave called the <strong>carrier</strong>. At the receiver you want the message back. That job is called <strong>demodulation</strong>.</p>
+
+<h2>What demodulation does</h2>
+<p><strong>Demodulation</strong> recovers the original message from a modulated signal. A <strong>modulated signal</strong> is a carrier that has been changed by the message.</p>
+<p>In <strong>AM</strong> (amplitude modulation), the message changes the height (the amplitude) of the carrier.</p>
+
+<h2>The message hides in the envelope</h2>
+<p>A conventional AM signal looks like this:</p>
+<div class="math">s(t) = A_c [1 + k_a m(t)] cos(2π f_c t)</div>
+<div class="tokens" role="group" aria-label="The parts of the AM equation">
+<span class="tok hl"><b>A<sub>c</sub> [1 + k<sub>a</sub> m(t)]</b><small>envelope</small></span>
+<span class="tok"><b>cos(2π f<sub>c</sub> t)</b><small>carrier cosine</small></span>
+</div>
+<ul>
+<li><code>m(t)</code> is the message.</li>
+<li><code>A_c</code> is the carrier amplitude.</li>
+<li><code>f_c</code> is the carrier frequency.</li>
+<li><code>k_a</code> sets how strongly the message changes the amplitude. (added note)</li>
+</ul>
+<p>The part <code>A_c [1 + k_a m(t)]</code> is the <strong>envelope</strong>. It is the outline that touches the peaks of the carrier. It changes slowly compared with the carrier. The message is contained in it.</p>
+
+<h2>Follow the outline</h2>
+<p>An <strong>envelope detector</strong> is a circuit that follows this outline. Its output is:</p>
+<div class="math">v_o(t) ≈ A_c [1 + k_a m(t)]</div>
+<p>The <code>≈</code> sign means "approximately equal". The output follows the envelope closely, so it has the shape of your message.</p>
+<div class="flow">
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","h":200,"left":40,"y":[-1.6,1.6],"yt":[-1,1],"show":["am","env"],"names":{"env":"envelope"},"ylabel":"s(t)","alt":"A fast AM carrier whose height changes slowly, with a dashed line along its positive peaks labelled envelope"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","h":150,"left":40,"y":[0,1.6],"yt":[1],"show":["ideal"],"ylabel":"v_{o}(t) ≈ A_{c}[1 + k_{a} m(t)]","xlabel":"time","alt":"The detector output on the same time axis: a smooth curve with the same shape as the dashed envelope above"}</script></figure>
+</div>
+<p class="caption">The detector keeps the outline and drops the fast carrier.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Demodulation</td><td>Recovering the message from a modulated signal</td></tr>
+<tr><td>Carrier</td><td>The high-frequency wave that carries the message</td></tr>
+<tr><td>Envelope</td><td>The slowly varying outline of the AM signal</td></tr>
+<tr><td>Envelope detector</td><td>A circuit that follows the envelope</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does demodulation do?","options":["Adds a carrier to the message","Recovers the original message from a modulated signal","Raises the carrier frequency","Removes the message and keeps the carrier"],"answer":1,"why":"Demodulation gets the original message back from the modulated signal."},
+{"q":"In conventional AM, where is the message contained?","options":["In the carrier frequency","In the phase of the carrier","In the slowly varying envelope","In the value of `A_c` alone"],"answer":2,"why":"The message changes the amplitude, so it shows up in the envelope `A_c[1 + k_a m(t)]`."},
+{"q":"Which part of `s(t) = A_c[1 + k_a m(t)] cos(2π f_c t)` is the envelope?","options":["`A_c[1 + k_a m(t)]`","`cos(2π f_c t)`","`2π f_c t`","`m(t) cos(2π f_c t)`"],"answer":0,"why":"The envelope is the amplitude term that multiplies the carrier cosine."},
+{"q":"What is the approximate output of an envelope detector?","options":["`v_o(t) ≈ cos(2π f_c t)`","`v_o(t) ≈ s(t)`","`v_o(t) ≈ f_c`","`v_o(t) ≈ A_c[1 + k_a m(t)]`"],"answer":3,"why":"The detector follows the outline of the AM signal, which is the envelope."}
+]</script>
+</body>
+</html>
