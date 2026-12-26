@@ -245,7 +245,11 @@
   }
   function accountBtn() {
     var b = document.createElement("button"); b.type = "button"; b.className = "nbtn account";
-    b.textContent = AUTH ? AUTH.username : T("Sign in"); b.setAttribute("aria-haspopup", "dialog");
+    var name = AUTH ? AUTH.username : T("Sign in");
+    /* phones show only the icon */
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg><span></span>';
+    $("span", b).textContent = name; b.title = name; b.setAttribute("aria-label", name); b.setAttribute("aria-haspopup", "dialog");
+    if (AUTH) b.className += " in";
     b.addEventListener("click", accountDialog);
     return b;
   }
@@ -327,6 +331,14 @@
     return b;
   }
 
+  /* account, language and theme stay together when the bar wraps */
+  function toolBtns() {
+    var g = document.createElement("div"); g.className = "tools";
+    if (API) g.appendChild(accountBtn());
+    g.appendChild(langBtn()); g.appendChild(themeBtn());
+    return g;
+  }
+
   function renderTop() {
     var bar = $("#topbar"); if (!bar) return;
     bar.innerHTML = "";
@@ -340,7 +352,7 @@
       if (title) { var t = document.createElement("span"); t.className = "bar-title"; t.textContent = title; bar.appendChild(t); }
       var sp = document.createElement("span"); sp.className = "spacer"; bar.appendChild(sp);
       if (L && !PAGE) { var up = document.createElement("a"); up.className = "nbtn"; up.href = "../index.html"; up.textContent = T("Module"); bar.appendChild(up); }
-      if (API) bar.appendChild(accountBtn()); bar.appendChild(langBtn()); bar.appendChild(themeBtn()); return;
+      bar.appendChild(toolBtns()); return;
     }
     var done = 0, dots = '<div class="dots" aria-hidden="true">';
     L.pages.forEach(function (p, i) {
@@ -370,7 +382,7 @@
     if (IDX > 0) pv.href = pageUrl(L.pages[IDX - 1]); else { pv.className += " off"; pv.setAttribute("aria-disabled", "true"); pv.tabIndex = -1; };
     nx.href = nextUrl();
     var ng = document.createElement("div"); ng.className = "nav-group"; ng.appendChild(pv); ng.appendChild(nx);
-    bar.appendChild(ng); if (API) bar.appendChild(accountBtn()); bar.appendChild(langBtn()); bar.appendChild(themeBtn());
+    bar.appendChild(ng); bar.appendChild(toolBtns());
   }
   function nextUrl() { return IDX < L.pages.length - 1 ? pageUrl(L.pages[IDX + 1]) : "index.html"; }
 
