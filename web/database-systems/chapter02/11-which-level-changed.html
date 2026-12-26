@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L11 Which Level Changed · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="11-which-level-changed">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L8, L9, L10.</p>
+<h2>Brief</h2>
+<p>You are looking after the university database. For each change, find the level and decide what should stay the same.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>1. Create a new index on Student_number in STUDENT.
+2. Add a Phone element to STUDENT for the whole database. Existing user views do not show it.
+3. Reorganise the files that store GRADE_REPORT.
+4. Make a new view that shows only Name and Major to one group of users.</code></pre>
+<p>(added example)</p>
+<h2>Expected result</h2>
+<p>Each item has a level. Items 1 to 3 also have an independence type and a mapping.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For each item, name the schema level that changes: internal, conceptual or external.","For items 1 to 3, name the type of data independence that protects the level above.","For items 1 to 3, say which mapping may need to change."],
+"hints":["Files and indexes are storage. A new element for the whole database is about structure. A view is for users.","Internal changes relate to physical independence. Conceptual changes relate to logical independence."],
+"solution":{"code":"1. Internal   | Physical independence | Conceptual/Internal mapping\n2. Conceptual | Logical independence  | External/Conceptual mapping\n3. Internal   | Physical independence | Conceptual/Internal mapping\n4. External","note":"When a lower level changes, the mapping just above it absorbs the change, so the higher schema and the programs can stay as they are. Item 4 only adds a new external schema."}
+}</script>
+</body>
+</html>

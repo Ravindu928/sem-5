@@ -1,0 +1,934 @@
+# 01-command-line-arguments
+1|This chapter has three big parts: command-line arguments, files and streams, and errors and exceptions. We start with the simplest way to give a program input: the command line.
+2|What a command-line argument is
+3|A command-line argument is a value you pass to a program at the time you run it. The program can receive the values from the console and use them as input.
+4|In Java, the arguments arrive in the `String[] args` parameter of `main`. `args.length` tells you how many there are.
+5|Arguments are Strings
+6|Every argument is stored as a `String`. If you need a number, you must convert it. This conversion is called parsing.
+7|`Integer.parseInt` turns text into an `int`. `Double.parseDouble` turns text into a `double`.
+8|Trace the example (added example)
+9|If you run `java Main 25 5000.50`, then `args.length` is `2`, `args[0]` is the text `"25"` and `args[1]` is the text `"5000.50"`. After parsing, `age` is the number `25` and `salary` is the number `5000.5`.
+10|`args[0]` = "25", `args[1]` = "5000.50" (both String)
+11|Command-line argument
+12|A value passed to a program when it is run.
+13|The `String[]` parameter of `main` that holds the arguments.
+14|Parsing
+15|Converting a String into another type, such as a number.
+16q|Where does a Java program receive its command-line arguments?
+17q|In a global variable called `input`
+18q|In the `String[] args` parameter of `main`
+19q|In the return value of `main`
+20q|In a file called `args.txt`
+21q|The arguments passed at run time arrive as an array of Strings in the `args` parameter of `main`.
+22q|What is the type of every command-line argument?
+23q|Arguments are always stored as `String`. You convert them if you need another type.
+24q|Which line turns the first argument into an `int`?
+25q|`Integer.parseInt` parses a String into an `int`. Assigning a String directly to an `int` is a type error.
+26q|What does `args.length` give you?
+27q|The length of the first argument
+28q|The number of characters in all arguments
+29q|The number of arguments passed
+30q|The index of the last argument
+31q|`args` is an array, so `args.length` is the number of elements, which is the number of arguments.
+# 02-argument-conventions
+32|Programs do not take arguments in a random way. There are common habits, called conventions. If you follow them, other people can use your program without surprise.
+33|The four conventions
+34|A word argument is a simple value passed to the program, such as a file name.
+35|Verbose mode shows detailed information about what the program does.
+36|An argument with a value is an option followed by a required value.
+37|A flag is a switch that turns a feature on or off. It needs no value.
+38|Value or no value
+39|Compare `--file data.txt` with `--debug`. The first needs a value (`data.txt`). The second is only a switch. `-v` and `--verbose` are two spellings of the same verbose option.
+40|CONVENTION
+41|DESCRIPTION
+42|EXAMPLE
+43|Word Argument
+44|A simple value passed to the program
+45|Verbose Mode
+46|Displays detailed execution information
+47|Argument with Value
+48|An option followed by a required value
+49|Flag
+50|A switch that enables/disables a feature; no value required
+51|Word argument
+52|A plain value such as a file name.
+53|Verbose mode
+54|An option that prints detailed execution information (`--verbose` or `-v`).
+55|Argument with value
+56|An option followed by a required value, such as `-n 100`.
+57|A switch that enables or disables a feature and needs no value.
+58q|Which command uses an argument with a value?
+59q|`--file` is followed by the required value `data.txt`. The others are switches with no value.
+60q|What is a flag?
+61q|A switch that enables or disables a feature and needs no value
+62q|A required file name
+63q|A number that must be parsed
+64q|A kind of exception
+65q|A flag such as `--debug` only turns something on or off.
+66q|What does verbose mode do?
+67q|Hides all output
+68q|Deletes temporary files
+69q|Compiles the program again
+70q|Verbose mode (`--verbose` or `-v`) shows detailed information about what the program is doing.
+71q|In `java Main input.txt output.txt`, what are `input.txt` and `output.txt`?
+72q|Flags
+73q|Verbose options
+74q|Word arguments
+75q|Exceptions
+76q|They are simple values passed to the program, which the PDF calls word arguments.
+# 03-read-your-arguments
+77|This lab practises <a href="01-command-line-arguments.html">L1</a> and <a href="02-argument-conventions.html">L2</a>.
+78|You will write a small program that reads command-line arguments. It must print how many arguments it got, parse the age as a number, and print extra details only when the flag `-v` is given.
+79|Running `java Greeter Nimal 21 -v` prints:
+80|Running `java Greeter Nimal 21` prints the first two lines only.
+81q|Print `Number of arguments: ` followed by `args.length`.
+82q|Treat `args[0]` as a name (a word argument) and `args[1]` as an age. Convert the age with `Integer.parseInt`.
+83q|Print `Hello <name>, you are <age>`.
+84q|If `args.length` is 3 and `args[2]` equals `-v`, also print `Verbose mode is on`. (Use `args[2].equals("-v")`.)
+85q|Arguments are Strings. Only the age needs parsing.
+86q|Check `args.length` before you read `args[2]`, or the array index will be out of range.
+87q|`args[0]` is used as a plain String. `args[1]` is parsed to an `int`. The `-v` flag is a switch with no value, so we only test whether it is present. (added example: the whole solution is a new example built from the slide ideas.) ---
+# 04-files-and-streams
+88|In Java, files and streams are used to store, read and write data permanently, or to transfer data between programs and devices.
+89|What files are used for
+90|Files can store Java classes and programs, pictures, music and videos. You can also use files to store the input and output of a program.
+91|What a stream is
+92|A stream is a flow of input or output data. The data can be characters, numbers or bytes. Streams are implemented as objects of special stream classes. Two you already know are the class `Scanner` and the object `System.out`.
+93|An input stream carries data into the program (from a keyboard or a disc). An output stream carries data out of the program (to a monitor or a hard disk).
+94|Why use files for I/O
+95|Keyboard input and screen output deal with temporary data. When the program ends, the data is gone. Data in a file remains after the program ends. It can be used the next time the program runs, or by another program.
+96|Source
+97|↓ Input stream
+98|Program
+99|↓ Output stream
+100|Destination
+101|Stream
+102|A flow of input or output data (characters, numbers or bytes).
+103|Input stream
+104|A stream that carries data into a program.
+105|Output stream
+106|A stream that carries data out of a program.
+107|Input/Output: reading data from a source and writing data to a destination.
+108q|What is a stream?
+109q|A flow of input or output data
+110q|A Java keyword for loops
+111q|A type of compiler error
+112q|A file that cannot be edited
+113q|A stream is a flow of input or output data, such as characters, numbers or bytes.
+114q|Why use a file for output instead of only the screen?
+115q|Files run faster than the screen
+116q|Screen output cannot contain text
+117q|Data in a file remains after the program ends
+118q|Files do not need a program to read them
+119q|Screen output is temporary. File data stays and can be used the next time or by another program.
+120q|Which is an output stream in the diagram?
+121q|Keyboard to program
+122q|Compact disc to program
+123q|Program to monitor
+124q|Program to compiler
+125q|Output streams carry data out of the program, for example to the monitor or the hard disk.
+126q|Which of these is an example of a stream object from the slides?
+127q|The slides give the class `Scanner` and the object `System.out` as examples of streams.
+# 05-text-and-binary-files
+128|All data in files is stored as binary digits, a long series of zeros and ones. But Java treats files in two groups: text files and binary files.
+129|Text files
+130|Files treated as a sequence of characters are called text files. Java program source code is an example. You can view and edit a text file with a text editor.
+131|Binary files
+132|All other files are called binary files, for example movie and music files. You need a specialized program to access them.
+133|In the slide picture, a text file stores the number `12345` as the separate characters 1, 2, 3, 4, 5. A binary file stores `12345` as one number.
+134|Compare them
+135|TEXT FILE
+136|BINARY FILE
+137|Human-readable
+138|Not human-readable
+139|Stores characters
+140|Stores raw bytes
+141|Editable in Notepad
+142|Requires special software
+143|Example: `.txt`, `.java`
+144|Example: `.jpg`, `.mp3`, `.pdf`
+145|Text file
+146|A file treated as a sequence of characters; human-readable.
+147|Binary file
+148|Any other file; stores raw bytes and needs special software.
+149q|Which file is a text file?
+150q|`.java` source code is a sequence of characters. `.jpg`, `.mp3` and `.pdf` are binary files.
+151q|What does a binary file store?
+152q|Raw bytes
+153q|Only letters
+154q|Only comments
+155q|Only file names
+156q|Binary files store raw bytes and are not human-readable.
+157q|Which is true of text files?
+158q|They cannot be edited
+159q|They need special software
+160q|They store pictures only
+161q|They are human-readable and can be edited in Notepad
+162q|Text files store characters, so a text editor can show and edit them.
+163q|How is data stored in all files at the lowest level?
+164q|As binary digits (zeros and ones)
+165q|As Java objects
+166q|As Strings only
+167q|As compiler messages
+168q|The slides say all data in files is stored as binary digits.
+# 06-the-file-class-and-paths
+169|Before you read a file, you need a way to name it. Java uses the `File` class for that.
+170|The File class
+171|The `File` class represents a file name in a general way. A `File` object represents the path and name of a file. It does not mean the actual file is opened or loaded into memory.
+172|`new File("treasure.txt")` is not simply a String. It is an object that knows it is supposed to name a file. It only stores information about the file name and location, and gives you methods to work with files.
+173|What a File object can do
+174|check whether the file exists: `exists()`
+175|get the file name: `getName()`
+176|get the file path: `getPath()`
+177|create a new file: `createNewFile()`
+178|delete a file: `delete()`
+179|Paths
+180|A path is either relative or absolute. An absolute path always contains the root element and the complete directory list needed to find the file. A relative path must be combined with another path to access a file.
+181|A File object is a name tag, not the file itself.
+182|A class that represents the path and name of a file.
+183|Absolute path
+184|A path with the root element and the full directory list.
+185|Relative path
+186|A path that must be combined with another path to find a file.
+187q|What does `new File("treasure.txt")` do?
+188q|Opens the file and loads it into memory
+189q|Creates an object that represents the file name and location
+190q|Deletes the file
+191q|Reads the first line of the file
+192q|A `File` object only stores the name and location. It does not open or load the file.
+193q|Which method checks whether a file exists?
+194q|`exists()` returns whether the file exists. The others get information or delete.
+195q|What is an absolute path?
+196q|A path that always contains the root element and the complete directory list
+197q|A path with only a file name
+198q|A path that must be combined with another path
+199q|A path to a binary file only
+200q|An absolute path has everything needed to locate the file.
+201q|Which method creates a new file?
+202q|`createNewFile()` creates a new file. `exists()` and `getName()` only inspect.
+# 07-byte-streams
+203|Java has three kinds of streams: byte streams, character streams and buffered streams. I/O means reading data from a source and writing data to a destination. Input reads data into a program. Output sends data out of a program. We start with byte streams.
+204|When to use byte streams
+205|Byte streams handle binary data (data stored as bytes). They suit images (`.jpg`, `.png`), audio (`.mp3`), videos (`.mp4`), PDF files and executable files.
+206|The main classes
+207|Input: `InputStream` (an abstract class) and `FileInputStream`
+208|Output: `OutputStream` (an abstract class) and `FileOutputStream`
+209|Read bytes from a file
+210|`read()` returns one byte at a time as an `int`. It returns `-1` at the end of the file. Close the stream when you finish.
+211|DIRECTION
+212|ABSTRACT CLASS
+213|FILE CLASS
+214|Input
+215|Output
+216|Byte stream
+217|A stream that handles binary data as bytes.
+218|Reads bytes from a file.
+219|Writes bytes to a file.
+220|The value `read()` returns at the end of the stream.
+221q|Which files suit byte streams?
+222q|Images, audio and PDF files
+223q|Only `.txt` files
+224q|Only Java source code
+225q|Only `.csv` files
+226q|Byte streams handle binary data such as images, audio, video, PDFs and executables.
+227q|What does `read()` return at the end of the file?
+228q|The loop `while ((data = input.read()) != -1)` stops when `read()` returns `-1`.
+229q|Which class writes bytes to a file?
+230q|`FileOutputStream` is the file output class for byte streams.
+231q|What should you do when you finish with a stream?
+232q|Call `close()`
+233q|Call `main()`
+234q|Call `parseInt()`
+235q|Nothing; Java never needs it
+236q|The example ends with `input.close();` to close the stream.
+# 08-character-streams
+237|Character streams are for text. They are designed for reading and writing text files such as `.txt`, `.java` and `.csv`.
+238|Why character streams
+239|The Java platform stores character values using Unicode conventions. Character stream I/O automatically translates this internal format to and from the local character set.
+240|Input: `Reader` and `FileReader`
+241|Output: `Writer` and `FileWriter`
+242|Read characters from a file
+243|This looks like the byte example, but we cast the value to `char` to print it as a character.
+244|Character stream
+245|A stream for reading and writing text data.
+246|Unicode
+247|The convention Java uses to store character values.
+248|Reads characters from a text file.
+249|Writes characters to a text file.
+250q|Which stream type is made for text files?
+251q|Binary stream
+252q|Image stream
+253q|Character streams handle text data such as `.txt`, `.java` and `.csv`.
+254q|Which class reads characters from a file?
+255q|`FileReader` is the file input class for character streams.
+256q|Why does the example write `(char) character`?
+257q|`read()` returns an `int`, so we cast it to print it as a character
+258q|To close the file
+259q|To convert it to a binary number
+260q|To skip the first character
+261q|`read()` returns an `int`. Casting to `char` prints the actual character.
+262q|What does character stream I/O do automatically?
+263q|Compresses the file
+264q|Deletes blank lines
+265q|Encrypts the text
+266q|Translates between Java's internal Unicode format and the local character set
+267q|The slides say it automatically translates the internal format to and from the local character set.
+# 09-buffered-streams
+268|Reading one byte or one character at a time is slow. Buffered streams fix this.
+269|What a buffer does
+270|Buffered streams improve performance by using a temporary memory area called a buffer. Instead of reading or writing one byte or character at a time, they read or write a block of data.
+271|The four buffered classes
+272|They wrap unbuffered streams:
+273|`BufferedInputStream` and `BufferedOutputStream` create buffered byte streams.
+274|`BufferedReader` and `BufferedWriter` create buffered character streams.
+275|Read a line
+276|`readLine()` on a `BufferedReader` reads a complete line at once.
+277|wrapped by `new BufferedReader(...)`
+278|`readLine()` returns one whole line
+279|Buffer
+280|A temporary memory area used to read or write a block of data.
+281|Buffered stream
+282|A stream that wraps another stream and uses a buffer.
+283|A `BufferedReader` method that reads a complete line.
+284q|Why use a buffered stream?
+285q|It improves performance by reading or writing blocks of data
+286q|It makes binary files readable
+287q|It deletes the file after reading
+288q|It converts text to numbers
+289q|A buffer lets the stream work with a block of data instead of one byte or character at a time.
+290q|Which class creates a buffered character input stream?
+291q|`BufferedReader` and `BufferedWriter` are the buffered character streams.
+292q|Which method reads a complete line?
+293q|`readLine()` reads one full line at once.
+294q|How many buffered stream classes does the PDF list, and what do they do?
+295q|One; it reads lines
+296q|Four; they wrap unbuffered streams
+297q|Two; they replace `File`
+298q|Three; they create files
+299q|There are four: two for bytes and two for characters, all used to wrap unbuffered streams.
+# 10-pick-the-right-stream
+300|This lab practises <a href="07-byte-streams.html">L7</a>, <a href="08-character-streams.html">L8</a> and <a href="09-buffered-streams.html">L9</a>.
+301|For each job below, pick a stream class from this chapter. Then finish a loop that reads a text file line by line.
+302|Job A uses byte streams, Job B a character stream, Job C a buffered character stream. The loop prints every line of the file.
+303q|For Job A, name the input class and the output class.
+304q|For Job B, name the class you would use.
+305q|For Job C, name the class you would use.
+306q|Complete the loop so it prints each line. Remember that `readLine()` returns `null` at the end of the file (added example: the slides show `readLine()` but not this end value).
+307q|A `.jpg` is a binary file. A `.txt` file is text.
+308q|A `BufferedReader` wraps a `FileReader`.
+309q|Binary files use byte streams, text files use character streams, and a buffered stream gives you `readLine()` and better performance. ---
+# 11-types-of-errors
+310|Programs go wrong in different ways. Knowing the type of an error tells you where to look.
+311|Syntax errors
+312|Syntax errors happen when the rules of the language are not followed. The statement is written in an incorrect format. The compiler can easily detect these errors.
+313|Semantic errors
+314|Semantic errors happen when statements are used incorrectly, even though the syntax is correct. The program can compile, but the meaning of the statement is wrong. Some are detected by the compiler, others appear during execution.
+315|Logical errors
+316|Logical errors happen when the program does not implement the required logic or specification. The program runs successfully but gives incorrect results. They are usually found through testing and debugging.
+317|Here `s` is never changed in the loop, so the loop never ends.
+318|TYPE
+319|CAUSE
+320|Syntax
+321|language rules not respected
+322|Semantic
+323|statements used wrongly
+324|Logical
+325|specification not respected
+326|loop that never ends
+327|Syntax error
+328|The syntax of the language is not respected.
+329|Semantic error
+330|A statement is used improperly, though the syntax is correct.
+331|Logical error
+332|The program runs but does not follow the specification.
+333q|Which line is a syntax error?
+334q|`while (s != null) { ... }` that never ends
+335q|The semicolon is missing, so the language rules are broken. That is a syntax error.
+336q|A program compiles and runs but prints the wrong total. What type of error is it?
+337q|Compiler error
+338q|Static semantic error
+339q|The specification is not respected and the program runs. That is a logical error, found by testing.
+340q|Which is a semantic error?
+341q|The syntax is fine, but a String cannot be stored in an `int`. This is type incompatibility.
+342q|Why is the loop `while (s!=null){System.out.println(s);}` a logical error?
+343q|It has a missing semicolon
+344q|It never changes `s`, so it never stops
+345q|It uses the wrong type
+346q|It cannot be compiled
+347q|This is the PDF's "non termination" example. The code is valid but does not do what it should.
+# 12-compile-time-and-run-time
+348|The same errors can also be grouped by when they are detected.
+349|Compile-time errors
+350|Compile-time errors are detected by the compiler before the program runs. They include syntax errors and static semantic errors. Examples: a missing semicolon, wrong data type usage, undeclared variables.
+351|Run-time errors
+352|Run-time errors occur while the program is executing. They include dynamic semantic errors and logical errors. Examples: division by zero, accessing an invalid array index, wrong calculation results, a file that does not exist.
+353|The compiler cannot always detect these errors. They require testing and debugging.
+354|WHEN
+355|INCLUDES
+356|EXAMPLES
+357|Compile time
+358|syntax errors, static semantic errors
+359|missing semicolon, wrong type, undeclared variable
+360|Run time
+361|dynamic semantic errors, logical errors
+362|division by zero, invalid array index, wrong results, missing file
+363|Compile-time error
+364|An error the compiler finds before the program runs.
+365|Run-time error
+366|An error that happens while the program is executing.
+367q|When are compile-time errors detected?
+368q|While the program is executing
+369q|Before the program runs
+370q|Only during testing
+371q|After the program ends
+372q|The compiler detects them before the program runs.
+373q|Which is a run-time error?
+374q|A missing semicolon
+375q|An undeclared variable
+376q|Opening a file that does not exist
+377q|Wrong data type usage
+378q|A missing file only shows up while the program runs. The others are caught by the compiler.
+379q|Which errors does the compiler usually catch?
+380q|Syntax errors and static semantic errors
+381q|Division by zero
+382q|Wrong calculation results
+383q|Compile-time errors include syntax errors and static semantic errors.
+384q|How are run-time errors usually found?
+385q|By testing and debugging
+386q|By the compiler alone
+387q|By renaming variables
+388q|By closing the program
+389q|The compiler cannot always detect them, so they require testing and debugging.
+# 13-try-and-catch
+390|An error at run time stops your program, unless you handle it. Java reports such errors as exceptions.
+391|What happens without handling
+392|This program tries to parse the text `"OK"` as a number.
+393|It stops with an error message, and the `println` line never runs:
+394|The first line names the exception and the reason. The last line shows where in your code it happened (`TestException.java:3`).
+395|Handle it with try-catch
+396|Put the risky code in a `try` block. Put the handling code in a `catch` block for the exception type.
+397|Output: `Invalid number.` then `Program continues...`. The program does not stop.
+398|Another example
+399|As soon as the error occurs, Java jumps to the `catch` block. The `println(number)` line is skipped.
+400|The parts
+401|try-block: the statements that run under the control of the following catch clauses.
+402|catch-block: the statements that run if a statement in the try-block throws an exception of the type in that catch clause.
+403|`try` runs
+404|exception happens
+405|jump to matching `catch`
+406|program continues after the block
+407|Exception
+408|An error that happens while the program runs.
+409|`try` block
+410|The code that may cause an exception.
+411|`catch` block
+412|The code that handles an exception of a given type.
+413|Thrown when a String cannot be parsed as a number.
+414|Thrown here by division by zero.
+415q|What does `Integer.parseInt("ABC")` cause?
+416q|A compile-time error
+417q|A `NumberFormatException` at run time
+418q|The value `0`
+419q|The text is not a number, so the program throws `NumberFormatException` while running.
+420q|In `try { int n = 10 / 0; System.out.println(n); } catch (ArithmeticException e) {...}`, what happens to the `println`?
+421q|It prints `0`
+422q|It prints `10`
+423q|It is skipped because the exception jumps to the catch block
+424q|It runs twice
+425q|Once the exception occurs, Java leaves the try-block and runs the matching catch block.
+426q|Where do you put code that may cause an exception?
+427q|In the `catch` block
+428q|In the `try` block
+429q|In the method name
+430q|In a comment
+431q|The try-block holds the risky statements. The catch-block holds the handling code.
+432q|In the `"ABC"` example, what prints after the catch block finishes?
+433q|Nothing; the program has ended
+434q|A stack trace
+435q|`Invalid number.` again
+436q|The exception was handled, so the statement after the try-catch still runs.
+# 14-the-exception-hierarchy
+437|Exceptions are classes, and they form a family tree. Knowing the tree helps you choose the right type in a `catch`.
+438|The tree
+439|All exceptions come from `Throwable`. It has two branches:
+440|`Error` (for example `VirtualMachineError`, which has the child `OutOfMemoryError`)
+441|`Exception`, which splits into `IOException` (with child `FileNotFoundException`) and `RuntimeException` (with children such as `NullPointerException`, `ArrayIndexOutOfBoundsException` and `NumberFormatException`)
+442|The most common exceptions
+443|(The slide diagram spells one name as `ArrayIndexOutOfBoundException`. The correct class name is `ArrayIndexOutOfBoundsException`, as on the list slide.)
+444|Branch
+445|The top class of everything that can be thrown.
+446|The branch for serious problems such as `OutOfMemoryError`.
+447|The branch for problems a program can handle.
+448|An input/output problem; parent of `FileNotFoundException`.
+449|Parent of `NullPointerException`, `ArrayIndexOutOfBoundsException` and `NumberFormatException`.
+450q|Which class is at the top of the exception tree?
+451q|`Throwable` is the root. `Error` and `Exception` are its two branches.
+452q|Which exception is a child of `IOException`?
+453q|In the diagram, `FileNotFoundException` sits under `IOException`.
+454q|`NumberFormatException` belongs under which class?
+455q|It is one of the children of `RuntimeException`, together with `NullPointerException` and `ArrayIndexOutOfBoundsException`.
+456q|`OutOfMemoryError` is part of which branch?
+457q|It comes from `VirtualMachineError`, which is under `Error`.
+# 15-many-catches-and-finally
+458|One piece of code can fail in more than one way. You can add several `catch` blocks, and a `finally` block for code that must always run.
+459|The full form
+460|What each block does
+461|try-block: statements that run under the control of the catch clauses.
+462|catch-block: statements that run if the try-block throws an exception of the type in that clause.
+463|finally-block: statements that are always executed. They run both when the try-block ends without exceptions and when a catch-block ran.
+464|(The slide prints `IOExceptione1` and `NumberFormatExceptione2` because the space before the variable names was lost. They are fixed here to `IOException e1` and `NumberFormatException e2`. `br` is a `BufferedReader`, as on the throw slide.)
+465|If `readLine()` has an I/O problem, the first catch runs. If the text is not a number, the second catch runs. In every case, `Block executed.` prints at the end.
+466|try
+467|(exception? yes: matching catch / no: skip)
+468|finally always runs
+469|Multiple catch
+470|Several catch blocks, one per exception type.
+471|A block that always runs, with or without an exception.
+472q|When does a `finally` block run?
+473q|Only when an exception happens
+474q|Only when no exception happens
+475q|Always
+476q|It runs after a normal try-block and after a catch-block that handled an exception.
+477q|In the example, which catch runs if the user types `abc`?
+478q|The `NumberFormatException` catch
+479q|The `IOException` catch
+480q|Both catches
+481q|Neither
+482q|`abc` is not an integer, so `parseInt` throws `NumberFormatException`.
+483q|Why would you write two `catch` blocks?
+484q|To run the code twice
+485q|To handle different exception types in different ways
+486q|To skip the try-block
+487q|To avoid using `finally`
+488q|Each catch clause handles one exception type.
+489q|If no exception happens in the example, what prints?
+490q|Only `An IO error occurred.`
+491q|Only the number read
+492q|The number read and then `Block executed.`
+493q|The try-block prints the number, both catches are skipped, and `finally` still runs.
+# 16-the-throws-clause
+494|There are two ways to handle an exception. You can handle it where it is generated, with `try-catch`. Or you can pass (propagate) it to another method, using the `throws` keyword.
+495|Declare it in the method header
+496|All Java methods can use the `throws` clause to handle the exceptions generated by the methods they call. The `throws` clause is added to the header of the method definition.
+497|Pass it up, catch it later
+498|Here `readFile` does not catch the error. It declares `throws FileNotFoundException`. The caller `main` handles it.
+499|If `data.txt` does not exist, `readFile` passes the exception to `main`, and `main` prints `File not found.`.
+500|`readFile()` fails
+501|exception passed up by `throws`
+502|`main` catches it
+503|A clause in a method header that passes exceptions to the caller.
+504|Propagate
+505|Pass an exception to another method instead of handling it here.
+506q|What does `throws` do?
+507q|Creates a new exception
+508q|Catches an exception
+509q|Passes the exception to the calling method
+510q|Closes a file
+511q|`throws` lets the exception propagate to the method that called this one.
+512q|Where is the `throws` clause written?
+513q|In the header of the method definition
+514q|Inside the catch block
+515q|After the last `}`
+516q|In the import line
+517q|The slide says it is added to the header of the method definition.
+518q|In the `readFile` example, who handles `FileNotFoundException`?
+519q|The compiler
+520q|`readFile` only declares the exception. `main` catches it in a try-catch.
+521q|Which are the two ways to handle an exception?
+522q|Compile it or run it
+523q|Ignore it or delete it
+524q|Parse it or buffer it
+525q|Handle it where it occurs or propagate it with `throws`
+526q|These are the two possibilities given in the PDF.
+# 17-throw-your-own-exception
+527|Sometimes the code is valid but the data breaks a rule of your program, such as an age that is too low. You can raise an exception yourself with `throw`.
+528|The throw statement
+529|`throw` raises an exception at a chosen point. In this example, a number outside 10 to 30 raises a `MyException`. The method must list it in `throws`.
+530|(The slide does not show the class `MyException`. It must be defined like the class in the next section.)
+531|Make your own exception class
+532|An own exception class extends `Exception` and passes the message to `super`.
+533|Use it
+534|Output: `Age is not enough for voting`, then `Program continues...`. `e.getMessage()` returns the text you gave the exception.
+535|A statement that raises an exception object.
+536|Own exception class
+537|A class that extends `Exception` for your own rule.
+538|Returns the message stored in the exception.
+539q|What does `throw new AgeException("...")` do?
+540q|Declares an exception in the header
+541q|Raises an exception at that point
+542q|Deletes the exception class
+543q|`throw` creates and raises the exception object.
+544q|How do you create your own exception class?
+545q|Extend `Exception` and call `super(message)`
+546q|Extend `File`
+547q|Use `new Exception()` only
+548q|Write it inside `main`
+549q|`AgeException extends Exception` and passes the message to the parent with `super(message)`.
+550q|With `age = 15`, what does `VoteCheck` print first?
+551q|`15 < 18`, so the exception is thrown and the catch block prints `e.getMessage()`.
+552q|What is the difference between `throw` and `throws`?
+553q|None; they are the same
+554q|`throw` is in a method header; `throws` raises an exception
+555q|`throw` raises an exception; `throws` is in the method header
+556q|`throw` closes files; `throws` opens files
+557q|`throw` is a statement that raises one. `throws` is a header clause that lets exceptions pass to the caller.
+# 18-handle-bad-input
+558|This lab practises <a href="13-try-and-catch.html">L13</a>, <a href="15-many-catches-and-finally.html">L15</a> and <a href="17-throw-your-own-exception.html">L17</a>.
+559|You will read a number from the command line, handle text that is not a number, and reject numbers outside 1 to 100 with your own exception.
+560|`java Check 50` prints `Valid` then `Done`.
+561|`java Check abc` prints `Not a number` then `Done`.
+562|`java Check 500` prints `Out of range` then `Done`.
+563q|Finish `RangeException` so it extends `Exception` and passes its message to `super`.
+564q|Put the parse and the range check in a `try` block. If `value` is below 1 or above 100, throw `new RangeException("Out of range")`.
+565q|Add a `catch` for `NumberFormatException` that prints `Not a number`.
+566q|Add a `catch` for `RangeException` that prints `e.getMessage()`.
+567q|Add a `finally` block that prints `Done`.
+568q|The parse line belongs inside the `try`, because that is where `NumberFormatException` happens.
+569q|Use `if (value < 1 || value > 100)` as in the slide example.
+570q|`parseInt` can throw `NumberFormatException`. The `if` throws our own `RangeException`. Each has its own `catch`, and `finally` always prints `Done`. (added example: this solution is built from the slide ideas.) ---
+# 19-what-is-a-regex
+571|The last part of this chapter is about text. How do you find a phone number, an ID or a word shape inside a long string? You describe it with a pattern.
+572|Pattern matching
+573|Pattern matching is the process of finding specific text patterns inside a string. A Regular Expression (Regex) is a special sequence of characters used to describe a search pattern.
+574|Where regex comes from and where it is used
+575|Perl is a server-side language well known for powerful text manipulation, and regular expressions are built into it. Since Java 1.4, Java provides regex support through the `java.util.regex` package. Java's regex syntax is very similar to Perl's.
+576|Regular expressions are widely used in automatic web page generation, input validation, text searching and data extraction.
+577|Be patient with regex
+578|Regular expressions are not easy to use at first:
+579|It is a bunch of punctuation, not words.
+580|The individual pieces are not hard, but it takes practice to put them together correctly.
+581|Regular expressions form a miniature programming language, different from Java, that needs new thought patterns.
+582|In Java you cannot just use a regular expression. You first create `Pattern`s and `Matcher`s.
+583|Regex = a small language for describing text. In Java: Pattern, then Matcher.
+584|Finding specific text patterns inside a string.
+585|Regular expression (regex)
+586|A special sequence of characters that describes a search pattern.
+587|The Java package that provides regex support (since Java 1.4).
+588q|What is a regular expression?
+589q|A sequence of characters that describes a search pattern
+590q|A way to open files
+591q|A Java loop
+592q|A regex is a special sequence of characters used to describe a search pattern.
+593q|Which package provides regex support in Java?
+594q|Since Java 1.4, regex support is in `java.util.regex`.
+595q|Which is a common use of regex?
+596q|Compiling Java code
+597q|Input validation and data extraction
+598q|Drawing graphics
+599q|Closing files
+600q|The slides name input validation, text searching, data extraction and web page generation.
+601q|What must you create in Java before you can use a regex?
+602q|A `File` and a `Scanner`
+603q|A `Pattern` and a `Matcher`
+604q|A `BufferedReader` only
+605q|In Java you cannot just use a regular expression. You first create Patterns and Matchers.
+# 20-pattern-and-matcher
+606|Java uses two classes for regex work: `Pattern` and `Matcher`. Both are in `java.util.regex`.
+607|Make a pattern, then a matcher
+608|First compile the pattern. Then create a matcher for a specific piece of text by sending a message to your pattern.
+609|Neither `Pattern` nor `Matcher` has a public constructor. You create them with methods of the `Pattern` class. The matcher holds both the pattern and the text to which it is applied.
+610|Matcher methods
+611|`m.matches()` is true if the pattern matches the entire text string.
+612|`m.lookingAt()` is true if the pattern matches at the beginning of the text.
+613|`m.find()` is true if the pattern matches any part of the text.
+614|After a successful match, `m.start()` returns the index of the first character matched.
+615|After a successful match, `m.end()` returns the index of the last character matched, plus one.
+616|If no match was attempted, or it failed, `m.start()` and `m.end()` throw an `IllegalStateException`.
+617|`[a-z]+` means one or more lowercase letters. `find()` runs again each time round the loop and finds the next match. The capital `N` does not match, so the output is `ow*is*the*time*`.
+618|METHOD
+619|RETURNS TRUE WHEN
+620|pattern matches the entire text
+621|pattern matches at the beginning
+622|pattern matches any part
+623|A compiled regex, made with `Pattern.compile(...)`.
+624|An object that applies a pattern to a specific text.
+625|Looks for the next match anywhere in the text.
+626|True only if the whole text matches.
+627|True if the beginning of the text matches.
+628q|How do you create a `Pattern`?
+629q|`Pattern` has no public constructor. You use `Pattern.compile`.
+630q|Which method is true if the pattern matches any part of the text?
+631q|`find()` looks for a match anywhere. `matches()` needs the whole text, `lookingAt()` the beginning.
+632q|What does `m.end()` return after a successful match?
+633q|The index of the first character matched
+634q|The index of the last character matched, plus one
+635q|The length of the text
+636q|The matched String
+637q|`end()` is one past the last matched character, which is why `substring(m.start(), m.end())` gives the match.
+638q|What happens if you call `m.start()` before any successful match?
+639q|It returns `0`
+640q|It returns `-1`
+641q|It throws `IllegalStateException`
+642q|It returns `null`
+643q|If no match was attempted or it failed, `start()` and `end()` throw an `IllegalStateException`.
+# 21-regex-building-blocks
+644|A regex is built from a few small pieces. Learn the pieces and you can read most patterns.
+645|Basic patterns
+646|(The slide writes the last row's example as `cat|dog`. It is an example of the `|` "or" form.)
+647|Predefined character classes
+648|These are shortcuts for commonly used character sets.
+649|Backslash in Java strings
+650|Inside a Java String, a backslash is written twice. So the regex `\w` is written `"\\w"`.
+651|`m.group()` returns the text that matched. `\w` matches one word character at a time. It matches every letter, digit and `_`, but not the space or `@`. Output: `J a v a _ 1 7 2 0 2 6 `.
+652|REGEX
+653|MEANING
+654|Exact sequence
+655|One of a, b, or c
+656|Anything except a, b, c
+657|Any lowercase letter
+658|Any letter or digit
+659|One or more letters followed by one digit
+660|Either abc or xyz
+661|Any single character except newline
+662|One digit, same as `[0-9]`
+663|One non-digit, same as `[^0-9]`
+664|One whitespace character
+665|One non-whitespace character
+666|One word character (letter, digit, _)
+667|One non-word character
+668|Character class
+669|A set of characters in `[]`, such as `[a-z]`.
+670|Any character except those listed.
+671|Shortcut for a digit / whitespace / word character.
+672|Any single character except newline.
+673q|What does `[^abc]` match?
+674q|Only a, b or c
+675q|The text `^abc`
+676q|Any character except a, b or c
+677q|Any digit
+678q|`^` at the start inside `[]` means "not".
+679q|What does `\d` match?
+680q|One digit
+681q|One letter
+682q|Any character
+683q|`\d` is the same as `[0-9]`.
+684q|How do you write the regex `\w` in a Java String?
+685q|The backslash must be doubled in a Java string, as in the slide's `Pattern.compile("\\w")`.
+686q|Which characters does `\w` match in `"Java_17 @2026"`?
+687q|Only digits
+688q|Everything, including the space and `@`
+689q|Letters, digits and `_`, but not the space or `@`
+690q|A word character is a letter, digit or `_`.
+# 22-quantifiers
+691|So far each piece matched one character. Quantifiers say how many times a pattern should occur.
+692|The greedy quantifiers
+693|Let `X` stand for any regex pattern.
+694|Run them all
+695|This program tries each pattern on the same text.
+696|For example, `colou?r` finds `color` and `colour`. `\d{4}` finds `1234` and, inside `12345`, another `1234`. `a*` can match zero characters, so it also reports empty matches. (added example: reading of the output)
+697|QUANTIFIER
+698|MATCHES
+699|0 or 1 occurrence
+700|color, colour
+701|0 or more
+702|"", a, aa, aaa
+703|1 or more
+704|a, aa, aaa
+705|Exactly n times
+706|n or more times
+707|Between n and m times
+708|Quantifier
+709|A symbol that says how many times a pattern should occur.
+710|0 or 1 time.
+711|0 or more times.
+712|1 or more times.
+713|Between n and m times.
+714q|Which pattern matches both `color` and `colour`?
+715q|`colou*r` only
+716q|`u?` means zero or one `u`.
+717q|What is the difference between `a*` and `a+`?
+718q|`a*` needs at least one `a`; `a+` allows none
+719q|There is none
+720q|`a*` allows zero `a`s; `a+` needs at least one
+721q|`a+` matches exactly two
+722q|`*` is 0 or more. `+` is 1 or more.
+723q|What does `\d{4}` match?
+724q|Exactly four digits
+725q|Four or more digits
+726q|One to four digits
+727q|The text `d4`
+728q|`{n}` means exactly n times.
+729q|Which pattern matches `12`, `123` and `1234`?
+730q|`{2,4}` means between 2 and 4 times.
+# 23-write-your-own-regex
+731|This lab practises <a href="20-pattern-and-matcher.html">L20</a>, <a href="21-regex-building-blocks.html">L21</a> and <a href="22-quantifiers.html">L22</a>.
+732|For each job, write a regex and then test it in a Java program with `Pattern` and `Matcher`.
+733|Pattern 1 finds `0771234567`.
+734|Pattern 2 finds `AB12` and `xy7`.
+735|Pattern 3 finds runs such as `077`, `123`, `456` (it splits long digit runs), `011`, `234` and `99`, `12`.
+736q|Pattern 1: match a run of exactly 10 digits.
+737q|Pattern 2: match letters followed by digits, such as `AB12` or `xy7`. Use `[A-Za-z]` and `[0-9]`.
+738q|Pattern 3: match any run of 2 to 3 digits.
+739q|In Java, write a helper `testPattern(String pattern, String text)` that prints each `m.group()`. Remember to double each backslash.
+740q|`{n}` means exactly n times. `{n,m}` means between n and m.
+741q|For Pattern 2, use `+` after each class.
+742q|`\d{10}` means exactly ten digits. `[A-Za-z]+[0-9]+` means letters then digits. `\d{2,3}` takes digits in chunks of up to three, so long runs split into several matches. (added example: this lab is new and built from the slide ideas.) ---
+# 24-capturing-groups
+743|Often you do not want the whole match. You want pieces of it, such as the letters and the number inside an ID. Capturing groups do this.
+744|group()
+745|The `Matcher` class provides `group()` methods to retrieve the text that was matched.
+746|`m.group()` returns the String matched by the entire pattern. It is the same as `m.group(0)`. It could be an empty string.
+747|`m.group(n)` returns the String matched by capturing group `n`. It could be an empty string. It is `null` if the pattern as a whole matched but this group matched nothing.
+748|If `m` did not match, or was not tried, these methods throw an `IllegalStateException`.
+749|Output: `group(): Java2026` and `group(0): Java2026`.
+750|Make groups with parentheses
+751|Put part of the pattern in `( )` to make a group. Groups are numbered by their opening parenthesis from left to right, starting at 1.
+752|Note that the slide's output shows `CE` and `123` as the last two groups. The greedy `\w+` in group 3 would normally take as much as it can, so the real Java output can differ. Group 3 would take `CE12` and group 4 would take `3`, because `\d` is also matched by `\w`. Treat the slide output as the intended idea, and check your own output by running it (added note).
+753|<span class="tok"><b>Student</b><small>group 1</small></span> <span class="tok"><b>ID</b><small>group 2</small></span> <span class="tok"><b>CE</b><small>group 3</small></span> <span class="tok"><b>123</b><small>group 4</small></span> <span class="tok hl"><b>Student ID: CE123</b><small>group 0 (the whole match)</small></span>
+754|Slide output shown as the intended idea. Run the code to check the real groups.
+755|Capturing group
+756|Part of a pattern in `( )` whose matched text you can retrieve.
+757|The text matched by the entire pattern.
+758|The text matched by group number n.
+759q|What does `m.group()` return?
+760q|The text matched by the entire pattern
+761q|The index of the match
+762q|The first group only
+763q|The pattern
+764q|`group()` is the same as `group(0)`: the whole match.
+765q|What is `m.group(1)` for the pattern `(\\w+) (\\w+)` on `"Hello World"`?
+766q|Group 1 is the first pair of parentheses, which matches `Hello`.
+767q|What happens if you call `m.group()` before any match?
+768q|It returns an empty string
+769q|If the matcher did not match or was not tried, the group methods throw `IllegalStateException`.
+770q|How are capturing groups numbered?
+771q|From 0 by alphabet
+772q|From 1, left to right by opening parenthesis (0 is the whole match)
+773q|From 10 downward
+774q|They have no numbers
+775q|Group 0 is the entire match. Numbered groups start at 1.
+# 25-structured-data-and-xml
+776|Regex is good for finding patterns. But some data has a fixed format that a program should read properly. We call it structured data.
+777|Structured data and parsers
+778|Structured data is organized in a fixed format so computers can easily read, process and exchange it. Examples: XML, JSON, CSV, database records.
+779|A parser is a program that reads structured data and converts it into a form that a program can understand.
+780|XML
+781|XML (eXtensible Markup Language) is a markup language used to store and transport structured data. Here is a small XML document:
+782|`<?xml ... ?>` is the XML declaration (version and encoding).
+783|`<!DOCTYPE Student>` is the document type declaration.
+784|`<Student id="101">` ... `</Student>` is an element. `id="101"` is an attribute of that element.
+785|Inside it, `<Name>`, `<Age>`, `<Department>` and `<Email>` are child elements with text.
+786|Two ways to parse XML
+787|SAX reads the document from beginning to end and generates events.
+788|DOM loads the entire document into memory as a tree.
+789|The next two pages explain each.
+790|Structured data
+791|Data in a fixed format that computers can easily read and exchange.
+792|Parser
+793|A program that reads structured data and converts it for a program to use.
+794|eXtensible Markup Language, used to store and transport structured data.
+795|Element
+796|A tag pair with content, such as `<Student>...</Student>`.
+797|Attribute
+798|A name and value inside an element's start tag, such as `id="101"`.
+799q|What is a parser?
+800q|A program that reads structured data and converts it into a form a program can understand
+801q|A type of file
+802q|A kind of loop
+803q|A compiler error
+804q|This is the definition given in the PDF.
+805q|In `<Student id="101">`, what is `id="101"`?
+806q|A child element
+807q|The DOCTYPE
+808q|A comment
+809q|An attribute
+810q|It is a name and value inside the start tag of the `Student` element.
+811q|Which is an example of structured data?
+812q|JSON
+813q|A photo of a cat
+814q|Random notes
+815q|A running program
+816q|XML, JSON, CSV and database records are the given examples.
+817q|What are the two common ways to parse XML?
+818q|HTML and CSS
+819q|`try` and `catch`
+820q|SAX and DOM
+821q|`File` and `Scanner`
+822q|The PDF names SAX and DOM.
+# 26-sax-events
+823|SAX is the first way to parse XML. Think of it as reading a document from top to bottom, calling out what you see.
+824|What SAX is
+825|SAX stands for Simple API for XML. It started out as a Java API but now exists for other languages too. It reads the XML document sequentially from beginning to end. When it finds something, it generates an event.
+826|The most used events
+827|Follow the events
+828|On the slide, a bibliography document is read like this:
+829|You write code that reacts to each event, for example "when a `title` element starts, get ready to save the text".
+830|SAX
+831|Simple API for XML; reads the document in order and generates events.
+832|Event
+833|A signal raised when the parser finds something.
+834|Raised at an opening / closing tag.
+835|Raised for the text inside an element.
+836q|How does SAX read an XML document?
+837q|It loads everything into a tree first
+838q|Sequentially from beginning to end, generating events
+839q|Only the last line
+840q|Randomly
+841q|SAX reads in order and generates an event whenever it finds something.
+842q|Which event is raised for the text inside `<title>...</title>`?
+843q|The text content between tags is reported as `characters`.
+844q|Which event is raised when the parser meets `</book>`?
+845q|A closing tag raises `EndElement`. `EndDocument` is only for the end of the whole file.
+846q|What does SAX stand for?
+847q|Standard Array for XML
+848q|Simple API for XML
+849q|Sequential Attribute eXchange
+850q|Structured API for XHTML
+851q|The slide gives "Simple API for XML".
+# 27-the-dom-tree
+852|DOM is the second way to parse XML. Instead of reacting to events, you load the whole document and then walk around it.
+853|What DOM is
+854|DOM stands for Document Object Model. It is a language-neutral API, with implementations in Java, C++, Python and others. DOM loads the entire XML document into memory and represents it as a tree structure. A parser converts the XML into an in-memory DOM tree.
+855|What the DOM API lets you do
+856|construct a DOM tree from an XML document
+857|traverse and read a DOM tree
+858|construct a new, empty DOM tree from scratch
+859|modify an existing DOM tree
+860|copy subtrees from one DOM tree to another
+861|Nodes
+862|In a DOM tree, every part of an XML document is a `Node` object. Different parts are different node types.
+863|A tree picture
+864|For the bibliography example, the tree has a `Document` at the top, then `DocumentType` and the root `Element` (`bibliography`). Under it come `Element`s for each `book`, with `Attr` nodes for `ISBN` and `price`, and `Element`s for `title` and `author`, each with a `Text` node holding the words. The blue `Text` nodes in the picture are the white space between tags.
+865|Under book
+866|Text nodes
+867|DOM
+868|Document Object Model; the whole XML document as an in-memory tree.
+869|Node
+870|An object that represents one part of the XML document.
+871|`Element` node
+872|Represents a tag such as `<Student>`.
+873|`Attr` node
+874|Represents an attribute such as `id="101"`.
+875|`Text` node
+876|Represents text inside an element.
+877q|How does DOM hold an XML document?
+878q|As a stream of events that are thrown away
+879q|As one long String
+880q|As a regex
+881q|As a tree in memory
+882q|DOM loads the entire document into memory and represents it as a tree.
+883q|Which node type represents `id="101"`?
+884q|`Attr` nodes represent element attributes.
+885q|Which node represents the text `John` inside `<Name>John</Name>`?
+886q|Text inside elements is represented by `Text` nodes.
+887q|Which can the DOM API do that SAX events alone are not described as doing on the slides?
+888q|Read a file from top to bottom
+889q|Raise `StartElement`
+890q|Modify an existing tree and copy subtrees
+891q|Report `characters`
+892q|The DOM slide lists modifying a tree and copying subtrees. SAX is described as reading in order and generating events.
+# 28-read-an-xml-tree
+893|This lab practises <a href="25-structured-data-and-xml.html">L25</a>, <a href="26-sax-events.html">L26</a> and <a href="27-the-dom-tree.html">L27</a>.
+894|Take the small XML document below. First list the SAX events in the order they happen. Then label each part with its DOM node type.
+895|A correct event list starts with `startDocument` and ends with `endDocument`. The node types match the table on the DOM page.
+896q|List the SAX events in order, from the start of the file to the end. Ignore white space between tags.
+897q|Give the DOM node type of: the whole file, `<Student>`, `id="101"`, `<Name>`, and the word `John`.
+898q|State which method (SAX or DOM) you would choose to modify the age of a student already loaded in memory, and why.
+899q|Every opening tag gives a `startElement` and every closing tag an `endElement`.
+900q|Text between tags gives one `characters` event.
+901q|SAX only reads the file in order and raises events. DOM loads the whole document as a tree in memory, and its API can traverse and modify that tree. (added example: this lab uses a new, shorter XML sample.)
+# index
+902|Ch3 · Softwear Construction
+903|Input/Output, Error Handling and Parsing Textual Formats
+904|This chapter shows how a Java program takes data in and sends data out: command-line arguments, files and the different kinds of streams. It then covers program errors and Java exceptions (try, catch, finally, throws, throw), and finally text processing: regular expressions with `Pattern` and `Matcher`, and parsing XML with SAX and DOM. After it, you can read input from the command line and from files, handle failures safely, find patterns in text, and explain how XML is parsed.
+905|Note: the PDF is a lecture slide deck (adapted from slides by Dr. (Mrs.) J. Jananie, University of Jaffna) with 63 slides, for EC5080 Software Construction. Many slides are code screenshots. The planner has 28 sub-lessons, more than the usual 8 to 16, because the deck covers many separate ideas. Each page still teaches one idea. All code is Java. The slide title mentions HTML and JSON, but the slides only teach XML (SAX and DOM). The planner follows the slides and does not add HTML or JSON content.

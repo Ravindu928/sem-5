@@ -1,0 +1,307 @@
+1|AM වලදී message එක යන්නේ carrier එකේ **envelope** එක උඩ. Envelope එක කියන්නේ carrier peaks දිගේ යන outline එක. Detector එකක් ඒ outline එක දිගේ යනවා, ඒත් එළියට එන්නේ තාම පිරිසිදු message එකක් නෙවෙයි.
+2|දේවල් තුනක් එළියට එනවා
+3|Practical detector එකක output එක දළ වශයෙන්:
+4|`A_c` කියන්නේ **DC offset** එකක්, වෙනස් නොවෙන level එකක්.
+5|`A_c·k_a·m(t)` කියන්නේ **message component** එක. ඔයාට ඕන කොටස මේක. `k_a` කියන්නේ message එකෙන් carrier amplitude එක කොච්චර වෙනස් වෙනවද කියලා කියන, AM equation එකේ constant එක.
+6|`r(t)` කියන්නේ **carrier ripple**, carrier එකෙන් ඉතුරු වුණු, වැඩි frequency පොඩි ගැස්සීමක්.
+7|පිරිසිදු කරමු
+8|**Low-pass filter** එකකින් වැඩි frequency ripple එක අඩු කරලා message එක යන්න දෙනවා.
+9|**DC-blocking coupling capacitor** එකකින් constant offset එක අයින් කරනවා.
+11|Low-pass filter (ripple අයින් කරනවා)
+12|DC-blocking capacitor (offset අයින් කරනවා)
+13|ආපහු ගත්ත message එක
+14|ඉතුරු වෙන signal එක මුල් message එකට සමානුපාතිකයි:
+15|හදලා බලමු
+16|`A_c = 1 V`, 50% sinusoidal modulation ගමු. Ideal envelope එක `0.5 V` ත් `1.5 V` ත් අතර යනවා. `1 V` offset එක අයින් කරාම message එක `-0.5 V` ත් `+0.5 V` ත් අතර යනවා.
+17|Ripple එක filter කරලා, ඊට පස්සේ DC එක block කරන්න.
+19|Carrier එකේ peaks දිගේ යන outline එක.
+21|Signal එකකට එකතු වුණු, වෙනස් නොවෙන level එකක්.
+23|Carrier එකෙන් ඉතුරු වුණු, වැඩි frequency පොඩි වෙනස්වීමක්.
+25|අඩු frequencies යන්න දීලා වැඩි ඒවා අඩු කරන filter එකක්.
+27|Signal path එකේ තියෙන, DC block කරන capacitor එකක්.
+28q|Detector output එකේ information එක තියෙන්නේ මොන කොටසේද?
+29q|`A_c`, `r(t)` දෙකේ එකතුව
+30q|Message `m(t)` එක්ක වෙනස් වෙන්නේ මේ term එක විතරයි.
+31q|Constant offset `A_c` අයින් කරන්නේ මොකෙන්ද?
+32q|DC-blocking coupling capacitor එකකින්
+33q|Low-pass filter එකකින්
+34q|Product modulator එකකින්
+35q|Local oscillator එකකින්
+36q|Coupling capacitor එකකින් DC block කරනවා. Low-pass filter එකකින් constant level එකක් යන්න දෙනවා.
+37q|Low-pass filter එක තියෙන්නේ මොකටද?
+38q|Message එක අයින් කරන්න
+39q|DC offset එකක් එකතු කරන්න
+40q|Carrier frequency එක වැඩි කරන්න
+41q|වැඩි frequency carrier ripple එක අඩු කරන්න
+42q|Ripple එක වැඩි frequency එකක්, ඒ නිසා low-pass filter එකකින් message එක යන්න දීලා ඒක අඩු කරනවා.
+43q|`A_c = 1 V`, 50% sinusoidal modulation නම්, offset එක අයින් කරාට පස්සේ ආපහු ගත්ත message එක යන පරාසය මොකක්ද?
+44q|Envelope එක `0.5 V` ඉඳන් `1.5 V`. `1 V` අඩු කරාම `-0.5 V` ඉඳන් `+0.5 V` එනවා.
+45|Conventional AM detect කරන්න ලේසියි, ඒත් ඒකට ගෙවන්න වෙනවා. පළවෙනි සීමාව තමයි power එක නාස්ති කරන එක.
+46|AM signal එකක් ඇතුළේ මොනවද
+47|AM signal එකක **carrier** එකකුයි **sidebands** දෙකකුයි තියෙනවා. Sidebands කියන්නේ carrier එකේ දෙපැත්තෙන් හැදෙන අලුත් frequencies.
+49|<b>A<sub>c</sub>·k<sub>a</sub>·m(t)·cos(2π f<sub>c</sub> t)</b><small>sidebands හදන term එක</small>
+50|Message එක එක්ක carrier එක වෙනස් වෙන්නේ නෑ.
+51|Message information එක තියෙන්නේ sidebands වල.
+52|ඒ නිසා carrier එක යැව්වම, message information මුකුත් එකතු වෙන්නේ නැතුව power එකක් යනවා.
+53|මුළු power එක
+54|Modulation index `μ` තියෙන **single-tone** AM (message එක එක sinusoid එකක්) වලට:
+55|`P_c` කියන්නේ carrier power එක. ඉතුරු `P_c·μ²/2` තියෙන්නේ sidebands වල.
+57|**Efficiency** `η` කියන්නේ transmit කරන power එකෙන් sidebands වල තියෙන කොටස.
+58|මේ lecture එකේ හොඳම අවස්ථාව 100% modulation (`μ = 1`):
+59|ඒ කියන්නේ එතකොටත් transmit කරන power එකෙන් තුනෙන් දෙකක් තියෙන්නේ carrier එකේ.
+60|50% modulation (`μ = 0.5`) වලදී `η = 0.25 / 2.25 = 11.1%`. (අලුතෙන් දාපු example එකක්)
+61|100% modulation වලදීත් message එක ගෙනියන්නේ power එකෙන් තුනෙන් එකක් විතරයි.
+63|Modulate වෙන, වැඩි frequency sinusoid එක.
+65|Message එක තියෙන, carrier එක ළඟ frequencies band එකක්.
+67|Modulation එක කොච්චර ගැඹුරුද කියලා කියන number එකක්. 100% modulation කියන්නේ `μ = 1`.
+69|Sideband power එක, transmit කරන මුළු power එකෙන් බෙදපු එක.
+70q|Conventional AM signal එකක message information එක තියෙන්නේ කොහෙද?
+71q|Carrier එකේ විතරයි
+72q|Sidebands වල
+73q|Carrier එකෙයි DC offset එකෙයි සමානව බෙදිලා
+74q|Carrier ripple එකේ
+75q|Message එක එක්ක carrier එක වෙනස් වෙන්නේ නෑ. Information එක තියෙන්නේ sidebands වල.
+76q|Single-tone AM වල මුළු power එක කීයද?
+77q|ඒක carrier power `P_c` එකයි sideband power `P_c·μ²/2` එකයි එකතුව.
+78q|100% modulation වලදී efficiency එක කීයද?
+79q|Carrier එක යවන එක නාස්තියක් වෙන්නේ ඇයි?
+80q|Bandwidth එක දෙගුණ වෙනවා
+81q|Message එකේ phase එක පෙරළෙනවා
+82q|Power එක පාවිච්චි වෙනවා, ඒත් message information එකතු වෙන්නේ නෑ
+83q|එක sideband එකක් අයින් වෙනවා
+84q|Message එක එක්ක carrier එක වෙනස් වෙන්නේ නෑ, ඒත් power එකෙන් වැඩි හරියක් ඒක ගන්නවා.
+85|Conventional AM වල දෙවෙනි සීමාව තමයි message එකට ඕන වෙන එකට වඩා දෙගුණයක් spectrum එක ගන්න එක.
+86|Sidebands දෙකක්
+87|**Bandwidth** කියන්නේ signal එකක් පාවිච්චි කරන frequency පරාසයේ පළල. Bandwidth `W` තියෙන message එකකට:
+88|**Lower sideband** එක `f_c - W` ඉඳන් `f_c` වෙනකන්.
+89|**Upper sideband** එක `f_c` ඉඳන් `f_c + W` වෙනකන්.
+90|Sidebands දෙකේම තියෙන්නේ එකම message information එක. වෙනස් වෙන්නේ frequencies තියෙන පිළිවෙළ විතරයි.
+91|මුළු bandwidth එක
+92|Message එක යවන්න එක sideband එකක් ඇති.
+93|උදාහරණයක් විදිහට, `5 kHz` message bandwidth එකකට conventional AM වලින් `10 kHz` ඕන.
+94|Sidebands දෙකයි, message එකයි.
+96|Signal එකක් පාවිච්චි කරන frequency පරාසයේ පළල.
+98|`f_c - W` ඉඳන් `f_c` වෙනකන් band එක.
+100|`f_c` ඉඳන් `f_c + W` වෙනකන් band එක.
+101q|Bandwidth `W` තියෙන message එකකට conventional AM වල bandwidth එක කීයද?
+102q|Upper sideband එක මොන පරාසයද?
+103q|Upper sideband එක තියෙන්නේ carrier frequency එකට ටිකක් උඩින්.
+104q|Sidebands දෙක compare කරාම කොහොමද?
+105q|දෙකේම එකම information එක, frequency පිළිවෙළ විතරක් වෙනස්
+106q|එකක message එකෙන් බාගය ගානේ
+107q|එකක message එක, අනිකේ carrier එක
+108q|යට එකේ තියෙන්නේ noise විතරයි
+109q|දෙකේම එකම message information එක තියෙනවා, ඒ නිසා ඕන වෙන්නේ එකයි.
+110q|Message එකක bandwidth එක `5 kHz`. Conventional AM වලට bandwidth කීයක් ඕනද?
+111|මේ lab එකෙන් practise කරන්නේ L1, L2, L3.
+112|ඔයාට AM transmitter එකක් දීලා තියෙනවා. ඒකේ receiver එක ආපහු ගන්නේ මොකක්ද, power, bandwidth කොච්චර නාස්ති වෙනවද කියලා හොයන්න. (අලුතෙන් දාපු example එකක්)
+113|Envelope `0.4 V` ඉඳන් `3.6 V`. ආපහු ගත්ත message `-1.6 V` ඉඳන් `+1.6 V`. මුළු power `132 W`, sideband power `32 W`, `η ≈ 24.2%`. Sidebands `985–1000 kHz`, `1000–1015 kHz`. Bandwidth `30 kHz`.
+114q|Ideal envelope එකේ පරාසය හොයලා, ඊට පස්සේ DC offset එක අයින් කරාම message එකේ පරාසය හොයන්න.
+115q|Transmit කරන මුළු power එකයි මුළු sideband power එකයි හොයන්න.
+116q|Efficiency `η` හොයන්න.
+117q|හැම sideband එකකම frequency පරාසය ලියන්න.
+118q|AM bandwidth එක හොයන්න.
+119q|Envelope එක `A_c·(1 + k_a·m(t))`. DC offset එක `A_c`.
+120q|`P_(total) = P_c·(1 + μ²/2)` පාවිච්චි කරලා, ඊට පස්සේ `η = μ²/(2 + μ²)` ගන්න.
+121q|Power එකෙන් හතරෙන් තුනක් විතර යන්නේ මුකුත් කියන්නේ නැති carrier එකකට, `30 kHz` වලින් බාගයක් එකම information එක ආයෙ යවනවා.
+122|Carrier එකෙන් power නාස්ති වෙනවා නම්, ඒක යවන්නේ ඇයි? **Double Sideband-Suppressed Carrier** (**DSB-SC**) modulation වලින් sidebands දෙකම යවලා, වෙනම තියෙන carrier component එක suppress කරනවා.
+123|Message එකයි carrier එකයි ගුණ කරමු
+124|DSB-SC හදන්නේ message එක carrier එකෙන් ගුණ කරලා:
+125|මේ ගුණ කිරීම කරන device එකට **product modulator** එකක් කියනවා.
+126|පාවිච්චි කරනවා, ඒත් යවන්නේ නෑ
+127|Modulation කරද්දි carrier එක පාවිච්චි වෙනවා.
+128|Ideal විදිහට ගත්තොත්, **zero-mean** message එකකට (average value එක zero වෙන message එකකට) වෙනම carrier tone එකක් transmit වෙන්නේ නෑ.
+129|ඔයාට ලැබෙන වාසිය
+130|Carrier එක suppress කරාම carrier power එක ඉතුරු වෙනවා. Bandwidth එක `2W` ම තමයි.
+133|වෙනම carrier එකක් යවනවද
+134|යවන sidebands
+135|Double Sideband-Suppressed Carrier: sidebands දෙකම, වෙනම carrier එකක් නෑ.
+137|Message එක carrier එකෙන් ගුණ කරන device එකක්.
+139|Average value එක zero වෙන message එකක්.
+140q|DSB-SC signal එකක් හදන්නේ කොහොමද?
+141q|Message එකට carrier එක එකතු කරලා
+142q|Message එකයි carrier එකයි ගුණ කරලා
+143q|Message එක low-pass filter එකක් හරහා යවලා
+144q|Carrier එකේ DC offset එක block කරලා
+145q|`s(t) = m(t)·c(t)`, මේක කරන්නේ product modulator එකකින්.
+146q|DSB-SC signal එක වෙන expression එක මොකක්ද?
+147q|ඒකේ වෙනම carrier term එකක් නෑ. C කියන්නේ conventional AM.
+148q|Conventional AM එක්ක බලද්දි DSB-SC වලින් ඉතුරු වෙන්නේ මොකක්ද?
+149q|Bandwidth එකෙන් බාගයක්
+150q|එක sideband එකක්
+151q|Carrier power එක
+152q|Receiver එකට carrier එකක් ඕන වෙන එක
+153q|වෙනම තියෙන carrier එක suppress කරනවා. Sidebands දෙකම තාම යවනවා.
+154q|DSB-SC වල bandwidth එක කීයද?
+155q|Sidebands දෙකම යවන නිසා, bandwidth එක conventional AM එකේ වගේමයි.
+156|Message එක positive වෙන්නත් negative වෙන්නත් පුළුවන්. DSB-SC වලදී message එකේ sign එකෙන් output එකේ carrier එකේ **phase** එක වෙනස් වෙනවා.
+157|Message එකේ sign එක
+159|DSB-SC හැසිරෙන විදිහ
+160|Reference carrier එකේ phase එකමයි
+161|ඒ මොහොතේ signal amplitude එක zero වෙනවා
+162|Carrier oscillations පෙරළෙනවා
+163|180° පෙරළීම
+164|Message එකේ sign එක මාරු වුණාම, carrier phase එක 180° කින් පෙරළෙනවා, මොකද:
+165|මේ **phase reversals** වෙන්නේ message එක zero පහු කරලා sign එක මාරු කරද්දි.
+166|Message එකේ sign එක මාරු වෙන හැම පාරම, wave එක zero ට හීන් වෙලා phase එක පෙරළෙනවා.
+167|Envelope එකෙන් පෙන්නන දේ
+168|Amplitude envelope එක:
+169|ඒ bars වල තේරුම "ගාණ විතරයි, sign එක ගණන් ගන්න එපා". **Bipolar** message එකකට (positive, negative values දෙකම තියෙන එකකට), envelope එකෙන් ඒ දෙක අතර වෙනස නැති වෙනවා.
+170|Envelope detector එකක් වැඩ නොකරන්නේ ඇයි
+171|සාමාන්‍ය envelope detector එකකට general DSB-SC message එකක් හරියට ආපහු ගන්න බෑ. ඔයාට ඕන **coherent detection**, ඒක L9 වලදී හම්බවෙනවා.
+173|Carrier එකේ phase එකේ එක පාරටම වෙන 180° වෙනසක්.
+175|Positive, negative values දෙකම ගන්න message එකක්.
+177|Carrier peaks වල outline එක දිගේ යන circuit එකක්.
+178q|`m(t) < 0` වෙද්දි DSB-SC wave එකට මොකද වෙන්නේ?
+179q|Zero වලම තියෙනවා
+180q|ඒකේ carrier oscillations පෙරළෙනවා
+181q|ඒකේ carrier frequency එක දෙගුණ වෙනවා
+182q|Reference carrier එකේ phase එකම තියාගන්නවා
+183q|Negative message එකකින් carrier එකේ sign එක පෙරළෙනවා, ඒක 180° phase වෙනසක්.
+184q|Phase reversals වෙන්නේ කවද්ද?
+185q|Message එක peak එකේ තියෙද්දි
+186q|හැම carrier cycle එකකදීම එක පාරක්
+187q|Message එක zero පහු කරලා sign එක මාරු කරද්දි
+188q|Receiver එකේ phase error එකක් තියෙද්දි විතරයි
+189q|Phase එක තීරණය කරන්නේ message එකේ sign එකෙන්, ඒ නිසා sign එක මාරු වෙද්දි ඒක පෙරළෙනවා.
+190q|DSB-SC signal එකක envelope එක මොකක්ද?
+191q|Envelope එකෙන් දෙන්නේ message එකේ ගාණ විතරයි, sign එක නෙවෙයි.
+192q|සාමාන්‍ය envelope detector එකකට general DSB-SC message එකක් ආපහු ගන්න බැරි ඇයි?
+193q|Bandwidth එක පළල් වැඩියි
+194q|Carrier power එක වැඩියි
+195q|Signal එකේ තියෙන්නේ එක sideband එකයි
+196q|Envelope එකෙන් message එකේ sign එක නැති වෙනවා
+197q|Positive, negative message values වලට එකම envelope එක එනවා.
+198|**Spectrum** එකකින් signal එකක තියෙන frequencies මොනවද කියලා පෙන්නනවා. DSB-SC වලින් message spectrum එක carrier frequency එක වටේට ගෙනියනවා.
+199|Message එක shift කරමු
+200|Message spectrum එක මේ සීමාව ඇතුළේ කියලා ගමු:
+201|DSB-SC signal එකේ positive-frequency copy එක තියෙන්නේ:
+202|Spectrum එකේ කොටස
+203|Frequency පරාසය
+206|Negative-frequency copy එක කියන්නේ real signal එකේ ඒකට ගැළපෙන mirror representation එක.
+207|PDF table එකේ තියෙන්නේ `Fc – W`. ඒකේ තේරුම `f_c - W`.
+208|පළල AM එකේ වගේමයි, ඒත් carrier spike එකක් නෑ.
+209|DSB-SC වලින් power එක හොඳට පාවිච්චි කරනවා, ඒත් conventional AM එක්ක බලද්දි bandwidth එක අඩු වෙන්නේ නෑ.
+211|Signal එකක තියෙන frequencies පෙන්නන picture එකක්.
+213|Frequency axis එකේ negative පැත්තේ තියෙන mirror image එක.
+214q|DSB-SC spectrum එකේ positive-frequency copy එක තියෙන පරාසය මොකක්ද?
+215q|`-W` ඉඳන් `W` වෙනකන් තියෙන message spectrum එක `f_c` වටේට shift වෙනවා.
+216q|Lower sideband එක මොන පරාසයද?
+217q|Lower sideband එක තියෙන්නේ carrier frequency එකට ටිකක් පහළින්.
+218q|Conventional AM එක්ක බලද්දි DSB-SC bandwidth එක කොහොමද?
+219q|පළල බාගයයි
+220q|සමානයි
+221q|පළල දෙගුණයක්
+222q|`W` කින් අඩුයි
+223q|දෙකෙන්ම sidebands දෙකක් යවනවා, ඒ නිසා දෙකටම `2W` ඕන.
+224q|Negative-frequency copy එක කියන්නේ මොකක්ද?
+225q|අමතර bandwidth ගන්න තුන්වෙනි sideband එකක්
+226q|Suppress කරපු carrier එක
+227q|Carrier phase error එකක ලකුණක්
+228q|Real signal එකේ mirror representation එක
+229q|Real signal එකකට negative frequencies වල ගැළපෙන mirror image එකක් තියෙනවා.
+230|මේ lab එකෙන් practise කරන්නේ L5, L6, L7.
+231|Single-tone message එකක් product modulator එකකට යනවා. එළියට එන දේ time එකෙනුයි frequency එකෙනුයි විස්තර කරන්න. (අලුතෙන් දාපු example එකක්)
+232|`s(t) = 10·cos(2π·500t)·cos(2π·10000t)`, `E(t) = 10·|cos(2π·500t)|`, peak එක `10`, reversals `0.5 ms`, `1.5 ms` වලදී, `1 ms` වලදී පෙරළිලා, sidebands `9.5–10 kHz`, `10–10.5 kHz`, bandwidth `1 kHz`.
+233q|`s(t)` ලියන්න.
+234q|Envelope `E(t)` ලියලා, ඒකේ ලොකුම value එක දෙන්න.
+235q|`t = 0` ට පස්සේ phase reversal එකක් වෙන මුල් වෙලාවල් දෙක හොයන්න.
+236q|`t = 1 ms` වලදී carrier එක reference එකත් එක්ක in phase ද, පෙරළිලාද?
+237q|Sideband පරාස දෙකයි bandwidth එකයි දෙන්න.
+238q|`s(t) = m(t)·c(t)`, `E(t) = A_c·|m(t)|` පාවිච්චි කරන්න.
+239q|Reversal එකක් වෙන්නේ `m(t)` zero පහු කරන තැන. Cosine එකක් zero වෙන්නේ ඒකේ angle එක `π/2`, `3π/2` වගේ වෙද්දි.
+240q|`1 ms` වලදී message එක negative වුණත් envelope එක positive. Sign එක පෙන්නන්නේ පෙරළුණු carrier phase එකෙන් විතරයි.
+241|DSB-SC signal එකක envelope එකේ message එකේ sign එක ඉතුරු වෙන්නේ නෑ. ඒක ආපහු ගන්න **coherent detection** ඕන, ඒකට **synchronous detection** කියලත් කියනවා.
+242|Receiver එකේ carrier එකක්
+243|Receive වෙන signal එක:
+244|Receiver එක **local oscillator** එකකින් තමන්ගේම **local carrier** එකක් හදාගන්නවා:
+245|`A_c'` කියන්නේ ඒකේ amplitude එක. `φ` කියන්නේ ඒකේ **phase error** එක, ඒ කියන්නේ transmitter එකේ පාවිච්චි කරපු carrier එකත් එක්ක කොච්චර නොගැළපෙනවද කියන එක.
+246|Steps දෙකයි
+247|Receive වුණු signal එක local carrier එකෙන් ගුණ කරන්න.
+248|ඒ product එක low-pass filter එකක් හරහා යවන්න.
+249|Message එක හරියට ආපහු ගන්න, local carrier එක carrier **frequency** එකටයි **phase** එකටයි ගැළපෙන්නම ඕන.
+250|ගුණ කරලා, ඊට පස්සේ filter කරන්න.
+252|Transmitter carrier එකට ගැළපෙන local carrier එකකින් demodulate කරන එක.
+254|Local carrier එක හදන, receiver එකේ තියෙන circuit එක.
+256|Local carrier එකයි transmitter carrier එකයි අතර phase වෙනස.
+257q|Coherent detection වලට කියන තව නම මොකක්ද?
+262q|Receiver carrier එක transmitter carrier එකත් එක්ක synchronise වෙලා තියෙන්න ඕන.
+263q|Coherent detection වල පළවෙනි step එක මොකක්ද?
+264q|Receive වුණු signal එක local carrier එකෙන් ගුණ කරන එක
+265q|Receive වුණු signal එක low-pass filter කරන එක
+266q|Receive වුණු signal එකේ envelope එක ගන්න එක
+267q|Receive වුණු signal එකට local carrier එක එකතු කරන එක
+268q|මුලින්ම ගුණ කරනවා, ඊට පස්සේ low-pass filter එක එනවා.
+269q|හරියට ආපහු ගන්න නම් local carrier එක ගැළපෙන්න ඕන මොකටද?
+270q|Message එකේ amplitude එකට විතරයි
+271q|Message bandwidth එකට
+272q|Carrier frequency එකටයි phase එකටයි
+273q|DC offset එකට
+274q|හරියට ආපහු ගන්න carrier frequency එකයි phase එකයි දෙකම ගැළපෙන්න ඕන.
+275q|Product modulator එකට පස්සේ එන block එක මොකක්ද?
+277q|`v(t)` product එක low-pass filter එකක් හරහා ගිහින් `v_o(t)` එනවා.
+278|Multiplier output එකේ දේවල් දෙකක් තියෙනවා: ඔයාට ඕන message එකයි, carrier frequency එක වගේ දෙගුණයක් වටේ ඒකේ copy එකකුයි. Low-pass filter එක පළවෙනි එක තියාගෙන දෙවෙනි එක අයින් කරනවා.
+279|Product එක ඇතුළේ
+280|මේ step එක slides වල ලියලා නෑ. මෙතන `cos A·cos B = ½[cos(A - B) + cos(A + B)]` identity එක පාවිච්චි කරනවා. (අලුතෙන් දාපු step එකක්)
+281|Cutoff එක තෝරමු
+282|Filter එකෙන් message bandwidth එක යන්න දීලා, `2 f_c` වටේ කොටස අයින් කරන්න ඕන. Ideal filter එකකට ගැළපෙන **cutoff frequency** එකක් මේ විදිහට වෙන්න ඕන:
+283|මේ වෙන් කිරීම පුළුවන් වෙන්නේ `f_c > W` නම්.
+284|Cutoff එක `W` ත් `2 f_c - W` ත් අතර හිස් තැනට දාන්න.
+285|Output එක
+286|Filter කරාට පස්සේ:
+287|Perfect synchronization එකක් තියෙනවා නම් (`φ = 0`):
+288|ආපහු ගත්ත signal එකේ හැඩේ මුල් message එකේ හැඩේමයි, constant එකකින් scale වෙලා.
+290|Ideal low-pass filter එකක් signals යන්න දෙන එක නවත්තන frequency එක.
+292|Local carrier එකේ frequency එක හරි, phase error එකක් නෑ.
+293q|Low-pass filter එකෙන් අයින් කරන්න ඕන component එක මොකක්ද?
+294q|`0` ඉඳන් `W` වෙනකන් message එක
+295q|`2 f_c` වටේ තියෙන කොටස
+296q|`W` ට පහළ හැමදේම
+297q|`cos φ` factor එක
+298q|ගුණ කරාම `2 f_c` වටේ වැඩි frequency කොටසක් හැදෙනවා, ඒක ඕන නෑ.
+299q|Ideal filter එකකට හරි cutoff condition එක මොකක්ද?
+300q|Cutoff එක message band එකට උඩින්, වැඩි frequency කොටසේ පහළම තැනට යටින්.
+301q|කොටස් දෙක වෙන් කරන්න පුළුවන් වෙන්නේ කවද්ද?
+302q|`f_c > W` වෙද්දි
+303q|`f_c < W` වෙද්දි
+304q|`φ = 90°` වෙද්දි
+305q|`A_c = A_c'` වෙද්දි
+306q|`f_c > W` නම්, `W` ත් `2 f_c - W` ත් අතර හිස් තැනක් තියෙනවා.
+307q|`φ = 0` වෙද්දි output එක මොකක්ද?
+309q|`cos 0 = 1`, ඒ නිසා ඉතුරු වෙන්නේ `A_c·A_c'/2` වලින් scale වුණු message එක.
+310|Local carrier එක ගැළපෙන්නේ නැත්නම් මොකද වෙන්නේ? ආපහු ගත්ත message එක `cos φ` වලින් ගුණ වෙනවා.
+311|එක factor එකකින් තීරණය වෙනවා
+312|සාමාන්‍ය phase errors
+313|ආපහු ගත්ත output එක
+314|සම්පූර්ණ reference amplitude එක
+315|අඩු වුණු amplitude එකක්
+316|Amplitude එකෙන් බාගයක්
+317|Output එක zero
+318|පෙරළුණු message එකක්
+319|ඒ කියන්නේ `90°` වලදී signal එක ආවත් ඔයාට මුකුත්ම ලැබෙන්නේ නෑ. `180°` වලදී message එක යටිකුරු වෙලා ලැබෙනවා.
+320|Output එක `cos φ` දිගේ යනවා. කඩ ඉරි curve එක තමයි phase error එකක් නැති output එක.
+322|Phase error එකක් නැතුව ලැබෙන output amplitude එක, message එක `K` වලින් ගුණ කරපු එක.
+323|Sign එක පෙරළුණු message එක.
+324q|Phase error `φ` එකක් තියෙද්දි, ආපහු ගත්ත message එක ගුණ වෙන්නේ මොකෙන්ද?
+325q|Filter කරපු output එක `K·cos φ·m(t)`.
+326q|`φ = 90°` වෙද්දි output එක මොකක්ද?
+327q|සම්පූර්ණ amplitude එක
+328q|Phase error එකකින් reference amplitude එකෙන් බාගයක් එනවා. Table එකේ ඒ value එක මොකක්ද?
+329q|`φ = 180°` වෙද්දි මොකද වෙන්නේ?
+330q|Output එක zero
+331q|Output එක දෙගුණ වෙනවා
+332q|එළියට එන්නේ carrier එක විතරයි
+333q|Message එක පෙරළිලා එළියට එනවා
+334q|`cos 180° = -1`, ඒ නිසා message එකේ sign එක පෙරළෙනවා.
+335|මේ lab එකෙන් practise කරන්නේ L9, L10, L11.
+336|ඔයා DSB-SC link එකකට receiver එක හදනවා. හොඳ filter cutoff එකක් තෝරලා, phase errors වලින් output එක වෙනස් වෙන්නේ කොහොමද කියලා බලන්න. (අලුතෙන් දාපු example එකක්)
+337|අනවශ්‍ය කොටස `195–205 kHz`. Cutoff එක `5 kHz` ත් `195 kHz` ත් අතර. `K = 2`. Outputs `6cos`, `3cos`, `0`, `-6cos` (ඔක්කොම `1 kHz` වල).
+338q|Receive වෙන signal `s(t)` එකයි local carrier `c_(LO)(t)` එකයි ලියන්න.
+339q|Multiplier output එකේ අනවශ්‍ය කොටසේ frequency පරාසය හොයන්න.
+340q|Ideal filter cutoff `f_(LPF)` එකට තියෙන්න පුළුවන් පරාසය දෙන්න.
+341q|`K` හොයන්න.
+342q|`φ` = 0°, 60°, 90°, 180° වලට `v_o(t)` ලියන්න.
+343q|අනවශ්‍ය කොටස තියෙන්නේ `2 f_c - W` ඉඳන් `2 f_c + W` වෙනකන්.
+344q|`K = A_c·A_c'/2`, සහ `v_o(t) = K·cos φ·m(t)`.
+345q|`f_c > W` condition එක ලේසියෙන්ම හරි, ඒ නිසා filter එකට ලොකු හිස් තැනක් තියෙනවා. ඊට වඩා ගොඩක් වැදගත් local carrier එකේ phase එක: error එකකින් message එක පොඩි වෙන්න, නැති වෙන්න, පෙරළෙන්න පුළුවන්.
+348|මේ chapter එකෙන් AM වල message එක ආපහු ගන්න එක ඉවර කරලා, conventional AM වලින් power, bandwidth නාස්ති වෙන්නේ ඇයි කියලා පෙන්නනවා. Double Sideband-Suppressed Carrier (DSB-SC) modulation එකයි ඒකේ coherent detector එකයි හඳුන්වලා දෙනවා. මේක ඉවර වුණාම ඔයාට AM efficiency, bandwidth හදන්න, DSB-SC wave එකකුයි ඒකේ spectrum එකයි විස්තර කරන්න, phase එක වැරදි වුණත් coherent receiver එකකින් එළියට එන්නේ මොකක්ද කියලා හොයන්න පුළුවන්.

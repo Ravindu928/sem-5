@@ -1,8 +1,9 @@
 (function () {
   "use strict";
   var KEY = "studyProgress", XP_LEVEL = 250;
-  /* address of the progress API (api/ in this repo), without a slash at the end. Empty = no accounts, progress stays in this browser */
-  var API = "";
+  /* address of the progress API (api/ in this repo), without a slash at the end. Empty = no accounts, progress stays in this browser.
+     Off for pages opened from disk, which the API refuses */
+  var API = location.protocol === "file:" ? "" : "https://sem-5.go.altare.global";
   var SITE = window.SITE || { modules: [] };
 
   /* ---------- storage ---------- */
@@ -56,6 +57,69 @@
       pseudoElement: "::view-transition-" + (next === "light" ? "old" : "new") + "(root)" });
   }
 
+  /* ---------- language: English is in the pages, Sinhala is in si/ and is looked up by the English text ---------- */
+  var LANG = "en", SI = {};
+  try { if (localStorage.getItem("lang") === "si") LANG = "si"; } catch (e) {}
+  /* opened from disk, Firefox gives every page its own localStorage, so there the links carry the language as ?lang= */
+  var ONDISK = location.protocol === "file:";
+  if (ONDISK) {
+    var asked = /[?&]lang=(si|en)\b/.exec(location.search);
+    if (asked) { LANG = asked[1]; try { localStorage.setItem("lang", LANG); } catch (e) {} }
+    ["mousedown", "click"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (a && a.getAttribute("href").charAt(0) !== "#") a.href = withLang(a.href, LANG);
+      }, true);
+    });
+  }
+  function withLang(url, l) {
+    var u = new URL(url, location.href);
+    if (!ONDISK || u.protocol !== "file:" || !/\.html$/.test(u.pathname)) return url;
+    u.searchParams.set("lang", l);
+    return u.href;
+  }
+  function reloadIn(l) { if (ONDISK) location.replace(withLang(location.href.split("#")[0], l)); else location.reload(); }
+  window.SI_ADD = function (o) { for (var x in o) SI[x] = o[x]; };
+  if (LANG === "si") {
+    HTML.setAttribute("lang", "si");
+    /* written while the head is parsed, so the text is ready before the page is drawn */
+    (function () {
+      var base = document.currentScript.src.replace(/app\.js.*$/, ""), at = location.href.split(/[?#]/)[0];
+      var dir = at.indexOf(base) === 0 ? at.slice(base.length).split("/").slice(0, -1) : [];
+      var files = ["ui"]; if (dir.length === 2) files.push(dir.join("/"));
+      files.forEach(function (n) { document.write('<script src="' + base + "si/" + n + '.js"><\/script>'); });
+    })();
+  }
+  function syncLang() { var l; try { l = localStorage.getItem("lang") === "si" ? "si" : "en"; } catch (e) { return; } if (l !== LANG) reloadIn(l); }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) syncLang(); });
+  function norm(h) {
+    return h.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  }
+  /* page or quiz text: stays English when there is no translation */
+  function TR(s) { return LANG === "si" && SI[norm(s)] || s; }
+  /* interface text: {0}, {1} are filled in after translating */
+  function T(s) { var a = arguments; return TR(s).replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+  var BLOCKS = "p,h1,h2,h3,h4,li,td,th,div,figcaption,summary,ul,ol,table,figure,pre,svg";
+  function translate(el) {
+    if (el.matches("pre,svg,script,.math,figure[data-fig],#pages,#chapters")) return;
+    if (!el.querySelector(BLOCKS)) { var t = TR(el.innerHTML); if (t !== el.innerHTML) el.innerHTML = t; return; }
+    Array.prototype.forEach.call(el.childNodes, function (n) {
+      if (n.nodeType === 1) translate(n);
+      else if (n.nodeType === 3 && n.nodeValue.trim()) { var x = TR(n.nodeValue); if (x !== n.nodeValue) n.nodeValue = " " + x + " "; }
+    });
+  }
+  function buildLang() {
+    if (LANG !== "si") return;
+    Array.prototype.forEach.call(document.querySelectorAll("article.reading, main.page"), translate);
+  }
+  function langBtn() {
+    var b = document.createElement("button"); b.type = "button"; b.className = "lang-switch";
+    b.innerHTML = '<span lang="si"' + (LANG === "si" ? ' class="on"' : "") + '>SI</span><span lang="en"' + (LANG === "en" ? ' class="on"' : "") + ">EN</span>";
+    var t = LANG === "si" ? "Switch to English" : "Switch to Sinhala"; b.setAttribute("aria-label", t); b.title = t;
+    b.addEventListener("click", function () { var l = LANG === "si" ? "en" : "si"; try { localStorage.setItem("lang", l); } catch (e) { if (!ONDISK) return; } reloadIn(l); });
+    return b;
+  }
+
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function fmt(s) { return esc(s).replace(/`([^`]+)`/g, function (_, c) { return "<code>" + (mathOn() ? fracs(scripts(c)) : c) + "</code>"; }); }
@@ -73,10 +137,10 @@
     var h = fracs(scripts(esc(t)).replace(/Σ\[([^,\]]*),([^\]]*)\]/g, '<span class="sum"><small>$2</small><b>Σ</b><small>$1</small></span>'));
     return "<div>" + (h || "&nbsp;") + "</div>";
   }
-  /* {top//bottom} is a stacked fraction, in display equations and inline code */
+  /* {top//bottom} is a stacked fraction and {n¦x} is "n choose x", in display equations and inline code */
   function fracs(h) {
     var prev;
-    do { prev = h; h = h.replace(/\{([^{}]*?)\/\/([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>'); } while (h !== prev);
+    do { prev = h; h = h.replace(/\{([^{}]*?)\/\/([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\{([^{}¦]*)¦([^{}]*)\}/g, '<span class="binom"><span>$1</span><span>$2</span></span>'); } while (h !== prev);
     return h;
   }
   function buildMath() {
@@ -181,29 +245,29 @@
   }
   function accountBtn() {
     var b = document.createElement("button"); b.type = "button"; b.className = "nbtn account";
-    b.textContent = AUTH ? AUTH.username : "Sign in"; b.setAttribute("aria-haspopup", "dialog");
+    b.textContent = AUTH ? AUTH.username : T("Sign in"); b.setAttribute("aria-haspopup", "dialog");
     b.addEventListener("click", accountDialog);
     return b;
   }
   function accountDialog() {
     var d = document.createElement("dialog"), creating = false; d.className = "acct"; document.body.appendChild(d);
     d.addEventListener("close", function () { d.remove(); });
-    function msg(t) { $(".acct-msg", d).textContent = t; }
+    function msg(t) { $(".acct-msg", d).textContent = T(t); }
     function render() {
       if (AUTH) {
-        d.innerHTML = '<h2></h2><p class="acct-msg" role="status"></p><div class="acct-btns"><button type="button" class="btn" id="acct-out">Sign out</button><button type="button" class="btn primary" id="acct-close">Close</button></div>';
+        d.innerHTML = '<h2></h2><p class="acct-msg" role="status"></p><div class="acct-btns"><button type="button" class="btn" id="acct-out">' + T("Sign out") + '</button><button type="button" class="btn primary" id="acct-close">' + T("Close") + '</button></div>';
         $("h2", d).textContent = AUTH.username; msg(syncNote);
         $("#acct-out", d).addEventListener("click", function () {
           var b = this; b.disabled = true;
           signOut().then(function () { d.close(); location.reload(); }, function () { b.disabled = false; msg("Your latest progress couldn't be saved, so you're still signed in. Try again when you're online."); });
         });
       } else {
-        d.innerHTML = "<h2>" + (creating ? "Create account" : "Sign in") + '</h2><p class="acct-sub">Keeps your progress the same on every device.</p><form>' +
-          '<label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30"></label>' +
-          '<label>Password<input name="password" type="password" autocomplete="' + (creating ? "new" : "current") + '-password" required minlength="8" maxlength="200"></label>' +
-          (creating ? '<label>Invite code<input name="code" autocomplete="off" required></label>' : "") +
-          '<p class="acct-msg" role="alert"></p><div class="acct-btns"><button type="button" class="btn" id="acct-close">Cancel</button><button class="btn primary">' + (creating ? "Create account" : "Sign in") + "</button></div></form>" +
-          '<button type="button" class="acct-swap">' + (creating ? "I already have an account" : "Create an account") + "</button>";
+        d.innerHTML = "<h2>" + T(creating ? "Create account" : "Sign in") + '</h2><p class="acct-sub">' + T("Keeps your progress the same on every device.") + '</p><form>' +
+          '<label>' + T("Username") + '<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30"></label>' +
+          '<label>' + T("Password") + '<input name="password" type="password" autocomplete="' + (creating ? "new" : "current") + '-password" required minlength="8" maxlength="200"></label>' +
+          (creating ? '<label>' + T("Invite code") + '<input name="code" autocomplete="off" required></label>' : "") +
+          '<p class="acct-msg" role="alert"></p><div class="acct-btns"><button type="button" class="btn" id="acct-close">' + T("Cancel") + '</button><button class="btn primary">' + T(creating ? "Create account" : "Sign in") + "</button></div></form>" +
+          '<button type="button" class="acct-swap">' + T(creating ? "I already have an account" : "Create an account") + "</button>";
         $(".acct-swap", d).addEventListener("click", function () { creating = !creating; render(); });
         $("form", d).addEventListener("submit", function (e) {
           e.preventDefault();
@@ -275,8 +339,8 @@
     if (!PG) {
       if (title) { var t = document.createElement("span"); t.className = "bar-title"; t.textContent = title; bar.appendChild(t); }
       var sp = document.createElement("span"); sp.className = "spacer"; bar.appendChild(sp);
-      if (L && !PAGE) { var up = document.createElement("a"); up.className = "nbtn"; up.href = "../index.html"; up.textContent = "Module"; bar.appendChild(up); }
-      if (API) bar.appendChild(accountBtn()); bar.appendChild(themeBtn()); return;
+      if (L && !PAGE) { var up = document.createElement("a"); up.className = "nbtn"; up.href = "../index.html"; up.textContent = T("Module"); bar.appendChild(up); }
+      if (API) bar.appendChild(accountBtn()); bar.appendChild(langBtn()); bar.appendChild(themeBtn()); return;
     }
     var done = 0, dots = '<div class="dots" aria-hidden="true">';
     L.pages.forEach(function (p, i) {
@@ -285,7 +349,7 @@
       dots += '<span class="dot' + (i === IDX ? " cur" : d ? " done" : "") + '" title="L' + p.n + " " + esc(p.title) + '"></span>';
     });
     var dw = document.createElement("div"); dw.style.display = "contents";
-    dw.innerHTML = dots + '</div><span class="left-count">' + (L.pages.length - done) + " left</span>";
+    dw.innerHTML = dots + '</div><span class="left-count">' + T("{0} left", L.pages.length - done) + "</span>";
     while (dw.firstChild) bar.appendChild(dw.firstChild);
 
     var sp2 = document.createElement("span"); sp2.className = "spacer"; bar.appendChild(sp2);
@@ -301,12 +365,12 @@
           html: '<span class="lchip">L' + p.n + '</span><span class="grow">' + esc(p.title) + "</span>" + (p.type === "LAB" ? '<span class="tag">LAB</span>' : "") };
       }), "Sub-lessons"));
     var pv = document.createElement("a"), nx = document.createElement("a");
-    pv.className = "nbtn prev"; pv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Prev</span>'; pv.setAttribute("aria-label", "Previous page");
-    nx.className = "nbtn next"; nx.innerHTML = '<span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; nx.setAttribute("aria-label", "Next page");
+    pv.className = "nbtn prev"; pv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>' + T("Prev") + "</span>"; pv.setAttribute("aria-label", "Previous page");
+    nx.className = "nbtn next"; nx.innerHTML = '<span>' + T("Next") + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; nx.setAttribute("aria-label", "Next page");
     if (IDX > 0) pv.href = pageUrl(L.pages[IDX - 1]); else { pv.className += " off"; pv.setAttribute("aria-disabled", "true"); pv.tabIndex = -1; };
     nx.href = nextUrl();
     var ng = document.createElement("div"); ng.className = "nav-group"; ng.appendChild(pv); ng.appendChild(nx);
-    bar.appendChild(ng); if (API) bar.appendChild(accountBtn()); bar.appendChild(themeBtn());
+    bar.appendChild(ng); if (API) bar.appendChild(accountBtn()); bar.appendChild(langBtn()); bar.appendChild(themeBtn());
   }
   function nextUrl() { return IDX < L.pages.length - 1 ? pageUrl(L.pages[IDX + 1]) : "index.html"; }
 
@@ -319,8 +383,8 @@
     var nxt = document.createElement("a"); nxt.className = "next-card";
     if (IDX < L.pages.length - 1) {
       var n = L.pages[IDX + 1]; nxt.href = pageUrl(n);
-      nxt.innerHTML = "<small>Up next</small><span>Next: <b>L" + n.n + "</b> " + esc(n.title) + " →</span>";
-    } else { nxt.href = "index.html"; nxt.innerHTML = "<small>Chapter finished</small><span>Back to the lesson overview →</span>"; }
+      nxt.innerHTML = "<small>" + T("Up next") + "</small><span>" + T("Next:") + " <b>L" + n.n + "</b> " + esc(n.title) + " →</span>";
+    } else { nxt.href = "index.html"; nxt.innerHTML = "<small>" + T("Chapter finished") + "</small><span>" + T("Back to the lesson overview →") + "</span>"; }
     art.appendChild(nxt);
     Array.prototype.forEach.call(art.querySelectorAll("pre"), function (pre) {
       var w = document.createElement("div"); w.className = "code";
@@ -343,20 +407,20 @@
     var Q = JSON.parse(dataEl.textContent), cur = 0, ans = [], LET = "ABCD";
     function render() {
       var q = Q[cur], a = ans[cur], total = Q.length, all = ans.filter(function (x) { return x !== undefined; }).length === total;
-      var h = '<div class="tabs"><span class="tab">⚡ Flash quiz</span><span class="info">' + total + " questions · +" + PG.xp + ' XP</span></div><div class="qcard">' +
-        '<div class="qhead"><span>Question ' + (cur + 1) + " of " + total + '</span><span class="qarrows"><button type="button" data-d="-1" aria-label="Previous question"' + (cur === 0 ? " disabled" : "") + '>‹</button><button type="button" data-d="1" aria-label="Next question"' + (cur === total - 1 ? " disabled" : "") + '>›</button></span></div><div class="seg">';
+      var h = '<div class="tabs"><span class="tab">⚡ Flash quiz</span><span class="info">' + T("{0} questions", total) + " · +" + PG.xp + ' XP</span></div><div class="qcard">' +
+        '<div class="qhead"><span>' + T("Question {0} of {1}", cur + 1, total) + '</span><span class="qarrows"><button type="button" data-d="-1" aria-label="Previous question"' + (cur === 0 ? " disabled" : "") + '>‹</button><button type="button" data-d="1" aria-label="Next question"' + (cur === total - 1 ? " disabled" : "") + '>›</button></span></div><div class="seg">';
       Q.forEach(function (_, i) { h += '<i class="' + (ans[i] !== undefined ? "on " : "") + (i === cur ? "cur" : "") + '"></i>'; });
-      h += '</div><p class="qtext">' + fmt(q.q) + "</p>";
+      h += '</div><p class="qtext">' + fmt(TR(q.q)) + "</p>";
       q.options.forEach(function (o, i) {
         var cls = "opt", mark = "";
         if (a !== undefined) { if (i === q.answer) { cls += " right"; mark = "✓"; } else if (i === a) { cls += " wrong"; mark = "✗"; } }
-        h += '<button type="button" class="' + cls + '" data-i="' + i + '"' + (a !== undefined ? " disabled" : "") + '><span class="badge">' + LET[i] + "</span><span>" + fmt(o) + '</span><span class="mark">' + mark + "</span></button>";
+        h += '<button type="button" class="' + cls + '" data-i="' + i + '"' + (a !== undefined ? " disabled" : "") + '><span class="badge">' + LET[i] + "</span><span>" + fmt(TR(o)) + '</span><span class="mark">' + mark + "</span></button>";
       });
-      if (a !== undefined) h += '<div class="why"><strong>' + (a === q.answer ? "Correct. " : "Not quite. ") + "</strong>" + fmt(q.why) + "</div>";
+      if (a !== undefined) h += '<div class="why"><strong>' + T(a === q.answer ? "Correct." : "Not quite.") + " " + "</strong>" + fmt(TR(q.why)) + "</div>";
       h += "</div>";
       if (all) {
         var c = Q.filter(function (x, i) { return ans[i] === x.answer; }).length;
-        h += '<div class="result"><div class="score">' + c + " / " + total + " correct · +" + PG.xp + ' XP</div><div class="btns"><button type="button" class="btn" id="retry">Try again</button><a class="btn primary" href="' + nextUrl() + '">' + (IDX < L.pages.length - 1 ? "Next lesson →" : "Finish chapter →") + "</a></div></div>";
+        h += '<div class="result"><div class="score">' + T("{0} / {1} correct", c, total) + " · +" + PG.xp + ' XP</div><div class="btns"><button type="button" class="btn" id="retry">' + T("Try again") + '</button><a class="btn primary" href="' + nextUrl() + '">' + T(IDX < L.pages.length - 1 ? "Next lesson →" : "Finish chapter →") + "</a></div></div>";
       }
       box.innerHTML = h;
       Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (b) { b.addEventListener("click", function () { choose(+b.getAttribute("data-i")); }); });
@@ -385,18 +449,18 @@
     var D = JSON.parse(dataEl.textContent), shown = 0, solState = 0;
     function render() {
       var finished = isDone(MOD, LES, PAGE);
-      var h = '<div class="tabs"><span class="tab">🧪 Lab</span><span class="info">' + D.tasks.length + " tasks · +" + PG.xp + ' XP</span></div>';
-      h += '<div class="lab-sec"><h3>Tasks</h3><ul class="tasks">' + D.tasks.map(function (t, i) { return '<li><input type="checkbox" id="t' + i + '"><span><label for="t' + i + '">' + fmt(t) + "</label></span></li>"; }).join("") + "</ul></div>";
-      h += '<div class="lab-sec"><h3>Hints</h3>';
-      for (var i = 0; i < shown; i++) h += '<div class="hint"><strong>Hint ' + (i + 1) + ".</strong> " + fmt(D.hints[i]) + "</div>";
-      h += shown < D.hints.length ? '<button type="button" class="btn" id="hint" style="margin-top:10px">Show hint (' + (shown + 1) + " of " + D.hints.length + ")</button>" : '<p class="sol-note" style="margin:10px 0 0">No more hints.</p>';
+      var h = '<div class="tabs"><span class="tab">🧪 Lab</span><span class="info">' + T("{0} tasks", D.tasks.length) + " · +" + PG.xp + ' XP</span></div>';
+      h += '<div class="lab-sec"><h3>' + T("Tasks") + '</h3><ul class="tasks">' + D.tasks.map(function (t, i) { return '<li><input type="checkbox" id="t' + i + '"><span><label for="t' + i + '">' + fmt(TR(t)) + "</label></span></li>"; }).join("") + "</ul></div>";
+      h += '<div class="lab-sec"><h3>' + T("Hints") + "</h3>";
+      for (var i = 0; i < shown; i++) h += '<div class="hint"><strong>' + T("Hint {0}.", i + 1) + "</strong> " + fmt(TR(D.hints[i])) + "</div>";
+      h += shown < D.hints.length ? '<button type="button" class="btn" id="hint" style="margin-top:10px">' + T("Show hint ({0} of {1})", shown + 1, D.hints.length) + "</button>" : '<p class="sol-note" style="margin:10px 0 0">' + T("No more hints.") + "</p>";
       h += "</div>";
-      h += '<div class="lab-sec"><h3>Solution</h3>';
-      if (solState === 0) h += '<button type="button" class="btn" id="sol">Show solution</button>';
-      else if (solState === 1) h += '<div class="confirm">Try the tasks and hints first. Show the full solution anyway?<br><button type="button" class="btn" id="solyes">Yes, show it</button><button type="button" class="btn" id="solno">Cancel</button></div>';
-      else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + D.solution.code.split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(D.solution.note) + '</p><button type="button" class="btn" id="solhide">Hide solution</button></div>';
+      h += '<div class="lab-sec"><h3>' + T("Solution") + "</h3>";
+      if (solState === 0) h += '<button type="button" class="btn" id="sol">' + T("Show solution") + "</button>";
+      else if (solState === 1) h += '<div class="confirm">' + T("Try the tasks and hints first. Show the full solution anyway?") + '<br><button type="button" class="btn" id="solyes">' + T("Yes, show it") + '</button><button type="button" class="btn" id="solno">' + T("Cancel") + '</button></div>';
+      else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + (D.solution.math === true ? D.solution.code : D.solution.math).split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
       h += "</div>";
-      h += '<div style="text-align:center"><button type="button" class="btn primary" id="done"' + (finished ? " disabled" : "") + ">" + (finished ? "Lab done ✓" : "Mark lab done") + "</button></div>";
+      h += '<div style="text-align:center"><button type="button" class="btn primary" id="done"' + (finished ? " disabled" : "") + ">" + T(finished ? "Lab done ✓" : "Mark lab done") + "</button></div>";
       var checks = Array.prototype.map.call(box.querySelectorAll(".tasks input"), function (c) { return c.checked; });
       box.innerHTML = h;
       Array.prototype.forEach.call(box.querySelectorAll(".tasks input"), function (c, i) { c.checked = !!checks[i]; });
@@ -444,21 +508,21 @@
     if (hero && all.length) {
       var h = '<div class="h-next"><div class="h-main">';
       if (next) {
-        h += '<div class="h-eyebrow">' + (done.length ? "Up next" : "Start here") + "</div><h2>" + esc(next.p.title) + "</h2>" +
+        h += '<div class="h-eyebrow">' + T(done.length ? "Up next" : "Start here") + "</div><h2>" + esc(next.p.title) + "</h2>" +
           '<p class="h-where">' + esc(next.m.name) + " · Ch" + next.l.ch + " " + esc(next.l.title) + "</p>" +
           '<ul class="h-facts"><li>L' + next.p.n + "</li><li>" + esc(next.p.type) + "</li><li>" + next.p.min + " min</li><li>+" + next.p.xp + " XP</li></ul>" +
-          '<a class="btn primary h-go" href="' + homeUrl(next) + '">' + (done.length ? "Continue" : "Start learning") + " →</a>";
+          '<a class="btn primary h-go" href="' + homeUrl(next) + '">' + T(done.length ? "Continue" : "Start learning") + " →</a>";
       } else {
-        h += '<div class="h-eyebrow">All caught up</div><h2>Every page is done</h2><p class="h-where">Open any page below to review it.</p>';
+        h += '<div class="h-eyebrow">' + T("All caught up") + "</div><h2>" + T("Every page is done") + '</h2><p class="h-where">' + T("Open any page below to review it.") + "</p>";
       }
       var pc = pct(done.length, all.length);
-      h += '</div><div class="h-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '% of all pages done"><span><b>' + pc + "%</b><small>complete</small></span></div></div>";
+      h += '</div><div class="h-ring" style="--p:' + pc + '" role="img" aria-label="' + pc + '% of all pages done"><span><b>' + pc + "%</b><small>" + T("complete") + "</small></span></div></div>";
       var labs = all.filter(function (x) { return x.p.type === "LAB"; });
       h += '<dl class="h-stats">' + [
-        ["Pages done", done.length, "of " + all.length],
-        ["XP earned", P.xp, "of " + sum(all, "xp")],
-        ["Labs done", labs.filter(function (x) { return x.done; }).length, "of " + labs.length],
-        ["Study time left", sum(todo, "min"), "min"]
+        [T("Pages done"), done.length, "/ " + all.length],
+        [T("XP earned"), P.xp, "/ " + sum(all, "xp")],
+        [T("Labs done"), labs.filter(function (x) { return x.done; }).length, "/ " + labs.length],
+        [T("Study time left"), sum(todo, "min"), "min"]
       ].map(function (s) { return "<div><dt>" + s[0] + "</dt><dd><b>" + s[1] + "</b> " + s[2] + "</dd></div>"; }).join("") + "</dl>";
       hero.innerHTML = h;
     }
@@ -467,7 +531,7 @@
       var ps = pagesOf(m), dn = ps.filter(function (x) { return x.done; }).length;
       var labs = ps.filter(function (x) { return x.p.type === "LAB"; }).length;
       return '<article class="mcard"><div class="h-mhead"><div><h3>' + esc(m.name) + '</h3><span class="sub">' + plural(m.lessons.length, "chapter") + " · " + plural(ps.length - labs, "lesson") + " · " + plural(labs, "lab") + " · " + sum(ps, "min") + " min</span></div>" +
-        '<a class="btn" href="' + ROOT + m.slug + '/index.html">Module page →</a></div>' +
+        '<a class="btn" href="' + ROOT + m.slug + '/index.html">' + T("Module page →") + '</a></div>' +
         '<div class="h-prog">' + bar(dn, ps.length, m.name + " progress") + '<span class="sub">' + dn + " / " + ps.length + " pages</span></div>" +
         m.lessons.map(function (l) {
           var ld = lessonDone(m, l);
@@ -475,8 +539,8 @@
             '<ol class="h-pages">' + pagesOf({ slug: m.slug, lessons: [l] }).map(function (x) {
               var isNext = next && next.m === m && next.l === l && next.p === x.p;
               return '<li><a class="' + (x.done ? "done" : isNext ? "next" : "") + '" href="' + ROOT + m.slug + "/" + l.slug + "/" + x.p.slug + '.html"><span class="h-n">' + (x.done ? '<span aria-label="Done">✓</span>' : x.p.n) + '</span><span class="h-t"><span>' + esc(x.p.title) + "</span><small>" + x.p.min + " min · " + x.p.xp + " XP</small></span>" +
-                (isNext ? '<span class="h-flag">Next</span>' : "") + (x.p.type === "LAB" ? '<span class="tag">LAB</span>' : "") + "</a></li>";
-            }).join("") + '</ol><a class="h-over" href="' + ROOT + m.slug + "/" + l.slug + '/index.html">Chapter overview →</a></details>';
+                (isNext ? '<span class="h-flag">' + T("Next") + "</span>" : "") + (x.p.type === "LAB" ? '<span class="tag">LAB</span>' : "") + "</a></li>";
+            }).join("") + '</ol><a class="h-over" href="' + ROOT + m.slug + "/" + l.slug + '/index.html">' + T("Chapter overview →") + "</a></details>";
         }).join("") + "</article>";
     }).join("");
   }
@@ -936,13 +1000,13 @@
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (!PG || $("dialog[open]")) return;
-    if (e.key === "ArrowLeft" && IDX > 0) location.href = pageUrl(L.pages[IDX - 1]);
-    else if (e.key === "ArrowRight") location.href = nextUrl();
+    if (e.key === "ArrowLeft" && IDX > 0) location.href = withLang(pageUrl(L.pages[IDX - 1]), LANG);
+    else if (e.key === "ArrowRight") location.href = withLang(nextUrl(), LANG);
     else if (quizKeyHandler) quizKeyHandler(e);
   });
 
   document.addEventListener("DOMContentLoaded", function () {
-    ctx(); renderTop(); buildHome(); buildModule(); buildLesson();
+    ctx(); buildLang(); renderTop(); buildHome(); buildModule(); buildLesson();
     if (PG) { buildReading(); buildMath(); buildFigures(); buildQuiz(); buildLab(); }
     sync().catch(function () {});
   });

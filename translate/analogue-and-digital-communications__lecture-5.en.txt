@@ -1,0 +1,401 @@
+# 01-one-sideband-is-enough
+1|`DSB-SC` (double-sideband suppressed-carrier) saves carrier power. But it still sends two `sidebands`, and both contain the same message information. Sending the same thing twice costs bandwidth.
+2|Send only one
+3|`Single-sideband modulation` (`SSB`) transmits only one sideband.
+4|`Upper SSB` (`USB`) transmits the upper sideband, the one above the carrier frequency.
+5|`Lower SSB` (`LSB`) transmits the lower sideband, the one below the carrier frequency.
+6|The separate carrier component is suppressed. This means it is not sent.
+7|Because the duplicated sideband is removed, SSB needs less bandwidth.
+8|The bandwidth
+9|Take a `low-pass message`: its frequencies run from `0` up to `W`.
+10|`Conventional AM` and `DSB-SC` both need `2W`. SSB needs half of that.
+11|For example, if `W = 5 kHz`, DSB-SC needs `10 kHz` and SSB needs `5 kHz` (added example).
+12|Scheme
+13|Sidebands sent
+14|Carrier sent
+15|Bandwidth
+16|Conventional AM
+17|DSB-SC
+18|SSB
+19|One sideband carries the whole message.
+20|Sideband
+21|A band of frequencies on one side of the carrier that carries the message
+22|Double-sideband suppressed-carrier: two sidebands, no separate carrier
+23|Single-sideband modulation: only one sideband is sent
+24|USB
+25|Upper sideband SSB
+26|LSB
+27|Lower sideband SSB
+28|The highest frequency of a low-pass message
+29q|Why is it wasteful to send both sidebands?
+30q|The two sidebands cancel each other at the receiver
+31q|Both sidebands contain the same message information
+32q|One sideband contains only carrier power
+33q|The two sidebands always overlap
+34q|The second sideband repeats the information of the first, but it takes extra bandwidth.
+35q|What does `LSB` transmit?
+36q|The carrier and the lower sideband
+37q|Both sidebands at a lower power
+38q|Only the upper sideband
+39q|Only the lower sideband
+40q|Lower SSB sends the lower sideband, and the carrier is suppressed.
+41q|A low-pass message extends from `0` to `4 kHz` (added example). What is the SSB bandwidth?
+42q|4 kHz
+43q|8 kHz
+44q|2 kHz
+45q|16 kHz
+46q|`B_SSB = W`, and here `W = 4 kHz`.
+47q|Which two schemes need a bandwidth of `2W`?
+48q|SSB and DSB-SC
+49q|SSB and conventional AM
+50q|Conventional AM and DSB-SC
+51q|Upper SSB and lower SSB
+52q|Both send two sidebands, so both need `2W`.
+# 02-the-filter-method
+53|How do you get only one sideband? The simplest idea is to make both, then throw one away. This is the `frequency discrimination method`, also called the `filter method`.
+54|Two stages
+55|Stage
+56|Operation
+57|Product modulator
+58|Multiply the message by the carrier to make DSB-SC
+59|Band-pass filter
+60|Pass the sideband you want and reject the other
+61|A `product modulator` multiplies two signals. The diagram in the lecture calls this block a `balanced modulator`. A `carrier oscillator` supplies the carrier `c(t)`.
+62|A `band-pass filter` (`BPF`) lets through one range of frequencies and blocks the rest.
+63|The signal in the middle
+64|After the first stage you have a DSB-SC signal.
+65|`Ac` is the carrier amplitude.
+66|`m(t)` is the message signal.
+67|`fc` is the carrier frequency.
+68|Pick a side
+69|The filter decides which kind of SSB you get.
+70|For `USB`, it selects the frequencies above `fc`.
+71|For `LSB`, it selects the frequencies below `fc`.
+72|The output is SSB with bandwidth `W`.
+73|The main design challenge is the filter itself. It must reject the unwanted sideband strongly enough while keeping the wanted one intact.
+74|Filter method
+75|Making SSB by generating DSB-SC and filtering out one sideband
+76|A block that multiplies the message by the carrier
+77|A filter that passes one range of frequencies and rejects others
+78q|What comes out of the product modulator in the filter method?
+79q|A DSB-SC signal
+80q|A finished SSB signal
+81q|The message with its low frequencies removed
+82q|A conventional AM signal with a strong carrier
+83q|Multiplying the message by the carrier gives DSB-SC. The filter comes after.
+84q|You want `USB`. Which frequencies must the filter pass?
+85q|Those below `fc`
+86q|Those around `2fc`
+87q|Those above `fc`
+88q|Those from `0` to `W`
+89q|The upper sideband sits above the carrier frequency.
+90q|What is the main design challenge of the filter method?
+91q|Making a carrier with a large amplitude
+92q|Adding the carrier back after filtering
+93q|Keeping both sidebands equal in size
+94q|Rejecting the unwanted sideband well while keeping the wanted one
+95q|The two sidebands can sit close together, so the filter must separate them sharply.
+96q|Which other name does the filter method have?
+97q|Coherent detection
+98q|Frequency discrimination method
+99q|Frequency translation
+100q|Vestigial method
+101q|The lecture calls it the frequency discrimination method, or filter method.
+# 03-ssb-frequency-ranges
+102|Real messages often do not start at `0 Hz`. Here is a worked example. The message runs from `300 Hz` to `3400 Hz`, and the carrier is `100 kHz`.
+103|Upper and lower sidebands
+104|For the upper sideband, you add the message frequencies to the carrier.
+105|For the lower sideband, you subtract them.
+106|Look at the order in the lower sideband. The highest message frequency gives the lowest sideband frequency.
+107|Width of one sideband
+108|SSB sends only one of these two bands. Either one has the same width.
+109|This is the occupied width. It is the highest message frequency minus the lowest. When a message starts at `0`, this gives `W`.
+110|The gap in the middle
+111|In DSB-SC, both sidebands are present. There is an empty space between them, around the carrier.
+112|The gap is twice the lowest message frequency. The lecture writes it as `2fa = 600 Hz`, where `fa` is the lowest message frequency, `300 Hz`. This gap is the room the SSB filter has to change from passing to rejecting.
+113|Occupied width
+114|Highest frequency of a band minus its lowest frequency
+115|The lowest message frequency
+116|Sideband gap
+117|The empty space between LSB and USB, equal to 2fa
+118q|A message runs from `300 Hz` to `3400 Hz`, and `fc = 100 kHz`. What is the USB?
+119q|96.6 kHz to 99.7 kHz
+120q|100 kHz to 103.4 kHz
+121q|100.3 kHz to 103.4 kHz
+122q|99.7 kHz to 100.3 kHz
+123q|Add both message limits to the carrier: `100.3 kHz` to `103.4 kHz`.
+124q|In the same example, which message frequency ends up at `96.6 kHz`?
+125q|`100 kHz − 3.4 kHz = 96.6 kHz`. The order flips in the lower sideband.
+126q|A message runs from `100 Hz` to `5000 Hz` (added example). How wide is one sideband?
+127q|Occupied width is `5000 − 100 = 4900 Hz`.
+128q|For that same message, how wide is the gap between the two DSB-SC sidebands?
+129q|The gap is twice the lowest message frequency: `2 × 100 = 200 Hz`.
+# 04-find-the-sidebands
+130|This lab practises L1, L2 and L3.
+131|A message is modulated onto a carrier. You will find where each sideband sits, so you know what the SSB filter must pass. These numbers are new (added example).
+132|Two frequency ranges in kHz, one width, one gap, and a clear choice of pass and reject ranges.
+133q|Find the frequency range of the USB.
+134q|Find the frequency range of the LSB.
+135q|Find the occupied width of one sideband.
+136q|Find the gap between the two sidebands in DSB-SC.
+137q|You want to send LSB. Which range must the band-pass filter pass, and which must it reject?
+138q|Change `200 Hz` and `4000 Hz` into `0.2 kHz` and `4 kHz` first.
+139q|Add to `fc` for the USB. Subtract from `fc` for the LSB, and write the smaller number first.
+140q|Both sidebands are `3.8 kHz` wide. The filter has only the `400 Hz` gap, from `49.8 kHz` to `50.2 kHz`, to change from passing to rejecting.
+# 05-coherent-detection
+141|The receiver gets one sideband and no carrier. To get the message back, it must make its own copy of the carrier. This is called `coherent detection`.
+142|The blocks
+143|Suppressed-carrier SSB is recovered with a `product detector` followed by a `low-pass filter`.
+144|A product detector is a product modulator used at the receiver. A `local oscillator` makes the local carrier. A low-pass filter keeps low frequencies and removes high ones.
+145|The local carrier
+146|The local carrier must be `synchronized` with the carrier used at the transmitter.
+147|The lecture diagram writes it as `A'c cos(2π fc t + φ)`, where `φ` is a phase angle. The synchronized carrier in the formula above has no phase offset, so `φ = 0`.
+148|What the receiver does
+149|It multiplies the received SSB signal by the local carrier. The result is `v(t)`.
+150|It filters out the components around `2fc`. What is left is the demodulated signal `vo(t)`.
+151|Here is one tone to make this concrete (added example). Let `fc = 100 kHz` and send a `1 kHz` tone as USB, so the signal is at `101 kHz`. Multiplying by the `100 kHz` local carrier gives two frequencies: `101 − 100 = 1 kHz` and `101 + 100 = 201 kHz`. The low-pass filter removes `201 kHz` and keeps your `1 kHz` tone.
+152|Demodulation using a local carrier synchronized with the transmitter carrier
+153|Product detector
+154|A block that multiplies the received signal by the local carrier
+155|Local oscillator
+156|The circuit in the receiver that makes the local carrier
+157|Low-pass filter
+158|A filter that keeps low frequencies and removes high ones
+159q|Which two blocks recover suppressed-carrier SSB?
+160q|A band-pass filter followed by an amplifier
+161q|A low-pass filter followed by a product modulator
+162q|A band-pass filter followed by a mixer
+163q|A product detector followed by a low-pass filter
+164q|First multiply by the local carrier, then low-pass filter.
+165q|Why does the receiver need a local oscillator?
+166q|Because the carrier was suppressed and it needs a synchronized copy
+167q|Because it must send the missing sideband back to the transmitter
+168q|Because the low-pass filter needs a power supply signal
+169q|Because it must double the message bandwidth
+170q|No carrier arrives with the signal, so the receiver creates one.
+171q|After multiplying, which components does the filter remove?
+172q|Those of the message
+173q|Those below the lowest message frequency only
+174q|All components above `0 Hz`
+175q|Multiplication creates a copy near `2fc`. The low-pass filter takes it out.
+176q|With `fc = 100 kHz`, a USB tone arrives at `103 kHz` (added example). What comes out of the low-pass filter?
+177q|203 kHz
+178q|3 kHz
+179q|100 kHz
+180q|103 kHz
+181q|The products are at `3 kHz` and `203 kHz`. Only `3 kHz` passes.
+# 06-recover-the-message
+182|This lab practises L5.
+183|You are the receiver. Follow each frequency through the product detector and the low-pass filter to find the original message tones. The numbers are new (added example).
+184|The formula, four frequencies, the two recovered tones, and one tone for the LSB case.
+185q|Write the local carrier formula for this receiver.
+186q|List the four frequencies present after the product detector.
+187q|Say which of them the low-pass filter keeps.
+188q|Now suppose the signal is LSB with one component at `197 kHz`. Which message tone comes out?
+189q|Each received component gives one difference frequency and one sum frequency.
+190q|The frequencies near `2fc = 400 kHz` are the ones to remove.
+191q|The difference frequencies are the message tones. The sum frequencies sit around `2fc`, so the filter removes them.
+# 07-frequency-translation
+192|Sometimes a signal is already modulated, but it sits at the wrong carrier frequency. `Frequency translation` moves it from carrier `f1` to carrier `f2`.
+193|What stays the same
+194|The move keeps the message and the bandwidth. Only the position of the signal on the frequency axis changes.
+195|The mixer
+196|A `mixer` does the job. It is made of a product modulator and a band-pass filter. First it multiplies the signal by a local oscillator wave.
+197|`s1(t)` is the incoming signal, with carrier `f1`.
+198|`A_LO` is the amplitude of the local oscillator.
+199|`fl` is the `local frequency`.
+200|The band-pass filter then selects the output you want.
+201|Product modulator, fed by local oscillator at fl
+202|Up or down
+203|Conversion
+204|Selected output carrier
+205|Required local frequency
+206|Upconversion
+207|Downconversion
+208|Same message, same bandwidth, new carrier.
+209|`Upconversion` moves the signal to a higher carrier. `Downconversion` moves it to a lower one.
+210|For example, to move a signal from `600 kHz` to `800 kHz`, you need `fl = 200 kHz` (added example). The multiplication gives `800 kHz` and `400 kHz`, and the filter keeps `800 kHz`.
+211|Moving a modulated signal from one carrier frequency to another
+212|Mixer
+213|A product modulator followed by a band-pass filter
+214|The local frequency used by the mixer
+215|Moving to a higher carrier
+216|Moving to a lower carrier
+217q|What does frequency translation change?
+218q|The message
+219q|The carrier frequency
+220q|The message and the bandwidth
+221q|The signal moves from `f1` to `f2`, and its message and bandwidth are preserved.
+222q|Which two blocks make a mixer?
+223q|A product modulator and a band-pass filter
+224q|A low-pass filter and an oscillator only
+225q|Two band-pass filters
+226q|An adder and a low-pass filter
+227q|The modulator multiplies, and the band-pass filter selects the wanted output.
+228q|You move a signal from `f1 = 500 kHz` to `f2 = 1200 kHz` (added example). What is `fl`?
+229q|1700 kHz
+230q|700 kHz
+231q|500 kHz
+232q|1200 kHz
+233q|This is upconversion, so `fl = f2 − f1 = 700 kHz`.
+234q|Which formula gives the local frequency for downconversion?
+235q|In downconversion `f2 = f1 − fl`, so `fl = f1 − f2`.
+# 08-choose-the-local-frequency
+236|This lab practises L7.
+237|You will choose the local oscillator frequency for some mixers and say which output the band-pass filter must keep. The numbers are new (added example).
+238|Two local frequencies with their conversion type, two output carriers for Job C, and the output bandwidth.
+239q|For Job A, say if it is upconversion or downconversion and find `fl`.
+240q|For Job B, do the same.
+241q|For Job C, list both carrier frequencies that come out of the multiplication.
+242q|For Job C, say which one the filter keeps for upconversion and which for downconversion.
+243q|State the bandwidth of the signal after mixing.
+244q|Compare `f2` with `f1` first. Higher means up, lower means down.
+245q|Multiplication gives carriers at `f1 + fl` and `f1 − fl`.
+246q|The mixer changes where the signal sits. It does not change the bandwidth or the message.
+# 09-why-use-vsb
+247|SSB saves bandwidth, but it does not suit every message. Some `wideband` messages (messages that cover a wide range of frequencies) have important content close to `0 Hz`. Video signals and certain data waveforms are examples.
+248|The problem with SSB
+249|When a message reaches down close to zero, there is very little energy gap around the carrier. The two sidebands almost touch. Separating them with a filter becomes difficult.
+250|The problem with DSB-SC
+251|DSB-SC avoids that filter, but it needs a bandwidth of `2W`. For a wideband message, that can be too much.
+252|The compromise
+253|`Vestigial-sideband modulation` (`VSB`) sits between the two in bandwidth.
+254|It allows a practical filter transition, meaning the filter can change gradually from passing to rejecting. It also keeps the important low-frequency information of the message.
+255|Problem for wideband messages
+256|Sidebands hard to separate near the carrier
+257|Can be too much bandwidth
+258|VSB
+259|between `W` and `2W`
+260|Compromise
+261|VSB: a gentle filter in return for a little extra bandwidth.
+262|Wideband message
+263|A message that covers a wide range of frequencies
+264|Vestigial-sideband modulation, a compromise between SSB and DSB-SC
+265|Filter transition
+266|The range where a filter changes from passing to rejecting
+267q|Why is SSB hard to use for a video signal?
+268q|Video signals have no sidebands
+269q|Video signals need the carrier to be removed twice
+270q|There is little energy gap around the carrier, so the sidebands are hard to separate
+271q|SSB needs a bandwidth of `2W`
+272q|Important content near `0 Hz` puts the two sidebands very close to each other.
+273q|What is the drawback of DSB-SC for a wideband message?
+274q|It needs `2W` of bandwidth, which can be excessive
+275q|It loses all low frequencies
+276q|It needs a very sharp filter to separate the sidebands
+277q|It sends only a vestige of the message
+278q|Both full sidebands are sent.
+279q|Which of these is given as a message with important frequencies close to zero?
+280q|A single tone at 100 kHz
+281q|A video signal
+282q|A local carrier
+283q|A band from 300 Hz to 3400 Hz
+284q|Video signals and certain data waveforms are the examples.
+285q|What does VSB allow?
+286q|A bandwidth smaller than `W`
+287q|Transmission with no filter at all
+288q|Removing the low frequencies of the message
+289q|A practical filter while keeping low-frequency information
+290q|That is the reason VSB exists.
+# 10-the-vestige-and-bandwidth
+291|A `vestige` is a small part that is left over. That is where VSB gets its name.
+292|What VSB sends
+293|VSB transmits:
+294|Almost all of one sideband.
+295|A small portion, or `vestige`, of the other sideband.
+296|`B_T` is the transmission bandwidth.
+297|`W` is the highest message frequency.
+298|`fv` is the width of the kept vestige.
+299|The spectrum figure in the lecture writes the message bandwidth as `B` in place of `W`, so it shows `B + fv`. They mean the same thing.
+300|For example, with `W = 5 MHz` and `fv = 1 MHz`, the VSB bandwidth is `6 MHz` (added example). SSB would need `5 MHz` and DSB-SC `10 MHz`.
+301|Where it sits
+302|When the upper sideband is the one kept, the positive-frequency part of the spectrum runs from `fc − fv` to `fc + W`.
+303|Vestige
+304|The small kept portion of the second sideband
+305|Width of the vestige
+306|Transmission bandwidth
+307q|What does VSB transmit?
+308q|Both sidebands in full
+309q|Almost all of one sideband and a vestige of the other
+310q|Only one sideband and the full carrier
+311q|A vestige of each sideband
+312q|One sideband is nearly complete, and only a small part of the other is kept.
+313q|`W = 4 MHz` and `fv = 0.5 MHz` (added example). What is `B_T`?
+314q|3.5 MHz
+315q|8 MHz
+316q|2 MHz
+317q|4.5 MHz
+318q|In `B_T = W + fv`, what is `fv`?
+319q|The width of the retained vestige
+320q|The highest message frequency
+321q|The local oscillator frequency
+322q|`fv` measures how much of the second sideband is kept.
+323q|The upper sideband is kept. Where does the positive-frequency VSB spectrum begin?
+324q|The vestige reaches `fv` below the carrier.
+# 11-shape-a-vsb-signal
+325|VSB is generated much like SSB. You make DSB-SC first. The difference is in the filter.
+326|A product modulator, followed by a `sideband-shaping filter`. A local oscillator gives the carrier `c(t) = Ac cos(2π fc t)`.
+327|First, make DSB-SC.
+328|Then pass it through a band-pass filter with response `H(f)`. The `response` tells how much of each frequency the filter lets through.
+329|The spectrum
+330|A `spectrum` shows which frequencies a signal contains. `M(f)` is the spectrum of the message `m(t)`.
+331|`M(f − fc)` is the message spectrum moved up to `+fc`.
+332|`M(f + fc)` is the message spectrum moved down to `−fc`.
+333|`H(f)` then shapes the result.
+334|The job of the filter
+335|The filter:
+336|Keeps most of the selected sideband.
+337|Allows a vestige of the opposite sideband.
+338|Shapes the two parts so the message can be recovered without `amplitude distortion` (some message frequencies coming out stronger or weaker than they should).
+339|Compare the spectra
+340|Picture the four spectra one under another.
+341|Message: one hump from `−B` to `B`, centred on `0`.
+342|DSB: two full humps, centred on `−fc` and `+fc`.
+343|SSB: only the outer half of each hump, cut sharply at `−fc` and `+fc`.
+344|VSB: the outer half plus a small vestige on the inner side of the carrier.
+345|Sideband-shaping filter
+346|The filter that turns DSB-SC into VSB
+347|Frequency response of the filter
+348|Spectrum of the message
+349|Amplitude distortion
+350|Unequal changes in the strength of message frequencies
+351q|What comes first when you generate VSB this way?
+352q|Making a DSB-SC signal
+353q|Low-pass filtering the carrier
+354q|Removing the low message frequencies
+355q|Adding a large carrier to the message
+356q|The product modulator makes DSB-SC, and the filter then shapes it.
+357q|In `S_VSB(f)`, what does `H(f)` stand for?
+358q|The message spectrum
+359q|The carrier amplitude
+360q|The frequency response of the filter
+361q|The width of the vestige
+362q|`H(f)` describes how the filter treats each frequency.
+363q|What does the term `M(f − fc)` describe?
+364q|The message spectrum moved to `−fc`
+365q|The message spectrum moved to `+fc`
+366q|The filter moved to `fc`
+367q|The carrier with its frequency removed
+368q|`M(f − fc)` centres the message spectrum on `+fc`.
+369q|How is the VSB filter different from an ideal SSB cut?
+370q|It removes both sidebands
+371q|It passes both sidebands in full
+372q|It works on the message before modulation
+373q|It lets a vestige of the opposite sideband through
+374q|VSB keeps a small part of the second sideband and shapes it for distortion-free recovery.
+# 12-plan-a-vsb-channel
+375|This lab practises L9, L10 and L11.
+376|You have a video-like message with content close to `0 Hz`. Compare the three schemes and work out where the VSB signal sits. The numbers are new (added example).
+377|Three bandwidths, a saving and an extra cost, one frequency range, a short reason, and one vestige width.
+378q|Find the bandwidth for DSB-SC, SSB and VSB.
+379q|Find how much bandwidth VSB saves compared with DSB-SC, and how much extra it uses compared with SSB.
+380q|Find the positive-frequency range of the VSB signal.
+381q|Explain in one sentence why you would not choose SSB here.
+382q|Another system has `W = 5 MHz` and a VSB bandwidth of `6.25 MHz`. Find `fv`.
+383q|Use `2W` for DSB-SC, `W` for SSB and `W + fv` for VSB.
+384q|With the upper sideband kept, the range is `fc − fv` to `fc + W`.
+385q|SSB is a poor choice because the message reaches close to `0 Hz`, so there is little gap for a filter to separate the sidebands. VSB gives the filter room for only `0.75 MHz` of extra bandwidth.
+# index
+386|Ch5 · Analogue and Digital Communications
+387|Single-Sideband and Vestigial-Sideband Modulation
+388|This chapter shows two ways to use less bandwidth: single-sideband (SSB) and vestigial-sideband (VSB) modulation. After it you can generate and detect these signals, find their frequency ranges and bandwidths, and choose the local frequency that moves a signal to a new carrier.

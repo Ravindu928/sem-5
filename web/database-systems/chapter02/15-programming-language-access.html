@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L15 Programming Language Access · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="15-programming-language-access">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Programmers need to use DML from inside their programs. There are several approaches.</p>
+
+<h2>Embedded approach</h2>
+<p>You write database commands inside the program code. Examples are <strong>embedded SQL</strong> for C and C++, and <strong>SQLJ</strong> for Java.</p>
+
+<h2>Procedure call approach</h2>
+<p>The program calls functions from an <strong>API</strong> (application programming interface). Examples are <strong>JDBC</strong> for Java, and <strong>ODBC</strong> (Open Database Connectivity) for other programming languages.</p>
+
+<h2>Database programming language approach</h2>
+<p>The language is built around the database. Oracle has <strong>PL/SQL</strong>, a programming language based on SQL. SQL and its data types are built-in parts of it.</p>
+
+<h2>Scripting languages</h2>
+<p><strong>PHP</strong> and <strong>Python</strong> are used to write database programs.</p>
+<p class="note">The slide calls PHP "client-side scripting" and Python "server-side scripting". Note: PHP normally runs on the server, so check this point with your lecturer.</p>
+
+<table class="tbl">
+<thead><tr><th>Approach</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Embedded</td><td>embedded SQL, SQLJ</td></tr>
+<tr><td>Procedure call</td><td>JDBC, ODBC</td></tr>
+<tr><td>Database programming language</td><td>PL/SQL</td></tr>
+<tr><td>Scripting</td><td>PHP, Python</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Embedded SQL</td><td>SQL written inside program code</td></tr>
+<tr><td>API</td><td>Application programming interface: functions a program can call</td></tr>
+<tr><td>JDBC</td><td>API for database access from Java</td></tr>
+<tr><td>ODBC</td><td>Open Database Connectivity</td></tr>
+<tr><td>PL/SQL</td><td>Oracle's programming language based on SQL</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"JDBC is an example of which approach?","options":["Procedure call","Embedded","Database programming language","Scripting"],"answer":0,"why":"A Java program calls JDBC functions through an API."},
+{"q":"Which is used for the embedded approach in Java?","options":["PL/SQL","ODBC","SQLJ","PHP"],"answer":2,"why":"SQLJ embeds SQL in Java."},
+{"q":"What is PL/SQL?","options":["A Web browser","Oracle's programming language based on SQL","A storage device","A forms-based interface"],"answer":1,"why":"It includes SQL and its data types as integral components."},
+{"q":"What does ODBC stand for?","options":["Online Data Backup Centre","Object Database Command","Open Disk Block Control","Open Database Connectivity"],"answer":3,"why":"ODBC is an API for database access."}
+]</script>
+</body>
+</html>

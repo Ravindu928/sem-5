@@ -1,0 +1,563 @@
+1|**Digital Signal Processing (DSP)** කියන්නේ scientists ලටයි engineers ලටයි වේගෙන් දියුණු වෙන technology එකක්. Digital signal processing විප්ලවය පටන් ගත්තේ 1990 ගණන් වල, digital audio, telecommunications වලට මිනිස්සු අතරේ ලොකු ඉල්ලුමකුයි industry එකේ ලොකු පාවිච්චියකුයි එක්ක.
+2|ඒක පැතිරුණේ ඇයි
+3|Digital signal processors ලාබ වුණා. දැන් manufacturers ලා PCs වලට plug-in DSP boards හදනවා, ඒවා control කරන්න high-level tools ත් එක්ක.
+4|පාවිච්චි වෙන තැන්
+5|**Medicine:** ECG (හදවතේ) signals record, analyse, interpret කරන එක.
+6|**Hearing:** audiologists, speech therapists කෙනෙක්ගේ ඇහීම test කරලා, ඊට පස්සේ DSP hearing-aid filtering පාවිච්චි කරනවා.
+7|**Music:** spectrum analysers, digital filtering, sampling conversion filters. DSP වැඩියෙන්ම පාවිච්චි කරන අයගෙන් එකක් තමයි professional music industry එක.
+8|**තවත්:** control සහ power systems, biomedical engineering, test සහ measurement, automotive engineering, telecommunications, mobile communication, speech analysis සහ synthesis, audio සහ video processing, seismic, radar, sonar processing, neural computing.
+9|ක්ෂේත්‍රය
+10|DSP වලින් කරන වැඩේ
+14|Hearing tests සහ hearing-aid filtering
+16|Spectrum analysis සහ filtering
+17|වාසි
+18|High reliability සහ reproducibility (හැම පාරම එකම result එක ලැබෙනවා).
+19|Flexibility සහ programmability.
+20|**Component drift** ප්‍රශ්නයක් නෑ (analogue parts වල values හෙමින් වෙනස් වෙනවා; digital processing වල එහෙම නෑ).
+21|Compressed storage.
+22|Reliable සහ reproducible
+23|Flexible සහ programmable
+24|Component drift නෑ
+26|DSP hardware programmable. Software එක වෙනස් කරලා ඒකෙන් කරන දේ වෙනස් කරනවා.
+28|Digital Signal Processing: digital form එකේ තියෙන signals එක්ක වැඩ කරන එක.
+30|Analogue parts වල values හෙමින් වෙනස් වෙන එක.
+32|ඒකේ වැඩේ software වලින් වෙනස් කරන්න පුළුවන්.
+33q|මේ chapter එකේ දෙන DSP වාසියක් මොකක්ද?
+34q|Signal එක sample කරන්න ඕන නෑ
+35q|Component drift ප්‍රශ්නයක් නෑ
+36q|කිසිම වර්ගයක error එකක් නෑ
+37q|Hardware මුකුත් ඕන නෑ
+38q|දාලා තියෙන වාසි තමයි reliability සහ reproducibility, programmability, component drift නැති එක, compressed storage.
+39q|DSP hardware එකක function එක වෙනස් කරන්නේ කොහොමද?
+40q|Resistors මාරු කරලා
+41q|Supply voltage එක වැඩි කරලා
+42q|Software එක වෙනස් කරලා
+43q|තව capacitors දාලා
+44q|DSP hardware වල software හරහා programmable operations කරන්න පුළුවන්.
+45q|DSP, PCs වලටයි industry එකටයි පැතිරෙන්න උදව් වුණේ මොකක්ද?
+46q|ලාබ digital signal processors
+47q|Analogue signals ඉවර වෙච්ච එක
+48q|ලොකු capacitors
+49q|Analogue filters තහනම් කරපු එක
+50q|ලාබ processors නිසා plug-in DSP boards, tools ආවා.
+51q|Medicine වලදී DSP නිතර පාවිච්චි වෙන්නේ මොන signals analyse කරන්නද?
+56q|DSP systems වලින් ECG signals record, analyse, interpret කරනවා.
+57|Analogue system එකක් analogue signal එකක් අරගෙන analogue signal එකක් දෙනවා. DSP system එකකුත් ඒ වැඩේම කරනවා, ඒත් මැද processing එක කරන්නේ numbers එක්ක.
+58|Analogue විදිහ
+59|Analogue system එකක input එක `x(t) = s(t) + n(t)`.
+60|Analogue signal processor එකක්, උදාහරණයක් විදිහට **low-pass filter** එකක් (අඩු frequencies තියාගෙන වැඩි ඒවා කපනවා), `ŝ(t) ≈ s(t)` output එකක් දෙනවා. Hat එකේ තේරුම "estimate".
+61|Digital විදිහ
+62|Analogue signal එක process කරන්න තියෙන තව විදිහක් තමයි digital system එකක්.
+63|`xa(t)` කියන්නේ low-pass filter කරපු signal එක. `x[n]`, `s[n]` කියන්නේ **discrete-time** signals. Sampling frequency එක `fs = 1/T`, `T` කියන්නේ sampling period එක.
+64|Block එකක function එක බලන්න ඒක click කරන්න.
+66|Aliasing අඩු කරන්න, digitise කරන්න කලින් analogue input එකේ band එක සීමා කරනවා.
+68|Sample කරලා (`fs = 1/T`) analogue input එක digital signal එකකට හරවනවා.
+70|System එකේ හදවත. කලින් define කරපු rules අනුව digital signal එක process කරනවා.
+72|Interpolate කරලා (samples අතර හිස් තැන් පුරවලා) digital signal එක ආපහු analogue කරනවා.
+74|D/A output එක smooth කරලා අනවශ්‍ය වැඩි frequencies අයින් කරනවා.
+75|Anti-aliasing filter එකටයි reconstruction filter එකටයි දෙකටම ඇඳලා තියෙන response එක.
+76|හැම block එකකින්ම කරන දේ
+80|**Aliasing** ("Aliasing and Nyquist" බලන්න) අඩු කරන්න, digitise කරන්න කලින් analogue input එකේ band එක සීමා කරනවා.
+83|**Interpolate** කරලා (samples අතර හිස් තැන් පුරවලා) digital signal එක ආපහු analogue කරනවා.
+85|D/A output එක smooth කරලා අනවශ්‍ය වැඩි frequencies අයින් කරනවා. මේක pre-filter එක වගේමයි.
+86|Processor එක ඇතුළේ
+87|Processor එකේ DSP algorithms ගොඩකින් එකක් run වෙන්න පුළුවන්. උදාහරණයක් විදිහට digital low-pass filter එකක් input `x[n]` එක output `s[n]` එකට map කරනවා.
+88|සටහන: notes වල analogue block diagram එකටයි digital එකටයි දෙකටම "Figure 2.1" කියලා අංක දාලා තියෙනවා.
+90|අඩු frequencies තියාගෙන වැඩි ඒවා අඩු කරන filter එකක්.
+91|A/D converter එකට ඉස්සරහින් තියෙන analogue pre-filter එක.
+92|Analogue signal එකක් digital එකකට හරවනවා.
+93|Digital signal එකක් analogue එකකට හරවනවා.
+94|D/A converter එකට පස්සේ තියෙන analogue filter එක.
+95q|A/D converter එකට කලින්ම එන block එක මොකක්ද?
+96q|Digitise කරන්න කලින් signal එකේ band එක සීමා කරනවා.
+97q|මේ chain එකේ anti-aliasing filter එකේ cutoff frequency එක කීයද?
+98q|Table 2.1 එකේ `fc = fs/2` තියෙනවා.
+99q|`x(t) = s(t) + n(t)` වල `n(t)` කියන්නේ මොකක්ද?
+100q|Sample number එක
+101q|ඕන signal එක
+102q|Noise එක
+103q|Filter output එක
+104q|`s(t)` කියන්නේ ඕන signal එක, `n(t)` කියන්නේ ඒකට එකතු වුණු noise එක.
+105q|Reconstruction filter එක කරන්නේ මොකක්ද?
+106q|Signal එක sample කරනවා
+107q|D/A output එක smooth කරලා අනවශ්‍ය වැඩි frequencies අයින් කරනවා
+108q|Samples bits වලට encode කරනවා
+109q|DSP algorithm එක run කරනවා
+110q|ඒක අන්තිම block එක, D/A converter එකෙන් එන පඩිපෙළ පිරිසිදු කරනවා.
+111|ඕනම DSP algorithm එකක් run කරන්න කලින්, signal එක digital form එකේ තියෙන්න ඕන. A/D converter එක ඒක steps තුනකින් කරනවා.
+112|Steps තුන
+113|**Sample.** Band එක සීමා කරපු signal එක sample කරනවා. ඒකෙන් discrete-time signal එකක් එනවා.
+114|**Quantise.** හැම sample එකකම amplitude එක levels `2^B` න් එකකට round කරනවා. `B` කියන්නේ එක sample එකකට පාවිච්චි කරන bits ගාණ.
+115|**Encode.** හැම level එකක්ම bits `B` ක් දිග binary word එකක් විදිහට ලියනවා.
+120|පළවෙනි block එක **sample and hold (S/H)**. ඒකෙන් හැම තත්පර `T` කටම analogue signal එකේ snapshot එකක් ගන්නවා. ඊට පස්සේ ඊළඟ snapshot එක වෙනකන් ඒ value එක තත්පර `T` ක් එහෙමම තියාගන්නවා.
+121|Sample and hold output එක, analogue signal එක, quantisation levels.
+122|3-bit example එකක්
+123|`B = 3` නම් levels `2^3 = 8` ක් තියෙනවා, අංක 0 ඉඳන් 7. Table එකේ MSB කියන්නේ most significant bit එක, LSB කියන්නේ least significant bit එක.
+124|හැම තත්පර `T` කටම value එකක් අරගෙන ඊළඟ එක වෙනකන් තියාගන්නවා.
+126|හැම sample එකක්ම fixed levels ටිකකින් එකකට දාන එක.
+128|හැම level එකක්ම binary word එකක් විදිහට ලියන එක.
+129|එක sample එකකට bits ගාණ.
+130q|A/D steps වල හරි පිළිවෙළ මොකක්ද?
+135q|මුලින්ම වෙලාවල් තෝරනවා, ඊට පස්සේ levels, ඊට පස්සේ levels bits වලින් ලියනවා.
+136q|`B`-bit quantiser එකකට levels කීයක් තියෙනවද?
+137q|Bits `B` කින් වෙනස් words `2^B` ක් හදන්න පුළුවන්.
+138q|Snapshots දෙකක් අතරේ sample and hold block එක කරන්නේ මොකක්ද?
+139q|Analogue signal එක දිගේ හරියටම යනවා
+140q|අන්තිම value එක එහෙමම තියාගන්නවා
+141q|Output එක zero කරනවා
+142q|අන්තිම value එක දෙගුණ කරනවා
+143q|ඊළඟ snapshot එක වෙනකන් තත්පර `T` ක් value එක තියාගන්නවා.
+144q|Bits 3 කින්, level 5 ට code එක මොකක්ද?
+145q|5 එක 3-bit binary වලින් `101`.
+146|Quantiser එකක් පඩිපෙළක් වගේ. තිරස් axis එක දිගේ analogue value එක ඇතුළට යනවා, සිරස් axis එකෙන් fixed level එකක් එළියට එනවා.
+147|Quantiser වර්ග දෙකක්
+148|**Mid-riser:** levels ගාණ `L` even වෙද්දි පාවිච්චි කරනවා. Zero වල output level එකක් නෑ. Zero input එකේදී පඩිපෙළ පනිනවා (riser එකක්). Outputs තමයි `±Δ/2`, `±3Δ/2`, `±5Δ/2`, …
+149|**Mid-tread:** zero වල output level එකක් තියෙනවා. Zero වටේ පඩිපෙළේ flat පඩියක් (tread එකක්) තියෙනවා. Outputs තමයි `0`, `±Δ`, `±2Δ`, …
+150|මෙතන `Δ` කියන්නේ step size එක. මුකුත් කියලා නැත්නම් **mid-tread** කියලා ගන්න.
+151|සටහන: notes වල figure එකේ mid-tread එකට "L = odd" කියලා දාලා තියෙනවා, ඒත් ඒකේ drawing එකේ 3-bit codes 8 ක් පාවිච්චි කරනවා, ඒක even levels ගාණක්.
+152|Riser: zero වලදී පනිනවා. Tread: zero වලදී flat.
+153|Bipolar 4-bit converter එකක්
+154|**Bipolar** කියන්නේ input එක positive වෙන්නත් negative වෙන්නත් පුළුවන් කියන එක. 4-bit A/D converter එකකට **two's complement** codes පාවිච්චි කරන්න පුළුවන්. පළවෙනි bit එක positive values වලට 0, negative values වලට 1. මේ තියෙන්නේ ඒකේ linear (සමාන steps තියෙන) පඩිපෙළේ මැද කොටස.
+155|Figure එකේ පෙන්නන්නේ -5 ඉඳන් 5 වෙනකන් levels විතරයි. Level 0 ට code එක ඒකේ නෑ; මෙතන `0000` අලුතෙන් දාලා තියෙනවා.
+156|හැම code එකකම පළවෙනි bit එක තමයි sign එක: **0** positive, **1** negative.
+158|Zero input එකේදී පනින, zero output එකක් නැති quantiser එකක්.
+160|Zero වල flat පඩියක් තියෙන quantiser එකක්, ඒ නිසා zero ත් output එකක්.
+162|Positive, negative inputs දෙකම handle කරනවා.
+164|Signs තියෙන whole numbers වලට binary code එකක්.
+165q|හරියටම zero වෙන output level එකක් තියෙන්නේ මොන quantiser එකේද?
+166q|වර්ග දෙකේම නෑ
+167q|1-bit mid-riser එකේ විතරයි
+168q|Mid-tread quantiser එකක zero වටේ flat පඩියක් තියෙනවා.
+169q|ප්‍රශ්නෙක quantiser වර්ගය කියලා නෑ. ඔයා ගන්නේ මොකක්ද?
+172q|Notes වල කියන්නේ mid-tread කියලා ගන්න කියලා.
+173q|4-bit two's complement converter එකේ -3 ට code එක මොකක්ද?
+174q|Figure එකේ level -3 ට `1101` තියෙනවා.
+175q|මේ two's complement codes වල පළවෙනි bit එක 1 නම් ඒකෙන් කියන්නේ මොකක්ද?
+176q|Value එක positive
+177q|Value එක zero
+178q|Value එක negative
+179q|Value එක පරාසයෙන් එළියේ
+180q|Negative levels පටන් ගන්නේ 1 න්.
+181|Quantisation වලින් හැම sample එකක්ම values `2^B` න් එකකට දානවා. ඒකෙන් අයින් කරන්න බැරි error එකක් එනවා.
+183|Levels දෙකක් අතර පරතරයට **quantisation step size**, නැත්නම් **resolution**, `ΔV` කියනවා.
+184|`B` ලොකු වෙද්දි (bits 10 ට වැඩි වගේ) මේ approximation එක හරි. Step එක කියන්නේ එක **least significant bit (LSB)** එකක value එකත්.
+185|Voltage එක `-mp` ඉඳන් `mp` වෙනකන් යනවා නම්, levels `L` ක් තියෙනවා නම්, step එක `2mp / L` විදිහට අඳිනවා.
+186|Amplitude `A` තියෙන sine wave එකක peak-to-peak value එක `2A`, ඒ නිසා `ΔV ≈ 2A / 2^B`.
+187|12-bit bipolar A/D converter එකක input range එක ±10 V.
+188|±10 V range එකකට `B` වෙනස් කරන්න slider එක move කරන්න (කඩ ඉරි: input, සම්පූර්ණ ඉරි: ළඟම level එකට round කරපු එක).
+190|**Quantisation error** එක කියන්නේ ඇත්ත amplitude එකෙන් quantise කරපු amplitude එක අඩු කරපු එක.
+191|Sample එකක් ළඟම level එකට උඩට හරි පහළට හරි round වෙනවා, ඒ නිසා error එක වැඩිම වුණොත් step එකකින් බාගයයි:
+192|සාමාන්‍යයෙන් ඒක random, **uniformly distributed** (පරාසේ හැම value එකකටම සමාන ඉඩක් තියෙනවා), mean එක zero කියලා ගන්නවා.
+193|සටහන: notes වල box එකක "e = ΔV/2" කියලා ලියලා තියෙනවා. ඒක error එකේ ලොකුම ගාණ, හැම sample එකකම error එක නෙවෙයි.
+194|Sketch එක: input, A/D output, පොඩි saw-tooth error trace එක.
+196|ළඟ ළඟ levels අතර පරතරය.
+198|Least significant bit; එක LSB එකක් එක step එකකට සමානයි.
+200|අඩුම value එකේ ඉඳන් වැඩිම එකට දුර.
+201q|Peak-to-peak range එක `V` වෙන `B`-bit converter එකක step size එක දෙන formula එක මොකක්ද?
+202q|Range එක පරතර `2^B - 1` කට බෙදෙනවා.
+203q|12-bit converter එකකින් ±10 V කවර් කරනවා. ඒකේ resolution එක කීයද?
+204q|4.9 mV විතර
+205q|2.4 mV විතර
+206q|9.8 mV විතර
+207q|1.7 V විතර
+208q|`20 / 4095` V කියන්නේ 4.9 mV විතර.
+209q|Samples ළඟම level එකට round කරද්දි quantisation error එකේ ලොකුම ගාණ කීයද?
+210q|කිසිම sample එකක් level එකකින් step එකකින් බාගයකට වඩා ඈත නෑ.
+211q|(අලුතෙන් දාපු example එකක්) ඇත්ත amplitude එක 2.37 V, quantise කරපු එක 2.40 V. `e[n]` කීයද?
+212|Quantisation error එක ඔයාගේ signal එකට එකතු වුණු noise එකක් වගේ. ඒක කොච්චර ලොකුද කියලා මනින්න පුළුවන්.
+214|Error එක `-ΔV/2` ත් `ΔV/2` ත් අතර uniform. ඒ නිසා ඒකේ **probability density function** එක (හැම value එකක්ම එන්න තියෙන ඉඩ) flat: `P(e) = 1/ΔV`.
+215|Noise power එක, නැත්නම් **variance** `σe²` එක:
+216|මේක **uniform quantisation** වලට, ඒ කියන්නේ steps ඔක්කොම එකම size එකේ.
+218|**Signal-to-quantisation noise ratio (SQNR)** එක කියන්නේ signal power එක noise power එකෙන් බෙදපු එක.
+219|මෙතන `log` කියන්නේ base 10, `dB` කියන්නේ decibels.
+220|(අලුතෙන් දාපු example එකක්) `Pin = 1`, `PN = 0.01` නම්, SQNR එක `10 log 100 = 20 dB`.
+221|Range සහ levels වලින් ලිව්වොත්
+222|Signal එකේ **dynamic range** එක `R = max x[n] - min x[n]`. Levels `L` ක් තියෙනවා නම් `ΔV = R / L`. මේක `ΔV²/12` වලට දාන්න:
+223|<span class="tok"><b>10 log Pin</b><small>signal power</small></span> <span class="tok hl"><b>+ 20 log L</b><small>levels වැඩි නම් හොඳයි</small></span> <span class="tok"><b>+ 10 log 12</b><small>noise formula එකෙන්</small></span> <span class="tok"><b>- 20 log R</b><small>පළල් range එකක්</small></span>
+225|Mean එක zero වෙන error එකේ noise power එක, `ΔV²/12`.
+227|Steps ඔක්කොම සමාන size.
+228|Signal power එක quantisation noise power එකෙන් බෙදපු එක.
+230|ලොකුම sample එකෙන් පොඩිම sample එක අඩු කරපු එක.
+231q|Step `ΔV` තියෙන uniform quantiser එකක noise power එක කීයද?
+232q|`e²/ΔV` එක `±ΔV/2` උඩ integrate කරාම `ΔV²/12` එනවා.
+233q|SQNR කියන්නේ මොකක්ද?
+234q|Signal power එක quantisation noise power එකෙන් බෙදපු එක
+235q|Noise power එක signal power එකෙන් බෙදපු එක
+236q|Signal power එකෙන් noise power එක අඩු කරපු එක
+237q|Step size එක range එකෙන් බෙදපු එක
+238q|Step size `ΔV` බාග කරොත් noise power එකට මොකද වෙන්නේ?
+239q|බාගයක් වෙනවා
+240q|දෙගුණ වෙනවා
+241q|එහෙමම තියෙනවා
+242q|හතරෙන් එකක් වෙනවා
+243q|Noise power එක `ΔV²` මත රඳා පවතිනවා.
+244q|(අලුතෙන් දාපු example එකක්) Signal එකක් -3 ඉඳන් 5 වෙනකන් යනවා. ඒකේ dynamic range `R` කීයද?
+245|Sine wave input එකකට SQNR එක රඳා පවතින්නේ bits ගාණ මත විතරයි.
+246|හදන විදිහ
+247|Amplitude `A` තියෙන sine wave එකක average power එක `A²/2` (rms value `A/√2` එක square කරපු එක). ඒකේ step size එක `ΔV ≈ 2A/2^B`.
+248|මේකේ තේරුම
+249|`B` එක්ක SQNR වැඩි වෙනවා. හැම අමතර bit එකකින්ම 6 dB විතර එකතු වෙනවා. DSP applications ගොඩකට bits 12 ඉඳන් 16 වෙනකන් A/D resolution එකක් ඇති.
+250|සාමාන්‍ය values
+253|`6.02B + 1.76` වලින්
+254|Notes වල print වෙලා තියෙන්නේ
+255|සටහන: notes වල table එක formula එකට හරියටම ගැළපෙන්නේ නෑ. තුන්වෙනි column එක හදලා තියෙන්නේ formula එකෙන්.
+256|තව bit එකක්: තව 6 dB විතර.
+258|Root mean square; sine wave එකකට `A/√2`.
+260|Ratios වලට logarithmic unit එකක්; power ratio එකක `10 log`.
+261q|Sine wave input එකකට SQNR දෙන formula එක මොකක්ද?
+262q|හදාගෙන ගියාම `10 log(1.5 × 2^(2B))` එනවා.
+263q|එක bit එකක් එකතු කරාම SQNR කොච්චර විතර වැඩි වෙනවද?
+264q|`B` වල coefficient එක 6.02.
+265q|Amplitude `A` තියෙන sine wave එකක average power එක කීයද?
+266q|ඒක rms value `A/√2` වල square එක.
+267q|DSP applications ගොඩකට ඇති A/D resolution එක කීයද?
+272q|Notes වල දෙන්නේ bits 12 ඉඳන් 16.
+273|මේ lab එකෙන් practise කරන්නේ L3, L5, L6, L7.
+274|ඔයා converter එකකට size එක හොයලා, ඊට පස්සේ chapter එකේ exercise එක කරනවා: general SQNR formula එක ඔප්පු කරලා, cosine input එකකට ඒක පාවිච්චි කරන්න.
+275|A, C වලට units එක්ක numbers, B වලට 3-bit words හතරක්, D වලට කෙටි derivations දෙකක්.
+276|සටහන: මේ page එකේ solution එක **lecture notes වලින් නෙවෙයි**. Notes වල exercise D තියෙනවා, උත්තරයක් නෑ. B, C කොටස් අලුතෙන් දාපු examples. උත්තර හැදුවේ chapter එකේ formulas වලින්.
+277q|A ට, `ΔV`, error එකේ ලොකුම ගාණ, noise power `ΔV²/12` හොයන්න.
+278q|B ට, හැම level එකකම 3-bit binary code එක ලියන්න.
+279q|C ට, SQNR හොයන්න.
+280q|D ට, පළවෙනි formula එක ඔප්පු කරන්න.
+281q|D ට, ඒක පාවිච්චි කරලා `6.02B + 1.76` ගන්න.
+282q|D පටන් ගන්න `SQNR = 10 log (Ps / (ΔV²/12))`, `ΔV = R/L` වලින්.
+283q|Cosine එකට `Ps = A²/2`, `R = 2A`, `L = 2^B`.
+284q|Amplitude `A` කැපිලා යනවා, ඒ නිසා result එක රඳා පවතින්නේ bits ගාණ මත විතරයි. මේක lecture notes වලින් නෙවෙයි: notes වල exercise එක තියෙනවා, උත්තරයක් නෑ, ඒ නිසා මේ solution එක හැදුවේ chapter එකේ formulas වලින්.
+285|Sampling තේරුම් ගන්න, signal එකක් ඒකේ frequencies වලින් බලන්න ඕන. **Fourier transform (FT)** එකෙන් signal එකක් **time domain** එකයි **frequency domain** එකයි අතර ගෙනියනවා.
+286|Transform pair එක
+287|ඇත්තටම වැදගත් වෙන signals වැඩි හරියක් non-periodic (ආයෙ ආයෙ එන්නේ නෑ). ඒවට:
+288|FT එකෙන් `x(t)` එක `X(ω)` බවට හරවනවා. Inverse Fourier transform (IFT) එකෙන් `X(ω)` ආපහු `x(t)` බවට හරවනවා.
+290|Periodic signal එකක් cosines සහ sines වල එකතුවක් විදිහට ලියන්න පුළුවන් (Fourier series එකක්). මෙතන `T` කියන්නේ signal එකේ period එක, sampling period එකක් නෙවෙයි.
+291|Rectangular pulse එකක්
+292|`-τ/2 ≤ t ≤ τ/2` වලට `x(t) = A`, අනිත් තැන් වල 0 කියලා ගමු.
+293|`sin x / x` හැඩේට **sinc function** එක කියනවා. Result එක frequency එකේ continuous function එකක්. ඒක `ω = ±2π/τ`, `±4π/τ`, … වලදී zero පහු කරනවා.
+294|Time එකේ pulse එකක්, frequency එකේ sinc එකක්.
+296|Time signal එකක් ඒකේ frequency representation එකට හරවනවා.
+298|Frequency representation එක ආපහු time signal එකට හරවනවා.
+300|Signal එකක frequency representation එක.
+302|`sin x / x` හැඩේ.
+303q|Fourier transform එක මොකක්ද?
+304q|Forward transform එක negative exponent එකක් එක්ක time එක උඩ integrate කරනවා.
+305q|Inverse Fourier transform එකෙන් ලැබෙන්නේ මොකක්ද?
+306q|`X(ω)` වලින් `x(t)`
+307q|`x(t)` වලින් `X(ω)`
+308q|Sampling frequency එක
+309q|Quantisation error එක
+310q|ඒක frequency domain එකේ ඉඳන් ආපහු time domain එකට යනවා.
+311q|Rectangular pulse එකක transform එකේ හැඩේ මොකක්ද?
+312q|තව rectangle එකක්
+313q|Sinc function එකක්
+314q|තනි impulse එකක්
+315q|කෙලින් line එකක්
+316q|Result එක `Aτ sin(ωτ/2)/(ωτ/2)`.
+317q|(අලුතෙන් දාපු example එකක්) `A = 2`, `τ = 3` තියෙන pulse එකකට, `ω = 0` වලදී value එක කීයද?
+318q|Sinc එකේ peak එක `Aτ = 6`.
+319|Transforms කීපයක් ආයෙ ආයෙ එනවා.
+320|Unit impulse එක
+321|Impulse එකක හැම frequency එකක්ම සමානව තියෙනවා.
+322|Complex exponential එකක්
+323|මෙතන `∫ e^(jωt) dt = 2πδ(ω)`, `δ(ω - ω1) = δ(ω1 - ω)` පාවිච්චි කරනවා. Spectrum එක `ω1` වල size එක `2π` වෙන එක impulse එකක්.
+324|Cosine එකක්
+325|`+ω1`, `-ω1` වල size එක `π` වෙන impulses දෙකක්.
+326|Decaying exponential එකක්
+327|මෙතන `u(t)` කියන්නේ unit step එක, `a > 0`.
+328|`|X(ω)|` කියන්නේ **magnitude** එක, `arg X(ω)` කියන්නේ **phase** එක.
+332|`X(ω)` වල ගාණ.
+334|`X(ω)` වල angle එක.
+336|`e^(jω1t)`, එක frequency එකකින් කැරකෙන එකක්.
+337q|`δ(t)` වල Fourier transform එක මොකක්ද?
+338q|Impulse එකෙන් `t = 0` වලදී `e^(-jωt)` වල value එක ගන්නවා, ඒක 1.
+339q|`cos ω1t` වල spectrum එක මොකක්ද?
+340q|`ω1` වල size `2π` එක impulse එකක්
+341q|Flat line එකක්
+342q|`+ω1`, `-ω1` වල size `π` impulses
+343q|Cosine එකක් කියන්නේ complex exponentials දෙකක average එක.
+344q|`e^(jω1t)` වල transform එක මොකක්ද?
+345q|ඒකේ තියෙන්නේ එක frequency එකයි, `ω1`.
+346q|`1/(a + jω)` වල phase එක මොකක්ද?
+347q|Denominator එකේ angle එක `arctan(ω/a)`, බෙදන නිසා ඒක negative වෙනවා.
+348|මේ lab එකෙන් practise කරන්නේ L9 එකයි L10 එකයි.
+349|Chapter එකේ results signals තුනකට පාවිච්චි කරන්න. ආයෙ integrate කරන්න ඕන නෑ.
+350|Numbers දෙකක් එක්ක sinc formula එකක්, impulses දෙකක්, එක angle එකක් එක්ක එක magnitude එකක්.
+351q|A ට, `X(ω)`, `ω = 0` වලදී ඒකේ value එක, මුලින්ම zero පහු කරන තැන් ලියන්න.
+352q|B ට, `X(ω)` ලියලා ඒකේ impulses තියෙන්නේ කොහෙද කියන්න.
+353q|C ට, `ω = 4` වලදී magnitude එකයි phase එකයි හොයන්න.
+354q|A වලට `Aτ sin(ωτ/2)/(ωτ/2)` පාවිච්චි කරනවා. B වලදී `ω1` signal එකෙන් කියවන්න.
+355q|C ට, `a = 3` එක්ක `|X| = 1/(a² + ω²)^(1/2)`, `arg X = -arctan(ω/a)`.
+356q|හැම උත්තරයක්ම numbers දාපු standard pair එක.
+357|`x(t)` හැම තත්පර `T` කටම sample කරාම `x[n]` එනවා. ඒකේ spectrum එකට මොකද වෙන්නේ?
+358|Frequencies දෙකක්
+359|`X(ω)` කියන්නේ analogue spectrum එක. `X(θ)` කියන්නේ digital spectrum එක. `fa` කියන්නේ Hz වලින් analogue frequency එක.
+360|DTFT pair එක
+361|Discrete-time signals වලට පාවිච්චි කරන්නේ **Discrete-Time Fourier Transform (DTFT)** එක.
+363|Analogue signal `xa(t)` එක **periodic impulse train** `p(t)` එකකින් ගුණ කරන්න: හැම තත්පර `T` කටම unit impulses. Sample කරන මොහොතවල් වල signal එකට ගැළපෙන sizes තියෙන impulses එනවා.
+364|Time එකේ ගුණ කිරීම, spectra වල **convolution** එකක් (ලිස්සලා යන එකතුවක්) වෙනවා. Impulse train එකේ spectrum එකත් impulses train එකක්, size එක `1/T`, හැම `fs` එකකටම.
+365|**Time එකේ:** signal × impulse train = samples.
+366|**Frequency එකේ:** spectrum * impulses = ආයෙ ආයෙ එන spectrum එක.
+368|Time එකේ sample කරාම, frequency එකේ ආයෙ ආයෙ එනවා.
+369|Result එක
+370|Continuous time, discrete time දෙකේම inverse transforms පාවිච්චි කරලා මේක පෙන්නන්න පුළුවන් (tutorial 2 බලන්න):
+371|ඒ කියන්නේ sample කරපු signal එකේ spectrum එක තමයි, `1/T` වලින් scale කරපු analogue spectrum එකේ **copies**, `fs = 1/T` වල හැම ගුණාකාරයකදීම (ඒ කියන්නේ `ωs = 2π/T`).
+374|Discrete-time signals වලට තියෙන Fourier transform එක.
+376|`T` දුරින් තියෙන unit impulses.
+378|Time එකේ ගුණ කිරීමට ගැළපෙන, spectra වලට කරන operation එක.
+379q|Sample කරපු signal එකක spectrum එක පේන්නේ කොහොමද?
+380q|Analogue spectrum එක, වෙනසක් නැතුව එක පාරයි
+381q|`fs` වල ගුණාකාර වල analogue spectrum එකේ copies
+382q|`fs` වල තනි impulse එකක්
+383q|Sampling වලින් spectrum එක හැම `fs` එකකටම ආයෙ එනවා.
+384q|Time domain එකේදී analogue signal එකයි impulse train එකයි එකතු වෙන්නේ කොහොමද?
+385q|ගුණ කරලා
+386q|එකතු කරලා
+387q|අඩු කරලා
+388q|බෙදලා
+389q|Ideal sampling වලදී ඒ දෙක ගුණ කරනවා; ඒවයේ spectra convolve වෙනවා.
+390q|Inverse DTFT integral එක ගන්නේ `θ` වල මොන පරාසයකද?
+391q|Pair එක දීලා තියෙන්නේ `-π ≤ θ ≤ π` එක්ක.
+392q|Copies scale වෙන්නේ මොන factor එකෙන්ද?
+393|Signal එකක වෙනස්කම් අල්ලගන්න බැරි තරම් හෙමින් sample කරාම **aliasing** වෙනවා. ඒක වුණොත් මුල් signal එක ආපහු ගන්න බෑ.
+394|Sampling theorem එක
+395|**Nyquist sampling theorem** එකෙන් කියන්නේ sampling frequency `fs` එක, signal එකේ ලොකුම frequency `fc` වගේ අඩුම ගානේ දෙගුණයක් වෙන්න ඕන කියලා.
+396|(මෙතන `fc` කියන්නේ signal එකේ ලොකුම frequency එක.)
+397|Case 1, theorem එක හරි
+398|`|ω| ≥ π/T` වලට `X(ω) = 0` (ඒ කියන්නේ `|f| ≥ fs/2`). Copies එකිනෙක උඩට එන්නේ නැතුව ළඟ ළඟ තියෙනවා. Digital spectrum එක analogue spectrum එක වගේමයි (උස `A` වෙනුවට `A/T`), හැම `fs` එකකටම ආයෙ එනවා.
+399|`f0` කියන්නේ fundamental region එකේ frequency එකක්. හැම `fk` එකක්ම ඒ region එකෙන් එළියේ ඒකේ copy එකක්.
+400|Figure 2.6 එකේ `θ`, `f` scales දෙක එකට දාලා තියෙනවා:
+401|Case 2, copies එකිනෙක උඩට එනවා
+402|දැන් signal එක `ω = 3π/(2T)` වෙනකන් යනවා, ඒක `π/T` ට උඩයි. `fs` මැද තියෙන copy එක base band එකට **fold** වෙනවා. ඒ උඩට ආපු කොටස තමයි aliasing.
+403|ඒක නොවෙන්න නම්, analogue signal එකේ band එක සීමා වෙලා තියෙන්න ඕන:
+404|සටහන: Figure 2.7 එකේ caption එකේ කියන්නේ ලොකුම frequency එක "larger than the sampling frequency" කියලා. Figure එකේ ඒක ලොකු sampling frequency එකෙන් **බාගයකට** වඩා.
+405|(අලුතෙන් දාපු) බලන්න: මෙතන ලොකුම frequency එක 3 kHz. `fs` move කරලා copies බලන්න.
+406|මතක තියාගන්න
+407|`fs/2` ගැළපෙන්නේ `θ = π` ට.
+408|`fs/2` කියන්නේ sampling rate `fs` එකකින් පටලැවිල්ලක් නැතුව පෙන්නන්න පුළුවන් ලොකුම frequency එක.
+409|`fs/2` ට **folding frequency** එක කියනවා.
+411|හෙමින් sample කරපු නිසා frequencies වෙන frequencies වලට fold වෙන එක.
+415|එක්තරා frequency එකකට උඩින් content නෑ.
+416q|Aliasing වෙන්නේ කවද්ද?
+417q|Signal එකට sampling rate එක අඩු වැඩි වෙද්දි
+418q|Sampling rate එක ගොඩක් වැඩි වෙද්දි
+419q|Signal එක bits ගොඩකින් quantise කරද්දි
+420q|Filter එකකින් වැඩි frequencies අයින් කරද්දි
+421q|Spectrum copies එකිනෙක උඩට එනවා.
+422q|`fs/2` ට කියන්නේ මොකක්ද?
+426q|ඊට උඩ frequencies ආපස්සට fold වෙනවා.
+427q|`f = fs/2` ට ගැළපෙන `θ` value එක මොකක්ද?
+428q|(අලුතෙන් දාපු example එකක්) Signal එකක ලොකුම frequency එක 4 kHz. Aliasing වෙන sampling rate එක මොකක්ද?
+433q|6 kHz එක `2 × 4 = 8` kHz ට අඩුයි.
+434|**Nyquist rate** එක කියන්නේ signal එකක ලොකුම frequency එක වගේ දෙගුණයක්: `fN = 2 fmax`.
+435|හැම frequency එකක්ම, `t` ඉස්සරහ තියෙන number එක `2π` වලින් බෙදපු එක.
+436|දෙවෙනි example එකක්
+437|හරියටම Nyquist rate එකෙන් sample කරමු
+438|`x(t) = 10 sin 300πt`, `fs = 300 Hz` ගමු.
+439|ඔයා sample කරන්නේ zero crossings වලදී, ඒ නිසා signal එක සම්පූර්ණයෙන්ම මඟ ඇරෙනවා.
+440|Samples ඔක්කොම zero.
+441|දැන් sine එකට phase `φ` එකක් දෙමු:
+442|ඒ නිසා `φ` එක 0 හරි `π` හරි නෙවෙයි නම්, samples ඔක්කොම zero නෙවෙයි.
+443|සටහන: notes වල මේ example එක ඉවර වෙන්නේ "If θ = 0 or θ = π, … are not all zero" කියලා. Equations වලින් පේන්නේ ඒකේ අනිත් පැත්ත: phase `φ` 0 හරි `π` හරි වෙද්දි samples ඔක්කොම zero.
+445|Signal එකේ ලොකුම frequency එක.
+447|Sinusoid එකක shift එකක්.
+448q|`3 cos 50πt + 10 sin 300πt - cos 100πt` වල Nyquist rate එක කීයද?
+449q|ලොකුම frequency එක 150 Hz.
+450q|`cos(12000πt)` වල frequency එක කීයද?
+454q|ඔයා `10 sin 300πt` එක `t = 0` ඉඳන් 300 Hz වලින් sample කරනවා. Samples මොනවද?
+455q|ඔක්කොම zero
+456q|ඔක්කොම 10
+457q|10, -10 මාරුවෙන් මාරුවට
+458q|මුල් curve එක වගේමයි
+459q|හැම sample එකක්ම වැටෙන්නේ `sin(πn) = 0` වලට.
+460q|(අලුතෙන් දාපු example එකක්) ඒ sampling rate එකෙන්ම phase `φ = π/2` නම්, samples මොනවද?
+461q|ඔක්කොම 5
+462|මේ signal එකේ Nyquist rate එක 12 kHz, ඒත් ඊට ගොඩක් අඩු `fs = 5 kHz` වලින් sample කරමු.
+463|Method 1, angles සරල කරන එක
+464|සම්පූර්ණ වට ගාණක් (`2πn`) එකතු කරාම හරි අඩු කරාම හරි sample එකක් වෙනස් වෙන්නේ නෑ.
+465|Method 2, හැම frequency එකක්ම move කරන එක
+466|Result එක `-fs/2` ත් `fs/2` ත් අතර එනකන් `fs` වල ගුණාකාරයක් අඩු කරන්න:
+467|Methods දෙකෙන්ම එකම `x[n]` එක එනවා.
+468|මුල් එක
+469|Sample කරාට පස්සේ
+475|ඔයාට ආපහු ලැබෙන දේ
+476|Ideal interpolation එකකින්, තියෙන්නේ 1 kHz, 2 kHz කොටස් විතරයි:
+477|මේක `x(t)` එකෙන් වෙනස්. Sampling rate එක අඩු නිසා aliasing වෙලා signal එක distort වුණා.
+479|වැඩි frequency එකක් fundamental region එකේදී මාරු වෙන frequency එක.
+481|Samples වලින් signal එකක් හරියටම ආයෙ හදන එක.
+482q|Aliased frequency එක හොයන formula එක මොකක්ද?
+483q|Result එක fundamental region එකට එනකන් `fs` වල ගුණාකාර අඩු කරන්න.
+484q|`fs = 5 kHz` නම් 3 kHz මොකක් වෙනවද?
+486q|Example එකේ 3, 10 amplitudes එකතු වෙලා 13 වෙන්නේ ඇයි?
+487q|6 kHz cosine එක 1 kHz වලට alias වෙනවා, ඒක පළවෙනි cosine එකේ frequency එකමයි
+488q|Quantisation එකෙන් ඒවා එකතු වෙනවා
+489q|Sample කරපු හැම amplitude එකක්ම එකට එකතු වෙනවා
+490q|3 kHz sine එක 1 kHz වලට alias වෙනවා
+491q|එකම frequency එකේ cosines දෙකක් එකතු වෙනවා: `3 + 10 = 13`.
+492q|(අලුතෙන් දාපු example එකක්) `fs = 8 kHz`, tone එකක් 5 kHz වල. ඒකේ aliased frequency එක කීයද?
+497|Digital spectrum එකක් අඳින්න, analogue spectrum එකේ copies හැම `fs` එකකටම දාන්න. Copies එකිනෙක උඩට එන තැන් වල aliasing තියෙනවා. ඊට පස්සේ axis එකට `θ` දාන්න, `f = fs` තියෙන්නේ `θ = 2π` වල.
+498|Example 1, එකිනෙක උඩට එන triangle එකක්
+499|`|X(f)|` කියන්නේ 0 වලදී peak එක 1 වෙන, ±3 kHz වලදී zero වෙන triangle එකක්. `fs = 2 kHz` වලින් sample කරන්න.
+500|උස `1/T` වෙන copies වල මැද 0, ±2 kHz, ±4 kHz, … වල.
+501|හැම copy එකක්ම දෙපැත්තට 3 kHz ගානේ පළලයි, ඒ නිසා ළඟ ඒවා ගොඩක් එකිනෙක උඩට එනවා.
+502|එකතු වුණු spectrum එක zigzag එකක්, peaks `θ = 0, ±2π` වලත්, පහළම තැන් `θ = ±π` වලත්.
+503|සටහන: notes වල figure එකේ peak එකට `1/T` කියලා ලකුණු කරලා. `1/T` කියන්නේ එක copy එකක උස. (අලුතෙන් දාපු විස්තරයක්) උඩට එන copies කෙලින්ම එකතු වෙනවා නම්, peaks `5/(3T)` ටත් පහළම තැන් `4/(3T)` ටත් එනවා.
+504|Example 2, band-pass signal එකක්
+505|Signal එක තියෙන්නේ 2 ත් 3 kHz ත් අතර විතරයි. `fs = 2 kHz` වලින් sample කරන්න.
+506|Positive band එක 0 ඉඳන් 1 kHz ට වැටෙනවා. Negative band එක -1 ඉඳන් 0 kHz ට වැටෙනවා. දෙක එකට `θ = 0` වලදී උස `A/T` වෙන, `θ = ±π` වලදී zero ට වැටෙන triangle එකක් හැදෙනවා. ඒක හැම `2π` කටම ආයෙ එනවා. මෙතන `A` කියන්නේ `|f| = 2` වල value එක (ඒ නිසා `A = 1`). මේ copies එකිනෙක උඩට එන්නේ නෑ.
+507|පාට කරපු කෑලි එන්නේ negative band එකෙන්.
+508|Steps ටික
+509|Analogue spectrum එක අඳින්න.
+510|හැම ගුණාකාරයකින්ම `k fs` ඒක shift කරන්න.
+511|`1/T` වලින් scale කරන්න.
+512|Copies එකිනෙක උඩට එන තැන් එකතු කරන්න.
+513|`θ` ලකුණු කරන්න: `fs/2` කියන්නේ `π`.
+515|Content එක තියෙන්නේ zero වලින් ඈත band එකක වෙන signal එකක්.
+517|`|X(θ)|`, sample කරපු signal එකේ spectrum එක.
+518q|Spectrum copies අතර දුර කොච්චරද?
+519q|`fs` වල හැම ගුණාකාරයකදීම copy එකක් එනවා.
+520q|`fs = 2 kHz` නම්, `f = 1 kHz` වලදී `θ` කීයද?
+521q|1 kHz කියන්නේ `fs/2`.
+522q|Example 2 එකේ `k = 1` නම්, 3 kHz වැටෙන්නේ කොහෙටද?
+526q|Example 1 එකේ aliasing වෙන්නේ ඇයි?
+527q|Signal එක 3 kHz වෙනකන් යනවා, ඒක `fs/2 = 1` kHz ට උඩයි
+528q|Peak එකේ උස 1
+529q|Spectrum එක symmetric
+530q|Signal එක 1 kHz ට යටයි
+531q|Folding frequency එකට උඩ content එක ළඟ copies උඩට එනවා.
+532|මේ lab එකෙන් practise කරන්නේ L13, L14, L15, L16.
+533|මේ තියෙන්නේ chapter එකේ exercise එක. මුලින්ම bit rate එකෙන් sampling rate එක හොයන්න ඕන.
+534|Sampling rate එකක්, digital frequencies දෙකක්, `x[n]` වලට terms දෙකක expression එකක්.
+535|සටහන: මේ page එකේ solution එක **lecture notes වලින් නෙවෙයි**. Notes වල exercise එක තියෙනවා, උත්තරයක් නෑ. මේ solution එක chapter එකේ method එකටම හැදුවේ.
+536q|Sample එකකට bits ගාණයි sampling frequency `fs` එකයි හොයන්න.
+537q|`x(t)` වල Nyquist rate එක හොයන්න. Aliasing තියෙනවද?
+538q|Discrete-time signal `x[n]` එකේ frequencies හොයන්න.
+539q|`x[n]` ලියන්න.
+540q|`1024 = 2^B`, bit rate = `fs × B`.
+541q|`fs/2` ට උඩ ඕනම frequency එකක් `f0 = fk - k fs` වලින් move කරන්න ඕන.
+542q|900 Hz tone එක පේන්නේ 100 Hz විදිහට. `cos(-a) = cos(a)` නිසා cosine එකකට ඒකේ sign එක වැදගත් නෑ. මේක lecture notes වලින් නෙවෙයි: notes වල exercise එක තියෙනවා, උත්තරයක් නෑ, ඒ නිසා මේ solution එක chapter එකේ method එකටම හැදුවේ.
+543|Process කරාට පස්සේ ගොඩක් වෙලාවට ආයෙ analogue signal එකක් ඕන වෙනවා, loudspeaker එකක් drive කරන්න හරි alarm එකක් දාන්න හරි වගේ. ඒ වැඩේ තමයි **digital-to-analogue (D/A) conversion**, signal recovery කියලත් කියනවා.
+544|Chain එක
+545|Low-pass filter එක තමයි **reconstruction** නැත්නම් **smoothing** filter එක.
+546|**Register** එකක් (පොඩි store එකක්) D/A input එක buffer කරනවා. ඊළඟ digital value එක එනකන් ඒකෙන් output එක එහෙමම තියාගන්නවා.
+547|පඩිපෙළ
+548|D/A එකට එන inputs, impulses පෙළක්. එකින් එක තත්පර `T` ක් තියාගන්නවා, ඒ නිසා output එකේ හැඩේ පඩිපෙළක් වගේ. මේක කරන D/A එකකට **zero-order hold** එකක් කියනවා.
+549|Output එකෙන් rectangular pulses වලින් analogue signal එක approximate කරනවා. හැම pulse එකකම උස, ඒකට ගැළපෙන signal value එකේ උස.
+551|Digital values analogue signal එකකට හරවනවා.
+553|දැන් තියෙන digital input එක තියාගන්නවා.
+555|හැම value එකක්ම තත්පර `T` ක් එහෙමම තියාගන්නවා.
+556q|Zero-order hold D/A converter එකක output එකේ හැඩේ මොකක්ද?
+557q|Smooth sine එකක්
+558q|හීන් impulses පෙළක්
+559q|Triangle wave එකක්
+560q|පඩිපෙළක්
+561q|හැම value එකක්ම තත්පර `T` ක් තියාගන්නවා.
+562q|D/A input එකේ register එකක් පාවිච්චි කරන්නේ ඇයි?
+563q|ඊළඟ digital input එක වෙනකන් output එක එහෙමම තියාගන්න
+564q|වැඩි frequencies අයින් කරන්න
+565q|Analogue signal එක sample කරන්න
+566q|Noise එකතු කරන්න
+567q|ඒකෙන් input එක buffer කරනවා.
+568q|හැම value එකක්ම කොච්චර වෙලා තියාගන්නවද?
+569q|තත්පර `fs`
+570q|තත්පර `2T`
+571q|තත්පර `T`
+572q|හැමදාටම
+573q|එක sampling period එකක්.
+574q|Chain එකේ D/A converter එකට පස්සේ එන්නේ මොකක්ද?
+575q|Anti-aliasing filter එකකුයි A/D converter එකකුයි
+576q|Low-pass reconstruction filter එකක්
+577q|Quantiser එකක්
+578q|Encoder එකක්
+579q|ඒකෙන් පඩිපෙළ smooth කරනවා.
+580|හැම value එකක්ම තියාගන්න එකෙන් signal එකේ spectrum එක වෙනස් වෙනවා. කොහොමද කියලා බලන්න, තියාගත්ත එක pulse එකක් ගමු.
+581|එක pulse එකක්
+582|Magnitude එකේ `|sin x / x|` හැඩයක් තියෙනවා, `x = ωT/2`. ඒක `ω = ±2π/T, ±4π/T, …` වලදී zero.
+583|සටහන: notes වල මේ expression එක ඉස්සරහයි Figure 2.9 එකේ peak එකෙයි `T/2` print වෙලා තියෙනවා. Integral එකෙන් එන්නේ `T`.
+584|බලපෑම
+585|Output spectrum එක `sin x / x` වලින් ගුණ වෙනවා. මේක low-pass filter එකක් වගේ වැඩ කරලා වැඩි frequencies ගොඩක් අඩු කරනවා. මේක amplitude distortion එකක්, **`sin x / x` distortion** නැත්නම් **aperture distortion** කියනවා. ඒක වෙන්නේ value එක තියාගන්න (hold කරන) නිසා.
+586|`fs/2` වලදී gain එක 4 dB විතර වැටිලා. Notes වල මේකට 36.4% විතර average error එකක් කියනවා.
+587|(අලුතෙන් දාපු විස්තරයක්) `f = fs/2` වලදී `x = π/2`, ඒ නිසා gain එක `2/π ≈ 0.64`. 36% විතර අඩු වීම කියන්නේ මේ frequency එකේ value එක.
+588|හදාගන්න විදිහ
+589|**Equalisation** පාවිච්චි කරන්න. Analogue කරන්න කලින්, amplitude response එකේ හැඩේ `x / sin x` වෙන **digital filter** එකක් හරහා signal එක යවන්න. Hold එකෙන් අඩු කරන දේ ඒකෙන් කලින්ම වැඩි කරනවා.
+590|අලුතෙන් දාපු sketch එකක්: hold එක, හදන filter එක, ඒ දෙකේ product එක.
+592|Hold එක නිසා වෙන `sin x / x` amplitude අඩු වීම.
+594|Distortion එකක් කපන්න ඒකේ අනිත් පැත්තේ හැඩේ දාන එක.
+595q|`sin x / x` distortion වෙන්නේ මොකක් නිසාද?
+596q|Quantisation rounding නිසා
+597q|A/D converter එකේ aliasing නිසා
+598q|DAC එක value එක තියාගන්න (hold කරන) නිසා
+599q|Register එකෙන් bits නැති වෙන නිසා
+600q|හැම rectangular pulse එකකම spectrum එකේ හැඩේ sinc එකක්.
+601q|`fs/2` වලදී gain එක කොච්චර විතර වැටිලාද?
+602q|Function එක zero වලදී තියෙන value එකට වඩා 4 dB විතර පහළට වැටෙනවා.
+603q|හදන digital filter එකේ හැඩේ මොකක් වෙන්න ඕනද?
+604q|ඒක distortion එකේ inverse එක.
+605q|මෙතන `sin x / x` වල `x` කියන්නේ මොකක්ද?
+606q|Notes වල `x = ωT/2` කියලා define කරනවා.
+607|D/A output එක තාම ඔයාට ඕන signal එක නෙවෙයි.
+608|ඉතුරු වෙලා තියෙන දේ
+609|D/A output එකේ ඕන frequencies තියෙනවා, ඒ එක්කම sampling frequency එකේ ගුණාකාර වල අනවශ්‍ය වැඩි frequencies ත් තියෙනවා.
+610|Filter එකේ වැඩේ
+611|Output filter එකෙන් පඩි smooth කරලා, ඒකෙන් අනවශ්‍ය වැඩි frequencies අයින් කරනවා. ඒකට **reconstruction filter** නැත්නම් **anti-imaging filter** කියනවා. පොදුවේ ඒකේ requirements, anti-aliasing filter එකේ ඒවා වගේමයි.
+612|Filters දෙක
+614|කොහෙද
+615|වැඩේ
+617|A/D එකට කලින්
+618|Aliasing අඩු කරන්න input එකේ band එක සීමා කරනවා.
+620|D/A එකට පස්සේ
+621|පඩි smooth කරලා වැඩි frequencies අයින් කරනවා.
+623|`fs` වල ගුණාකාරයක තියෙන අනවශ්‍ය spectrum copy එකක්.
+625|Reconstruction filter එකට තව නමක්.
+626q|D/A output එකේ අනවශ්‍ය components එන්නේ කොහෙද?
+627q|Sampling frequency එකේ ගුණාකාර වල
+628q|0 Hz වල විතරයි
+629q|Signal band එකට යටින් විතරයි
+630q|Bit ගාණේ ගුණාකාර වල
+631q|`fs` වල ගුණාකාර වටේ spectrum එකේ copies එනවා.
+632q|Reconstruction filter එක මොන වර්ගයේ filter එකක්ද?
+636q|ඕන අඩු frequencies තියාගෙන වැඩි ඒවා අයින් කරනවා.
+637q|Reconstruction filter එකට සමාන requirements තියෙන filter එක මොකක්ද?
+638q|`x / sin x` digital filter එක
+639q|High-pass filter එකක්
+640q|Sample and hold එක
+641q|Anti-aliasing filter එක
+642q|Notes වල කියන්නේ පොදුවේ ඒවයේ requirements සමානයි කියලා.
+643q|D/A output එකේ පඩි වලට filter එකෙන් කරන්නේ මොකක්ද?
+644q|තව තියුණු කරනවා
+645q|ගණන් කරනවා
+646q|Smooth කරනවා
+647q|උස දෙගුණ කරනවා
+648q|වැඩි frequencies අයින් කරාම පඩිපෙළ smooth වෙනවා.
+649|**Bit rate** එක කියන්නේ හැම තත්පරේකටම හැදෙන හරි යවන හරි bits ගාණ.
+650|Examples තුනක්
+651|සටහන: notes වල (a) ට තියෙන diagram එකේ `fs = 8,000 kHz` කියලා තියෙනවා. ඒක 8,000 Hz වෙන්න ඕන.
+665|මේ chapter එක ඉවර වෙද්දි ඔයා මේවා දැනගෙන ඉන්න ඕන:
+666|Analogue ඉඳන් digital ට ගිහින් ආපහු එන block diagram එක, හැම block එකකින්ම කරන දේ.
+667|Amplitude quantisation, quantisation error, SQNR හදන විදිහ.
+668|Fourier transform එකයි ඒකේ inverse එකයි.
+669|Sample කරාට පස්සේ analogue spectrum එකයි digital spectrum එකයි අතර සම්බන්ධය.
+670|DTFT එකයි ඒකේ inverse එකයි.
+671|Sampling theorem එකයි Nyquist frequency එකයි.
+672|ඇඳපු magnitude spectra වලින් aliasing පෙන්නන විදිහ.
+673|D/A conversion එකයි reconstruction filter එකේ වැඩෙයි.
+674|Aliased frequencies: `f0 = fk - k fs`, `fk` කියන්නේ Nyquist frequency එකෙන් එළියේ තියෙන frequency එකක්.
+675|තත්පරේකට bits ගාණ.
+677|Pulse Code Modulation: samples binary codes විදිහට යවන එක.
+678q|Bit rate එක හොයන්නේ කොහොමද?
+679q|තත්පරේකට samples `fs` ක් තියෙනවා, හැම එකකම ඒ bits ගාණ තියෙනවා.
+680q|Example එකේ telephone PCM වල bit rate එක කීයද?
+685q|Telephone speech වල components අයින් කරන්නේ මොන frequency එකට උඩින්ද?
+688q|8 kHz වලින් sample කරන්න කලින් speech එක 0–3.4 kHz වලට filter කරනවා.
+689q|(අලුතෙන් දාපු example එකක්) 10-bit converter එකක් 2 kHz වලින් sample කරනවා. Bit rate එක කීයද?
+694|මේ lab එකෙන් practise කරන්නේ L18, L19, L20, L21.
+695|Digital signal එකක් loudspeaker එකකට යනකන් ඒක දිගේ ගිහින්, ඊට පස්සේ bits කීයක් ඕනද කියලා ඔයා බලනවා.
+696|තියාගත්ත values පහක list එකක්, gains හතරක්, එක bit rate එකක්, එක bit ගාණක්, filter එකක නම.
+697q|A ට, හැම කාල පරාසයකටම zero-order hold output `ŷ(t)` දෙන්න.
+698q|B ට, `x = ωT/2 = πf/fs` එක්ක frequencies දෙකටම gain `sin x / x` හොයන්න.
+699q|B ට, frequencies දෙකේදීම හදන filter එකට ඕන gain එක හොයන්න.
+700q|C ට, bit rate එක හොයන්න.
+701q|D ට, bits ගාණ හොයන්න.
+702q|`ŷ(t)` වලින් පඩි අයින් කරන්නේ මොන filter එකෙන්ද කියන්න.
+703q|හැම value එකක්ම `nT` ඉඳන් `(n+1)T` වෙනකන් තියෙනවා.
+704q|2 kHz වලදී `x` එක `π/4`, 4 kHz වලදී `π/2`. හදන gain එක `1` එක hold gain එකෙන් බෙදපු එක.
+705q|Frequency එක වැඩි වෙද්දි hold එකෙන් වැඩිපුර අඩු වෙනවා, ඒ නිසා හදන filter එකෙන් එතන වැඩිපුර වැඩි කරන්න ඕන.
+708|මේ chapter එකෙන් digital signal processing system එකක් හරහා signal එකක් යන විදිහ බලනවා: filter කරලා, sample කරලා, quantise කරලා, process කරලා, ආපහු analogue signal එකකට හරවනවා. Fourier transform එක, sample කරපු signal එකක spectrum එක, aliasing ත් මේකේ තියෙනවා. මේක ඉවර වුණාම ඔයාට quantisation noise හදන්න, sampling rate එකක් තෝරන්න, aliased frequencies හොයන්න, signal එකක් ආපහු ගන්න විදිහ පැහැදිලි කරන්න පුළුවන්.
+709|Source එක: Professor Eliathamby Ambikairajah (UNSW) හදපු, Dr. T. Thiruvaran වෙනස් කරලා ඉගැන්නුව lecture notes. Contents page එකේ "Problem Sheet 2" එකක් තියෙනවා, ඒත් PDF එකේ ඒක නෑ, ඒ නිසා මෙතන ඒක නෑ.

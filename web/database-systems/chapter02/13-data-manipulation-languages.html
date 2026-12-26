@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L13 Data Manipulation Languages · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="13-data-manipulation-languages">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A <strong>Data Manipulation Language (DML)</strong> specifies retrievals and updates.</p>
+
+<h2>Two ways to use DML</h2>
+<ul>
+<li><strong>Stand-alone:</strong> you apply DML commands directly. This is called a <strong>query language</strong>.</li>
+<li><strong>Embedded:</strong> DML commands (a <strong>data sublanguage</strong>) sit inside a general-purpose programming language, called the <strong>host language</strong>. Examples are COBOL, C, C++ and Java.</li>
+</ul>
+<p>A library of functions can also be provided so a program can access the DBMS.</p>
+
+<h2>High-level (non-procedural) DML</h2>
+<p>SQL is an example. It is <strong>set-oriented</strong>: it works on a set of records at once. You say <strong>what</strong> data you want, not <strong>how</strong> to get it. These are also called <strong>declarative</strong> languages. They can be used stand-alone or embedded.</p>
+<pre data-lang="sql"><code>SELECT Course_name
+FROM COURSE
+WHERE Department = 'CS';</code></pre>
+<p>On the example data, this returns <code>Intro to Computer Science</code>, <code>Data Structures</code> and <code>Database</code>. (added example)</p>
+
+<h2>Low-level (procedural) DML</h2>
+<p>It retrieves data <strong>one record at a time</strong>. To get many records you need constructs such as loops, plus pointers that keep your position. It must be embedded in a programming language.</p>
+<pre data-lang="text"><code>go to the first COURSE record
+while there is a record:
+    if Department is CS: output Course_name
+    move to the next record</code></pre>
+<p>(added example, pseudocode)</p>
+
+<table class="tbl">
+<thead><tr><th>Feature</th><th>High-level</th><th>Low-level</th></tr></thead>
+<tbody>
+<tr><td>Also called</td><td>non-procedural, declarative</td><td>procedural</td></tr>
+<tr><td>Works on</td><td>sets of records</td><td>one record at a time</td></tr>
+<tr><td>You say</td><td>what</td><td>how</td></tr>
+<tr><td>Use</td><td>stand-alone or embedded</td><td>embedded only</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>DML</td><td>Data Manipulation Language</td></tr>
+<tr><td>Host language</td><td>The programming language that holds DML commands</td></tr>
+<tr><td>Data sublanguage</td><td>The DML embedded in a host language</td></tr>
+<tr><td>Query language</td><td>Stand-alone DML used directly</td></tr>
+<tr><td>Declarative</td><td>You say what you want, not how</td></tr>
+<tr><td>Procedural</td><td>You work record by record and say how</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does a declarative language specify?","options":["How to move pointers","What data to retrieve","Where the disk is","How to loop over records"],"answer":1,"why":"Declarative languages say what you want rather than how to get it."},
+{"q":"Which DML must be embedded in a programming language?","options":["High-level DML","A query language","SQL","Low-level DML"],"answer":3,"why":"Procedural DML needs loops and other constructs from a host language."},
+{"q":"You put SQL commands inside a Java program. What is Java here?","options":["The host language","The data sublanguage","The storage definition language","The query language"],"answer":0,"why":"The general-purpose language holding the DML is the host language."},
+{"q":"A procedural DML retrieves data:","options":["As whole sets in one command","Only as drawings","One record at a time","Only from views"],"answer":2,"why":"It needs loops and positioning pointers to get several records."}
+]</script>
+</body>
+</html>

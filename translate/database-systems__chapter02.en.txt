@@ -1,0 +1,599 @@
+# 01-what-a-data-model-is
+1|Before you build a database, you need a way to describe it. That way is called a data model.
+2|A **data model** is a set of concepts that describes three things:
+3|the **structure** of a database,
+4|the **operations** that work on that structure,
+5|certain **constraints** that the database should obey.
+6|Structure
+7|**Constructs** are the building blocks you use to define the structure. They typically include:
+8|**elements**, and their **data types**,
+9|groups of elements, such as an **entity**, a **record** or a **table**,
+10|**relationships** among these groups.
+11|For example, `Name` and `Class` are elements. Together with other elements they form a `STUDENT` group. (added example)
+12|Constraints
+13|A **constraint** is a restriction on what data is valid. Constraints must be enforced at all times.
+14|For example, "a grade must be one of `A`, `B`, `C`, `D` or `F`" is a constraint. (added example)
+15|<span class="tok hl"><b>Data model</b><small>the whole set of concepts</small></span> <span class="tok"><b>=</b></span> <span class="tok"><b>Structure</b><small>elements, data types, groups, relationships</small></span> <span class="tok"><b>+</b></span> <span class="tok"><b>Operations</b><small>retrieve, update</small></span> <span class="tok"><b>+</b></span> <span class="tok"><b>Constraints</b><small>rules for valid data</small></span>
+16|Data model
+17|Concepts that describe structure, operations and constraints of a database
+18|Construct
+19|A building block used to define the structure
+20|Element
+21|A single item of data, with a data type
+22|Relationship
+23|A link among groups of elements
+24|Constraint
+25|A restriction on valid data
+26q|Which three things does a data model describe?
+27q|Structure, operations and constraints
+28q|Users, programs and files
+29q|Tables, screens and reports
+30q|Storage, network and backup
+31q|A data model describes the structure, the operations on it, and the constraints it must obey.
+32q|Which of these is a group of elements?
+33q|A data type
+34q|A record
+35q|A constraint
+36q|An operation
+37q|Entity, record and table are examples of groups of elements.
+38q|When must constraints be enforced?
+39q|Only when data is first loaded
+40q|Only when the DBA checks
+41q|At all times
+42q|Only during retrievals
+43q|Constraints restrict valid data, and they must always hold.
+44q|What are constructs used for?
+45q|To speed up the computer
+46q|To print the data
+47q|To create user accounts
+48q|To define the database structure
+49q|Constructs are the building blocks of the structure.
+# 02-data-model-operations
+50|A data model does more than describe shapes. It also says what you can do with the data.
+51|What operations do
+52|Operations are used to specify **retrievals** (reading data) and **updates** (changing data). They do this by referring to the constructs of the data model, such as a record or a table.
+53|Two kinds of operations
+54|**Basic model operations** are generic. Examples are `insert`, `delete` and `update`. They work on any data.
+55|**User-defined operations** are made for one job. Examples are `compute_student_gpa` and `update_inventory`.
+56|Kind
+57|Basic model operation
+58|User-defined operation
+59|Retrieval
+60|Reading data from the database
+61|Update
+62|Changing data in the database
+63|A generic operation, such as `insert`
+64|An operation written for a specific job
+65q|Which is a user-defined operation?
+66q|It is built for one specific job. The others are basic model operations.
+67q|What are data model operations used to specify?
+68q|Retrievals and updates
+69q|Screen colours and fonts
+70q|Disk sizes and speeds
+71q|Job titles and duties
+72q|Operations say how data is read and changed.
+73q|How do operations point at the data?
+74q|By giving disk addresses only
+75q|By referring to the constructs of the data model
+76q|By naming the computer
+77q|By asking the DBA each time
+78q|Operations are written in terms of the model's constructs.
+79q|Which set holds only basic model operations?
+80q|These three are generic operations.
+# 03-kinds-of-data-models
+81|Data models differ in how close they are to people or to the machine.
+82|Conceptual data models
+83|**Conceptual** models (also called high-level or semantic) use concepts that are close to the way many users see data. They are also called **entity-based** or **object-based** data models.
+84|Physical data models
+85|**Physical** models (also called low-level or internal) describe how data is stored in the computer. These details are usually specified in an ad-hoc way, through DBMS design and administration manuals. **Ad-hoc** means each system does it its own way. (added example)
+86|Implementation data models
+87|**Implementation** models (also called representational) sit between the two above. Many commercial DBMSs use them. The **relational** data model is an example.
+88|Self-describing data models
+89|**Self-describing** models keep the description of the data together with the data values. Examples are **XML**, **key-value stores** and some **NOSQL** systems.
+90|Here the tags describe the values next to them. (added example)
+91|Conceptual (close to users)
+92|Implementation (in between, e.g. relational)
+93|Physical (close to storage)
+94|Self-describing
+95|Description + values together
+96|Conceptual data model
+97|Close to how users see data
+98|Physical data model
+99|Describes how data is stored
+100|Implementation data model
+101|In between; used by many commercial DBMSs
+102|Self-describing data model
+103|Description and values are kept together
+104q|Which category is closest to the way users see data?
+105q|Physical
+106q|Conceptual
+107q|Internal
+108q|Low-level
+109q|Conceptual models use concepts close to users. The other three names all mean the storage level.
+110q|The relational model is usually an example of which category?
+111q|Implementation
+112q|Implementation models, such as the relational model, are used in many commercial systems.
+113q|XML and key-value stores are examples of:
+114q|Entity-based data models
+115q|Schema diagrams
+116q|They combine the description of data with the data values.
+117q|Which is another name for a physical data model?
+118q|Semantic
+119q|Representational
+120q|Object-based
+121q|Physical models are also called low-level or internal.
+# 04-sort-the-data-model-ideas
+122|This lab practises L1, L2, L3.
+123|You will sort short items into the right groups. This checks that you can tell the parts and the kinds of data models apart.
+124|Each item has exactly one label, and both operations are also marked basic or user-defined.
+125q|Label items 1 to 5 as Structure, Operation or Constraint.
+126q|For each operation, say if it is basic or user-defined.
+127q|Label items 6 to 9 with a data model category.
+128q|A rule about which values are allowed is a constraint. An action is an operation.
+129q|Ask who the description is closest to: the user, the DBMS product, or the disk. If the data carries its own description, it is self-describing.
+130q|Structure is what the data looks like, operations are what you do, and constraints are the rules. Model categories differ by how close they are to users or to storage.
+# 05-database-schemas
+131|A database has a description and it has data. This page is about the description.
+132|Schema
+133|A **database schema** is the description of a database. It includes descriptions of the structure, the data types and the constraints.
+134|Schema diagram and schema construct
+135|A **schema diagram** is a drawing that shows most aspects of a schema. "Most" matters: a diagram does not show everything.
+136|A **schema construct** is one component of the schema, or an object within it. `STUDENT` and `COURSE` are schema constructs.
+137|A university schema
+138|This is the schema diagram from the slides (Figure 2.1).
+139|STUDENT
+140|Name
+141|Student_number
+142|Class
+143|Major
+144|COURSE
+145|Course_name
+146|Course_number
+147|Credit_hours
+148|Department
+149|PREREQUISITE
+150|Prerequisite_number
+151|SECTION
+152|Section_identifier
+153|Semester
+154|Year
+155|Instructor
+156|GRADE_REPORT
+157|Grade
+158|A schema diagram: names and structure, no data.
+159|The diagram shows names only. It has no data in it.
+160|Database schema
+161|The description of a database
+162|Schema diagram
+163|A drawing of most aspects of a schema
+164|Schema construct
+165|A component of the schema, such as `STUDENT`
+166q|What is a database schema?
+167q|The data stored right now
+168q|A program that reads the database
+169q|A copy of the database
+170q|The schema describes structure, data types and constraints.
+171q|Which is a schema construct?
+172q|The grade `A`
+173q|`COURSE` is a component of the schema. The others are data values.
+174q|What does a schema diagram show?
+175q|Every row of every table
+176q|Most aspects of a database schema
+177q|The disk layout only
+178q|The list of users
+179q|It is an illustrative display of most aspects of a schema, not the data.
+180q|In Figure 2.1, which construct has `Prerequisite_number`?
+181q|`PREREQUISITE` holds `Course_number` and `Prerequisite_number`.
+# 06-database-states
+182|The schema is the description. The **state** is the data that is actually there.
+183|What a state is
+184|A **database state** is the actual data stored in the database at a particular moment in time. It is all the data, its content.
+185|A state is also called a **database instance**, **occurrence** or **snapshot**. The word <em>instance</em> is also used for single parts: a record instance, a table instance, an entity instance.
+186|Initial and valid states
+187|The **initial database state** is the state when the database is first loaded into the system.
+188|A **valid state** is a state that satisfies the structure and constraints of the database.
+189|An example state
+190|Part of the state shown in the slides (Figure 1.2):
+191|Schema versus state
+192|The schema changes very rarely. The state changes every time the database is updated.
+193|The schema is also called the **intension**. The state is also called the **extension**.
+194|Question
+195|State
+196|What it is
+197|description
+198|actual data
+199|How often it changes
+200|very rarely
+201|every update
+202|Other name
+203|intension
+204|extension
+205|Database state
+206|The data in the database at one moment
+207|Instance, occurrence, snapshot
+208|Other names for a state
+209|Initial state
+210|The state when first loaded
+211|Valid state
+212|A state that obeys structure and constraints
+213|Intension
+214|Another name for schema
+215|Extension
+216|Another name for state
+217q|You add a new row to `SECTION`. What changes?
+218q|The schema
+219q|The state
+220q|The data model
+221q|The state changes every time the database is updated. The structure stays the same.
+222q|Another name for the schema is:
+223q|Snapshot
+224q|Occurrence
+225q|Schema is the intension, and state is the extension.
+226q|What is a valid state?
+227q|A state that satisfies the structure and constraints
+228q|Any state saved on disk
+229q|Only the first state
+230q|A state with no empty tables
+231q|Validity means the data follows the database's structure and rules.
+232q|What is the initial database state?
+233q|The empty schema diagram
+234q|The state after the last update
+235q|The state before any design
+236q|The state when the database is first loaded
+237q|It is the state at the time the data is initially loaded into the system.
+# 07-check-the-database-state
+238|This lab practises L5, L6.
+239|You will look at changes to the university database. For each one, say what changes and whether the result is still valid.
+240|One change affects the schema. Four try to change the state, and two of those would make an invalid state.
+241q|For each change, say if it changes the schema or the state.
+242q|For each state change, say if the new state is valid.
+243q|For each invalid state, name the constraint it breaks.
+244q|New rows and new values change the state. A new column changes the description.
+245q|Check change 2 against C1 and change 4 against C2.
+246q|Data changes make new states. Changing the description changes the schema. Since constraints must be enforced at all times, the system should not accept changes 2 and 4.
+# 08-three-schema-levels
+247|One database can be described at three levels. This idea is called the **three-schema architecture**.
+248|Why it was proposed
+249|It was proposed to support two DBMS features:
+250|**program-data independence** (programs do not depend on how data is stored),
+251|**multiple views** of the data.
+252|Commercial DBMS products do not use it explicitly. It is still useful to explain how database systems are organised.
+253|The three levels
+254|The **internal schema** describes physical storage structures and access paths, such as **indexes**. It typically uses a physical data model.
+255|The **conceptual schema** describes the structure and constraints of the whole database, for a community of users. It uses a conceptual or an implementation data model.
+256|The **external schemas** describe the various **user views**. They usually use the same data model as the conceptual schema.
+257|An **index** is an extra structure that helps find data faster. (added example)
+258|The picture
+259|End users look at external views. Those views connect to one conceptual schema. That connects to one internal schema, which sits on the stored database.
+260|Figure 2.2: The three-schema architecture
+261|Three-schema architecture
+262|Describing a database at internal, conceptual and external levels
+263|Internal schema
+264|Physical storage and access paths
+265|Conceptual schema
+266|Structure and constraints of the whole database
+267|External schema
+268|A user view
+269|Access path
+270|A way to reach stored data, such as an index
+271q|Which schema describes indexes?
+272q|View schema
+273q|The internal schema describes physical storage structures and access paths.
+274q|Which schema describes the whole database for a community of users?
+275q|One external schema
+276q|Physical schema
+277q|The conceptual schema covers the structure and constraints of the whole database.
+278q|Which is a goal of the three-schema architecture?
+279q|Faster processors
+280q|Support of multiple views of the data
+281q|Removing all constraints
+282q|Storing data without a schema
+283q|It supports program-data independence and multiple views.
+284q|Which statement is true?
+285q|Every commercial DBMS uses it exactly
+286q|It has only one external schema
+287q|It describes only disk storage
+288q|It is not explicitly used in commercial products but helps explain database organisation
+289q|It is mainly a useful way to explain how a database system is organised.
+# 09-mappings-between-levels
+290|The three levels describe the same data in different ways. The DBMS needs a way to move between them.
+291|What a mapping does
+292|**Mappings** among the schema levels transform requests and data. There are two:
+293|the **external/conceptual** mapping,
+294|the **conceptual/internal** mapping.
+295|Going down and coming back
+296|A program refers to an external schema. The DBMS maps its request down to the internal schema to run it.
+297|The data found at the internal level is then reformatted to match the user's external view. For example, the results of an SQL query are formatted for display in a Web page.
+298|Program asks using an external view
+299|DBMS maps to conceptual schema
+300|DBMS maps to internal schema and runs it
+301|Data is read
+302|Data is reformatted to the external view
+303|Mapping
+304|A translation of requests and data between two schema levels
+305|External view
+306|The data as one group of users sees it
+307q|Why are mappings needed?
+308q|To transform requests and data between schema levels
+309q|To draw maps of the servers
+310q|To delete old data
+311q|To create new users
+312q|Each level describes data differently, so requests and results must be translated.
+313q|Which schema do programs refer to?
+314q|External
+315q|Programs work with an external schema, and the DBMS maps the request down.
+316q|What happens to data read from the internal level?
+317q|It becomes the new conceptual schema
+318q|It is shown exactly as stored
+319q|It is reformatted to match the user's external view
+320q|It is moved to another disk
+321q|The result must look the way the user's view expects.
+322q|Which pair names the two mappings?
+323q|External/internal and user/disk
+324q|Schema/state and state/instance
+325q|DDL/DML and SDL/VDL
+326q|External/conceptual and conceptual/internal
+327q|Each mapping joins two neighbouring levels.
+# 10-data-independence
+328|Databases change over time. **Data independence** means you can change one level without rewriting the level above it.
+329|Logical data independence
+330|This is the ability to change the **conceptual** schema without changing the **external** schemas and their application programs.
+331|Physical data independence
+332|This is the ability to change the **internal** schema without changing the **conceptual** schema.
+333|For example, you may reorganise file structures or create new indexes to improve performance.
+334|Only the mappings change
+335|In a DBMS that fully supports data independence, when a lower-level schema changes, only the **mappings** to the higher levels must change. The higher-level schemas stay the same.
+336|So application programs do not need to change, because they refer to the external schemas.
+337|Type
+338|You change
+339|Stays the same
+340|Logical
+341|conceptual schema
+342|external schemas and programs
+343|internal schema
+344|Change the conceptual schema without changing external schemas
+345|Change the internal schema without changing the conceptual schema
+346q|You add a new index to speed up searches, and the conceptual schema stays the same. This is:
+347q|A new external view
+348q|A new data model
+349q|The index is in the internal schema, and the level above does not change.
+350q|Logical data independence protects which of these from change?
+351q|External schemas and application programs
+352q|The internal schema
+353q|The stored files
+354q|The database state
+355q|You change the conceptual schema and the external level stays the same.
+356q|In a DBMS with full data independence, what changes when a lower-level schema changes?
+357q|All application programs
+358q|All external schemas
+359q|Only the mappings to the higher levels
+360q|Nothing at all, including mappings
+361q|The mappings absorb the change.
+362q|Why can application programs stay unchanged?
+363q|They refer to the internal schema
+364q|They never read data
+365q|They are rewritten automatically
+366q|They refer to the external schemas
+367q|The external schemas are unchanged, so the programs that use them still work.
+# 11-which-level-changed
+368|This lab practises L8, L9, L10.
+369|You are looking after the university database. For each change, find the level and decide what should stay the same.
+370|Each item has a level. Items 1 to 3 also have an independence type and a mapping.
+371q|For each item, name the schema level that changes: internal, conceptual or external.
+372q|For items 1 to 3, name the type of data independence that protects the level above.
+373q|For items 1 to 3, say which mapping may need to change.
+374q|Files and indexes are storage. A new element for the whole database is about structure. A view is for users.
+375q|Internal changes relate to physical independence. Conceptual changes relate to logical independence.
+376q|When a lower level changes, the mapping just above it absorbs the change, so the higher schema and the programs can stay as they are. Item 4 only adds a new external schema.
+# 12-data-definition-languages
+377|A DBMS has languages for two main jobs. A **Data Definition Language (DDL)** describes the database. A **Data Manipulation Language (DML)** works with the data. This page covers definition.
+378|DDL
+379|The DBA (database administrator) and database designers use the DDL to specify the **conceptual schema**. In many DBMSs, the DDL also defines the internal and external schemas (views).
+380|This SQL command defines a structure. It adds no data. (added example)
+381|SDL and VDL
+382|Some DBMSs have separate languages:
+383|**Storage Definition Language (SDL)** defines the internal schema.
+384|**View Definition Language (VDL)** defines the external schemas.
+385|SDL is typically provided as DBMS commands for the DBA and database designers.
+386|Language
+387|Defines
+388|conceptual schema (often internal and external too)
+389|SDL
+390|VDL
+391|external schemas (views)
+392|Data Definition Language
+393|Storage Definition Language, for the internal schema
+394|View Definition Language, for external schemas
+395|DBA
+396|Database administrator
+397q|What does the DDL mainly specify?
+398q|The conceptual schema
+399q|The rows to delete
+400q|The layout of Web pages
+401q|The user's password
+402q|The DBA and designers use it to specify the conceptual schema.
+403q|Which language defines the internal schema in some DBMSs?
+404q|DML
+405q|PHP
+406q|SDL is the storage definition language.
+407q|Which language defines user views in some DBMSs?
+408q|COBOL
+409q|VDL is the view definition language.
+410q|Who typically uses the DDL?
+411q|Only end users
+412q|Only mobile app users
+413q|Only the computer operator
+414q|The DBA and database designers
+415q|They are the people who define the database.
+# 13-data-manipulation-languages
+416|A **Data Manipulation Language (DML)** specifies retrievals and updates.
+417|Two ways to use DML
+418|**Stand-alone:** you apply DML commands directly. This is called a **query language**.
+419|**Embedded:** DML commands (a **data sublanguage**) sit inside a general-purpose programming language, called the **host language**. Examples are COBOL, C, C++ and Java.
+420|A library of functions can also be provided so a program can access the DBMS.
+421|High-level (non-procedural) DML
+422|SQL is an example. It is **set-oriented**: it works on a set of records at once. You say **what** data you want, not **how** to get it. These are also called **declarative** languages. They can be used stand-alone or embedded.
+423|On the example data, this returns `Intro to Computer Science`, `Data Structures` and `Database`. (added example)
+424|Low-level (procedural) DML
+425|It retrieves data **one record at a time**. To get many records you need constructs such as loops, plus pointers that keep your position. It must be embedded in a programming language.
+426|(added example, pseudocode)
+427|Feature
+428|High-level
+429|Also called
+430|non-procedural, declarative
+431|procedural
+432|Works on
+433|sets of records
+434|one record at a time
+435|You say
+436|what
+437|how
+438|Use
+439|stand-alone or embedded
+440|embedded only
+441|Data Manipulation Language
+442|Host language
+443|The programming language that holds DML commands
+444|Data sublanguage
+445|The DML embedded in a host language
+446|Query language
+447|Stand-alone DML used directly
+448|Declarative
+449|You say what you want, not how
+450|Procedural
+451|You work record by record and say how
+452q|What does a declarative language specify?
+453q|How to move pointers
+454q|What data to retrieve
+455q|Where the disk is
+456q|How to loop over records
+457q|Declarative languages say what you want rather than how to get it.
+458q|Which DML must be embedded in a programming language?
+459q|High-level DML
+460q|A query language
+461q|SQL
+462q|Low-level DML
+463q|Procedural DML needs loops and other constructs from a host language.
+464q|You put SQL commands inside a Java program. What is Java here?
+465q|The host language
+466q|The data sublanguage
+467q|The storage definition language
+468q|The query language
+469q|The general-purpose language holding the DML is the host language.
+470q|A procedural DML retrieves data:
+471q|As whole sets in one command
+472q|Only as drawings
+473q|One record at a time
+474q|Only from views
+475q|It needs loops and positioning pointers to get several records.
+# 14-dbms-interfaces
+476|An **interface** is the way a person or program talks to the DBMS. Different users need different ones.
+477|Main kinds
+478|**Stand-alone query language interfaces.** You type SQL at an interactive prompt, such as `SQL*Plus` in Oracle.
+479|**Programmer interfaces** for embedding DML in programming languages.
+480|**User-friendly interfaces.**
+481|**Mobile interfaces**, which let users do transactions with mobile apps.
+482|User-friendly interfaces
+483|**Menu-based** (Web-based): popular for browsing on the web.
+484|**Forms-based:** designed for naive users, who are used to filling in entries on a form. A **naive** user is one without database training. (added example)
+485|**Graphics-based:** point and click, drag and drop, or building a query on a schema diagram.
+486|**Natural language:** requests written in English.
+487|**Combinations:** for example, Web database interfaces use both menus and forms a lot.
+488|Interface
+489|How you use it
+490|Type SQL at an interactive prompt
+491|Programmer
+492|Embed DML in a programming language
+493|Menu-based
+494|Browse through menus on the web
+495|Forms-based
+496|Fill in entries on a form
+497|Graphics-based
+498|Point and click, drag and drop, or build a query on a schema diagram
+499|Natural language
+500|Write requests in English
+501|Mobile
+502|Do transactions with mobile apps
+503|The way you interact with the DBMS
+504|Forms-based interface
+505|You fill in entries on a form
+506|Graphics-based interface
+507|You point, click, drag or use a diagram
+508|Natural language interface
+509|You write requests in English
+510q|Which is a stand-alone query language interface?
+511q|A paper form
+512q|A C++ compiler
+513q|A schema diagram printout
+514q|You enter SQL directly at its interactive prompt.
+515q|Which interface suits naive users who are used to filling in entries?
+516q|Procedural DML
+517q|SDL commands
+518q|Embedded SQL
+519q|Forms-based interfaces are designed for this group.
+520q|Specifying a query on a schema diagram belongs to which interface?
+521q|Stand-alone SQL
+522q|Procedure call
+523q|It uses a visual diagram, like point and click.
+524q|A user types "Show me all CS courses" in English. This is:
+525q|A menu-based interface
+526q|A forms-based interface
+527q|A programmer interface
+528q|A natural language interface
+529q|Natural language interfaces accept written English requests.
+# 15-programming-language-access
+530|Programmers need to use DML from inside their programs. There are several approaches.
+531|Embedded approach
+532|You write database commands inside the program code. Examples are **embedded SQL** for C and C++, and **SQLJ** for Java.
+533|Procedure call approach
+534|The program calls functions from an **API** (application programming interface). Examples are **JDBC** for Java, and **ODBC** (Open Database Connectivity) for other programming languages.
+535|Database programming language approach
+536|The language is built around the database. Oracle has **PL/SQL**, a programming language based on SQL. SQL and its data types are built-in parts of it.
+537|Scripting languages
+538|**PHP** and **Python** are used to write database programs.
+539|The slide calls PHP "client-side scripting" and Python "server-side scripting". Note: PHP normally runs on the server, so check this point with your lecturer.
+540|Approach
+541|Embedded
+542|embedded SQL, SQLJ
+543|JDBC, ODBC
+544|Database programming language
+545|PL/SQL
+546|Scripting
+547|PHP, Python
+548|SQL written inside program code
+549|API
+550|Application programming interface: functions a program can call
+551|JDBC
+552|API for database access from Java
+553|ODBC
+554|Open Database Connectivity
+555|Oracle's programming language based on SQL
+556q|JDBC is an example of which approach?
+557q|A Java program calls JDBC functions through an API.
+558q|Which is used for the embedded approach in Java?
+559q|SQLJ
+560q|SQLJ embeds SQL in Java.
+561q|What is PL/SQL?
+562q|A Web browser
+563q|A storage device
+564q|It includes SQL and its data types as integral components.
+565q|What does ODBC stand for?
+566q|Online Data Backup Centre
+567q|Object Database Command
+568q|Open Disk Block Control
+569q|ODBC is an API for database access.
+# 16-pick-the-right-tool
+570|This lab practises L12, L13, L14, L15.
+571|Each job below needs one tool. Pick it and give a short reason.
+572|Eight matches, two approach names and one short explanation.
+573q|Match each job to one choice. Use each choice once.
+574q|For jobs 4 and 7, name the programming approach.
+575q|For job 5, say if SQL here is declarative or procedural, and why.
+576q|Start with the definition jobs: which level does each one describe?
+577q|Calling functions is the procedure call approach. A language built on SQL is the database programming language approach.
+578q|SQL in job 5 is declarative: the analyst says what data is wanted, not how to retrieve it. Definition languages match schema levels: DDL for conceptual, SDL for internal, VDL for external.
+# index
+579|Ch2 · Database Systems
+580|Database System Concepts and Architecture
+581|This chapter explains how a database is described: data models, schemas and states. It then shows the three-schema architecture, data independence, and the languages and interfaces of a DBMS. After it, you can say which level a change happens on and pick the right language or interface for a job.
+582|Note: the slide outline also lists History of Data Models, Database System Utilities and Tools, Centralized and Client-Server Architectures, and Classification of DBMSs. This PDF has no slides for those topics, so they are not planned here.

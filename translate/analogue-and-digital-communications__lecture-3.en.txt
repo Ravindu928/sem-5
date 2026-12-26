@@ -1,0 +1,379 @@
+# 01-recover-the-message
+1|A radio signal carries your message on a fast wave called the **carrier**. At the receiver you want the message back. That job is called **demodulation**.
+2|What demodulation does
+3|**Demodulation** recovers the original message from a modulated signal. A **modulated signal** is a carrier that has been changed by the message.
+4|In **AM** (amplitude modulation), the message changes the height (the amplitude) of the carrier.
+5|The message hides in the envelope
+6|A conventional AM signal looks like this:
+7|<span class="tok hl"><b>A<sub>c</sub> [1 + k<sub>a</sub> m(t)]</b><small>envelope</small></span> <span class="tok"><b>cos(2π f<sub>c</sub> t)</b><small>carrier cosine</small></span>
+8|`m(t)` is the message.
+9|`A_c` is the carrier amplitude.
+10|`f_c` is the carrier frequency.
+11|`k_a` sets how strongly the message changes the amplitude. (added note)
+12|The part `A_c [1 + k_a m(t)]` is the **envelope**. It is the outline that touches the peaks of the carrier. It changes slowly compared with the carrier. The message is contained in it.
+13|Follow the outline
+14|An **envelope detector** is a circuit that follows this outline. Its output is:
+15|The `≈` sign means "approximately equal". The output follows the envelope closely, so it has the shape of your message.
+16|The detector keeps the outline and drops the fast carrier.
+17|Demodulation
+18|Recovering the message from a modulated signal
+19|Carrier
+20|The high-frequency wave that carries the message
+21|Envelope
+22|The slowly varying outline of the AM signal
+23|Envelope detector
+24|A circuit that follows the envelope
+25q|What does demodulation do?
+26q|Adds a carrier to the message
+27q|Recovers the original message from a modulated signal
+28q|Raises the carrier frequency
+29q|Removes the message and keeps the carrier
+30q|Demodulation gets the original message back from the modulated signal.
+31q|In conventional AM, where is the message contained?
+32q|In the carrier frequency
+33q|In the phase of the carrier
+34q|In the slowly varying envelope
+35q|In the value of `A_c` alone
+36q|The message changes the amplitude, so it shows up in the envelope `A_c[1 + k_a m(t)]`.
+37q|Which part of `s(t) = A_c[1 + k_a m(t)] cos(2π f_c t)` is the envelope?
+38q|The envelope is the amplitude term that multiplies the carrier cosine.
+39q|What is the approximate output of an envelope detector?
+40q|The detector follows the outline of the AM signal, which is the envelope.
+# 02-when-detection-works
+41|An envelope detector is simple, but it does not work on every AM signal. Two things must be true.
+42|A much faster carrier
+43|The carrier frequency must be much higher than the message bandwidth:
+44|`W` is the highest frequency in the message. `≫` means "much larger than".
+45|When the carrier is much faster, its peaks come close together. The outline is then easy to follow. (added note)
+46|No overmodulation
+47|The AM signal must not be **overmodulated**. For a sinusoidal message (a single sine or cosine wave), this means:
+48|`μ` is the **modulation index**. It tells you how deep the modulation is. (added note)
+49|If the signal is overmodulated, the outline of the signal no longer has the shape of the message. A detector that follows the outline then gives the wrong shape. (added note)
+50|Condition
+51|Written as
+52|In words
+53|Fast carrier
+54|Carrier much higher than the highest message frequency
+55|`μ < 1` (sinusoidal AM)
+56|The envelope keeps the shape of the message
+57|The highest message frequency (message bandwidth)
+58|Overmodulation
+59|Modulation so deep that the envelope no longer matches the message
+60|Modulation index
+61q|What does `W` stand for here?
+62q|The carrier frequency
+63q|The highest message frequency
+64q|The output power
+65q|The load resistance
+66q|`W` is the highest frequency in the message.
+67q|Which condition must the carrier frequency satisfy?
+68q|The carrier must be much higher in frequency than the message bandwidth.
+69q|For sinusoidal AM, which modulation index suits an envelope detector?
+70q|Any value of `μ`
+71q|Successful operation needs `μ < 1`, so there is no overmodulation.
+72q|A sinusoidal AM signal has `μ = 1.3`. What is the problem?
+73q|The carrier is too slow
+74q|The message frequency is too low
+75q|The load resistor is missing
+76q|The signal is overmodulated
+77q|`μ` is larger than 1, so the signal is overmodulated and the detector cannot recover the message correctly.
+# 03-meet-the-circuit
+78|The envelope detector needs very few parts. The main three are a diode, a capacitor and a resistor.
+79|The parts
+80|The detector has a **series diode**, followed by a **parallel capacitor** and **load resistor**.
+81|Hover over or tap a part or its name to highlight it.
+82|`R_s` is the resistance in series with the AM source. (added note)
+83|The diode lets current flow in one direction only. (added note)
+84|`C` is the capacitor. It stores charge.
+85|`R_L` is the load resistor.
+86|"Series" means in the same single path. "Parallel" means side by side, across the same two points. (added note)
+87|Where the output is
+88|The output is measured across the parallel capacitor and load resistor. So the output is simply the capacitor voltage:
+89|Because of this, you study the detector by watching what the capacitor voltage does.
+90|Diode
+91|A part that conducts in one direction only
+92|Capacitor `C`
+93|A part that stores charge and holds a voltage
+94|Load resistor `R_L`
+95|The resistor across the output
+96|Source resistance in series with the input
+97q|How is the diode connected?
+98q|In series with the input
+99q|In parallel with the load resistor
+100q|Across the AM source
+101q|In parallel with the capacitor
+102q|The detector uses a series diode, followed by a parallel capacitor and resistor.
+103q|How are `C` and `R_L` connected to each other?
+104q|In series
+105q|Through a second diode
+106q|In parallel
+107q|They are not connected
+108q|The capacitor and load resistor sit side by side across the output.
+109q|Where is the output measured?
+110q|Across the diode
+111q|Across the parallel capacitor and load resistor
+112q|Across `R_s`
+113q|The output is taken across `C` and `R_L`.
+114q|Which equation is correct for this circuit?
+115q|The output is the capacitor voltage.
+# 04-charge-and-discharge
+116|The detector works by filling the capacitor at each carrier peak and then letting it drain slowly. This happens again and again.
+117|The four steps
+118|The input rises above the capacitor voltage. The diode **conducts** (switches ON). The capacitor charges rapidly towards the positive carrier peak.
+119|The input falls below the capacitor voltage. The diode switches **OFF**. It isolates the capacitor from the source.
+120|Between charging intervals, the capacitor **discharges** gradually through `R_L`.
+121|A later carrier peak exceeds the capacitor voltage. The diode conducts again and tops up the charge.
+122|The discharge equation
+123|While the diode is OFF, the capacitor voltage falls along an exponential curve:
+124|`t_0` is the instant the diode switches OFF.
+125|`v_C(t_0)` is the capacitor voltage at that instant.
+126|`R_L C` sets how fast the voltage falls. A larger `R_L C` means a slower fall.
+127|Following the envelope
+128|Repeated charging and discharging make the output follow the envelope.
+129|Look at the graph. The output jumps up at each carrier peak and then slides down a little. These small teeth stay close to the true envelope.
+130|Diode ON, charge
+131|Diode OFF
+132|Discharge through `R_L`
+133|Diode ON again
+134|Conduct
+135|The diode is ON and lets current flow
+136|Discharge
+137|The capacitor loses charge and its voltage falls
+138|The instant the diode switches OFF
+139q|When does the diode conduct?
+140q|When the input falls below the capacitor voltage
+141q|Only when the input is negative
+142q|When the input rises above the capacitor voltage
+143q|All the time
+144q|The diode switches ON when the input is higher than the capacitor voltage.
+145q|What happens when the diode switches OFF?
+146q|The capacitor is isolated from the source and discharges through `R_L`
+147q|The capacitor charges from the source
+148q|The capacitor voltage drops to zero at once
+149q|The load resistor is disconnected
+150q|With the diode OFF, the only discharge path is the load resistor.
+151q|Which expression describes the voltage during discharge?
+152q|The capacitor voltage decays exponentially with time constant `R_L C`.
+153q|Why does the output follow the envelope?
+154q|The diode stays ON all the time
+155q|The capacitor charges and discharges again and again
+156q|The resistor creates a new carrier
+157q|The capacitor holds its first peak for ever
+158q|Each peak tops up the capacitor, and the slow discharge lets the voltage come down when the peaks get smaller.
+# 05-trace-the-capacitor
+159|This lab practises L4.
+160|You follow one cycle of the detector with numbers. This shows how much the output drops between two peaks and when the diode turns ON again.
+161|`R_L C` is 100 µs and `v_C` falls to about 0.91 V, so the diode conducts again. With 100 kΩ, `v_C` falls only to about 1.43 V, so the drop is much smaller.
+162q|Find the time constant `R_L C`.
+163q|Find `v_C` 50 µs after `t_0`, if the diode stays OFF.
+164q|Say whether the diode conducts on the next carrier peak, and why.
+165q|Change `R_L` to 100 kΩ. Find `v_C` after 50 µs again.
+166q|Compare the two results. Which one has the smaller drop?
+167q|Multiply ohms by farads to get seconds.
+168q|Use `v_C(t) = v_C(t_0) · e^(−(t − t_0)/(R_L C))` with `t − t_0 = 50 µs`.
+169q|The diode conducts when the input is higher than the capacitor voltage.
+170q|A larger `R_L C` holds the voltage better between peaks. But the next peak in step 4 (1.45 V) is only just above 1.43 V. If the peaks fell faster than this, the capacitor could not keep up. You will meet this problem in L8.
+# 06-charge-fast-enough
+171|The capacitor has two different paths: one to charge and one to discharge. Each path has its own **time constant**.
+172|What a time constant is
+173|A **time constant** `τ` is resistance times capacitance. It tells you how fast a capacitor charges or discharges. A small `τ` means fast. A large `τ` means slow. (added note)
+174|The charging path
+175|While the diode conducts, the capacitor charges through `R_s` and the diode. `r_f` is the forward resistance of the diode, which is its resistance while it conducts. (added note)
+176|When `R_L ≫ R_s + r_f`:
+177|Note: the slide appears to print `R_L ≪ R_s + r_f` here. This is a likely typo. The approximation holds when `R_L` is much larger than `R_s + r_f`.
+178|Catch the peaks
+179|The capacitor must charge quickly enough to catch the carrier peaks. One carrier cycle lasts `{1//f_c}`. So you need:
+180|`≪` means "much smaller than".
+181|Two paths, two time constants.
+182|Time constant `τ`
+183|Resistance times capacitance; sets the speed
+184|Forward resistance of the diode
+185|Carrier period
+186|`{1//f_c}`, the time of one carrier cycle
+187q|What is the approximate charging time constant?
+188q|The capacitor charges through the source resistance and the diode resistance.
+189q|Which condition gives rapid charging?
+190q|The charging time constant must be much smaller than the carrier period.
+191q|Why must the capacitor charge quickly?
+192q|To catch the carrier peaks
+193q|To remove the diode from the circuit
+194q|To make the message frequency higher
+195q|To stop the capacitor from ever discharging
+196q|Each carrier peak is short, so the capacitor has little time to reach it.
+197q|When is `τ_(charge) ≈ (R_s + r_f) C` a good approximation?
+198q|When `C = 0`
+199q|When `R_L = 0`
+200q|When `R_L ≫ R_s + r_f`
+201q|When `f_c ≪ W`
+202q|A very large `R_L` takes almost no current while charging, so it has little effect on the charging time.
+# 07-discharge-just-right
+203|Charging should be fast. Discharging is different. It must be neither too fast nor too slow.
+204|The discharge time constant
+205|While the diode is OFF, the capacitor discharges through the load resistor:
+206|Two jobs at once
+207|The capacitor must:
+208|**keep** its voltage between carrier peaks, and
+209|still **follow** the message envelope when it falls.
+210|So `R_L C` has a lower limit and an upper limit:
+211|Read the two sides
+212|Left side, `{1//f_c} ≪ R_L C`: the discharge is much slower than one carrier cycle. The voltage does not drop much between peaks.
+213|Right side, `R_L C ≪ {1//W}`: the discharge is much faster than the quickest change in the message. The output can follow the envelope down.
+214|`{1//W}` is the period of the highest message frequency.
+215|`R_L C`, sets how fast the capacitor drains
+216|Period of the highest message frequency
+217q|What is the discharge time constant?
+218q|With the diode OFF, the capacitor discharges only through `R_L`.
+219q|Which condition is correct?
+220q|`R_L C` must sit between the carrier period and the shortest message period.
+221q|Why must `R_L C` be much larger than `{1//f_c}`?
+222q|So the capacitor charges faster
+223q|So the capacitor keeps its voltage between carrier peaks
+224q|So the message becomes overmodulated
+225q|So the diode never conducts
+226q|A slow discharge means only a small drop before the next peak arrives.
+227q|Why must `R_L C` be much smaller than `{1//W}`?
+228q|So the carrier frequency rises
+229q|So the capacitor never loses charge
+230q|So `R_s` can be ignored
+231q|So the output can follow a falling envelope
+232q|The capacitor must discharge fast enough to keep up with the envelope.
+# 08-ripple-and-clipping
+233|What goes wrong if you pick `R_L C` badly? There are two different faults, one on each side.
+234|Too small gives ripple
+235|If `R_L C` is too small, the capacitor discharges too much between carrier peaks. The output has a large **carrier ripple**.
+236|**Ripple** is the rapid fluctuation caused by repeated discharge and recharge.
+237|Too large gives diagonal clipping
+238|If `R_L C` is too large, the capacitor cannot discharge fast enough when the envelope falls. The result is **diagonal clipping**.
+239|**Diagonal clipping** is distortion caused by the output failing to follow the falling envelope. The output slides down in a slanted line while the envelope drops away below it. (added note)
+240|The trade-off
+241|A suitable `R_L C` keeps charge between peaks and also follows envelope changes. The output is then approximately the message envelope.
+242|Increasing `R_L C` reduces ripple, but it makes it harder to track the envelope on the way down.
+243|The limits on `R_L C` are approximate guides. The modulation depth also affects how well the detector tracks.
+244|Choice of `R_L C`
+245|Capacitor behaviour
+246|Output
+247|Too small
+248|Discharges excessively between carrier peaks
+249|Large carrier ripple
+250|Suitably chosen
+251|Retains charge between peaks and follows envelope changes
+252|Approximate message envelope
+253|Too large
+254|Cannot discharge fast enough when the envelope falls
+255|Diagonal clipping
+256|Output (solid) against the true envelope (dashed). Clipping is drawn a little clearer than on slide 8.
+257|Move the slider to change `R_L C` yourself.
+258|Ripple
+259|Rapid fluctuation from repeated discharge and recharge
+260|Distortion when the output cannot follow the falling envelope
+261|Modulation depth
+262|How strongly the message changes the carrier amplitude
+263q|`R_L C` is too small. What do you see at the output?
+264q|A perfectly smooth envelope
+265q|A higher message frequency
+266q|The capacitor drains too much between peaks, so the output jumps up and down.
+267q|What causes diagonal clipping?
+268q|The capacitor charging too quickly
+269q|The carrier frequency being too high
+270q|The capacitor discharging too slowly to follow the falling envelope
+271q|The capacitor discharging too fast between peaks
+272q|When the discharge is too slow, the output stays above the falling envelope.
+273q|What happens when you increase `R_L C`?
+274q|Ripple and tracking both improve
+275q|Ripple gets larger and tracking gets easier
+276q|Nothing changes
+277q|Ripple gets smaller but downward tracking gets harder
+278q|A slower discharge helps between peaks but hurts when the envelope falls.
+279q|Which statement about the time-constant inequalities is true?
+280q|They are approximate guides, and modulation depth also matters
+281q|They are exact limits for every signal
+282q|They only describe the charging path
+283q|They apply only when `μ > 1`
+284q|The slides call them approximate guides, because modulation depth also affects tracking.
+# 09-diagnose-the-output
+285|This lab practises L7 and L8 (and L2).
+286|You are given four designs. Use the limits on `R_L C` and the conditions for detection to predict what each output looks like.
+287|P has large ripple. Q has diagonal clipping. R is suitable. S is overmodulated, so the detector fails even though its `R_L C` is fine.
+288q|Work out `{1//f_c}` and `{1//W}`.
+289q|Work out `R_L C` for each design.
+290q|Label each design: large ripple, diagonal clipping, suitable, or overmodulated.
+291q|For P and Q, say whether `R_L` should go up or down.
+292q|`{1//20000} s` is 50 µs. Now do the same for `W`.
+293q|`R_L C` must lie between those two times. Also check `μ`.
+294q|The time constant is only one of the checks. The AM signal itself must also satisfy `μ < 1`. R is 4 times the carrier period and 5 times smaller than `{1//W}`, so expect a little ripple, as in any real detector.
+# 10-check-the-charging-path
+295|Now you test a real design. This page checks the charging path. The next page checks the discharge path.
+296|The design
+297|The full question asks for:
+298|(a) the charging time constant,
+299|(b) the carrier period,
+300|(c) whether charging is fast enough,
+301|(d) the discharging time constant,
+302|(e) the shortest message period,
+303|(f) whether the discharge time constant meets the detector requirement.
+304|This page does (a) to (c).
+305|Charging time constant
+306|The approximation is fine here, because `R_L = 10 kΩ` is much larger than `R_s + r_f = 100 Ω`. (added note)
+307|Carrier period and verdict
+308|Since `1 µs ≪ 50 µs`, the capacitor charges rapidly compared with the carrier period.
+309|Charging takes 1/50 of a carrier cycle.
+310|Carrier period, `{1//f_c}`
+311|Microsecond, one millionth of a second
+312|Microfarad, one millionth of a farad
+313q|Which resistances set the charging time here?
+314q|`R_L` only
+315q|`r_f` only
+316q|The capacitor charges through the source resistance and the diode.
+317q|What is `τ_(charge)` for `R_s = 75 Ω`, `r_f = 25 Ω` and `C = 10^-8 F`?
+318q|`(75 + 25) × 10^-8 = 10^-6 s`, which is 1 µs.
+319q|What is the period of a 20 kHz carrier?
+320q|`{1//20000} = 0.00005 s`, which is 50 µs.
+321q|Why is charging fast enough in this design?
+322q|1 µs is much larger than 50 µs
+323q|`R_L` is smaller than `R_s`
+324q|1 µs is much smaller than 50 µs
+325q|`W` is larger than `f_c`
+326q|The charging time constant is far shorter than one carrier period.
+# 11-check-the-discharge-path
+327|You use the same capacitor and check parts (d) to (f).
+328|Discharge time constant
+329|With `R_L = 10 kΩ` and `C = 10^-8 F`:
+330|The fastest message timescale
+331|With `W = 1 kHz`:
+332|Compare the three times
+333|The values are in the required order.
+334|In order is not the whole story
+335|The requirement uses `≪`, which means "much smaller than". Here the discharge time is only twice the carrier period. That is not a strong separation. So you should expect some **residual ripple** (ripple that is left over).
+336|Residual ripple
+337|Ripple that remains in the output
+338|Margin
+339|How far a value is from its limit (added note)
+340q|What is `τ_(discharge)` for `R_L = 10 kΩ` and `C = 0.01 µF`?
+341q|`10000 × 10^-8 = 10^-4 s`, which is 100 µs.
+342q|What is `{1//W}` when `W = 1 kHz`?
+343q|Which ordering does this design give?
+344q|Why is some ripple still expected?
+345q|`R_L C` is larger than `{1//W}`
+346q|The charging is too slow
+347q|The carrier period is longer than `R_L C`
+348q|`R_L C` is only twice the carrier period
+349q|Twice is not "much larger", so the voltage still drops noticeably between peaks.
+# 12-test-a-new-detector
+350|This lab practises L10 and L11.
+351|You get a new set of values. Answer the same six questions as in the worked example, then give your verdict on the design.
+352|Charging is fast enough. The discharge time constant is in the right order. The smaller margin is on the message side. With 100 kΩ the design fails and you expect diagonal clipping.
+353q|Find the charging time constant.
+354q|Find the carrier period.
+355q|Decide whether charging is fast enough.
+356q|Find the discharging time constant.
+357q|Find `{1//W}`.
+358q|Check `{1//f_c} ≪ R_L C ≪ {1//W}` and say which side has the smaller margin.
+359q|What happens if you change `R_L` to 100 kΩ?
+360q|Follow L10 for tasks 1 to 3 and L11 for tasks 4 to 6.
+361q|For each margin, divide the larger time by the smaller one.
+362q|The design with 20 kΩ keeps ripple low. Its weaker side is tracking: 2.5 times is not a strong separation, so with deep modulation the output may struggle to follow the falling envelope. `R_L = 20 kΩ` is also much larger than `R_s + r_f = 80 Ω`, so the charging approximation is valid.
+# index
+363|Ch3 · Analogue and Digital Communications
+364|AM Demodulation Using an Envelope Detector
+365|This chapter shows how a receiver gets the original message back from an AM signal. You learn how a diode, a capacitor and a resistor form an envelope detector, and how to pick their time constants. After it, you can check a detector design with numbers and spot ripple and diagonal clipping.
+366|Course: EC5020 Analogue &amp; Digital Communication. Lecturer: Miss Muhurdana Ravindran, Department of Electrical &amp; Electronic Engineering.

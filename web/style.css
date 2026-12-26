@@ -84,6 +84,11 @@ code, pre, .mono { font-family: var(--mono); }
 .theme:hover { border-color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--panel); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 14px var(--accent-soft); }
 .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme:active { transform: scale(.9); }
+.lang-switch { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+.lang-switch span { padding: 0 9px; line-height: 26px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.lang-switch .on { background: var(--accent); color: var(--accent-dark); }
+.lang-switch:hover { border-color: var(--accent); }
+.lang-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme svg { width: 19px; height: 19px; overflow: visible; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .theme:hover svg { transform: rotate(20deg); }
 .theme .icon, .theme .core, .theme .rays, .theme .bite { transform-origin: 12px 12px; transition: transform .65s cubic-bezier(.34,1.4,.64,1), opacity .35s; }
@@ -116,6 +121,7 @@ code, pre, .mono { font-family: var(--mono); }
 /* ---------- lesson layout ---------- */
 .lesson-grid { display: grid; grid-template-columns: 55fr 45fr; min-height: calc(100vh - 54px); }
 .reading { padding: 40px 48px 80px; }
+.lesson-grid > * { min-width: 0; } /* wide code and maths scroll inside their box, not the page */
 .reading > * { max-width: 620px; }
 .practice { position: sticky; top: 54px; align-self: start; height: calc(100vh - 54px); overflow: auto; padding: 28px 32px;
   border-left: 1px solid var(--border); background-color: var(--panel);
@@ -323,6 +329,28 @@ sup, sub { line-height: 0; }
 .pair.wide-right { grid-template-columns: 2fr 3fr; }
 @media (max-width: 700px) { .pair.wide-right { grid-template-columns: 1fr; } }
 
+/* ---------- set diagrams, outcome tiles, compare tables (hand-written SVG) ---------- */
+.fig svg.narrow { max-width: 420px; margin: 0 auto; }
+.fig .bad { fill: var(--error); }
+.fig .faded { opacity: .3; }
+.fig figcaption { text-align: center; font: 500 12px var(--mono); color: var(--muted); margin-top: 6px; }
+.tbl th.good { color: var(--accent); }
+.tbl th.bad { color: var(--error); }
+
+/* ---------- "n choose x" bracket ---------- */
+.binom { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; position: relative; margin: 0 2px; padding: 0 8px; line-height: 1.3; }
+.binom::before, .binom::after { content: ""; position: absolute; top: 0; bottom: 0; width: 5px; }
+.binom::before { left: 1px; border-left: 1.5px solid currentColor; border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.binom::after { right: 1px; border-right: 1.5px solid currentColor; border-radius: 0 100% 100% 0 / 0 50% 50% 0; }
+code:has(> .binom) { display: inline-block; vertical-align: middle; }
+
+/* ---------- schema diagram: one labelled row of column boxes per relation ---------- */
+.schema { margin: 16px 0 8px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.schema .rel + .rel { margin-top: 12px; }
+.schema b { display: block; margin-bottom: 4px; font: 700 12px var(--mono); color: var(--accent); }
+.reading .schema ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0 0 0 1px; }
+.reading .schema li { margin: -1px 0 0 -1px; padding: 3px 10px; border: 1px solid var(--dim); background: var(--panel); font: 500 12px var(--mono); color: var(--text); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .lesson-grid { grid-template-columns: 1fr; }
@@ -360,6 +388,7 @@ sup, sub { line-height: 0; }
   .level-wrap { flex: none; }
   .xpbar { width: 40px; }
 }
+@media (min-width: 481px) and (max-width: 1100px) { :lang(si) .nav-group { flex-basis: 230px; min-width: max-content; } } /* Sinhala labels are longer */
 @media (max-width: 480px) {
   .topbar { padding: 8px 10px; }
   .dd-group { flex-basis: 100%; }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L6 Database States · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="06-database-states">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The schema is the description. The <strong>state</strong> is the data that is actually there.</p>
+
+<h2>What a state is</h2>
+<p>A <strong>database state</strong> is the actual data stored in the database at a particular moment in time. It is all the data, its content.</p>
+<p>A state is also called a <strong>database instance</strong>, <strong>occurrence</strong> or <strong>snapshot</strong>. The word <em>instance</em> is also used for single parts: a record instance, a table instance, an entity instance.</p>
+
+<h2>Initial and valid states</h2>
+<ul>
+<li>The <strong>initial database state</strong> is the state when the database is first loaded into the system.</li>
+<li>A <strong>valid state</strong> is a state that satisfies the structure and constraints of the database.</li>
+</ul>
+
+<h2>An example state</h2>
+<p>Part of the state shown in the slides (Figure 1.2):</p>
+<pre data-lang="text"><code>COURSE
+Course_name                 Course_number  Credit_hours  Department
+Intro to Computer Science   CS1310         4             CS
+Data Structures             CS3320         4             CS
+Discrete Mathematics        MATH2410       3             MATH
+Database                    CS3380         3             CS
+
+SECTION
+Section_identifier  Course_number  Semester  Year  Instructor
+85                  MATH2410       Fall      04    King
+92                  CS1310         Fall      04    Anderson
+102                 CS3320         Spring    05    Knuth
+112                 MATH2410       Fall      05    Chang
+119                 CS1310         Fall      05    Anderson
+135                 CS3380         Fall      05    Stone
+
+GRADE_REPORT
+Student_number  Section_identifier  Grade
+17              112                 B
+17              119                 C
+8               85                  A
+8               92                  A
+8               102                 B
+8               135                 A
+
+PREREQUISITE
+Course_number  Prerequisite_number
+CS3380         CS3320
+CS3380         MATH2410
+CS3320         CS1310</code></pre>
+
+<h2>Schema versus state</h2>
+<p>The schema changes very rarely. The state changes every time the database is updated.</p>
+<p>The schema is also called the <strong>intension</strong>. The state is also called the <strong>extension</strong>.</p>
+
+<table class="tbl">
+<thead><tr><th>Question</th><th>Schema</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>description</td><td>actual data</td></tr>
+<tr><td>How often it changes</td><td>very rarely</td><td>every update</td></tr>
+<tr><td>Other name</td><td>intension</td><td>extension</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Database state</td><td>The data in the database at one moment</td></tr>
+<tr><td>Instance, occurrence, snapshot</td><td>Other names for a state</td></tr>
+<tr><td>Initial state</td><td>The state when first loaded</td></tr>
+<tr><td>Valid state</td><td>A state that obeys structure and constraints</td></tr>
+<tr><td>Intension</td><td>Another name for schema</td></tr>
+<tr><td>Extension</td><td>Another name for state</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"You add a new row to `SECTION`. What changes?","options":["The schema","The state","The data model","Nothing"],"answer":1,"why":"The state changes every time the database is updated. The structure stays the same."},
+{"q":"Another name for the schema is:","options":["Extension","Snapshot","Intension","Occurrence"],"answer":2,"why":"Schema is the intension, and state is the extension."},
+{"q":"What is a valid state?","options":["A state that satisfies the structure and constraints","Any state saved on disk","Only the first state","A state with no empty tables"],"answer":0,"why":"Validity means the data follows the database's structure and rules."},
+{"q":"What is the initial database state?","options":["The empty schema diagram","The state after the last update","The state before any design","The state when the database is first loaded"],"answer":3,"why":"It is the state at the time the data is initially loaded into the system."}
+]</script>
+</body>
+</html>

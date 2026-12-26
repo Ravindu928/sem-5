@@ -1,0 +1,624 @@
+# 01-signals-and-systems
+1|The words "signal" and "system" are used in many ways. This page gives you a simple way to think about both, using an electric circuit.
+2|A system and its signals
+3|One example of a **system** is an electric network. It is made of resistors, capacitors, inductors and energy sources.
+4|**Signals** are the voltages and currents in that network. So signals are functions of time. They are related to each other by a set of equations.
+5|Said more generally:
+6|A **signal** is a function of an **independent variable** (such as time) that represents a physical quantity.
+7|A **system** is a set of connected physical or mathematical parts. It processes input **excitations** to produce output **responses**.
+8|An example circuit
+9|Picture a loop with a voltage source, a resistor `R` and a capacitor `C`. The current in the loop is `i(t)`. The voltage across the capacitor is `vC(t)`.
+10|The whole circuit is the system.
+11|`i(t)` and `vC(t)` are signals.
+12|What system analysis is for
+13|The goal of **system analysis** is to find out how a system behaves, and what output response it gives, when you give it a specific input. The input is also called the **excitation**.
+14|It is often handy to draw a system as a simple box, sometimes called a **black box**. Inputs go in. Outputs come out.
+15|A system as a circuit, and a system as a box.
+16|Signal
+17|A function of an independent variable, such as time, that represents a physical quantity like a voltage or current.
+18|System
+19|Connected parts that process inputs to produce outputs, for example an electric network of resistors, capacitors, inductors and energy sources.
+20|Excitation
+21|A specific input given to a system.
+22|Response
+23|The output a system produces.
+24|System analysis
+25|Finding how a system behaves for a given input.
+26q|In the electric network example, which of these are the signals?
+27q|The resistors and capacitors
+28q|The voltages and currents
+29q|The wires and the box drawing
+30q|The energy sources only
+31q|Signals are the various voltages and currents in the network. The parts together form the system.
+32q|What is the objective of system analysis?
+33q|To find how the system behaves for a specific input
+34q|To count the parts in the circuit
+35q|To turn every signal into a constant
+36q|To remove the energy sources
+37q|System analysis determines the behaviour of a system subjected to a specific input or excitation.
+38q|What is another word the notes use for the input of a system?
+39q|Sample
+40q|Period
+41q|The notes speak of a specific "input or excitation".
+42q|How is a system often drawn in a general way?
+43q|As a graph of voltage against time
+44q|As a list of numbers
+45q|As a box with inputs and outputs
+46q|As a vertical arrow
+47q|A box with input and output arrows is a convenient schematic of any system.
+# 02-continuous-and-discrete-time
+48|There are two types of signals: continuous-time signals and discrete-time signals. The difference is in the time variable.
+49|Continuous-time signals
+50|A continuous-time signal is written `x(t)`, with round brackets. The **independent variable** `t` is the thing you choose freely, here time. It is continuous, so `x(t)` is defined for all real values of `t`.
+51|Discrete-time signals
+52|A discrete-time signal is defined only at separate (discrete) times. So its independent variable `n` takes only a discrete set of values: the integers. A discrete-time signal is a **sequence of numbers**. It is written `x[n]`, with square brackets.
+53|A person's body temperature is a continuous-time signal.
+54|Stock prices printed in the daily newspaper are a discrete-time signal.
+55|Voltages and currents, such as those in an analogue circuit, are usually shown as continuous-time signals. They can also be discrete-time signals if they are given only at a discrete set of values of `t`.
+56|Continuous time
+57|Discrete time
+58|Written
+59|Brackets
+60|round
+61|square
+62|Variable
+63|`t`, any real value
+64|`n`, integers only
+65|Defined
+66|for all `t`
+67|only at integer `n`
+68|body temperature
+69|daily newspaper stock prices
+70|Same shape. One is defined everywhere, one only at whole sample numbers.
+71|Independent variable
+72|The variable the signal depends on, such as `t` or `n`.
+73|Continuous-time signal
+74|A signal `x(t)` defined for all values of `t`.
+75|Discrete-time signal
+76|A signal `x[n]` defined only at discrete times; a sequence of numbers.
+77q|Which statement about a continuous-time signal `x(t)` is correct?
+78q|It is defined only for whole numbers `t`
+79q|It is a list of exactly 20 numbers
+80q|It is defined for all values of `t`
+81q|It is defined only for positive `t`
+82q|`t` is continuous and ranges from minus infinity to infinity, so `x(t)` is defined for all `t`.
+83q|Which of these is a discrete-time signal?
+84q|Stock prices printed in the daily newspaper
+85q|A person's body temperature
+86q|A smooth voltage that exists at every instant
+87q|A current known at all values of `t`
+88q|The newspaper gives one value per day, so the values exist only at discrete times.
+89q|What values can `n` take?
+90q|Any real number
+91q|Only positive integers
+92q|Only numbers between 0 and 1
+93q|Integers such as -2, -1, 0, 1, 2
+94q|`n` is discrete time and takes integer values, including negative ones.
+95q|When can a voltage be treated as a discrete-time signal?
+96q|Never, voltages are always continuous
+97q|When it is specified only at a discrete set of values of `t`
+98q|When it is larger than 1 volt
+99q|When it never changes
+100q|If you only specify the voltage at separate times, you have a discrete-time signal.
+# 03-sample-a-signal
+101|A discrete-time signal is often made by **sampling** a continuous-time signal. Sampling means taking the value of `x(t)` at chosen moments.
+102|The sampling rule
+103|If the samples are equally spaced in time, you replace `t` with `nT`.
+104|Remember the brackets:
+105|Square brackets `[ ]` mean a discrete-time signal.
+106|Round brackets `( )` mean a continuous-time signal.
+107|(added example) If `T = 0.1` s, then `fs = 1/0.1 = 10` Hz. Sample number `n = 3` is taken at `t = 0.3` s.
+108|Switch that closes `fs = 1/T` times per second
+109|Figure 1.4: Getting a discrete-time signal by sampling.
+110|Dashed: continuous x(t). Stems: sampled x[n] = x(nT).
+111|Reading a sampled sequence
+112|Sampling the curve in the picture at `t = -T, 0, T, 2T, 3T, 4T` gives this sequence:
+113|Sampling keeps the values at t = nT and nothing in between.
+114|So `x[-1] = 3.5`, `x[0] = 4`, `x[2] = 2` and `x[4] = 3.0`.
+115|Undefined is not zero
+116|`x[n]` is defined only for integer values of `n`. It is wrong to think that `x[1.5]` is zero. `x[1.5]` is simply **undefined**.
+117|Sampling formulas
+118|To sample a formula, write `nT` wherever you see `t`.
+119|Note: the lecture notes print the second answer as `10^(-nT) - 5e^(-0.5nT)`. The `e` after `10` is missing. It is fixed above.
+120|Sampling
+121|Forming `x[n]` by taking values of `x(t)` at chosen times.
+122|Sampling period `T`
+123|The time between two equally spaced samples.
+124|Sampling frequency `fs`
+125|`fs = 1/T`, the sampling rate.
+126|Sample number `n`
+127|The integer index of a sample.
+128q|With equally spaced samples, what is `x[n]`?
+129q|Equation (1.1) says `x[n] = x(t)` evaluated at `t = nT`.
+130q|If the sampling period is `T`, what is the sampling frequency?
+131q|The sampling frequency is the reciprocal of the sampling period.
+132q|What is `x[1.5]` for a discrete-time signal `x[n]`?
+133q|Undefined
+134q|Zero
+135q|The average of `x[1]` and `x[2]`
+136q|Equal to `x[1]`
+137q|`x[n]` is defined only for integer `n`. It is not zero in between, it is undefined.
+138q|You sample `x(t) = e^(at)` with period `T`. What is `x[n]`?
+139q|Replace `t` with `nT`, which gives `e^(anT)`.
+# 04-the-sampling-theorem
+140|How fast do you need to sample so that you lose nothing? The sampling theorem answers this.
+141|The theorem
+142|This rule is also called the **Nyquist–Shannon sampling criterion**.
+143|Let `fmax` be the highest frequency in an analogue signal `x(t)`. Sample it at a rate `fs` where:
+144|Then `x(t)` can be recovered **exactly** from its sample values, using an ideal **interpolation function** (a function that rebuilds the values between samples).
+145|Audio CDs
+146|Audio CDs use `fs = 44.1 kHz`. The generally accepted upper limit of human hearing for music is `fmax = 20 kHz`.
+147|Aliasing
+148|Sampling too slowly causes a problem called **aliasing**. The notes list it as a limitation to know about, and neither source explains it further. For now, remember that the sampling rate must be at least `2·fmax` to avoid it.
+149|(added example) A signal with `fmax = 4 kHz` needs `fs ≥ 8 kHz`.
+150|Reading a spectrum
+151|A **spectrum** is a plot of magnitude against frequency. To use the theorem, find the highest frequency where the signal still has content. That is `fmax`. Then double it.
+152|Find the highest frequency `fmax`
+153|Multiply by 2
+154|Sample at that rate or faster
+155|Quantity
+156|Audio CD value
+157|Highest frequency
+158|Minimum rate
+159|Rate used
+160|The highest frequency contained in the analogue signal.
+161|Sampling theorem
+162|Also called the Nyquist–Shannon criterion. If`fs ≥ 2·fmax`, the signal can be exactly recovered from its samples.
+163|Interpolation function
+164|The function used to recover `x(t)` from its samples.
+165|A limitation that appears when sampling is not fast enough.
+166|Spectrum
+167|A plot of magnitude against frequency.
+168q|A signal has highest frequency `fmax`. Which condition lets you recover it exactly?
+169q|The sampling theorem requires the sampling rate to be at least twice the highest frequency.
+170q|What sampling rate do audio CDs use?
+171q|44.1 kHz
+172q|20 kHz
+173q|40 kHz
+174q|22.05 kHz
+175q|CDs use 44.1 kHz, slightly more than twice the 20 kHz limit of hearing.
+176q|(added example) The highest frequency in a signal is 5 kHz. What is the minimum sampling frequency?
+177q|2.5 kHz
+178q|5 kHz
+179q|7.5 kHz
+180q|10 kHz
+181q|The minimum is `2 × 5 kHz = 10 kHz`.
+182q|What is used to recover `x(t)` from its sample values?
+183q|A derivative
+184q|An interpolation function
+185q|A unit impulse count
+186q|A longer sampling period
+187q|The theorem says `x(t)` can be exactly recovered using an interpolation function.
+# 05-practise-sampling
+188|This lab practises L3 and L4.
+189|You will use the sampling rule and the sampling theorem on small problems. Write your answers before you open the solution.
+190|Four values for task 1 (one of them is not a number), a formula in `n` and `T` with its value at `n = 0`, one letter with a reason, and two frequencies.
+191q|From A, write `x[0]`, `x[1]`, `x[3]` and `x[1.5]`.
+192q|From B, write `x[n]` for a sampling period `T`. Then find `x[0]`.
+193q|From C, choose the minimum sampling frequency needed to avoid aliasing: (a) 30 kHz, (b) 60 kHz, (c) 45 kHz, (d) none of the above.
+194q|From D, find the sampling frequency `fs`. Then find the highest signal frequency you can sample safely at this rate.
+195q|For A, count along from `n = -1`. For B, replace `t` with `nT`.
+196q|For C, `fmax` is where the spectrum ends, not where the axis ends. For D, use `fs = 1/T`, then `fs ≥ 2·fmax`.
+197q|`x[1.5]` is undefined because `n` must be an integer. In the spectrum, only the highest frequency with content matters. The 45 kHz mark is just part of the axis. The notes ask the spectrum question without printing an answer. The slides give it: `fs = 2 × 30 kHz = 60 kHz`.
+# 06-the-unit-step
+198|The **unit step** is a signal that is off before time zero and on from time zero. It is one of the basic building blocks, also called **elementary** signals or sequences.
+199|Continuous-time unit step
+200|The unit step is **discontinuous** at `t = 0`. That means it jumps there.
+201|Discrete-time unit step
+202|Sample the unit step, `u[n] = u(t)|t=nT`, and you get:
+203|(added example) `u[-2] = 0`, `u[0] = 1`, `u[5] = 1`.
+204|Look at the boundary
+205|The value at zero belongs to the "on" side. Both definitions use `≥ 0`. So `u(0) = 1` and `u[0] = 1`.
+206|Off for negative time, on from zero.
+207|Unit step `u(t)`
+208|1 for `t ≥ 0`, 0 for `t < 0`.
+209|Unit step sequence `u[n]`
+210|1 for `n ≥ 0`, 0 for `n < 0`.
+211|Discontinuous
+212|Has a sudden jump.
+213q|What is `u[0]`?
+214q|The definition gives 1 for `n ≥ 0`, and this includes `n = 0`.
+215q|What is `u(t)` for `t < 0`?
+216q|Before time zero the unit step is 0.
+217q|Where is the continuous-time unit step discontinuous?
+218q|At every integer `t`
+219q|Nowhere
+220q|It jumps from 0 to 1 at `t = 0`.
+221q|How is `u[n]` obtained from `u(t)`?
+222q|By differentiating `u(t)`
+223q|By delaying `u(t)` by one second
+224q|By doubling `u(t)`
+225q|By sampling `u(t)` at `t = nT`
+226q|`u[n] = u(t)` evaluated at `t = nT`.
+# 07-shift-a-signal
+227|You can move a signal left or right in time. This is the simplest way to change a signal. You will need it right away to combine unit steps.
+228|The shift rule
+229|Shift `x[n]` in time by replacing `n` with `n - k`, where `k` is an integer.
+230|So `x[n - 2]` is a delay of 2 samples. `x[n + 1]` is an advance of 1 sample (here `k = -1`).
+231|With a **delay**, every feature of the signal happens `k` samples **later**.
+232|With an **advance**, written `x[n + |k|]`, every feature happens `|k|` samples **earlier**.
+233|A worked picture
+234|Take this signal. All values outside the list are 0.
+235|Advance it by 1 sample:
+236|Delay it by 2 samples:
+237|(The values are read from Figure 1.10.) The shape does not change. Only its position does.
+238|Minus moves right (delay). Plus moves left (advance).
+239|Try it: move the slider to choose `k` and watch the peak.
+240|Continuous time works the same way
+241|(added explanation) You use the same idea for `x(t)`. For example, `u(t - 2)` is the unit step moved 2 to the right, so it switches on at `t = 2`. `u(t + 1)` is moved 1 to the left, so it switches on at `t = -1`.
+242|Time shift
+243|Replacing `n` with `n - k`.
+244|Delay
+245|A shift to the right, `k > 0`.
+246|Advance
+247|A shift to the left, `k < 0`.
+248q|What does `x[n - 3]` do to `x[n]`?
+249q|Advances it by 3 samples
+250q|Lowers every value by 3
+251q|Delays it by 3 samples
+252q|Removes 3 samples
+253q|`k = 3` is positive, so the signal is delayed, which is a shift to the right.
+254q|Which expression advances `x[n]` by 1 sample?
+255q|`k = -1` gives `x[n + 1]`, a shift to the left.
+256q|`x[n]` has its peak at `n = 0`. Where is the peak of `x[n - 2]`?
+257q|A delay of 2 moves the peak 2 samples to the right.
+258q|(added example) At which time does `u(t - 2)` switch on?
+259q|`u(t - 2)` is 1 when `t - 2 ≥ 0`, so from `t = 2`.
+# 08-build-signals-from-steps
+260|You can build new shapes by combining unit steps. Each step can be shifted, scaled, added or subtracted.
+261|Example 1, a single pulse
+262|Sketch `y[n] = u[n] - u[n - 1]`.
+263|`u[n - 1]` is `u[n]` delayed by 1 sample, so it starts at `n = 1`. Subtract point by point.
+264|Only one sample is left, at `n = 0`. This single-sample pulse has its own name, the **unit impulse** `δ[n]`. You meet it again in a later lesson.
+265|Example 2, a staircase
+266|Sketch `y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)`.
+267|Draw each part first:
+268|`u(t + 1)`: height 1, starts at `t = -1`.
+269|`2u(t)`: height 2, starts at `t = 0`. It is subtracted.
+270|`0.5u(t - 2)`: height 0.5, starts at `t = 2`.
+271|Then add them in each time range:
+272|A method that always works
+273|Find the times where each step switches on.
+274|Split the time axis at those times.
+275|In each range, add up the parts.
+276|Draw the result.
+277|Find switch times
+278|Split the axis
+279|Add per range
+280|Draw
+281|Scaled step
+282|A unit step multiplied by a number, such as `2u(t)`.
+283|Shifted step
+284|A unit step that switches on at another time, such as `u(t - 2)`.
+285|Point-by-point
+286|Combining signals by working out each time separately.
+287q|For `y[n] = u[n] - u[n - 1]`, which samples equal 1?
+288q|All samples with `n ≥ 0`
+289q|Only `n = 0`
+290q|Only `n = 1`
+291q|`n = 0` and `n = 1`
+292q|The two steps cancel from `n = 1` onward, leaving only the sample at `n = 0`.
+293q|In `y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)`, what is `y(1)`?
+294q|At `t = 1`, the sum is `1 - 2 + 0 = -1`.
+295q|For the same `y(t)`, what is the value for `t ≥ 2`?
+296q|When does the term `u(t + 1)` switch on?
+297q|It is 1 when `t + 1 ≥ 0`, so from `t = -1`.
+# 09-sketch-step-signals
+298|This lab practises L6, L7 and L8.
+299|These are the practice sketch exercises of the chapter. You will use unit steps to cut out part of a signal (a **windowed** exponential), and then flip (**time-reverse**) and shift a step sequence.
+300|A decaying curve that exists only between `t = 0` and `t = 2`. Three stem plots that are all "on" to the left and "off" to the right, each switching off at a different place.
+301q|Work out `u(t) - u(t - 2)` in the ranges `t < 0`, `0 ≤ t < 2` and `t ≥ 2`.
+302q|Sketch `x(t)`. Mark its value at `t = 0` and just before `t = 2`.
+303q|Make a table of `p[n]` for `n = -3 … 3`, then sketch it.
+304q|Do the same for `q[n]` and `r[n]`.
+305q|`u(t) - u(t - 2)` works like a window: it is 1 inside one range and 0 outside it.
+306q|(added explanation) To find `h[-1-n]`, put a value of `n` into `-1-n`, then ask what `h` is there. For example, at `n = 0` you need `h[-1]`, which is 0.
+307q|`h[something]` is 1 only when that "something" is 0 or more.
+308q|The two steps make a window that keeps the exponential only from 0 to 2. `h[-n]` is the step flipped left to right. Compared with `p[n]`, `q[n]` is moved 1 sample left and `r[n]` is moved 1 sample right. Neither source gives answers to these exercises, so this solution is worked out from the definitions.
+# 10-periodic-signals
+309|Some signals repeat the same shape forever. These are **periodic signals**, an important class of signals.
+310|A continuous-time signal `x(t)` is periodic if there is a positive value `P` for which, for all `t`:
+311|So a time shift of `P` leaves the signal unchanged. We say `x(t)` is periodic with **period** `P`.
+312|Note: Figure 1.6 in the lecture notes has no hump at `t = 0`, which would break the period. A hump is drawn at 0 here as well.
+313|A discrete-time signal `x[n]` is periodic with period `N`, where `N` is a **positive integer**, if for all `n`:
+314|An example sequence
+315|This sequence repeats every 3 samples, so `N = 3`.
+316|Side by side
+317|A periodic signal stays the same under a time shift of one period: `P` in continuous time, `N` samples in discrete time. The smallest period is called the **fundamental period**. In discrete time, `N` usually means this smallest positive integer.
+318|Characteristic
+319|Defining condition
+320|Period parameter
+321|positive real value `P` (seconds)
+322|smallest positive integer `N` (samples)
+323|Where it holds
+324|all continuous time `t` from -∞ to ∞
+325|all integer sample numbers `n`
+326|Shift by one period and nothing changes.
+327|Periodic signal
+328|A signal that is unchanged by a time shift of one period.
+329|Period `P`
+330|The positive shift for a continuous-time signal: `x(t) = x(t + P)`.
+331|Period `N`
+332|The positive integer shift for a discrete-time signal: `x[n] = x[n + N]`.
+333|Fundamental period
+334|The smallest period of a signal.
+335q|Which equation defines a periodic continuous-time signal with period `P`?
+336q|`x(t) = x(t + P)` for all `t`
+337q|`x(t) = x(t) + P` for all `t`
+338q|`x(t) = x(Pt)` for one value of `t`
+339q|`x(t) = -x(t + P)` for all `t`
+340q|Shifting a periodic signal by `P` leaves it unchanged at every `t`.
+341q|What must the period `N` of a discrete-time signal be?
+342q|A negative integer
+343q|A multiple of `π`
+344q|A positive integer
+345q|`N` counts samples, and the definition requires a positive integer.
+346q|What is the period of the sequence `…, 1, 1, -1, 1, 1, -1, …`?
+347q|2 samples
+348q|3 samples
+349q|4 samples
+350q|6 samples is the smallest
+351q|The block `1, 1, -1` repeats every 3 samples.
+352q|A signal is periodic. What does a time shift of one period do to it?
+353q|Flips it
+354q|Doubles it
+355q|Leaves it unchanged
+356q|Makes it zero
+357q|That is the defining property of a periodic signal.
+# 11-digital-frequency
+358|A **sinusoid** is a sine or cosine wave. When you sample one, a new kind of frequency appears: the **digital frequency**.
+359|The analogue sinusoid
+360|Sample it
+361|Replace `t` with `nT`, and remember that `T = 1/fs`.
+362|A cosine works the same way:
+363|Digital frequency
+364|`θ` is the digital frequency, measured in radians per sample. Its range is `-π ≤ θ ≤ π`.
+365|(added example) With `fa = 1000` Hz and `fs = 8000` Hz, `θ = 2π × 1000/8000 = π/4` radians.
+366|<span class="tok"><b>x[n] =</b></span> <span class="tok"><b>A</b><small>amplitude</small></span> <span class="tok"><b>sin(</b></span> <span class="tok"><b>n</b><small>sample number</small></span> <span class="tok hl"><b>θ</b><small>digital frequency, 2π·fa/fs</small></span> <span class="tok"><b>)</b></span>
+367|put `t = nT`
+368|put `T = 1/fs`
+369|Digital frequency depends on both fa and fs.
+370|Sinusoid
+371|A sine or cosine wave.
+372|Analogue frequency `fa`
+373|The frequency of the continuous-time sinusoid, in Hz.
+374|Analogue frequency in radians, `2π fa`.
+375|Digital frequency `θ`
+376|`θ = 2π fa/fs = ωa T`, in radians per sample.
+377q|Which formula gives the digital frequency?
+378q|Equation (1.8) divides the analogue frequency by the sampling frequency and multiplies by `2π`.
+379q|Which expression is equal to `θ`?
+380q|Since `ωa = 2π fa` and `T = 1/fs`, `ωa T = 2π fa/fs`.
+381q|(added example) `fa = 2000` Hz and `fs = 8000` Hz. What is `θ`?
+382q|What range does the notes give for the digital frequency `θ`?
+383q|The notes state `-π ≤ θ ≤ π`.
+# 12-period-of-a-sinusoid
+384|How many samples does it take for a sampled sinusoid to repeat? You can work it out from the digital frequency.
+385|The condition
+386|A discrete-time signal is periodic with period length `N` if `N` is the **smallest** (positive) integer for which `x[n + N] = x[n]`. For a sinusoid:
+387|This holds for all `n` only if:
+388|The formula
+389|Pick the smallest positive integer `k` that you can, usually `k = 1`. `N` must come out as an integer.
+390|(added example) With `fa = 3000` Hz and `fs = 8000` Hz, `N = (8/3)k`. `k = 1` does not give an integer. The smallest `k` that works is 3, so `N = 8` samples.
+391|Worked examples
+392|Note: the lecture notes print `N = fa / fs = 8`. The fraction is upside down. The correct form, from equation (1.9), is `fs / fa`.
+393|**B.** Find the fundamental period of `x[n] = 10 cos((2π/15)n + π/3)`. The **fundamental period** is the smallest period.
+394|The extra `+ π/3` (a phase) does not change the period.
+395|**C.** A sinusoid has fundamental period `N = 10`. Find the smallest `θ`.
+396|Note: both sources label this answer "radians/cycle". Digital frequency is measured in radians per sample, so that unit is used here.
+397|See it
+398|The wave `x[n] = cos(2πn/12)` has period `N = 12` samples.
+399|Nθ = 2πk: after N samples the angle has gone round a whole number of times.
+400|Period length `N`
+401|The smallest positive integer with `x[n + N] = x[n]`.
+402|An integer; the smallest positive one that makes `N` an integer.
+403q|Which condition makes `A sin(nθ)` repeat every `N` samples?
+404q|The angle added over `N` samples must be a whole number of full turns.
+405q|`fa = 500` Hz and `fs = 8000` Hz (added example). With `k = 1`, what is `N`?
+406q|`N = fs/fa = 8000/500 = 16` samples.
+407q|What is the fundamental period of `10 cos((2π/15)n + π/3)`?
+408q|15 samples
+409q|10 samples
+410q|30 samples
+411q|A sinusoid has fundamental period `N = 10`. What is the smallest digital frequency?
+412q|`θ = 2πk/N` with `k = 1` gives `2π/10 = π/5`.
+# 13-find-periods-and-frequencies
+413|This lab practises L10, L11 and L12.
+414|You will move between analogue frequency, digital frequency and period. For each signal, show `θ`, the value of `k` you used, and `N`.
+415|Each answer has `θ` in radians and, for A to C, an integer `N`.
+416q|For A, write `x[n]`, then find `θ` and `N`.
+417q|For B, find `θ` and `N`.
+418q|For C, find `θ`, the smallest `k`, and `N`.
+419q|For D, find the smallest positive digital frequency that the formula `θ = 2πk/N` gives.
+420q|`θ = 2π fa/fs`. In B and C, `θ` is the number that multiplies `n`.
+421q|`N = 2πk/θ`. Try `k = 1, 2, 3, …` until `N` is an integer. In D, use `k = 1`.
+422q|C shows why `k` is not always 1. With `k = 1` you would get 7.5, which is not a whole number of samples.
+# 14-exponential-signals
+423|Another basic signal is the **exponential**. Each sample is the one before it multiplied by the same number.
+424|The form
+425|In discrete time, a real exponential signal is usually written:
+426|`c` and `α` are real numbers here.
+427|Grow or decay
+428|Look at the size of `α`, written `|α|` (its value without the sign).
+429|If `|α| > 1`, the magnitude of the signal **grows** exponentially, without limit, as `n` increases.
+430|If `0 < |α| < 1`, you have a **decaying** exponential. Its magnitude shrinks toward zero as `n` gets large.
+431|(added example) With `c = 1`:
+432|Figure 1.8: Examples of discrete-time exponential signals.
+433|Try it: move the slider to change `α` (with `c = 1`). The vertical scale adjusts to fit.
+434|Discrete-time exponential
+435|Growing exponential
+436|`|α| > 1`: the magnitude increases with `n`.
+437|Decaying exponential
+438|`0 < |α| < 1`: the magnitude shrinks toward zero as `n` grows.
+439q|Which is the usual form of a real discrete-time exponential?
+440q|Equation (1.10) puts the sample number `n` in the exponent.
+441q|Which value of `α` gives a decaying exponential?
+442q|Only 0.8 has `|α| < 1`.
+443q|What happens to the magnitude when `|α| > 1`?
+444q|It stays constant
+445q|It decays to zero
+446q|It grows exponentially with `n`
+447q|It repeats with period `α`
+448q|Each step multiplies the size by more than 1.
+449q|(added example) For `x[n] = 3 · 2^n`, what is `x[2]`?
+# 15-the-unit-impulse
+450|The **unit impulse** is an important idea in the theory of linear systems. It is a signal concentrated at a single moment.
+451|Continuous-time impulse
+452|The continuous-time unit impulse is also called the **Dirac delta function**. It is written `δ(t)` and drawn as a vertical arrow at `t = 0`, marked 1.
+453|In the frequency domain (a plot against frequency), its magnitude is 1 at every frequency: a flat line.
+454|Figure 1.9: The impulse (a) in the time domain and (b) in the frequency domain.
+455|Impulse and step
+456|The impulse is the **derivative** (rate of change) of the unit step.
+457|The step is flat everywhere except for its jump at `t = 0`. That is exactly where the impulse sits.
+458|↓ derivative
+459|Discrete-time impulse
+460|The discrete-time version `δ[n]` is also called the **unit sample**.
+461|Step to impulse in discrete time
+462|In discrete time, you get the impulse by subtracting a delayed step from the step:
+463|This is the **step–impulse difference identity**. You have seen it before: `y[n] = u[n] - u[n - 1]` was 1 only at `n = 0`.
+464|(added explanation) It is the discrete partner of equation (1.11). A derivative in continuous time matches a difference between neighbouring samples here.
+465|Step
+466|Impulse
+467|Link
+468|Unit impulse `δ(t)`
+469|The Dirac delta function, drawn as a vertical arrow.
+470|Unit sample `δ[n]`
+471|1 at `n = 0`, 0 for all other `n`.
+472|Time domain
+473|Looking at a signal against time.
+474|Frequency domain
+475|Looking at a signal against frequency.
+476q|Which expression is equal to `δ[n]`?
+477q|The two steps cancel everywhere except at `n = 0`, where the result is 1.
+478q|How is `δ(t)` related to `u(t)`?
+479q|`δ(t)` is the derivative of `u(t)`
+480q|`δ(t)` is the square of `u(t)`
+481q|Equation (1.11) says `δ(t) = du(t)/dt`.
+482q|What is `δ[3]`?
+483q|`δ[n]` is 0 for every `n` other than 0.
+484q|What does the magnitude of the impulse look like in the frequency domain?
+485q|A single spike at zero frequency
+486q|A flat line at 1 for all frequencies
+487q|A sine wave
+488q|A decaying exponential
+489q|Figure 1.9(b) shows a constant magnitude of 1 across frequency.
+# 16-two-kinds-of-systems
+490|You now know many signals. A system takes a signal in and gives a signal out, following a rule. Systems also come in two kinds.
+491|Continuous-time systems
+492|In a **continuous-time system**, the input `x(t)` and the output `y(t)` are continuous-time functions related by a rule.
+493|Continuous-Time System
+494|Figure 1.11: A continuous-time system.
+495|Discrete-time systems
+496|In a **discrete-time system**, the input `x[n]` and the output `y[n]` are discrete-time functions related by a rule.
+497|Discrete-Time System
+498|Figure 1.12: A discrete-time system.
+499|Differential or difference
+500|This is an important mathematical difference:
+501|Continuous-time systems are described by **differential equations**. These use derivatives, such as `dy(t)/dt`.
+502|Discrete-time systems are described by **difference equations**. These use values at different sample numbers, such as `y[n]` and `y[n-1]`.
+503|Continuous-time system
+504|Discrete-time system
+505|Input
+506|analogue, `x(t)`
+507|digital, `x[n]`
+508|Output
+509|analogue, `y(t)`
+510|digital, `y[n]`
+511|Described by
+512|differential equations
+513|difference equations
+514|differen**TIAL** for continuous, differen**CE** for discrete.
+515|One circuit, both kinds
+516|Here is a preview using an RC low-pass filter, a circuit with a resistor and a capacitor. The next lesson shows how to get from the first equation to the second.
+517|Input and output are continuous-time functions.
+518|Input and output are discrete-time functions.
+519|Differential equation
+520|An equation with derivatives; describes continuous-time systems.
+521|Difference equation
+522|An equation linking samples; describes discrete-time systems.
+523q|What describes a discrete-time system?
+524q|A differential equation
+525q|A difference equation
+526q|Only a circuit diagram
+527q|The sampling theorem
+528q|Discrete-time systems are characterised by difference equations.
+529q|What describes a continuous-time system?
+530q|A table of samples
+531q|A stem plot
+532q|Continuous-time systems are characterised by differential equations.
+533q|What are the input and output of a discrete-time system?
+534q|`x[n]` and `y[n]`
+535q|`x(t)` and `y(t)`
+536q|`x(t)` and `y[n]`
+537q|`T` and `fs`
+538q|Both are discrete-time functions, written with square brackets.
+539q|Which equation is a difference equation? (added example)
+540q|It links samples at different values of `n` and has no derivatives.
+# 17-make-a-difference-equation
+541|You can build a discrete-time system from a continuous-time one. Here you do it for a simple RC circuit.
+542|The circuit
+543|This RC circuit is known as a **low-pass filter** or an **integrator**. It has a source `e(t)`, a resistor `R` in series, and a capacitor `C`. The input signal is `e(t)`. The output signal is the capacitor voltage `vC(t)`.
+544|Figure 1.13: The RC low-pass circuit.
+545|Simple circuit analysis gives:
+546|(added explanation) It comes from `e(t) = R i(t) + vC(t)` with `i(t) = C dvC(t)/dt`.
+547|Approximate the derivative
+548|Step 1 of 3. If the sampling period `T` is small enough, the slope at `t = nT` is about the change over the last sample, divided by `T`. This is the **Backward Euler approximation**.
+549|(The lecture notes write `=` here, with the condition that `T` is sufficiently small. The slides write `≈`.)
+550|Figure 1.14: The slope over one sampling period.
+551|Note: the lecture notes label this slope sketch "Figure 1.34". It should be 1.14.
+552|Substitute and rearrange
+553|Step 2: put (1.14) into (1.13) and replace `t` with `nT`. Then write samples with square brackets.
+554|Step 3: solve for `vC[n]`:
+555|<span class="tok"><b>vC[n]</b><small>output</small></span> <span class="tok"><b>=</b></span> <span class="tok"><b>RC/(RC+T) · vC[n-1]</b><small>from previous output</small></span> <span class="tok"><b>+</b></span> <span class="tok hl"><b>T/(RC+T) · e[n]</b><small>from input</small></span>
+556|This is the **difference equation**. It is **recursive**: each new output uses the previous output and the current input.
+557|Note: the lecture notes number this boxed equation (1.10), but (1.10) is already used for the exponential signal. It is a numbering typo. The slides give it no number.
+558|Circuit
+559|Substitute `t = nT`
+560|(added example) Let `RC = 1`, `T = 0.25`, `e[n] = u[n]` and `vC[-1] = 0`. Then `vC[n] = 0.8 vC[n-1] + 0.2 e[n]`:
+561|By the end of this chapter you should know:
+562|The difference between signals and systems.
+563|Uniform sampling `x[n] = x(nT)`, the sampling frequency `fs = 1/T`, and the sampling theorem `fs ≥ 2·fmax` with its limitations (such as aliasing).
+564|How to tell continuous (analogue) signals from discrete-time (digital) signals.
+565|How to tell differential equations from difference equations.
+566|Continuous and discrete periodic signals and their definitions.
+567|The link between analogue and digital frequency: `θ = 2π fa/fs`.
+568|The number of samples in a period: `N = 2πk/θ = fs k/fa`.
+569|The elementary sequences: sinusoids, exponentials `c α^n`, the unit step `u[n]` and the unit impulse `δ[n]`.
+570|How to manipulate discrete-time signals, such as time shifting `x[n - k]`.
+571|The unit impulse and its properties.
+572|How to turn a differential equation into a difference equation with the Backward Euler approximation.
+573|Low-pass filter (integrator)
+574|The RC circuit with the output taken across the capacitor.
+575|Backward Euler approximation
+576|Replacing a derivative with `(current sample - previous sample) / T`.
+577|Previous output
+578|The output one sample earlier, `vC[n-1]`.
+579q|In the low-pass RC circuit, which signal is the output?
+580q|`e(t)` is regarded as the input and the capacitor voltage `vC(t)` as the output.
+581q|What replaces `dvC(t)/dt` at `t = nT`?
+582q|It is the change over one sampling period divided by that period.
+583q|When is this approximation reasonable?
+584q|When `R` is zero
+585q|When the input is a unit step only
+586q|When the sampling period `T` is sufficiently small
+587q|When `T` is larger than `RC`
+588q|The notes require `T` to be sufficiently small.
+589q|In the difference equation, what multiplies the input `e[n]`?
+590q|Solving for `vC[n]` gives coefficient `T/(RC+T)` on the input and `RC/(RC+T)` on the previous output.
+# 18-derive-a-high-pass-filter
+591|This lab practises L16 and L17.
+592|Swap the places of the resistor and the capacitor and you get a **high-pass filter**, also called a **differentiator**. Derive a difference equation that relates its output to its input.
+593|A difference equation that gives `vR[n]` from the previous output `vR[n-1]`, the current input `e[n]` and the previous input `e[n-1]`.
+594q|Write the loop equation linking `e(t)`, the capacitor voltage `vC(t)` and `vR(t)`.
+595q|Use `i(t) = C dvC(t)/dt` and `vR(t) = R i(t)` to get a differential equation with only `e(t)` and `vR(t)`.
+596q|Replace each derivative with the Backward Euler approximation and write the result using `[n]`.
+597q|Solve for `vR[n]`.
+598q|(added example) With `RC = 1`, `T = 0.25`, `e[n] = u[n]` and `vR[-1] = 0`, calculate `vR[0]`, `vR[1]` and `vR[2]`.
+599q|The source voltage is shared between the two parts: `e(t) = vC(t) + vR(t)`.
+600q|From the two element equations, `dvC(t)/dt = vR(t)/(RC)`. Differentiate the loop equation and put this in. Note that the input has a derivative too, and `e[n-1]` comes from it. Also, `e[-1] = u[-1] = 0`.
+601q|The output jumps when the input jumps, then fades while the input stays constant. Compare this with the low-pass output in the previous lesson, which rose slowly: at each `n`, the two outputs add up to 1, which is the input. This exercise appears only in the lecture notes, with no answer, so this derivation follows the same method as the low-pass example.
+# index
+602|Ch1 · Digital Signal Processing
+603|Signals and Systems
+604|This chapter introduces signals and systems, and the move from continuous time to discrete time by sampling. You meet the basic signals: the unit step, periodic signals, sinusoids, exponentials and the unit impulse. After it, you can sample a signal, find digital frequency and period, shift and sketch signals, and turn a simple circuit equation into a difference equation.
+605|Sources: this chapter merges two PDFs. The **notes** (`Chapter 1.pdf`, 18 pages) are the primary source. They were prepared by Professor Eliathamby Ambikairajah (UNSW), modified and delivered by Dr. T. Thiruvaran. The **slides** (`slide_chapter_1.pdf`, 22 PDF pages) are a condensed deck based on those notes. The notes' contents page lists a "Problem Sheet 1", but it is in neither PDF, so it is not included here.

@@ -1,0 +1,375 @@
+1|Databases ඔක්කොම එකම වගේ නෑ. මුල් කාලේ ඒවායේ store කළේ සාමාන්‍ය numbers එක්ක text. අලුත් ඒවායේ ඊට වඩා ගොඩක් දේවල් store කරනවා. මේ page එකෙන් ඒ ගැන ඉක්මන් අදහසක් ගන්න පුළුවන්.
+2|Traditional සහ recent applications
+3|Traditional applications පාවිච්චි කරන්නේ **numeric and textual databases**. ඒවායේ තියෙන්නේ names, amounts වගේ numbers එක්ක වචන.
+4|අලුත් applications මේවා:
+11|Book එකේ පළවෙනි කොටසේ අවධානය traditional applications ගැන. අලුත් ඒවා එන්නේ පස්සේ (උදාහරණයක් විදිහට Chapters 24 ඉඳන් 29).
+19|අලුත් දේවල් (1): social networks සහ search
+20|Facebook, Twitter, Linked-In වගේ social networks මිනිස්සු ගැන තොරතුරු ගොඩක් එකතු කරනවා. Posts, tweets, photos, videos, මිනිස්සු අතර වෙන communication ඒවට අයිතියි. මේ ඔක්කොම data.
+21|Google, Bing, Yahoo වගේ search engines, search කරන්න පුළුවන් වෙන්න web pages වල තමන්ගේම repository එකක් (store එකක්) හදාගන්නවා.
+22|අලුත් දේවල් (2): big data සහ cloud එක
+23|Non-database software vendors කියන අයගෙන් අලුත් technologies එනවා. Web එකේ හැදෙන විශාල data ප්‍රමාණය ඒවගෙන් manage කරනවා:
+24|**Big Data** storage systems, distributed computers වල ලොකු clusters පාවිච්චි කරනවා (Chapter 25).
+25|**NOSQL** (Not Only SQL) systems (Chapter 24).
+26|දැන් data ගොඩක් තියෙන්නේ **cloud** එකේ. ඒ කියන්නේ machines දහස් ගාණක් පාවිච්චි කරන විශාල data centers.
+28|Images, audio, video වගේ දේවල් වලට database එකක්
+30|Distributed computers වල ලොකු clusters වල store කරන විශාල data
+32|"Not Only SQL"; web එකේ තරම් ලොකු data manage කරන අලුත් systems
+34|Machines දහස් ගාණක් තියෙන විශාල data centers වල තියෙන data
+35q|Traditional database application එකක් මොකක්ද?
+38q|Slides වල traditional කියන්නේ numeric and textual databases වලට. අනිත් ඒවා අලුත් applications විදිහට දාලා තියෙනවා.
+39q|NOSQL කියන්නේ මොකක්ද?
+44q|Slides වල NOSQL කියන්නේ "Not Only SQL" කියලා.
+45q|Google, Bing වගේ search engines web pages වල තමන්ගේම repository එකක් තියාගන්නේ ඇයි?
+46q|Users ලට photos post කරන්න දෙන්න
+47q|Search කරන්න
+48q|Social networks වෙනුවට
+49q|Bank accounts store කරන්න
+50q|Slides වල කියන්නේ search engines search කරන්න web pages වල තමන්ගේම repository එකක් එකතු කරනවා කියලා.
+51q|මේ chapter එකේ "the cloud" කියන්නේ මොකක්ද?
+52q|Machines දහස් ගාණක් පාවිච්චි කරන විශාල data centers වල තියෙන data
+53q|Phone එකක විතරක් store කරපු data
+54q|කාලගුණ database එකක්
+55q|Structure එකක් නැති data
+56q|Slides වල cloud එක කියන්නේ machines දහස් ගාණක් පාවිච්චි කරන විශාල data centers කියලා.
+57|මේ course එකේ වචන පහක් නිතරම එනවා. දැන්ම ඒවා ඉගෙනගන්න. ඒවා එකිනෙකට ළඟයි වගේ ඇහෙනවා, ඒ නිසා පටලවගන්න එපා.
+58|ප්‍රධාන definitions පහ
+59|**Database**: එකිනෙකට සම්බන්ධ data එකතුවක්.
+60|**Data**: record කරන්න පුළුවන්, ඇතුළාන්ත තේරුමක් තියෙන, දන්න facts.
+61|**Mini-world**: database එකක data store කරන්නේ real world එකේ මොන කොටස ගැනද, ඒ කොටස. උදාහරණයක් විදිහට university එකක student grades, transcripts.
+62|**Database Management System (DBMS)**: computerized database එකක් හදලා maintain කරන්න උදව් කරන software package එකක් හරි system එකක් හරි.
+63|**Database system**: DBMS software එකයි data එකයි එකට. සමහර වෙලාවට applications ත් ඒකට අයිතියි.
+64|එක line එකේ තේරුම
+66|එකිනෙකට සම්බන්ධ data එකතුවක්
+68|Record කරන්න පුළුවන්, ඇතුළාන්ත තේරුමක් තියෙන, දන්න facts
+70|Database එකකින් විස්තර කරන real world එකේ කොටස
+72|Computerized database එකක් හදලා maintain කරන්න උදව් කරන software
+74|DBMS එකයි data එකයි (සමහර වෙලාවට applications ත් එක්ක)
+75|Databases පාවිච්චි වෙන තැන්
+76|Databases වලින් ක්ෂේත්‍ර ගොඩකට ලොකු බලපෑමක් වෙනවා:
+77|Businesses: banking, insurance, retail, transportation, healthcare, manufacturing.
+78|Service industries: financial, real-estate, legal, electronic commerce, small businesses.
+79|Education: content වලටයි ඒවා දෙන එකටයි resources.
+80|ළඟදී ඉඳන්: social networks, environmental සහ scientific applications, medicine සහ genetics.
+81|Smart mobile devices වල දුවන personalized applications.
+82q|DBMS එකකට හොඳම definition එක මොකක්ද?
+83q|Computerized database එකක් හදලා maintain කරන්න උදව් කරන software
+84q|Real world එකේ කොටසක්
+85q|Data manage කරන කෙනෙක්
+86q|DBMS එකක් කියන්නේ software package එකක් හරි system එකක් හරි. එකිනෙකට සම්බන්ධ data එකතුවක් කියන්නේ database එකක්.
+87q|University එකක student grades, transcripts කියන්නේ මොකකට example එකක්ද?
+90q|Slide එකේ mini-world එකකට example එක විදිහට දෙන්නේ මේක.
+91q|"Database system" එකකට අයිති මොනවද?
+92q|Data විතරයි
+93q|DBMS software එක විතරයි
+94q|DBMS software එකයි data එකයි එකට (සමහර වෙලාවට applications ත්)
+95q|Users විතරයි
+96q|Slide එකේ කියන්නේ ඒක DBMS software එකයි data එකයි එකට, සමහර වෙලාවට applications ත් එක්ක කියලා.
+97q|මේ chapter එකේ "data" කියන්නේ:
+98q|අහඹු symbols
+99q|Numbers විතරයි
+100q|Disk එකක files විතරයි
+101q|Slide එකේ තියෙන definition එක ඒක තමයි.
+102|Figure 1.1 එකේ සරල කරපු database system එකක් පෙන්නනවා. උඩ ඉඳන් පහළට කියවන්න.
+103|Request එකක් යන විදිහ
+104|**Users හරි programmers හරි** **application programs හරි queries** හරි හරහා requests යවනවා.
+105|**DBMS software** එක ඒවා handle කරනවා. මුලින්ම "software to process queries/programs".
+106|ඊට පස්සේ "software to access stored data" එකෙන් data කියවනවා හරි ලියනවා හරි.
+107|Data තියෙන්නේ stores දෙකක: **stored database** එකයි **stored database definition (meta-data)** එකයි.
+108|එළියේ box එක ඇතුළේ තියෙන හැමදේම **database system** එක. ඇතුළේ තියෙන අළු පාට box එක **DBMS software** එක.
+116|Figure 1.1: සරල කරපු database system environment එකක්.
+117|Stores දෙකක්, වැඩ දෙකක්
+118|Stored database එකේ තියෙන්නේ data එකම. Stored definition එකෙන් (meta-data) ඒ data එක විස්තර කරනවා. Meta-data ගැන L8 වලදී ආයෙ බලනවා.
+120|Database එකේ store කරපු definition එක (description එක)
+121|ඇත්ත data එක
+123|Users ලයි programmers ලයි DBMS එකට requests යවන්න පාවිච්චි කරන දේ
+124q|Figure 1.1 එකේ application programs වලටයි queries වලටයි requests යවන්නේ කවුද?
+125q|Stored database එක
+126q|Users ලයි programmers ලයි
+129q|ඊතලය පටන් ගන්නේ "Users/Programmers" එකෙන්, යන්නේ application programs සහ queries වලට.
+130q|Stored data එකට කෙලින්ම යන කොටස මොකක්ද?
+132q|Application program එක
+133q|එළියේ box එකේ label එක
+134q|DBMS එකේ stored data access කරන software එක තියෙනවා, ඒක stores දෙකටම connect වෙනවා.
+135q|"Stored database definition" එකට කියන තව නම මොකක්ද?
+137q|Figure එකේ ඒකට දාලා තියෙන්නේ "Stored Database Definition (Meta-Data)" කියලා.
+138q|Figure එකේ එළියේ තියෙන ලොකු box එකෙන් පෙන්නන්නේ මොකක්ද?
+139q|Database system එක
+140q|Disk එක විතරයි
+141q|එක query එකක්
+142q|එළියේ box එකේ label එක "Database System". ඇතුළේ තියෙන අළු පාට box එක DBMS software එක.
+143|DBMS එකක් කියන්නේ storage එකකට වඩා වැඩි දෙයක්. ඒකට වැඩ ටිකක් තියෙනවා. සමහර ඒවා typical (හැම DBMS එකක්ම වගේ කරනවා). අනිත් ඒවා අමතර ඒවා.
+144|Typical DBMS functions
+145|Database එකක් **define** කරනවා: ඒකේ data types, structures, constraints.
+146|මුල් contents ටික secondary storage medium එකකට **construct** (load) කරනවා.
+148|database එක:
+149|Retrieval: query කරන එකයි reports හදන එකයි.
+150|Modification: insertions, deletions, updates.
+151|Web applications හරහා access කරන එක.
+152|එකම වෙලාවේ users ල, programs ගොඩක් අතර data **process and share** කරනවා, data ඔක්කොම valid, consistent විදිහට තියාගෙන.
+153|Applications, database එකක් පාවිච්චි කරන විදිහ
+154|Applications, database එකක් එක්ක වැඩ කරන්නේ මේවා හදලා:
+155|**Queries**: data එකේ වෙනස් කොටස් access කරලා, request එකක result එක හදනවා.
+156|**Transactions**: data කියවලා values update කරන්න පුළුවන්, නැත්නම් අලුත් data හදලා database එකේ store කරන්න පුළුවන්.
+157|Applications මේවත් කරන්න ඕන:
+158|අවසරයක් නැති users ලට data access කරන්න නොදී ඉන්න.
+159|වෙනස් වෙන user requirements එක්ක ඉස්සරහට යන්න.
+160|අමතර DBMS functions
+161|DBMS එකක මේවත් තියෙන්න පුළුවන්:
+162|අවසරයක් නැති access නවත්තන්න protection, security.
+163|Data එකට ඇතුළෙන්ම actions ගන්න "active" processing.
+164|Data ලස්සනට පෙන්නන එක (presentation, visualization).
+165|Application එක පාවිච්චි වෙන කාලෙටම database එකයි ඒකේ programs ටිකයි maintain කරන එක. ඒකට database, software, system maintenance කියනවා.
+172|Data types, structures, constraints කියලා දෙනවා
+174|මුල් data ටික storage එකට load කරනවා
+175|Data එකේ කොටස් කියවලා result එකක් හදන request එකක්
+176|Data කියවලා update කරන්න හරි අලුත් data දාන්න හරි පුළුවන් action එකක්
+178|Data එක පිළිපදින්න ඕන rule එකක් (database එකක් define කරද්දි පාවිච්චි කරනවා)
+179q|මුල් data ටික storage එකට load කරන එකට කියන DBMS function එක මොකක්ද?
+182q|"Construct or load the initial database contents on a secondary storage medium."
+183q|Data insert, delete, update කරන එක examples වෙන්නේ:
+188q|Slide එකේ insertions, deletions, updates දාලා තියෙන්නේ modification යටතේ.
+189q|Query එකකයි transaction එකකයි වෙනස මොකක්ද?
+190q|Query එකකින් කියවලා result එකක් හදනවා විතරයි; transaction එකකින් data update කරන්න හරි එකතු කරන්න හරිත් පුළුවන්
+191q|Query එකකින් structure එක වෙනස් වෙනවා; transaction එකකින් මොකුත් වෙනස් වෙන්නේ නෑ
+192q|දෙකම එකයි
+193q|Query එකක් administrators ලට විතරයි
+194q|Queries වලින් data access කරලා request එකක result එක හදනවා. Transactions වලට data කියවන්න, values update කරන්න, අලුත් data store කරන්න පුළුවන්.
+195q|අමතර (typical නොවෙන) DBMS function එකක් මොකක්ද?
+196q|Data types define කරන එක
+197q|මුල් data load කරන එක
+198q|අවසරයක් නැති access නවත්තන security
+199q|Queries වලින් data ගන්න එක
+200q|Protection, security දාලා තියෙන්නේ "Additional DBMS functionality" යටතේ.
+201|මේ lab එකෙන් practise කරන්නේ L4.
+202|පහළ හැම situation එකකින්ම DBMS වැඩක් විස්තර වෙනවා. ඒ වැඩේ නම කියන්න. Functions වෙන් කරලා අඳුරගන්න පුළුවන්ද කියලා මේකෙන් බලනවා.
+203|හරි labels හතක්, එකින් එකට Typical ද Additional ද කියලා mark කරලා.
+204q|S1 ඉඳන් S7 වෙනකන් හැම එකකටම function එක ලියන්න: Define, Construct, Manipulate (retrieval), Manipulate (modification), Process and share, Security, නැත්නම් Presentation and visualization.
+205q|S3 වලටයි S4 වලටයි, ඒක query එකක්ද data වෙනස් කරන transaction එකක්ද කියන්න.
+206q|හැම function එකක්ම Typical ද Additional ද කියලා mark කරන්න.
+207q|ප්‍රධාන verbs බලන්න: rule එකක් කියනවා, මුල් data copy කරනවා, හොයලා බලනවා, වෙනස් කරනවා, block කරනවා, එක පාර ගොඩක්, chart.
+208q|"Data valid විදිහට තියෙද්දි users ගොඩක් එක පාර" කියන්නේ share/consistency function එක.
+209q|S1 එකෙන් constraint එකක් දානවා, ඒක defining වලට අයිතියි. S2 එකෙන් මුල් contents load කරනවා. S3 එකෙන් කියවනවා විතරයි, ඒ නිසා retrieval. S4 එකෙන් data update කරනවා. S5 කියන්නේ protection. S6 කියන්නේ data consistent විදිහට තියාගෙන concurrent users අතර share කරන එක. S7 කියන්නේ data පෙන්නන එක. (Situations ටික අලුතෙන් දාපු examples.)
+210|Chapter එක පුරාම එක example එකක් පාවිච්චි කරනවා: UNIVERSITY එකක කොටසක්. ඒක තමයි mini-world එක. මුලින් සාමාන්‍ය වචන වලින් විස්තර කරලා, ඊට පස්සේ tables වල store කරනවා.
+212|**Entities** කියන්නේ mini-world එකේ තියෙන "දේවල්":
+219|**Relationships** වලින් entities එකිනෙකට connect කරනවා:
+220|SECTIONs අයිති නිශ්චිත COURSEs වලට
+221|STUDENTs SECTIONs ගන්නවා
+222|COURSEs වලට prerequisite COURSEs තියෙනවා
+223|INSTRUCTORs SECTIONs උගන්නනවා
+224|COURSEs දෙන්නේ DEPARTMENTs වලින්
+225|STUDENTs DEPARTMENTs වල major කරනවා
+226|මේ වගේ entities, relationships සාමාන්‍යයෙන් ලියන්නේ ENTITY-RELATIONSHIP model එක වගේ **conceptual data model** එකක (Chapters 3 සහ 4).
+227|Simple database එක (Figure 1.2)
+228|Data store වෙලා තියෙන්නේ tables වල. මෙතන හතරක් පෙන්නනවා.
+256|Figure 1.2: simple database එකක්. Book එකේ STUDENT table එකකුත් තියෙනවා, ඒත් මේ slide එකේ ඒක පෙන්නන්නේ නෑ.
+257|Entities සහ ඒවයේ links
+261|SECTION ගන්නවා, DEPARTMENT එකක major කරනවා
+263|SECTION උගන්නනවා
+265|නිශ්චිත COURSE එකකට අයිතියි
+267|prerequisite COURSEs තියෙනවා, දෙන්නේ DEPARTMENT එකෙන්
+268|Student කෙනෙක්, course එකක් වගේ mini-world එකේ "දෙයක්"
+270|"Students take sections" වගේ, entities අතර link එකක්
+272|Entity-Relationship model එක වගේ, entities සහ relationships විස්තර කරන ක්‍රමයක්
+273|තව course එකකට කලින් කරන්නම ඕන course එකක්
+274q|UNIVERSITY example එකේ relationship එකක් මොකක්ද?
+276q|අනිත් ඒවා entities. Relationship එකකින් entities, verb එකකින් link කරනවා.
+277q|Slides වල නම කියන conceptual data model එක මොකක්ද?
+282q|Slides වල කියන්නේ entities, relationships සාමාන්‍යයෙන් ENTITY-RELATIONSHIP data model එකෙන් ලියනවා කියලා.
+283q|Figure 1.2 එකේ section 135 උගන්නන instructor කවුද?
+284q|SECTION table එකේ section 135 ට instructor විදිහට තියෙන්නේ Stone.
+285q|CS3380 ට CS3320 ඕන කියලා record වෙලා තියෙන්නේ මොන table එකේද?
+288q|PREREQUISITE එකේ CS3380 | CS3320 කියන row එක තියෙනවා.
+289|මේ lab එකෙන් practise කරන්නේ L6.
+290|එක table එකක data, `Course_number`, `Section_identifier` වගේ දෙකේම තියෙන value එකකින් තව table එකකට point කරනවා. ඔයා ඒ links දිගේ ගිහින් ප්‍රශ්න වලට උත්තර දෙනවා.
+291|Rows බලන්න <a href="06-the-university-mini-world.html">L6</a> open කරන්න.
+292|Tables වල rows වලට ගැළපෙන, ප්‍රශ්න පහටම කෙටි උත්තර.
+293q|Section 112 වලදී student 17 ගත්ත grade එක මොකක්ද?
+294q|Section 112 වල course number එකයි course name එකයි මොනවද?
+295q|ඒ section එක ඉගැන්නුවේ කවුද, මොන semester එකේ මොන year එකේද?
+296q|Student 8 ගේ හැම grade එකක්ම, ඒ ඒ section එකේ course number එකත් එක්ක ලියන්න.
+297q|`CS3380` වලට prerequisites වෙන courses මොනවද, ඒවයේ නම් මොනවද?
+298q|GRADE_REPORT එකෙන් පටන් අරගෙන, `Section_identifier` එකෙන් SECTION එකට යන්න.
+299q|Course name එක ගන්න, `Course_number` එකෙන් SECTION එකේ ඉඳන් COURSE එකට යන්න.
+300q|Task 5 ට, PREREQUISITE එක `Course_number = CS3380` වලින් filter කරලා, results COURSE එකේ හොයන්න.
+301q|හැම උත්තරයක්ම එන්නේ දෙකේම තියෙන column එකක් දිගේ ගිහින්: Section_identifier එකෙන් GRADE_REPORT එක SECTION එකට link වෙනවා, Course_number එකෙන් SECTION එකයි PREREQUISITE එකයි COURSE එකට link වෙනවා. (Slide එකේ scan එකේ අන්තිම SECTION row එකේ "CS3360" කියලා පේනවා. Database course එක ඒක නිසා මෙතන CS3380 කියලා ගත්තා.)
+302|Database එකක තියෙන්නේ data විතරක් නෙවෙයි. ඒකේ තමන් ගැනම description එකකුත් තියෙනවා. Database approach එකේ ප්‍රධාන ලක්ෂණයක් මේක.
+303|Self-describing: catalog එකයි meta-data ත්
+304|DBMS **catalog** එකේ store වෙන්නේ database එකක description එක, ඒ කියන්නේ data structures, types, constraints වගේ දේවල්. ඒ description එකට **meta-data** කියනවා. Catalog එක නිසා, එකම DBMS software එකට වෙනස් database applications ගොඩක් එක්ක වැඩ කරන්න පුළුවන්.
+305|සමහර NOSQL systems වගේ අලුත් systems කීපයකට meta-data ඕන නෑ. ඒවා data definition එක data structure එක ඇතුළෙම store කරනවා, ඒ නිසා ඒවත් self-describing.
+306|සරල කරපු catalog එකක් (Figure 1.3)
+307|University database එකේ catalog එකේ tables දෙකක් තියෙනවා.
+318|Catalog එක කියන්නේ data ගැන data.
+319|`Major_type` කියන්නේ දන්න majors ඔක්කොම තියෙන enumerated type එකක්. `XXXXNNNN` කියන්නේ alpha characters හතරකුයි ඊට පස්සේ digits හතරකුයි තියෙන type එකක්.
+321|Programs එක්ක data වෙන් කරලා තියාගන්නවා. ඒ වෙන් කිරීමට **program-data independence** කියනවා. DBMS access programs වෙනස් කරන්නේ නැතුව data structures, storage organization වෙනස් කරන්න පුළුවන්.
+322|Database එකක description එක DBMS එක store කරන තැන
+323|Database එකේ description එක: structures, types, constraints
+325|Database එකේම තමන්ගේ description එක තියෙනවා
+326|Access programs වෙනස් කරන්නේ නැතුව data structures හරි storage හරි වෙනස් කරන එක
+327q|Meta-data කියන්නේ මොකක්ද?
+328q|Catalog එකේ store කරපු database එකේ description එක
+329q|ගොඩක් ලොකු data
+330q|Social networks වලින් එන data
+331q|Backup copy එකක්
+332q|Slide එකේ කියන්නේ catalog එකේ store කරපු database එකේ description එකට meta-data කියනවා කියලා.
+333q|Program-data independence එකෙන් පුළුවන් වෙන්නේ මොකක්ද?
+334q|Programs කවදාවත් run කරන්න ඕන නැති වෙන එක
+335q|DBMS access programs වෙනස් කරන්නේ නැතුව data structures, storage වෙනස් කරන එක
+336q|Users ලට passwords මඟ අරින එක
+337q|Data වලට types නැති වෙන එක
+338q|Slide එකේ ඒක හරියටම කියන්නේ එහෙමයි.
+339q|Figure 1.3 එකේ COLUMNS table එකේ Course_number වල type එක `XXXXNNNN`. ඒකේ තේරුම මොකක්ද?
+340q|Digits අටක්
+341q|Letters අටක්
+342q|Alpha characters හතරක්, ඊට පස්සේ digits හතරක්
+343q|Characters 10 ක් වෙනකන් නමක්
+344q|Figure එක යටින් තියෙන note එකේ කියන්නේ XXXXNNNN කියන්නේ alpha characters හතරකුයි ඊට පස්සේ digits හතරකුයි තියෙන type එකක් කියලා.
+345q|එක DBMS එකකට වෙනස් applications ගොඩක් එක්ක වැඩ කරන්න පුළුවන් ඇයි?
+346q|ඒක හැම database එකකම description එක catalog එකක store කරන නිසා
+347q|ඒක පරණ data delete කරන නිසා
+348q|Databases ඔක්කොමේ එකම tables තියෙන නිසා
+349q|ඒකට constraints නැති නිසා
+350q|Catalog එකේ meta-data නිසා DBMS software එකට වෙනස් database applications එක්ක වැඩ කරන්න පුළුවන්.
+351|Disk එකක bytes තියෙන්නේ කොහොමද කියලා දැනගන්න users ලට ඕන නෑ. Database system එකක් ඒ විස්තර හංගනවා. හැම user කෙනෙක්ටම තමන්ට ඕන දේ විතරක් පෙන්නන්නත් පුළුවන්.
+353|Storage විස්තර හංගන්න **data model** එකක් පාවිච්චි කරනවා. ඒකෙන් users ලට database එකේ **conceptual view** එකක් දෙනවා. Programs refer කරන්නේ data model constructs වලට, storage විස්තර වලට නෙවෙයි.
+355|Database එකකට data එකේ **multiple views** දෙන්න පුළුවන්. හැම user කෙනෙක්ටම වෙනස් view එකක් පේන්න පුළුවන්, ඒකේ තියෙන්නේ ඒ user ට ඕන data **විතරයි**.
+356|අලුතෙන් දාපු example එකක්: university database එකේ, instructor කෙනෙක්ට තමන්ගේ sections, grades විතරක් පේන්න පුළුවන්. Registrar ට courses, sections, grade reports ඔක්කොම පේනවා.
+360|එක database එකයි, views ගොඩයි.
+362|Storage විස්තර හංගලා conceptual view එකක් දෙන්න පාවිච්චි කරන concepts ටිකක්
+363|Conceptual view එකක් පිටිපස්සේ storage විස්තර හංගන එක
+365|එක user කෙනෙක් දකින database එකේ කොටස, ඕන data විතරයි
+366q|මෙතන data model එකක් පාවිච්චි කරන්නේ මොකටද?
+367q|Storage විස්තර හංගලා conceptual view එකක් දෙන්න
+368q|Network එක වේගවත් කරන්න
+369q|පරණ data delete කරන්න
+370q|Passwords store කරන්න
+371q|Slide එකේ කියන්නේ data model එකක් storage විස්තර හංගලා conceptual view එකක් පෙන්නනවා කියලා.
+372q|Programs refer කරන්නේ:
+373q|Disk addresses වලට
+374q|Storage විස්තර වලට නෙවෙයි, data model constructs වලට
+375q|Meta-data වලට විතරයි
+376q|Users ලට විතරයි
+377q|Data abstraction යටතේ තියෙන දෙවෙනි point එක මේක.
+378q|"Multiple views" කියන්නේ මොකක්ද?
+379q|හැම user කෙනෙක්ටම තමන්ට ඕන data විතරක් තියෙන වෙනස් view එකක් පේන්න පුළුවන්
+380q|Database එක ගොඩක් පාරක් copy කරනවා
+381q|හැම user කෙනෙක්ටම data ඔක්කොම පේනවා
+382q|DBMS ගොඩක් එක පාර run වෙනවා
+383q|හැම user කෙනෙක්ටම, තමන්ට ඕන data විතරක් තියෙන වෙනස් view එකක් පේන්න පුළුවන්.
+384q|DBMS එකට users ලට conceptual view එකක් පෙන්නන්න පුළුවන් වෙන්නේ මොකෙන්ද?
+388q|Data model එකක් හරහා කරන data abstraction එකෙන් conceptual view එක ලැබෙනවා.
+389|එකම වෙලාවේ මිනිස්සු ගොඩක් database එකක් පාවිච්චි කරනවා. DBMS එක ඒක safe කරන්න ඕන.
+391|**Concurrent users** ලට (එකම වෙලාවේ ඉන්න users) එක පාර database එකෙන් data ගන්නයි update කරන්නයි පුළුවන්.
+392|Concurrency control සහ recovery
+393|DBMS එක ඇතුළේ තියෙන **concurrency control** එකෙන්, හැම **transaction** එකක්ම හරියට execute වෙනවා, නැත්නම් abort (cancel) වෙනවා කියලා සහතික කරනවා.
+394|**Recovery** subsystem එකෙන්, ඉවර වුණු හැම transaction එකකම effect එක database එකේ ස්ථිරව record වෙනවා කියලා සහතික කරනවා.
+395|Users ගොඩක්
+397|Concurrency control (හරියට run වෙනවා නැත්නම් abort වෙනවා)
+398|Recovery (ඉවර වුණු ඒවයේ effects ස්ථිරයි)
+400|**OLTP** (Online Transaction Processing) කියන්නේ database applications වල ප්‍රධාන කොටසක්. ඒකෙන් තත්පරේකට concurrent transactions සිය ගාණක් run කරන්න පුළුවන්.
+401|එකම වෙලාවේ database එක පාවිච්චි කරන users
+402|හැම transaction එකක්ම හරියට run වෙන්න හරි abort වෙන්න හරි බලාගන්න DBMS කොටස
+403|ඉවර වුණු transactions ස්ථිරව record වෙන්න බලාගන්න DBMS කොටස
+404|Online Transaction Processing: තත්පරේකට concurrent transactions සිය ගාණක්
+405q|Concurrency control එකෙන් සහතික කරන්නේ මොකක්ද?
+406q|හැම user කෙනෙක්ටම එකම view එක තියෙනවා කියලා
+407q|හැම transaction එකක්ම හරියට execute වෙනවා නැත්නම් abort වෙනවා කියලා
+408q|Catalog එක හිස් කියලා
+409q|Data කවදාවත් කියවන්නේ නෑ කියලා
+410q|Slide එකේ කියන සහතිකය මේක තමයි.
+411q|ඉවර වුණු transaction එකක් ස්ථිරව record වෙන්න බලාගන්න subsystem එක මොකක්ද?
+413q|Recovery subsystem එකෙන් ඉවර වුණු transactions වල effects ස්ථිරව record කරනවා.
+414q|OLTP කියන්නේ මොකක්ද?
+419q|Slide එකේ ඒක කෙලින්ම කියලා තියෙනවා.
+420q|OLTP වලට concurrent transactions කීයක් handle කරන්න පුළුවන්ද?
+421q|මිනිත්තුවකට එකක්
+422q|එක පාරකට එකක් විතරයි
+423q|තත්පරේකට සිය ගාණක්
+424q|Slide එකේ කියන්නේ තත්පරේකට concurrent transactions සිය ගාණක් කියලා.
+425|Database එකක් එක්ක මිනිස්සු ගොඩක් වැඩ කරනවා. ඒ අය ඉන්න තැන අනුව slides වල groups දෙකකට බෙදනවා.
+426|Groups දෙක
+427|**Actors on the scene**: database content එක ඇත්තටම පාවිච්චි කරලා control කරන අය, database applications design, develop, maintain කරන අය.
+428|**Workers behind the scene**: DBMS software එකයි ඒකට අදාළ tools ටිකයි design, develop කරන අය, computer systems operators.
+435|මේ අයගේ වගකීම: database එකට access එක authorize කරන එක, පාවිච්චිය coordinate කරලා monitor කරන එක, software, hardware resources ගන්න එක, පාවිච්චිය control කරන එක, වැඩ වල efficiency එක monitor කරන එක.
+437|මේ අයගේ වගකීම: database එකේ content, structure, constraints, functions නැත්නම් transactions define කරන එක. End users එක්ක කතා කරලා ඒ අයට ඕන දේ තේරුම් ගන්නම ඕන.
+438|Database එක පාවිච්චි කරන හරි ඒකේ applications හදන හරි අය
+439|DBMS එකයි ඒකේ tools ටිකයි හදන අය, systems run කරන අය
+441|Access authorize කරනවා, පාවිච්චිය coordinate, monitor කරනවා, resources ගන්නවා
+443|Content, structure, constraints, transactions define කරනවා
+444q|Database එකට access එක authorize කරන්නේ කවුද?
+449q|Database administrator ගේ වගකීම් වල මුලින්ම තියෙන්නේ access authorize කරන එක.
+450q|Structure එකයි constraints ටිකයි define කරලා, end users එක්ක කතා කරන්නම ඕන කාටද?
+453q|Designers ලා content, structure, constraints, transactions define කරනවා, end users ලට ඕන දේ තේරුම් ගන්නම ඕන.
+454q|DBMS software එකයි tools ටිකයි හදන group එක මොකක්ද?
+457q|Workers behind the scene තමයි DBMS software එකයි ඒකට අදාළ tools ටිකයි design කරලා develop කරන්නේ.
+458q|Database administrator ට අයිති වගකීම මොකක්ද?
+459q|DBMS compiler interface එක ලියන එක
+460q|වැඩ වල efficiency එක monitor කරන එක
+461q|Social media වල post කරන එක
+462q|Mobile app screens design කරන එක
+463q|වැඩ වල efficiency එක monitor කරන එක administrator ගේ වගකීම් වල තියෙනවා.
+464|**End users** queries වලටයි reports වලටයි data පාවිච්චි කරනවා, සමහරු database එක update කරනවා. Slides වල ඒ අය වර්ග හතරකට බෙදනවා.
+465|Casual සහ naive (parametric) users
+466|**Casual** users database එකට යන්නේ ඉඳලා හිටලා, ඕන වුණාම විතරයි.
+467|End users ගෙන් ලොකු කොටසක් **naive නැත්නම් parametric** users. ඒ අය **canned transactions** කියන කලින්ම හදපු functions පාවිච්චි කරනවා. Mobile app users වැඩි හරියක් මේ group එකේ. මුළු shift එකම මේක කරන bank tellers, reservation clerks ත් එහෙමයි. Websites වල post කරලා තොරතුරු කියවන social media users ත් මේකට අයිතියි.
+468|Sophisticated සහ stand-alone users
+469|**Sophisticated** users කියන්නේ system එකේ හැකියාවන් හොඳටම දන්න business analysts, scientists, engineers වගේ අය. ගොඩක් අය stored database එකත් එක්ක ළඟින් වැඩ කරන software packages පාවිච්චි කරනවා.
+470|**Stand-alone** users වැඩි හරියක් ready-to-use packaged applications වලින් තමන්ගේ personal databases තියාගන්නවා. Examples: තමන්ගේම internal database එකක් හදන tax program එකක් පාවිච්චි කරන කෙනෙක්, personal photos, videos වල database එකක් තියාගන්න කෙනෙක්.
+472|Database එක පාවිච්චි කරන විදිහ
+474|ඉඳලා හිටලා
+475|(දීලා නෑ)
+480|හොඳ දැනුම, software tools
+483|packaged app එකක personal database එකක්
+486|Queries, reports, updates වලට data පාවිච්චි කරන කෙනෙක්
+487|ඕන වුණාම ඉඳලා හිටලා database එකට යනවා
+489|කලින් හදපු canned transactions පාවිච්චි කරනවා
+491|Database එකට run කරන, කලින්ම හොඳට define කරපු function එකක්
+493|System එකේ හැකියාවන් හොඳටම දන්නවා, ගොඩක් වෙලාවට tools පාවිච්චි කරනවා
+495|Packaged application එකකින් personal database එකක් තියාගන්නවා
+496q|මුළු shift එකම fixed, කලින් define කරපු operations run කරන bank teller කෙනෙක් කියන්නේ:
+497q|Slides වල bank tellers, reservation clerks parametric users විදිහට කියනවා.
+498q|Canned transaction එකක් කියන්නේ මොකක්ද?
+499q|Delete කරපු record එකක්
+500q|Database එකට පාවිච්චි කරන, කලින්ම හොඳට define කරපු function එකක්
+501q|Backup එකක්
+502q|හැම පාරම අලුතෙන් ලියන query වර්ගයක්
+503q|Naive users, කලින්ම හොඳට define කරපු functions, canned transactions විදිහට පාවිච්චි කරනවා.
+504q|Database එකත් එක්ක ළඟින් වැඩ කරන software packages පාවිච්චි කරන scientist කෙනෙක් කියන්නේ:
+505q|Sophisticated users ලට දීලා තියෙන examples තමයි business analysts, scientists, engineers.
+506q|Ready-made app එකකින් personal photos වල database එකක් තියාගන්න කෙනෙක් කියන්නේ:
+509q|Stand-alone users packaged applications වලින් personal databases තියාගන්නවා.
+510|List එකේ අන්තිම අය applications හදනවා, නැත්නම් DBMS එකම හදනවා. IT වැඩ කරන අයගෙන් ලොකු කොටසක් මේ group එකේ.
+511|Analysts සහ developers (actors on the scene)
+512|**System analysts** naive, sophisticated users ලට ඕන දේ තේරුම් ගන්නවා. ඒවට ගැළපෙන applications, canned transactions ත් ඇතුළුව, design කරනවා.
+513|**Application programmers** analysts ලගේ specifications implement කරලා, deploy කරන්න කලින් test, debug කරනවා.
+514|**Business analysts** ලට ඉල්ලුම වැඩි වෙනවා. Planning, advertising, marketing වගේ දේවල් ගැන හොඳ තීරණ ගන්න විශාල business data, real-time data ("Big Data") analyze කරන්න ඕන නිසා.
+515|Users ලට ඕන දේ
+516|System analyst (design කරනවා)
+517|Application programmer (implement, test, debug කරනවා)
+519|<span class="label">Behind the scene</span>DBMS හදන අය, tool developers, operators
+520|**System designers and implementors** DBMS packages, modules සහ interfaces විදිහට design, implement කරලා test, debug කරනවා. DBMS එක applications, language compilers, operating system components වගේ ඒවත් එක්ක වැඩ කරන්න ඕන.
+521|**Tool developers** databases model කරලා design කරන්න, performance monitoring, prototyping, test data generation, user interface creation, simulation වගේ ඒවට tools හදනවා. Applications හදන්නයි database එක හොඳට පාවිච්චි කරන්නයි ඒවා උදව් වෙනවා.
+522|**Operators and maintenance personnel** database system එකේ hardware, software environment එක run කරලා maintain කරන වැඩේ බලාගන්නවා.
+523|User requirements, application designs බවට හරවනවා
+525|Analysts ලගේ specifications implement, test, debug කරනවා
+527|තීරණ ගන්න business data, real-time data analyze කරනවා
+529|DBMS software එක හදනවා
+531|Applications හදන්න, databases පාවිච්චි කරන්න උදව් වෙන tools හදනවා
+533|Hardware, software environment එක run කරලා maintain කරනවා
+534q|Analysts ලියපු specifications implement කරන්නේ කවුද?
+537q|Application programmers specifications implement කරලා, deploy කරන්න කලින් test, debug කරනවා.
+538q|User requirements තේරුම් අරගෙන applications, canned transactions design කරන්නේ කවුද?
+542q|System analysts naive, sophisticated users ලගේ requirements තේරුම් අරගෙන, ඒවට ගැළපෙන applications design කරනවා.
+543q|Database design, performance monitoring, test data generation වලට tools හදන role එක මොකක්ද?
+544q|Tool developers හදන දේවල් වලට examples විදිහට මේවා දාලා තියෙනවා.
+545q|Database system එකේ hardware, software run කරලා maintain කරන වැඩේ බලාගන්නේ කවුද?
+546q|ඒක operators and maintenance personnel ගේ වැඩේ.
+547|මේ lab එකෙන් practise කරන්නේ L11, L12, L13.
+548|හැම scenario එකකම වැඩ කරන කෙනෙක් ගැන කියනවා. Chapter එකෙන් role එක තෝරන්න. ඒ අය "on the scene" ද "behind the scene" ද කියලත් කියන්න.
+549|හරි group marks එක්ක roles දහයක්, end-user types හතරක්.
+550q|P1 ඉඳන් P10 වෙනකන් හැම කෙනෙක්ගෙම role එක කියන්න.
+551q|හැම කෙනෙක්වම "on the scene" ද "behind the scene" ද කියලා mark කරන්න.
+552q|End users ලට (P3, P6, P7, P10), end-user type එක කියන්න.
+553q|Admins authorize කරලා monitor කරනවා. Designers structure එක define කරනවා. Analysts applications design කරනවා. Programmers ඒවා implement කරනවා.
+554q|DBMS එක හරි ඒකේ tools හරි හදන, systems run වෙන්න බලාගන්න ඕනම කෙනෙක් behind the scene.
+555q|හැම role එකක්ම L11 ඉඳන් L13 වල තියෙන definition එකට ගැළපෙනවා. (Scenarios ටික අලුතෙන් දාපු examples.)
+558|මේ chapter එකෙන් database එකක් කියන්නේ මොකක්ද, Database Management System (DBMS) එකක් මොනවද කරන්නේ, database එකක් විස්තර කරලා share කරන්නේ කොහොමද කියලා හඳුන්වලා දෙනවා. අන්තිමට databases එක්ක වැඩ කරන අය ගැන කියනවා. මේක ඉවර වුණාම ඔයාට මූලික terms define කරන්න, DBMS එකේ ප්‍රධාන වැඩ කියන්න, පොඩි example database එකක් කියවන්න, database එකක් වටේ කවුද මොනවද කරන්නේ කියලා කියන්න පුළුවන්.

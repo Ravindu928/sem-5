@@ -1,0 +1,420 @@
+1|ඔයාට දෙයක් එක්තරා විදිහකට හැසිරෙන්න ඕන: motor එකක් එක speed එකකින් කැරකෙන්න, කාමරයක් එක temperature එකක තියෙන්න. **Control system** එකක් හදන්නේ ඒක කරන්න.
+2|**Control system** එකක් කියන්නේ ඕන system response එක දෙන විදිහට, එකිනෙකට connect කරපු components වලින් හැදිච්ච system configuration එකක්.
+3|සරලව කිව්වොත්: මුළු එකම ඔයාට ඕන දේ කරන විදිහට කොටස් connect කරලා තියෙනවා.
+4|මූලික කොටස් තුන
+5|**Input** (reference signal කියලත් කියනවා): user set කරන, ඕන output එක.
+6|**Process** (plant නැත්නම් system කියලත් කියනවා): control වෙන system එක.
+7|**Output**: system එකේ ඇත්ත response එක.
+8|ඕන දේ සහ ඇත්ත දේ
+9|Input එක කියන්නේ ඔයාට **ඕන** දේ. Output එක කියන්නේ ඔයාට **ලැබෙන** දේ. හොඳ control system එකක් මේ දෙක ළඟින් තියාගන්නවා.
+10|Input (ඔයාට ඕන දේ)
+11|Process (control වෙන දේ)
+12|Output (ඔයාට ලැබෙන දේ)
+14|ඕන response එක දෙන, එකිනෙකට connect කරපු components.
+16|Input එක: user set කරන, ඕන output එක.
+18|Control වෙන process එකට තව නමක්.
+20|System එකේ ඇත්ත response එක.
+21q|Control system එකක් කියන්නේ මොකක්ද?
+22q|Electricity පාවිච්චි කරන ඕනම machine එකක්
+23q|ඕන system response එක දෙන, එකිනෙකට connect කරපු components
+24q|Value එකක් කියවන තනි sensor එකක්
+25q|Measurements store කරන program එකක්
+26q|Definition එකේ කියන්නේ ඕන response එක දෙන්න එකට වැඩ කරන, connect කරපු components ගැන.
+27q|Reference signal එක කියන්නේ මොකක්ද?
+28q|System එකේ ඇත්ත response එක
+29q|Control වෙන system එක
+30q|User set කරන, ඕන output එක
+31q|එළියෙන් එන disturbance එකක්
+32q|Output එක මොකක් වෙන්න ඕනද කියලා input එකෙන්, නැත්නම් reference signal එකෙන් කියනවා.
+33q|මෙතන "process" කියන එකේම තේරුම තියෙන වචනෙ මොකක්ද?
+36q|Process එකට plant නැත්නම් system කියලත් කියනවා.
+37q|Motor එකක් 100 rpm වලින් කැරකෙන්න ඕන, ඒත් කැරකෙන්නේ 95 rpm වලින්. 95 rpm කියන්නේ මොකක්ද?
+38q|Input එක
+39q|Plant එක
+40q|Reference signal එක
+41q|Output එක
+42q|Output එක කියන්නේ ඇත්ත response එක. (අලුතෙන් දාපු example එකක්)
+43|System එක ඇත්තටම හැදුව දේ බලනවද? ඒ එක ප්‍රශ්නෙන් control systems වර්ග දෙකකට බෙදෙනවා.
+45|**Open-loop control system** එකක්, **feedback පාවිච්චි කරන්නේ නැතුව**, **actuating device** එකකින් (process එක drive කරන කොටස) process එක කෙලින්ම control කරනවා.
+46|Signal එක යන්නේ ඉස්සරහට විතරයි.
+48|**Closed-loop control system** එකක් output එක මැනලා, ඒ signal එක ආපහු feed කරනවා. ඒක ඕන input එකත් (reference නැත්නම් command එකත්) එක්ක compare කරනවා.
+49|Return path එකක් නෑ: open loop. Return path එකක් තියෙනවා: closed loop.
+50|**Feedback** කියන්නේ output එක මැනලා ඒක ආපහු input පැත්තට යවන එක.
+51|Feedback පාවිච්චි කරන්නේ නැති control.
+52|Output එක මැනලා input එකත් එක්ක compare කරන control.
+54|Process එක drive කරන කොටස.
+56|Compare කරන්න ආපහු යවන, මැනපු output එක.
+57q|Open-loop system එකක නැත්තේ මොකක්ද?
+58q|Process එකක්
+59q|Input එකක්
+60q|Actuating device එකක්
+61q|Open-loop system එකක් feedback පාවිච්චි කරන්නේ නැතුව process එක කෙලින්ම control කරනවා.
+62q|Closed-loop system එකක, ඕන input එකත් එක්ක compare කරන්නේ මොකක්ද?
+63q|මැනපු output එකේ feedback එක
+64q|Controller එකේ size එක
+65q|Process එකේ නම
+66q|Input එක තමන් එක්කම
+67q|Output එක මැනලා, ආපහු feed කරලා, reference එකත් එක්ක compare කරනවා.
+68q|Closed-loop diagram එකේ return path එකේ තියෙන block එක මොකක්ද?
+73q|Measurement block එක output එක අරගෙන ආපහු comparison එකට යවනවා.
+74q|Open-loop system එකක් විස්තර කරන chain එක මොකක්ද?
+79q|Open-loop chain එක යන්නේ ඉස්සරහට විතරයි.
+80|**Design objective:** turntable එකක speed එක control කරන system එකක් design කරන්න. ඇත්ත rotation speed එක, ඕන speed එකෙන් කියපු percentage එකක් ඇතුළේ තියෙන්න ඕන.
+81|Open-loop design එක
+82|Battery එකකුයි variable resistor එකකුයි **speed setting** voltage එකක් දෙනවා. Dc amplifier එකකින් ඒක වැඩි කරලා dc motor එකක් drive කරනවා, ඒකෙන් turntable එක කරකවනවා.
+83|ඇත්ත speed එක check කරන්නේ මුකුත් නෑ.
+84|Closed-loop design එක
+85|දැන් motor shaft එකට **tachometer** එකක් (rotation speed මනින sensor එකක්) එකතු කරනවා. ඒකේ signal එක speed setting එකෙන් අඩු කරනවා.
+86|`Σ` symbol එකෙන් summing point එක පෙන්නනවා. ඒකෙන් ඕන එකෙන් මැනපු එක අඩු කරනවා.
+87|කරන වැඩේ
+94|නෑ
+96|මෙතන dc amplifier එක.
+97|Motion එක හදන කොටස, මෙතන dc motor එක.
+98|Output එක මනින කොටස.
+99|Rotation speed එකට sensor එකක්.
+100q|Turntable system එකේ process එක මොකක්ද?
+101q|Battery එක
+102q|Dc amplifier එක
+103q|Turntable එක
+104q|Tachometer එක
+105q|Control වෙන්නේ turntable එක තමයි.
+106q|Dc motor එක කරන්නේ මොකක්ද?
+107q|ඒක actuator එක
+108q|ඒක sensor එක
+109q|ඒක ඕන speed එක set කරනවා
+110q|ඒක summing point එක
+111q|Motor එකේ label එක තියෙන්නේ actuator කියලා.
+112q|Loop එක closed කරන්න එකතු කරන කොටස මොකක්ද?
+113q|දෙවෙනි amplifier එකක්
+114q|ලොකු battery එකක්
+115q|දෙවෙනි turntable එකක්
+116q|Summing point එකක් එක්ක tachometer එකක්
+117q|Tachometer එක speed එක මනිනවා, summing point එක ඒක setting එකත් එක්ක compare කරනවා.
+118q|ඕන speed එක system එකට දෙන්නේ මොන විදිහටද?
+119q|Mass එකක් විදිහට
+120q|Voltage එකක් විදිහට
+121q|Temperature එකක් විදිහට
+122q|Type කරපු turns ගාණක් විදිහට
+123q|Diagram එකේ තියෙන්නේ "Desired speed (voltage)" කියලා.
+124|Feedback උදව් වෙනවා, ඒත් අවදානමකුත් ගේනවා. දෙකම දැනගන්න ඕන.
+125|Feedback වලින් ලැබෙන දේ
+126|Feedback නිසා system response එක මේවට **insensitive** වෙනවා (ලොකුවට බලපාන්නේ නෑ):
+127|**external disturbances** (output එක එහා මෙහා කරන, එළියෙන් එන දේවල්), සහ
+128|system parameters වල **internal variations** (කොටස්ම වෙනස් වෙන එක).
+129|ඒකෙන් වෙන පාඩුව
+130|Closed-loop systems වල **stability** ලොකු ප්‍රශ්නයක්. System එක errors **ඕනවට වඩා හදන්න** (overcorrect) යන්න පුළුවන්. ඒකෙන් එකම amplitude එකේ හරි වෙනස් වෙන amplitude එකේ හරි **oscillations** (දිගටම එහාට මෙහාට පැද්දෙන එක) එන්න පුළුවන්.
+131|තෝරන්නේ කොහොමද
+132|Disturbances නැත්නම්, **open-loop** control පාවිච්චි කරන එක හොඳයි.
+133|Closed-loop control එකේ වාසි තියෙන්නේ කලින් කියන්න බැරි disturbances හරි variations හරි තියෙනවා නම් විතරයි.
+134|Feedback පාවිච්චි කරනවා
+135|Disturbances handle කරනවා
+136|හොඳ නෑ
+137|සෑහෙන්න හොඳයි
+138|Stability අවදානම
+139|ප්‍රධාන ප්‍රශ්නේ නෙවෙයි
+140|ලොකු ප්‍රශ්නයක්
+142|Output එක වෙනස් කරන, එළියෙන් එන බලපෑමක්.
+144|System එකේම කොටස් ඇතුළේ වෙන වෙනසක්.
+146|System එක පැද්දිලා යන්නේ නැතුව settle වෙනවද කියන එක.
+148|Output එක දිගටම එහාට මෙහාට පැද්දෙන එක.
+149q|Feedback නිසා system එකට ලොකුවට බලපාන්නේ නැති වෙන්නේ මොනවද?
+150q|Reference input එක
+151q|External disturbances සහ internal parameter variations
+152q|Sensor reading එක
+153q|Controller settings විතරයි
+154q|Feedback වල ප්‍රධාන වාසිය මේක.
+155q|Closed-loop systems වල ලොකු ප්‍රශ්නයක් මොකක්ද?
+156q|ඒවට sensor එකක් පාවිච්චි කරන්න බෑ
+157q|ඒවා කවදාවත් input එකට response කරන්නේ නෑ
+158q|ඒවා වැඩ කරන්නේ disturbances නැත්නම් විතරයි
+159q|Closed-loop system එකක් overcorrect කරලා oscillate වෙන්න පුළුවන්.
+160q|Disturbances නෑ. පාවිච්චි කරන්න හොඳ මොකක්ද?
+163q|Feedback loops දෙකක්
+165q|Disturbances නැත්නම් open-loop control පාවිච්චි කරන එක හොඳයි.
+166q|Errors overcorrect කරන එකෙන් මොකද වෙන්න පුළුවන්?
+167q|Reference signal එක නැති වෙනවා
+168q|Closed loop එක open loop වෙනවා
+169q|හැමවෙලේම output එක zero
+170q|එකම හරි වෙනස් වෙන හරි amplitude එකේ oscillations
+171q|හැම correction එකක්ම ඕන ගාණ පහු කරලා යනවා, ඒ නිසා output එක දිගටම පැද්දෙනවා.
+172|මේ lab එකෙන් practise කරන්නේ L1, L2, L3, L4.
+173|හැම system එකකටම, ඒක open loop ද closed loop ද කියලා තීරණය කරන්න. ඊට පස්සේ input, process, output කියන්න. Slide 15 එකේ තියෙන cruise control ඇරෙන්න අනිත් scenarios ඔක්කොම (අලුතෙන් දාපු examples).
+174|Systems 1 යි 4 යි open loop. Systems 2 යි 3 යි closed loop.
+175q|හැම system එකක්ම `open` ද `closed` ද කියලා mark කරන්න.
+176q|එකින් එකට, input, process, output ලියන්න.
+177q|හැම closed-loop system එකකම, මනින්නේ මොකෙන්ද කියන්න.
+178q|System 4 එකට වැස්ස එන්න පටන් ගන්නවා. මොකද වෙන්නේ, ඒ ඇයි කියලා කියන්න.
+179q|අහන්න: system එක තමන්ගේම output එක මනිනවද?
+180q|Timer එකක් වෙලාව ගණන් කරනවා. ඒක toast එකේ පාටවත් පස තෙතද කියලවත් මනින්නේ නෑ.
+181q|වැස්සෙදිත් sprinkler එක දිගටම වතුර දානවා. වැස්ස කියන්නේ disturbance එකක්, open-loop system එකකට ඒක දැනගන්න feedback එකක් නෑ.
+182|**Feedback control** වලදී, control වෙන variable එක මැනලා target value එකක් එක්ක compare කරනවා. ඊට පස්සේ **error** එක පුළුවන් තරම් පොඩි වෙන්න system එක input එකක් වෙනස් කරනවා.
+183|Error detector එක
+184|**Error detector** එකෙන් එන signal එක තමයි reference input එකයි feedback signal එකයි අතර වෙනස.
+185|සටහන: slide 8 එකේ තියෙන්නේ `Error = Output - Desired Output` කියලා. ඒකේ sign එක slide 9 එකේ comparator equations වලටයි උඩ definition එකටයි (reference එකෙන් feedback එක අඩු කරන එක) විරුද්ධයි. මේ page එකේ පාවිච්චි කරන්නේ `e = r - y`. Exam එකට වැදගත් නම් lecturer ගෙන් අහලා බලන්න.
+186|Comparator එකේ signs
+187|**Comparator** එක (summing point කියලත් කියනවා) හැම ඊතලයක් ළඟම ලියලා තියෙන sign එකත් එක්ක inputs එකතු කරනවා.
+188|Time (`t`) වලටත් Laplace domain (`s`) වලටත් එකම signs.
+190|Target එකයි මැනපු value එකයි අතර පරතරය.
+192|වෙනස පෙන්නන signal එක හදන කොටස.
+194|Signs එක්ක signals එකතු කරන summing point එකක්.
+195q|Comparator එකකට inputs විදිහට `+r(t)`, `-y(t)` එනවා. එළියට එන්නේ මොකක්ද?
+196q|හැම input එකක්ම එකතු වෙන්නේ තමන්ගේ sign එකත් එක්ක.
+197q|Inputs `+R_1(s)`, `+R_2(s)`, `-Y(s)`. `E(s)` මොකක්ද?
+198q|Inputs දෙකකට plus signs තියෙනවා, `Y(s)` ට minus sign එකක් තියෙනවා.
+199q|Feedback control එක error එකට කරන්න හදන්නේ මොකක්ද?
+200q|පුළුවන් තරම් ලොකු කරන්න
+201q|එකම ගාණක තියාගන්න
+202q|පුළුවන් තරම් පොඩි කරන්න
+203q|ගණන් නොගෙන ඉන්න
+204q|Error එක පොඩි කරන්න system එකේ input එකක් හසුරවනවා.
+205q|Error detector එක compare කරන්නේ මොනවද?
+206q|Processes දෙකක්
+207q|Reference input එකයි feedback signal එකයි
+208q|Controller එකයි process එකයි
+209q|Time domain එකයි Laplace domain එකයි
+210q|ඒකේ output එක තමයි ඒ signals දෙක අතර වෙනස.
+211|**Block diagram** එකක් කියන්නේ system එකක picture එකක්. ඒක **time domain** එකේ (signals `t` එක්ක වෙනස් වෙනවා) හරි **Laplace domain** එකේ (signals `s` වලින් ලියනවා) හරි අඳින්න පුළුවන්.
+212|Diagram එකක කෑලි
+213|**Functional block**: practical system එකේ හැම element එකක්ම block එකක් විදිහට පෙන්නනවා.
+214|**Branch**: blocks අතර connection එක පෙන්නන line එකක්.
+215|**Arrow**: හැම branch එකකම, signal එක යන දිශාව පෙන්නන්න.
+216|**Summing point**: වෙනස් signals compare කරනවා.
+217|Time සහ Laplace
+218|Transfer function එක
+219|Laplace domain එකේදී, output එක කියන්නේ input එක block එකෙන් ගුණ කරපු එක:
+220|`G(s)` කියන්නේ **transfer function** එක: output එක input එකෙන් බෙදුවම එන එක.
+222|S-domain එකේදී block එකකින් කරන්නේ ගුණ කරන එක විතරයි.
+224|System එකේ එක element එකකට box එකක්.
+225|Signal එකක් ගෙනියන connecting line එකක්.
+227|Signals compare කරන තැන.
+229|Laplace domain එකේ output එක input එකෙන් බෙදපු එක.
+230q|Input `U(s)`, output `X(s)` තියෙන block එකක `G(s)` මොකක්ද?
+231q|Branch එකක arrow එකෙන් පෙන්නන්නේ මොකක්ද?
+232q|Signal එකේ size එක
+233q|Signal එකේ sign එක
+234q|Signal එක යන දිශාව
+235q|Block වර්ගය
+236q|Signal එක යන්නේ කොහාටද කියලා arrows වලින් පෙන්නනවා.
+237q|`G(s) = 5`, `U(s) = {2//s}`. `X(s)` මොකක්ද?
+238q|`X(s) = G(s)U(s) = {10//s}`. (අලුතෙන් දාපු example එකක්)
+239q|Functional block එකකින් පෙන්නන්නේ මොකක්ද?
+240q|Points දෙකක් අතර line එකක්
+241q|Flow එකේ දිශාව
+242q|Signals දෙකක් compare කරන එක
+243q|Practical system එකේ එක element එකක්
+244q|ඇත්ත system එකේ හැම element එකකටම තමන්ගේ block එකක් තියෙනවා.
+245|පළවෙනි එකේ output එක දෙවෙනි එකේ input එක වෙනවා නම්, blocks දෙක **series**. ඔයාට ඕන දෙකේම වැඩේ කරන එක block එකක් `G(s)`.
+246|Diagram එක
+247|සටහන: slide titles වල තියෙන්නේ "`G(s)` and `G_2(s)`" කියලා. Diagrams වල තියෙන්නේ `G_1(s)`, `G_2(s)`, අදහස් කරන්නේ ඒක තමයි.
+248|හොයලා බලමු
+249|**Series blocks ගුණ වෙනවා.**
+250|කලින් සහ පස්සේ: පේළියට තියෙන boxes දෙකක් එක box එකක් වෙනවා.
+252|එක block එකක් කෙලින්ම ඊළඟ එකට feed වෙනවා.
+254|Input-output හැසිරීම සමාන, එක block එකක්.
+255q|Series තියෙන `G_1`, `G_2` වල මුළු transfer function එක මොකක්ද?
+256q|පළවෙනි output එක දෙවෙනි block එකෙන් ආයෙ ගුණ වෙනවා.
+257q|Series diagram එකේ `A(s)` මොකක්ද?
+258q|`A(s)` කියන්නේ පළවෙනි block එකේ output එක.
+259q|`G_1 = 3`, `G_2 = {1//s}`. `G` මොකක්ද?
+260q|ඒ දෙක ගුණ කරන්න: `3 · {1//s}`. (අලුතෙන් දාපු example එකක්)
+261q|Blocks දෙකක් series වෙන්නේ කවද්ද?
+262q|දෙකටම එකම input එක එද්දි
+263q|ඒවයේ outputs එකතු වෙද්දි
+264q|එකක් feedback path එකේ තියෙද්දි
+265q|එකක output එක ඊළඟ එකේ input එක වෙද්දි
+266q|Signal එක එක block එකක් හරහා ගිහින්, ඊට පස්සේ අනිත් එක හරහා යනවා.
+267|Blocks දෙකටම එකම input එක ඇවිත්, ඒවයේ outputs summing point එකකදී එකතු වෙනවා නම් ඒවා **parallel**.
+268|`P` කියන්නේ **branch point** එකක්: signal එක බෙදිලා යනවා, හැම path එකකටම සම්පූර්ණ signal එකම ලැබෙනවා.
+269|**Parallel blocks එකතු වෙනවා.** Summing point එකේ sign එකක් `-` නම්, ඒ term එක අඩු වෙනවා. (අලුතෙන් දාපු example එකක්)
+270|කලින් සහ පස්සේ: paths දෙකේ picture එක එක box එකක් වෙනවා.
+272|එකම input එක, outputs summing point එකකදී එකතු වෙනවා.
+274|එක signal එකක් paths දෙකකට බෙදෙන තැන.
+275q|`+` signs එක්ක parallel තියෙන `G_1`, `G_2` වල මුළු transfer function එක මොකක්ද?
+276q|දෙකම එකම input එකට වැඩ කරනවා, results එකතු වෙනවා.
+277q|`U(s)` එක `P` point එකේදී බෙදෙනවා. හැම branch එකකම යන්නේ මොකක්ද?
+278q|Branches දෙකේම `A_1(s) = U(s)`. Signal එක බාග වෙන්නේ නෑ.
+279q|`G_1 = {2//s}`, `G_2 = {3//s}`. Parallel result එක මොකක්ද?
+280q|ඒ දෙක එකතු කරන්න: `{2//s} + {3//s} = {5//s}`. (අලුතෙන් දාපු example එකක්)
+281q|Outputs දෙක එකතු කරන්නේ මොකෙන්ද?
+282q|Branch point එකකින්
+283q|Series තියෙන තුන්වෙනි block එකකින්
+284q|Summing point එකකින්
+285q|Sensor එකකින්
+286q|Summing point එකෙන් `X(s) = A_2(s) + A_3(s)` හැදෙනවා.
+287|මේ lab එකෙන් practise කරන්නේ L8 එකයි L9 එකයි.
+288|Diagram එක එක transfer function එකකට `{X(s)//U(s)}` reduce කරන්න. ඇතුළේ ඉඳන් එළියට වැඩ කරන්න. (අලුතෙන් දාපු example එකක්)
+289|එක block එකක්:
+290q|Series තියෙන blocks දෙක හොයලා එකතු කරන්න.
+291q|Parallel තියෙන paths දෙක හොයලා එකතු කරන්න.
+292q|`{X(s)//U(s)}` එක සරලම විදිහට ලියන්න.
+293q|`G_1`, `G_2` තියෙන්නේ එකම path එකේ, එකකට පස්සේ එකක්.
+294q|Paths දෙකේම denominator එක එකයි, ඒ නිසා numerators එකතු කරන්න.
+295q|මුලින්ම series blocks ගුණ වෙනවා. ඊට පස්සේ result එක `G_3` එක්ක parallel, ඒ නිසා එකතු වෙනවා.
+296|Feedback control system එකකට **closed-loop system** එකක් කියලත් කියනවා. Controlled variable එක ආපහු feed කරලා reference input එකත් එක්ක compare කරනවා. ඒකෙන් error signal එකක් එනවා, system එක drive කරන්නේ ඒකෙන්.
+297|Standard loop එක
+298|හැම feedback control system එකකම තියෙන්නම ඕන කොටසක් තමයි **output sensor** එක. ඒකෙන් output signal එක reference input එකේ **units වලටම** හරවනවා, එතකොට දෙක compare කරන්න පුළුවන්.
+299|නම බලන්න label එකක් tap කරන්න.
+306|නම්
+308|නම
+309|actuating signal. `H(s) = 1` වෙද්දි ඒක error signal එකට `e(t)`, `E(s)` සමානයි
+312|ඇත්ත loop එකක්, cruise control
+313|Reference `r` එන්නේ cruise control lever එකෙන්. Speed `y` එන්නේ speedometer එකෙන්. පොඩි computer එකකින් engine එකට `u` command එක යවනවා.
+314|`K*(r-y)` කියන්නේ `K` කියන constant එක error එකෙන් ගුණ කරපු එක. Car එක හෙමින් යනවා වැඩි නම් `r - y` positive, ඒ නිසා engine එකට positive command එකක් යනවා.
+316|Output එක reference එකේ units වලට හරවනවා.
+318|Error එකේ ඉඳන් output එකට යන path එක, `G(s)`.
+321|`u`, forward path එක drive කරන signal එක.
+322q|Loop transfer function එක මොකක්ද?
+323q|Feedback system එකකට output sensor එකක් ඕන ඇයි?
+324q|Output එක ලොකු කරන්න
+325q|Reference input එක හදන්න
+326q|Summing point එක අයින් කරන්න
+327q|Output එක reference input එකේ units වලටම හරවන්න
+328q|Compare කරන්න පුළුවන් එකම units තියෙන quantities විතරයි.
+329q|Actuating signal එක error signal එකට සමාන වෙන්නේ කවද්ද?
+330q|`H(s) = 1` වෙද්දි
+331q|`G(s) = 0` වෙද්දි
+332q|`R(s) = 0` වෙද්දි
+333q|හැමවෙලේම
+334q|`H = 1` නම් `u = r - y`, ඒක තමයි error එක.
+335q|Cruise control program එකේ `y` කියන්නේ මොකක්ද?
+336q|Engine command එක
+337q|තෝරපු speed එක
+338q|මැනපු speed එක
+339q|Constant gain එක
+340|**Closed-loop transfer function** `M(s)` එකෙන් මුළු loop එකම එක block එකකට දානවා. ඒක `G(s)`, `H(s)` විතරක් පාවිච්චි කරලා ලියන්න පුළුවන්.
+341|Diagram එකෙන් equations තුනක්
+342|Y over R හොයමු
+343|අන්තිම දෙක පළවෙනි එකට දාන්න:
+344|සටහන: slide 19 එකේ තියෙන්නේ `Y(s) = G(s)R(s) - G(s)H(s)` කියලා, අන්තිම `Y(s)` එක නෑ. උඩ line එකේ ඒක ආපහු දාලා තියෙනවා.
+345|Comparator එක feedback එක **එකතු කරනවා** නම්, ඒකට **positive feedback** කියනවා. යට line එකේ sign එක වෙනස් වෙනවා:
+346|උඩ diagram එකේ වගේ අඩු කරනවා නම්, යට line එකේ `+` තියෙනවා. (මේකට සාමාන්‍යයෙන් negative feedback කියනවා.) (අලුතෙන් දාපු example එකක්)
+347|විශේෂ අවස්ථා දෙකක්
+348|`H = 1`: **unity feedback** loop එකක්.
+349|`H = 0`: system එක **open loop**. එතකොට `M(s) = G(s)`. (අලුතෙන් දාපු example එකක්)
+350|<span class="tok"><b>G(s)</b><small>උඩ: forward path</small></span> <span class="tok"><b>/</b><small>බෙදන්න</small></span> <span class="tok"><b>1</b><small>එක</small></span> <span class="tok hl"><b>+</b><small>positive feedback වලට - වෙනවා</small></span> <span class="tok"><b>G(s)H(s)</b><small>loop transfer function</small></span>
+351|උඩ forward, යට එකයි loop එකයි එකතුව.
+353|Comparator එක feedback signal එක එකතු කරනවා.
+355|`H = 1` තියෙන loop එකක්.
+356q|Feedback එක අඩු කරනවා නම්, `M(s)` මොකක්ද?
+357q|`Y(1 + GH) = GR` විසඳුවම මේක එනවා.
+358q|Positive feedback වලදී වෙනස් වෙන්නේ මොකක්ද?
+359q|යට කොටස `1 - GH` වෙනවා
+360q|උඩ කොටස `-G` වෙනවා
+361q|`H` උඩට යනවා
+362q|Feedback එක එකතු කරාම denominator එකේ sign එක මාරු වෙනවා.
+363q|Unity feedback loop එකක් කියන්නේ මොකක්ද?
+364q|Unity කියන්නේ feedback transfer function එක එකයි කියන එක.
+365q|`H = 0` වෙද්දි system එක මොකක්ද?
+366q|Parallel connection එකක්
+367q|Comparator එකට මුකුත් ආපහු එන්නේ නෑ.
+368|මේ lab එකෙන් practise කරන්නේ L11 එකයි L12 එකයි.
+369|Forward path එක `G(s) = {10//s+2}`. Feedback වර්ග හතරකට `M(s)` හොයන්න. (අලුතෙන් දාපු example එකක්)
+370|හැම උත්තරයක්ම `{10//s + number}` විදිහේ තනි fraction එකක්.
+371q|(b) වලට loop transfer function `GH` ලියන්න.
+372q|(a) ඉඳන් (d) වෙනකන් `M(s)` හොයන්න.
+373q|Unity feedback මොකක්ද, open loop මොකක්ද කියලා කියන්න.
+374q|අඩු කරන feedback වලට `{G//1 + GH}`, එකතු කරන feedback වලට `{G//1 - GH}` පාවිච්චි කරන්න.
+375q|ලොකු fraction එකේ උඩයි යටයි `(s+2)` වලින් ගුණ කරන්න.
+376q|වෙනස් වෙන්නේ `s` ට එකතු වෙන number එක විතරයි. ඒක `2` ට `10H` එකතු කරපු හරි අඩු කරපු හරි එක.
+377|Block diagram එකක් කියන්නේ equation එකක් ලියන තව විදිහක්. මේ **second-order prototype system** එක ගමු. `u(t)` input එක, `x(t)` output එක, `ζ`, `ω_n` constants. `x` උඩ තියෙන හැම තිතකින්ම කියන්නේ එක time derivative එකක්.
+378|Laplace domain එකට යමු
+379|Initial conditions zero කියලා ගමු, `x(0) = x'(0) = 0`. එතකොට හැම derivative එකක්ම `s` වලින් ගුණ කරන එකක් වෙනවා.
+380|ලොකුම term එක එක පැත්තක තනියම තියන්න:
+381|අඳිමු
+382|අන්තිම line එක summing point එකක්: `+` input එකයි, `-` inputs දෙකයි, `s^(2)X(s)` එළියට එනවා. `{1//s^2}` block එකකින් ඒක `X(s)` බවට හරවනවා. ඊට පස්සේ `X(s)` ආපහු feed කරනවා.
+383|Integrators වලට කඩමු
+384|`{1//s^2}` කියන්නේ series තියෙන `{1//s}` blocks දෙකක්. `2ζω_n s` කියන්නේ series තියෙන `s` block එකකුයි `2ζω_n` block එකකුයි. `{1//s}` blocks දෙක අතර signal එක `V(s) = sX(s)`, ඒ නිසා ඒ feedback එක කෙලින්ම `V(s)` වලින් අරගෙන `s` block එක අයින් කරන්න.
+385|Diagram (1) ඉඳන් diagram (3) ට යන්න slider එක move කරන්න.
+386|`A(s)` කියන්නේ summing point එකට පස්සේ signal එක, `V(s)` පළවෙනි `{1//s}` එකට පස්සේ, `X(s)` දෙවෙනි එකට පස්සේ.
+388|`t = 0` වලදී output එකයි ඒකේ first derivative එකයි zero.
+390|ලොකුම derivative එක දෙවෙනි එක.
+392|Integrator එකක්: `s` වලින් එක පාරක් ගුණ කරපු එක ආපහු අයින් කරනවා.
+393q|Initial conditions zero වෙද්දි `x''(t)` මොකක් වෙනවද?
+394q|හැම derivative එකකින්ම `s` වලින් ගුණ වෙනවා.
+395q|Diagram (1) එකේ forward path එකේ තියෙන block එක මොකක්ද?
+396q|Feedback path එකක `ω_n^2`
+397q|ඒකෙන් `s^(2)X(s)` එක `X(s)` බවට හරවනවා.
+398q|Summing point එකට minus inputs කීයක් තියෙනවද?
+399q|එකයි
+400q|දෙකයි
+401q|තුනයි
+402q|`2ζω_n sX(s)`, `ω_n^2 X(s)` දෙකම අඩු වෙනවා.
+403q|Diagram (3) එකේ `V(s)` එක `X(s)` වලින් ලිව්වොත් මොකක්ද?
+404|සමහර වෙලාවට diagram එකක reduce කරන්න series, parallel, සරල loop එකක්වත් නෑ. එතකොට point එකක් block එකක අනිත් පැත්තට move කරනවා. Rule එක: **picture එකෙන් එළියට යන හැම signal එකක්ම එහෙමම තියෙන්න ඕන.**
+405|Branch point එකක් move කරමු
+406|කලින්, `P` branch point එක තියෙන්නේ `G_2(s)` ට පස්සේ:
+407|පස්සේ, `Q` branch point එක තියෙන්නේ `G_2(s)` ට කලින්. දැන් branch එක `G_2` හරහා යන්නේ නෑ, ඒ නිසා branch block එකට `G_2` දාන්න:
+408|Summing point එකක් move කරමු
+409|කලින්, summing point එක තියෙන්නේ `G_2(s)` ගේ දකුණු පැත්තේ. මේ diagram (a):
+410|පස්සේ, ඒක වම් පැත්තේ. දැන් `B` එක `G_2` හරහා යනවා, ඒ නිසා ඒකේ block එක `G_2` වලින් බෙදන්න. මේ diagram (b):
+411|`Y(s)` කලින් වගේමයි: `G_2` කැපිලා යනවා.
+412|Signal එකට මඟ ඇරෙන දේ ආපහු දාන්න. අමතරව එකතු වෙන දේ කපන්න.
+413|අනිත් දිශාව
+414|(අලුතෙන් දාපු example එකක්) Branch point එකක් `G_2` පහු කරලා **දකුණට** move කරනවා නම්, branch block එක `G_2` වලින් **බෙදන්න** ඕන. Summing point එකක් `G_2` පහු කරලා **දකුණට** move කරනවා නම්, ඇතුළට එන block එක `G_2` වලින් **ගුණ කරන්න** ඕන.
+415|Signal එකක් වෙන් කරලා ගන්න තැන.
+416|Signals එකතු කරන හරි අඩු කරන හරි තැන.
+418|Signals එහෙමම තියෙන විදිහට, point එකක් move කරලා block එකක් හදන එක.
+419q|Branch point එකක් `G_2` ගේ දකුණේ ඉඳන් වමට move වෙනවා. Branch එකේ තිබුණේ `H_1`. දැන් මොකක්ද?
+420q|Branch එකේ තාම යන්න ඕන `A·G_2·H_1`.
+421q|Summing point එකක් `G_2` ගේ දකුණේ ඉඳන් වමට move වෙනවා. Side input එකේ තිබුණේ `H_1`. දැන් මොකක්ද?
+422q|Side signal එක දැන් `G_2` හරහා යනවා, ඒ නිසා ඒක කපන්න බෙදන්න.
+423q|Move කරාට පස්සේ එහෙමම තියෙන්න ඕන මොනවද?
+424q|Blocks ගාණ විතරයි
+425q|හැම point එකකම තැන
+426q|Picture එකෙන් එළියට යන signals
+427q|Paper එකේ තියෙන හැම block එකකම signs
+428q|එකම inputs වලට අලුත් diagram එකෙනුත් එකම outputs එන්න ඕන.
+429q|(අලුතෙන් දාපු example එකක්) Branch point එකක් `G` ගේ වමේ ඉඳන් දකුණට move වෙනවා. Branch එකේ gain එක `1`. ඒකට ඕන block එක මොකක්ද?
+430q|ගන්න signal එක දැන් `G` ගුණයකින් ලොකු වැඩියි, ඒ නිසා `G` වලින් බෙදන්න.
+431|**Block diagram reduction** කියන්නේ එක block එකක් ඉතුරු වෙනකන්, එක පාරකට එක rule එක ගානේ diagram එක පොඩි කරන එක.
+432|කරන පිළිවෙළ
+433|Series connect වෙලා තියෙන blocks reduce කරන්න.
+434|Parallel connect වෙලා තියෙන blocks reduce කරන්න.
+435|Minor (ඇතුළේ) feedback loops reduce කරන්න.
+436|Branch points දකුණටත් summing points වමටත් shift කරන්න බලන්න.
+437|සරල form එකක් එනකන් steps 1 ඉඳන් 4 ආයෙ ආයෙ කරන්න.
+438|මුළු system එකේම transfer function එක ගන්න.
+439|Example 01, diagram එක
+440|`{C(s)//R(s)}` හොයන්න.
+441|`H_1` අඩු වෙනවා. `H_2` එකතු වෙනවා. (`S3` වල `G_4` input එකේ `+` එක තේරෙන්නේ slide එකේ result එකෙන්.)
+442|Series, ඊට පස්සේ parallel
+443|Step 1: `G_1`, `G_2` series, ඒකෙන් `G_1 G_2` එනවා.
+444|Step 2: `G_3`, `G_4` parallel, ඒකෙන් `G_3 + G_4` එනවා.
+445|Loops close කරමු
+446|ඇතුළේ loop එක (`H_1` එක්ක `G_1 G_2`) negative feedback:
+447|ඒක `G_3 + G_4` එක්ක series දාන්න:
+448|`H_2` තියෙන එළියේ loop එක **positive** feedback, ඒ නිසා `1 - GH` පාවිච්චි කරන්න. Result එක:
+449|මුළු reduction එකම ආයෙ බලන්න slider එක move කරන්න.
+451|Diagram එකක් සමාන එක block එකකට සරල කරන එක.
+453|ලොකු loop එකක් ඇතුළේ තියෙන feedback loop එකක්.
+454q|Procedure එකේ මුලින්ම reduce කරන්නේ මොනවද?
+455q|එළියේ loop එක
+456q|Series තියෙන blocks
+457q|Summing points
+458q|මුළු transfer function එක
+459q|Step 1 තමයි series connect වෙලා තියෙන blocks reduce කරන එක.
+460q|Example 01 එකේ `G_3`, `G_4` එකතු වෙන්නේ කොහොමද?
+461q|ඒවා parallel, ඒ නිසා එකතු වෙනවා.
+462q|`G_1 G_2 (G_3 + G_4) H_2` ට කලින් minus එකක් තියෙන්නේ ඇයි?
+463q|`H_2` එක `S1` වලදී එකතු වෙන නිසා, ඒක positive feedback
+464q|`H_2` එක `S1` වලදී අඩු වෙන නිසා
+465q|`G_4` අඩු වෙන නිසා
+466q|Series blocks අඩු වෙන නිසා
+467q|Positive feedback වලින් denominator එකේ `1 - GH` එනවා.
+468q|Step 4 එකෙන් summing points move කරන්න හදන්නේ කොහාටද?
+469q|පහළට
+470q|දකුණට
+471q|වමට
+472q|ඒවා කවදාවත් move කරන්නේ නෑ
+473q|Branch points දකුණට යනවා, summing points වමට යනවා.
+474|මේ lab එකෙන් practise කරන්නේ L16.
+475|`{C(s)//R(s)}` symbols වලින් හොයලා, ඊට පස්සේ numbers දාන්න. Procedure එක step එකෙන් step එක පාවිච්චි කරන්න. (අලුතෙන් දාපු example එකක්)
+476q|Parallel blocks එකතු කරන්න.
+477q|`G_3`, `H_1` වලින් හැදෙන minor loop එක reduce කරන්න.
+478q|Forward path එකේ ඉතුරු ටික එකතු කරන්න.
+479q|එළියේ loop එක close කරන්න. ඒකේ `H = 1`.
+480q|Numbers දාන්න.
+481q|එළියේ loop එක unity negative feedback, ඒ නිසා result එක `{F//1 + F}`. `F` කියන්නේ මුළු forward path එක.
+482q|ඇතුළේ ඉඳන් එළියට reduce කරන්න. අන්තිම step එක හැමවෙලේම එළියේම තියෙන loop එක.
+485|මේ chapter එකෙන් control system එකක් කියන්නේ මොකක්ද, open-loop සහ closed-loop systems වෙනස් වෙන්නේ කොහොමද කියලා පෙන්නනවා. Systems, block diagrams විදිහට අඳින්නයි ඒ diagrams, transfer functions වලට හරවන්නයි ඉගෙනගන්නවා. මේක ඉවර වුණාම ඔයාට loops කීපයක් තියෙන block diagram එකක් එක block එකකට reduce කරන්න පුළුවන්.
+486|Slides ටික EC5030 Control Systems වලින්, P. Saranya, University of Jaffna.

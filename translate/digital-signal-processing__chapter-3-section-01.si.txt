@@ -1,0 +1,576 @@
+1|ඔයා දැනටමත් discrete-time signals දන්නවා: `x[n]` වගේ numbers sequences. දැන් බලන්නේ එක sequence එකක් තව එකකට වෙනස් කරන දේවල්.
+2|**Discrete-time system** එකක් කියන්නේ හොඳට define කරපු rule එකක් අනුව discrete-time signal එකක් උඩ වැඩ කරන device එකක් හරි algorithm එකක් හරි.
+3|ඇතුළට යන signal එක **input** එක, **excitation** කියලත් කියනවා.
+4|එළියට එන signal එක **output** එක, **response** කියලත් කියනවා.
+5|ලියන විදිහ
+6|System එකෙන් input `x[n]` එක output `y[n]` බවට **transform** කරනවා කියලා කියනවා:
+7|`H` කියන්නේ system එක කරන transformation එක, නැත්නම් processing එක.
+8|(අලුතෙන් දාපු example එකක්) Rule එක "හැම sample එකක්ම දෙගුණ කරන්න" නම්, input `{1, 2, 3}` එකෙන් output `{2, 4, 6}` එනවා.
+10|<b>H{ }</b><small>system එක කරන දේ</small>
+13|Define කරපු rule එකකින් එක discrete-time signal එකක් තව එකකට හරවන device එකක් හරි algorithm එකක් හරි.
+15|System එකට දෙන signal එක.
+17|System එක හදන signal එක.
+18|System එක කරන transformation එක.
+19q|`y[n] = H{x[n]}` වල `H` කියන්නේ මොකක්ද?
+20q|Sampling period එක
+21q|System එක `x[n]` උඩ කරන processing එක
+22q|Signal එකේ දිග
+23q|Output signal එක
+24q|`H` කියන්නේ `y[n]` හදන්න `x[n]` උඩ කරන transformation එක.
+25q|System එකක input එකට තව නමක් මොකක්ද?
+30q|Input එකට excitation කියලත්, output එකට response කියලත් කියනවා.
+31q|Discrete-time system එකක් මොකක් වෙන්න පුළුවන්ද?
+32q|Device එකක් හරි algorithm එකක් හරි
+33q|Electric circuit එකක් විතරයි
+34q|එකතු කරන computer program එකක් විතරයි
+35q|Numbers sequence එකක්
+36q|Definition එකට devices, algorithms දෙකම අයිතියි.
+37q|`y[n] = H{x[n]}` වල `y[n]` කියන්නේ මොකක්ද?
+38q|Input එක
+39q|Response එක
+40q|Excitation එක
+41q|`y[n]` කියන්නේ එළියට එන දේ, output එක නැත්නම් response එක.
+42|ලොකු systems හදන්නේ මූලික blocks කීපයක් connect කරලා. ඒවා තුනක් තියෙනවා: adder, constant multiplier, unit delay.
+45|Unit delay · memory ඕන
+46|Adder එක
+47|**Adder** එකක් sequences දෙකක් sample එකෙන් sample එක එකතු කරලා අලුත් එකක් හදනවා.
+48|එකතු කරන්න sequences දෙකෙන් එකක්වත් store කරගන්න ඕන නෑ. ඒ නිසා adder එක **memoryless**.
+49|Constant multiplier එක
+50|**Constant multiplier** එකක් හැම input sample එකක්ම එකම number `a` එකෙන් ගුණ කරනවා. ඒකත් memoryless.
+51|Unit delay එක
+52|**Unit delay** එකක් signal එක එක sample එකකින් delay කරනවා: `y[n] = x[n-1]`. Sample `x[n-1]` එක time `n-1` වලදී memory එකේ store කරලා, time `n` වලදී ආපහු කියවනවා. ඒ නිසා මේ block එකට **memory ඕන**.
+53|ඒක ලියන්නේ `T` (sampling period එක) හරි `z^-1` හරි කියලා ලියපු box එකක් විදිහට.
+54|උදාහරණයක් විදිහට `y[0] = x[-1] = 0`, `y[1] = x[0] = 1`.
+55|ලොකු discrete-time system එකක් සාමාන්‍යයෙන් හැදෙන්නේ adders, multipliers, unit delays එකතු කරලා.
+57|Sequences දෙකක් sample එකෙන් sample එක එකතු කරනවා.
+59|හැම sample එකක්ම fixed number එකකින් ගුණ කරනවා.
+61|Signal එකක් එක sample එකකින් delay කරනවා. ලියන්නේ `T` හරි `z^-1` හරි කියලා.
+63|Samples store කරගන්න ඕන නෑ.
+64q|Memory ඕන මොන මූලික block එකටද?
+65q|ඒක `x[n-1]` store කරලා time `n` වලදී ආපහු ගන්න ඕන.
+66q|`x1[n] = {4, 5, -3}`, `x2[n] = {-2, 4, 3}`. Adder එකේ output එක මොකක්ද?
+67q|Sample එකෙන් sample එක එකතු කරන්න: `4-2`, `5+4`, `-3+3`.
+68q|`x[n] = {2, -5, 6, 8}` එක `a = 0.1` තියෙන multiplier එකක් හරහා යනවා. `y[1]` කීයද?
+69q|Block diagram එකක `z^-1` කියන්නේ මොකක්ද?
+70q|`-1` න් ගුණ කරන්න
+71q|එක sample එකකින් delay කරන්න
+72q|එක sample එකකින් advance කරන්න
+73q|`n` වලින් බෙදන්න
+74q|`T`, `z^-1` දෙකෙන්ම කියන්නේ unit delay එකක්.
+75|Adders, multipliers, unit delays වලින් හදපු system එකක් හැමවෙලේම **difference equations** ටිකකින් විස්තර කරන්න පුළුවන්. Delays නැත්නම් ඒවා සාමාන්‍ය algebraic equations.
+76|Delay එකක් විතරක්
+77|පේළියට unit delays දෙකකින් samples දෙකක delay එකක් එනවා.
+78|Inputs වල weighted sum එකක්
+79|කලින් output එකක් පාවිච්චි කරන එක
+80|මෙතන output එක delay කරලා, ගුණ කරලා, ආපහු adder එකට දෙනවා. මේකට **feedback** කියනවා.
+81|Summation sign එක
+82|`Σ` (sum) symbol එක terms ගොඩක් කෙටියෙන් ලියන විදිහක්.
+83|(අලුතෙන් දාපු විස්තරයක්) ඒකේ diagram එකේ unit delays හතරක chain එකක් තියෙනවා, taps පහම එක adder එකකට යනවා.
+84|Input එකෙන් ගන්න delays ඉස්සරහට යනවා. Output එකෙන් ගන්න delays ආපස්සට (feedback) එනවා.
+86|දැන් තියෙන samples, කලින් samples එක්ක සම්බන්ධ කරන equation එකක්.
+88|දැන් output එක හදන්න කලින් output එකක් පාවිච්චි කරන එක.
+89|`k` වල පරාසයක terms එකතු කරන එක.
+90q|`y[n] = x[n-2]` ට chain එකේ unit delays කීයක් ඕනද?
+91q|හැම unit delay එකකින්ම එක sample එකක delay එකක් එනවා.
+92q|Feedback පාවිච්චි කරන equation එක මොකක්ද?
+93q|ඒකේ කලින් output `y[n-1]` එක පාවිච්චි කරනවා.
+94q|`y[n] = 0.5x[n] + 0.25x[n-1] + 0.25x[n-2]` වල `x[n-2]` ගුණ වෙන්නේ මොකෙන්ද?
+95q|`x[n-2]` වල coefficient එක `1/4`.
+96q|`k = 0` ඉඳන් `4` ට, `Σ x[n-k]` sum එකේ terms කීයක් තියෙනවද?
+97q|`k` ට 0, 1, 2, 3, 4 values එනවා.
+98|එකම difference equation එක විදි කීපයකට හදන්න පුළුවන්. සමහර ඒවට memory අඩුවෙන් ඕන. මේ equation එක ගමු:
+100|Equation එක systems දෙකකට බෙදන්න. System 1 කියන්නේ **feedforward part** එක (inputs පාවිච්චි කරනවා). System 2 කියන්නේ **feedback part** එක (කලින් outputs පාවිච්චි කරනවා).
+102|පිළිවෙළ මාරු කරමු: Direct Form II
+103|Systems දෙකක් එකක් පස්සේ එකක් connect කරලා නම් (**cascade** එකක්), ඒවයේ පිළිවෙළ මාරු කරත් අන්තිම output එක වෙනස් වෙන්නේ නෑ. ඒ නිසා feedback part එක ඉස්සෙල්ලා දාන්න. දැන් ඒ දෙක අතර signal එක `p[n]`.
+104|Systems මාරු කරන එක (Figure 3.6).
+106|Delay එක share කරමු: canonic form
+107|Direct Form II වල delays දෙකක් තියෙනවා, දෙකේම store වෙන්නේ එකම දේ, `p[n-1]`. ඒවා එකක් කරන්න. මේක තමයි **canonic form** එක. Delays හදන්නේ computer memory වලින්, ඒ නිසා මේකට memory අඩුවෙන් ඕන.
+108|Canonic form (Figure 3.8): 1 delay. එකම equation එක, එකම output එක, delays අඩුයි.
+109|මුකුත් වෙනස් වුණේ නෑ කියලා ඔප්පු කරමු
+110|(3.2.b) time `n-1` වලදී ලියලා `b1` වලින් ගුණ කරන්න:
+111|මේක (3.2.b) එකට එකතු කරන්න:
+112|(3.2.a) නිසා brackets දෙක `x[n]`, `x[n-1]` වලට සමානයි. `b1 y[n-1]` දකුණු පැත්තට ගත්තම ආයෙ equation (3.2) එක එනවා.
+113|සටහන: notes වල Direct Form II figure එකටයි canonic form figure එකටයි දෙකටම "Figure 3.8" කියලා දාලා, Figure 3.8 ට Figure 3.8 ට වඩා memory අඩුවෙන් ඕන කියලා කියනවා. පළවෙනි එක Figure 3.7 වෙන්න ඕන. Memory අඩුවෙන් ඕන වෙන්නේ canonic form එකට.
+115|දැන් සහ කලින් inputs පාවිච්චි කරන කොටස.
+117|කලින් outputs පාවිච්චි කරන කොටස.
+119|එකක් පස්සේ එකක් connect කරපු systems.
+120|මුලින් feedforward part එක, ඊට පස්සේ feedback part එක.
+122|මුලින් feedback part එක, ඊට පස්සේ feedforward part එක.
+124|Delays දෙක එකක් කරපු Direct Form II.
+125q|Direct Form II වල මුලින්ම එන්නේ මොකක්ද?
+126q|Feedforward part එක
+127q|`a1` වලින් ගුණ කරන multiplier එකක්
+128q|Output adder එක
+129q|Feedback part එක
+130q|Direct Form I එක්ක බලද්දි systems දෙකේ පිළිවෙළ අනිත් පැත්තට.
+131q|Canonic form එකට එක delay එකක් ඇති වෙන්නේ ඇයි?
+132q|Direct Form II වල delays දෙකේම තියෙන්නේ එකම signal එක, `p[n-1]`
+133q|Coefficient `a1` zero නිසා
+134q|Output එක කවදාවත් කලින් ඒවා මත රඳා පවතින්නේ නැති නිසා
+135q|Delays වලට memory යන්නේ නැති නිසා
+136q|එකම values store කරන්න ඕන එක පාරයි.
+137q|මේ cascade එකේ systems දෙක මාරු කරොත් අන්තිම output එකට මොකද වෙන්නේ?
+138q|එක sample එකකින් delay වෙනවා
+139q|Sign එක මාරු වෙනවා
+140q|වෙනස් වෙන්නේ නෑ
+141q|දෙගුණ වෙනවා
+142q|Input-output සම්බන්ධය වෙනස් නොකර පිළිවෙළ මාරු කරන්න පුළුවන්.
+143q|Canonic form එකේ `p[n]` දෙන equation එක මොකක්ද?
+144q|මේක equation (3.2.a), feedback part එක.
+145|මේ lab එකෙන් practise කරන්නේ L2, L3, L4.
+146|ඔයා දෙපැත්තටම යනවා: diagram එකෙන් equation එකට, equation එකෙන් diagram එකට. Task 1 කියන්නේ notes වල exercise එක. Solution එක open කරන්න කලින් කොළේක අඳින්න.
+147|**System A** (notes වලින්)
+148|**Equation B** (අලුතෙන් දාපු example එකක්)
+149|System A ට එක equation එකක්, Equation B ට delay එකක් තියෙන diagram එකක්, methods දෙකෙන්ම එකම numbers තුන.
+150q|System A වල, මැද adder එකට යටින් සහ දකුණෙන් එන signals මොනවද කියන්න.
+151q|System A වල difference equation එක ලියන්න.
+152q|Equation B ට, (3.2) එක්ක compare කරලා `a0`, `a1`, `b1` ලියන්න.
+153q|Equation B එක canonic form එකෙන් ඇඳලා, `p[n]`, `y[n]` වලට equations ලියන්න.
+154q|කලින් values ඔක්කොම 0 එක්ක `x[n] = δ[n]` (`n = 0` වල 1, අනිත් තැන් වල 0) කියලා ගන්න. `y[0]`, `y[1]`, `y[2]` Equation B එකෙනුත්, ආයෙ ඔයාගේ `p[n]` equations වලිනුත් හොයන්න.
+155q|Signal එකක් යන හැම `[T]` එකකින්ම එක delay එකක් එකතු වෙනවා. `a2` හරහා යන branch එක දෙකක් හරහා යනවා.
+156q|`b1` හරහා යන `y[n]` branch එක output adder එකට යද්දි යන්නේ එක delay එකක් හරහා විතරයි. (3.2) එකේ feedback term එක `- b1 y[n-1]`, ඒ නිසා Equation B ට `b1 = 0.5`.
+157q|Notes වල උත්තරයක් නැති නිසා task 2 උත්තරය මෙතන හැදුවා. System A එකේ `b1` multiplier එකට minus sign එකක් නෑ, ඒ නිසා ඒ term එක එකතු වෙනවා. කලින් lesson එකේ proof එකෙන් කියපු විදිහටම, task 5 එකේ methods දෙකෙන්ම එකම උත්තර එනවා.
+158|Systems analyse කරන්න, design කරන්න, ඒවයේ properties අනුව වෙන් කරන එක උදව් වෙනවා. මේ chapter එකේ පහක් පාවිච්චි කරනවා: static, time-invariant, linear, causal, stable.
+159|Property එකක් හැමවෙලේම ඇත්ත වෙන්න ඕන
+160|System එකකට property එකක් තියෙන්නේ, වෙන්න පුළුවන් **හැම** input signal එකකටම ඒක හරි නම් විතරයි. සමහර inputs වලට හරි, අනිත් ඒවට වැරදි නම්, system එකට ඒ property එක නෑ.
+161|සටහන: notes වල තියෙන්නේ "holds for some input signals but for others" කියලා. "not" කියන වචනෙ නෑ.
+163|Time `n` වලදී output එක රඳා පවතින්නේ වැඩිම වුණොත් ඒ වෙලාවෙම input sample එක මත විතරක් නම්, system එක **static**, නැත්නම් **memoryless**. ඒකෙන් කලින් හරි ඉස්සරහට එන හරි samples පාවිච්චි කරන්නේ නෑ.
+164|දෙවෙනි එකේ `n` එකකුයි cube එකකුයි තියෙනවා, ඒත් පාවිච්චි කරන්නේ `x[n]` විතරයි.
+166|Static නැති system එකක් **dynamic**. ඒක **with memory** system එකක්.
+168|පාවිච්චි කරන samples
+169|වර්ගය
+172|`x[n]` ඉඳන් ආපස්සට `x[n-N]` වෙනකන්
+173|දැන් තියෙන sample එක විතරයි: static.
+175|Output එකට පාවිච්චි කරන්නේ ඒ වෙලාවෙම input එක විතරයි.
+177|Output එකට කලින් හරි ඉස්සරහට එන හරි samples පාවිච්චි කරනවා. Memory තියෙනවා.
+178q|Static system එකක් මොකක්ද?
+179q|`n` වලින් ගුණ කරලා cube කරත්, ඒකෙන් පාවිච්චි කරන්නේ `x[n]` විතරයි.
+180q|Static system එකකට තව වචනයක් මොකක්ද?
+184q|මෙතන static, memoryless දෙකේම තේරුම එකයි.
+185q|Property එකක් සමහර inputs වලට හරි, අනිත් ඒවට වැරදියි. මොකක්ද කියන්න පුළුවන්?
+186q|System එකට ඒ property එක නෑ
+187q|System එකට ඒ property එක තියෙනවා
+188q|System එකට property එකෙන් බාගයක් තියෙනවා
+189q|System එක static
+190q|Property එකක් වෙන්න පුළුවන් හැම input එකකටම හරි වෙන්න ඕන.
+191q|`y[n] = x[n] + 3x[n-1]` dynamic වෙන්නේ ඇයි?
+192q|ඒකේ coefficient එකක් 3
+193q|ඒක numbers දෙකක් එකතු කරනවා
+194q|ඒකට කලින් input sample එකක් ඕන
+195q|ඒක nonlinear
+196q|කලින් වෙලාවෙ `x[n-1]` මතක තියාගන්න ඕන.
+197|System එකකට එකම input එක ටිකක් පහු වෙලා දුන්නොත්, එකම output එක ටිකක් පහු වෙලා දෙනවද? ඔව් නම්, ඒක **time-invariant**.
+198|`y[n] = H{x[n]}` නම්:
+199|Input එකේ time shift එකකින් output එකෙත් ඒ time shift එකම එනවා නම් system එකක් time-invariant. නැත්නම් ඒක **time variant**.
+200|Steps දෙකක test එකක්
+201|Delay කරපු input `x[n-k]` එකට response එක වෙන `w[n]` හොයන්න.
+202|`y[n-k]` හොයන්න: output formula එක අරගෙන හැම `n` එකක් වෙනුවටම `n-k` දාන්න.
+203|හැම input එකකටයි හැම `k` එකකටයි `w[n] = y[n-k]` නම්, system එක time-invariant.
+204|Shift කරලා process කරන්න, නැත්නම් process කරලා shift කරන්න. එකම උත්තරය ආවොත් time-invariant.
+205|හදලා පෙන්නන example එකක්
+206|`y[n] = n x[n]` time variant ද time-invariant ද? (3.3)
+207|Rule එකෙන් time `n` එකෙන්ම ගුණ කරනවා, ඒ නිසා වෙනස් වෙලාවල් වලදී ඒක වෙනස් විදිහට හැසිරෙනවා.
+209|Input එකේ shift එකකින් output එකෙත් ඒ shift එකම එනවා.
+211|Time-invariant නෙවෙයි.
+212|Delay කරපු input එකට response එක.
+213q|System එකක් time-invariant වෙන්නේ මොකෙන්ද?
+214q|ඒකේ output එක කවදාවත් වෙනස් වෙන්නේ නැති එකෙන්
+215q|Input එකේ shift එකකින් output එකෙත් ඒ shift එකම එන එකෙන්
+216q|ඒකේ delays නැති එකෙන්
+217q|ඒකේ output එක bounded වෙන එකෙන්
+218q|Definition එක ඒක තමයි.
+219q|`y[n] = n x[n]` වල, `x[n-k]` ට response එක `w[n]` මොකක්ද?
+220q|Delay වෙන්නේ input එක විතරයි. `n` වලින් ගුණ කරන එක system එකේ කොටසක්.
+221q|ඒ system එකේම `y[n-k]` මොකක්ද?
+222q|Output formula එකේ හැම `n` එකක්ම `n-k` වෙනවා.
+223q|(අලුතෙන් දාපු example එකක්) Time variant system එක මොකක්ද?
+224q|ඒකේ multiplier එක `n` එක්ක වෙනස් වෙනවා.
+225|**Linear** system එකක් inputs මිශ්‍රණයකට සලකන්නේ, හැම input එකකටම තනි තනියම සලකලා ඊට පස්සේ results එකතු කරනවා වගේ.
+226|`a1`, `a2` කියන්නේ ඕනම constants. `y1[n]` කියන්නේ `x1[n]` ට response එක, `y2[n]` කියන්නේ `x2[n]` ට response එක.
+227|Test එක: `a x1[n] + b x2[n]` system එකට දාන්න. `a y1[n] + b y2[n]` එනවද කියලා බලන්න.
+228|Results දෙක හැමවෙලේම සමාන නම්, system එක linear.
+230|Three sample averager එක:
+231|ඒ නිසා ඒක linear.
+233|මේක `a x1^2[n] + b x2^2[n]` ට සමාන නෑ. ඒ නිසා system එක **nonlinear**.
+234|Example 3, linear ඒත් time variant
+235|ඒක linear. ඒක time variant කියලා කලින් පෙන්නුවා. Properties දෙක එකිනෙකට සම්බන්ධ නෑ.
+236|Linear ද?
+239|Inputs වල weighted sum එකකින් outputs වලත් ඒ weighted sum එකම එනවා.
+241|Linear නෙවෙයි.
+242|ළඟ ළඟ samples තුනක mean එක output කරන system එකක්.
+243q|Nonlinear system එක මොකක්ද?
+244q|Sum එකක් square කරාම `2ab x1[n] x2[n]` කියන අමතර term එක එනවා.
+245q|Linear system එකක `a x1[n] + b x2[n]` ට response එක මොකක්ද?
+246q|Constants තමන්ගේ outputs එක්කම තියෙනවා.
+247q|`y[n] = n x[n]` මොන වගේද?
+248q|Nonlinear සහ time-invariant
+249q|Nonlinear සහ time variant
+250q|Linear සහ time-invariant
+251q|Linear සහ time variant
+252q|Linearity test එක pass වෙනවා, ඒත් ඒකේ gain එක time එක්ක වෙනස් වෙනවා.
+253q|Three sample averager එකේ `y[n]` ට පාවිච්චි වෙන samples මොනවද?
+254q|`x[n]` විතරයි
+255q|ඊළඟ, දැන්, කලින් samples වල average එක ගන්නවා.
+256|Real-time system එකකට තාම ආවේ නැති sample එකක් පාවිච්චි කරන්න බෑ. මේ property එකට කියන්නේ **causal**.
+257|ඕනම time `n` එකකදී output එක රඳා පවතින්නේ දැන් සහ කලින් inputs මත විතරක් නම් system එකක් **causal**. ඉස්සරහට එන inputs මත රඳා පවතින්නේ නෑ. ඒවා පාවිච්චි කරනවා නම් **noncausal**.
+258|හොරෙන් එන අවස්ථාව
+259|`y[n] = x[-n]` වල plus sign එකක් නෑ, ඒ නිසා negative time එකක් check කරන්න. `n = -1` ගමු. එතකොට `y[-1] = x[1]`. `n = -1` වල output එක රඳා පවතින්නේ `n = 1` වල input එක මත, ඒක ඉස්සරහට එන එකක්.
+260|(අලුතෙන් දාපු විස්තරයක්) කලින් lesson එකේ three sample averager එකේ `x[n+1]` පාවිච්චි කරනවා, ඒ නිසා ඒක noncausal.
+262|මේ වචනෙ signals වලටත් පාවිච්චි කරනවා. Discrete-time **sequence** එකක් `n < 0` වලට zero නම් ඒක causal.
+263|මේ sequence එක causal. ඒක bounded ත් (ඒ වචනෙ ඊළඟ lesson එකෙන් පැහැදිලි කරනවා).
+266|දැන් සහ කලින් inputs විතරයි පාවිච්චි කරන්නේ.
+268|අඩුම ගානේ ඉස්සරහට එන එක input එකක්වත් පාවිච්චි කරනවා.
+270|`n < 0` වලට zero වෙන sequence එකක්.
+271q|Noncausal system එක මොකක්ද?
+272q|`x[n+4]` කියන්නේ samples හතරක් ඉස්සරහට එන එකක්.
+273q|`y[n] = x[-n]` noncausal වෙන්නේ ඇයි?
+274q|ඒකේ minus sign එකක් තියෙනවා, ඒකට කවදාවත් ඉඩ නෑ
+275q|`n = -1` වලදී output එකට `x[1]` ඕන, ඒක ඉස්සරහට එන input එකක්
+276q|ඒක `n < 0` වලට zero
+277q|Negative `n` වලදී ඕන වෙන input එක තියෙන්නේ ඉස්සරහට එන වෙලාවක.
+278q|Sequence එකක් causal වෙන්නේ කවද්ද?
+279q|`n > 0` වලට zero වෙද්දි
+280q|`n < 0` වලට zero වෙද්දි
+281q|හැමවෙලේම positive වෙද්දි
+282q|ආයෙ ආයෙ එද්දි
+283q|Causal sequence එකක time zero ට කලින් values zero.
+284q|(අලුතෙන් දාපු example එකක්) Causal sequence එක මොකක්ද?
+285q|හැම `n` එකකටම `x[n] = 1`
+286q|`u[n]` නිසා හැම negative `n` එකකටම ඒක zero වෙනවා.
+287|Stable system එකක් පාලනයෙන් පිට යන්නේ නෑ. Input එක සීමා ඇතුළේ තියෙනවා නම් output එකත් එහෙමයි.
+289|හැම `n` එකකටම `|x[n]| < M` වෙන finite number `M` එකක් තියෙනවා නම් signal `x[n]` එකක් **bounded**. මෙතන `|x[n]|` කියන්නේ sign එක නැතුව sample එකේ ගාණ.
+291|**හැම** bounded input එකකින්ම bounded output එකක් එනවා නම් system එකක් **Bounded Input, Bounded Output (BIBO) stable**.
+292|Unstable system එකක්
+293|මේ system එක check කරමු. ඒක **at rest**, ඒ කියන්නේ `y[-1] = 0`.
+294|Bounded input එකක් තෝරන්න, `x[n] = u[n]`, ඒ නිසා `|x[n]| ≤ 1`.
+295|Output එක සීමාවක් නැතුව දිගටම වැඩි වෙනවා. එක bounded input එකකින් unbounded output එකක් ආවා, ඒ නිසා system එක **unstable**.
+296|සටහන: notes වල මෙතන `n > 0` කියලා තියෙනවා, ඒත් හදන්න පටන් ගන්නේ `n = 0` වලින්. ඒක `n ≥ 0` වෙන්න ඕන.
+297|Bounded ඇතුළට, unbounded එළියට: unstable. (`y[3] = 16 = 3·5 + 1` value එක මෙතන අලුතෙන් දාපු එකක්.)
+299|ඒකේ ගාණ කවදාවත් එක්තරා finite number එකකට උඩින් යන්නේ නෑ.
+301|හැම bounded input එකකින්ම bounded output එකක් එනවා.
+303|System එක පටන් ගන්නේ store කරපු output එක zero එක්ක, `y[-1] = 0`.
+304q|System එකක් BIBO stable වෙන්නේ කවද්ද?
+305q|එක bounded input එකකින් bounded output එකක් එද්දි
+306q|හැම bounded input එකකින්ම bounded output එකක් එද්දි
+307q|ඒකේ input එක හැමවෙලේම zero වෙද්දි
+308q|ඒකේ multipliers නැති වෙද්දි
+309q|Condition එක හැම bounded input එකකටම හරි වෙන්න ඕන.
+310q|`x[n]` bounded වෙන්නේ කවද්ද?
+311q|`M` finite එක්ක, හැම `n` එකකටම `|x[n]| < M` වෙද්දි
+312q|`x[n]` positive වෙද්දි
+313q|`n < 0` වලට `x[n] = 0` වෙද්දි
+314q|`x[n]` වලට period එකක් තියෙද්දි
+315q|ඒකේ ගාණට finite සීමාවක් තිබුණම ඇති.
+316q|`x[n] = u[n]` එක්ක at rest තියෙන `y[n] = n y[n-1] + x[n]` වල `y[2]` කීයද?
+317q|System එකක් unstable කියලා පෙන්නන්නේ කොහොමද?
+318q|එක input එකකින් bounded output එකක් එනවා කියලා පෙන්නලා
+319q|Input එක bounded කියලා පෙන්නලා
+320q|System එකේ memory තියෙනවා කියලා පෙන්නලා
+321q|Unbounded output එකක් දෙන එක bounded input එකක් හොයලා
+322q|එක counterexample එකකින් "හැම bounded input එකක්ම" කියන එක කැඩෙනවා.
+323|මේ lab එකෙන් practise කරන්නේ L6, L7, L8, L9, L10.
+324|මේ තියෙන්නේ notes වල exercise එක. හැම system එකකටම තීරණය කරන්න: static ද dynamic ද, linear ද nonlinear ද, time-invariant ද time variant ද, causal ද noncausal ද, stable ද unstable ද. එකින් එකට එක පේළියක හේතුවක් දෙන්න.
+325|සටහන: notes වල (b) round brackets වලින් `y(n)` කියලා ලියලා තියෙනවා. ඒක discrete-time system එකක්, ඒ නිසා මෙතන square brackets පාවිච්චි කරනවා.
+326|හැම system එකකටම උත්තර පහක් තියෙන table එකක්.
+327q|හැම system එකකටම ඕන input samples මොනවද බලන්න. "static?", "causal?" වලට උත්තර දෙන්න.
+328q|`a1 x1[n] + a2 x2[n]` එක්ක linearity test කරන්න.
+329q|`w[n]` එක `y[n-k]` එක්ක compare කරලා time invariance test කරන්න.
+330q|Bounded input එකකින් stability test කරන්න.
+331q|(a) ට, ඔක්කොම zero වෙන input එක දාලා බලන්න. Linear system එකකින් එතකොට zero එන්නම ඕන.
+332q|(b) ට, `x[n] = u[n]` දාලා `n` වැඩි වෙද්දි මොකද වෙන්නේ කියලා බලන්න.
+333q|Notes වල උත්තර නෑ, ඒ නිසා මේවා මෙතන හැදුවා.
+334|දැන් අවධානය **linear time-invariant discrete (LTD)** systems වලට, **LTI** systems කියලත් කියනවා. පළවෙනි step එක තමයි ඕනම input එකක් ගොඩක් සරල කෑලි වලට කඩන එක: unit impulses.
+335|Shifting, කෙටියෙන්
+336|`x[n-k]` කියන්නේ samples `k` කින් delay කරපු `x[n]`. `x[n+k]` කියන්නේ samples `k` කින් advance කරපු `x[n]`, මෙතන `k > 0` integer එකක්.
+337|Unit impulse `δ[n]` එක `n = 0` වල 1, අනිත් තැන් වල 0. ඒ නිසා `δ[n-k]` 1 වෙන්නේ `n = k` වල විතරයි.
+338|එක sample එකක් තෝරගමු
+339|ඕනම signal එකක් shift කරපු impulse එකකින් ගුණ කරන්න. `n = k` වල sample එක ඇරෙන්න හැමදේම zero වෙනවා.
+340|Figure 3.10. Product එකේ තනි sample එකේ උස `x[k]`. (Notes වල figure එකේ උස 1 විදිහට ඇඳලා තියෙනවා, ඒක හරි වෙන්නේ `x[k] = 1` නම් විතරයි.)
+341|කෑලි ආපහු එකතු කරමු
+342|ඒ නිසා sequence එකක් කියන්නේ scale කරලා delay කරපු impulses වල එකතුවක්.
+343|එක පාරකට impulse එකක් ගානේ එකතු කරන්න slider එක move කරන්න. උස වලින් පෙන්නන්නේ හැඩේ විතරයි.
+344|මෙතන `a(-3)` කියන්නේ `n = -3` වල sample එකේ value එක, අනිත් ඒවත් එහෙමයි. පොදුවේ:
+345|කෙටි sums
+346|Real-time signal එකක් පටන් ගන්නේ time zero වලින්, ඒ නිසා sum එක `k = 0` ඉඳන් `∞` වෙනකන් යනවා.
+347|Samples finite ගාණක් `N` තියෙනවා නම්, `k = 0` ඉඳන් `N-1` වෙනකන්: equation (3.7).
+348|`x[n]` nonzero වෙන්නේ `-N2 ≤ n ≤ N1` වලට විතරක් නම්, `k = -N2` ඉඳන් `N1` වෙනකන්.
+349|(අලුතෙන් දාපු example එකක්) `x[n] = {4, 1, 3}` කියන්නේ `4δ[n] + δ[n-1] + 3δ[n-2]`.
+350|සටහන: Figure 3.11 එකේ `n = -3` වල sample එකට `a3` කියලා දාලා තියෙනවා. Equation එකේ වගේ ඒක `a(-3)` වෙන්න ඕන. Figure 3.12 එකේ `N2` කියලා දාපු වම් සීමාව තියෙන්නේ `n = -N2` වල.
+352|Linear ත් time-invariant ත් වෙන system එකක්.
+353|`n = k` වල තියෙන unit impulse එකක්.
+355|හැම term එකකටම තමන්ගේ multiplier එකක් තියෙන sum එකක්.
+356q|`x[n] · δ[n-k]` කියන්නේ මොකක්ද?
+357q|හැම `n` එකකටම `x[k]`
+358q|`n = k` වල sample එක විතරයි ඉතුරු වෙන්නේ, ඒකේ value එක `x[k]`.
+359q|`x[n]` ට සමාන sum එක මොකක්ද?
+360q|මේක equation (3.6).
+361q|`δ[n+3]` 1 වෙන්නේ කොහෙදිද?
+362q|හැම `n ≥ -3` එකකම
+363q|`n + 3 = 0` වෙද්දි ඒක 1.
+364q|(අලුතෙන් දාපු example එකක්) `{2, 0, 5}` sequence එක දෙන expression එක මොකක්ද?
+365q|2, 5 values තියෙන්නේ `n = 0`, `n = 2` වල. මැද එක zero.
+366|System එකකට එක unit impulse එකක් දීලා එළියට එන්නේ මොකක්ද කියලා බලන්න. ඒ output එකට **impulse response** එක, `h[n]` කියනවා.
+367|Test කරන්න system එකක්
+368|Impulse එකක් දෙමු
+369|`x[n] = δ[n]` ගමු. System එක පටන් ගන්නේ හිස්ව: `n < 0` ට `v[n] = 0`, ඒ නිසා `n ≤ 0` ට `y[n] = 0`.
+370|δ[n] ඇතුළට, h[n] එළියට.
+371|සටහන: notes වල `n ≤ 0` ට `v[n] = 0` කියලා කියනවා, ඒත් `v[0] = a`. ඒක `n < 0` වෙන්න ඕන. `u(n-2)`, `u(n-1)` කියලත් ලියලා තියෙනවා, මෙතන ඒවා square brackets වලින් පෙන්නනවා.
+372|h[n] වැදගත් ඇයි
+373|`x[n] = δ[n]` නම් `y[n] = h[n]`. Impulse එකකින් system එකට input frequencies ඔක්කොම එක පාර දෙනවා, ඒ නිසා system එක හැසිරෙන විදිහ output එකෙන් පේනවා. `h[n]` වලින් system එක **සම්පූර්ණයෙන්ම විස්තර වෙනවා**.
+375|Input එක `δ[n]` වෙද්දි එන output එක.
+376|System එකට දෙන input එක.
+377q|Impulse response එක කියන්නේ මොකක්ද?
+378q|Input එක unit step එකක් වෙද්දි එන output එක
+379q|Zero output එකක් දෙන input එක
+380q|Input එක `δ[n]` වෙද්දි එන output එක
+381q|ලොකුම output value එක
+382q|උඩ system එකේ, impulse input එකකට `y[1]` කීයද?
+383q|මෙතන impulse input එකකට `y[0]` කීයද?
+384q|Output එක යන්නේ delay එකක් හරහා, ඒ නිසා `n = 0` වලදී තාම මුකුත් ඇවිල්ලා නෑ.
+385q|LTI system එකක් ගැන `h[n]` වලින් කියන්නේ මොකක්ද?
+386q|ඒකේ පළවෙනි output එක විතරයි
+387q|ඒක static ද කියන එක විතරයි
+388q|ඒකෙන් system එක සම්පූර්ණයෙන්ම විස්තර වෙනවා
+389q|System එක හැසිරෙන විදිහ විස්තර කරන්න `h[n]` දැනගත්තම ඇති.
+390|`h[n]` දන්නවා නම්, **ඕනම** input එකකට output එක හොයන්න පුළුවන්. ඒකට පාවිච්චි කරන tool එක **convolution**.
+391|Convolution කියන්නේ මොකක්ද
+392|Sequences දෙකක් `x[n]`, `y[n]` වල **convolution** එක `*` වලින් ලියනවා, define කරන්නේ මෙහෙමයි:
+393|`*` කියන්නේ සාමාන්‍ය ගුණ කිරීම නෙවෙයි. Convolution **commutative**: `x[n] * y[n] = y[n] * x[n]`.
+394|Moves තුනකින් output එක හදමු
+398|ඔක්කොම එකතු කරන්න
+399|හැම input එකක්ම shift කරපු impulses වල weighted sum එකක් (3.6). System එක linear නිසා, output එකත් shift කරපු impulse responses වල ඒ weighted sum එකමයි.
+400|ඕනම input එකකට response එක තමයි, ඒ input එකයි system එකේ impulse response එකයි convolution කරපු එක.
+402|`Σ x[k] h[n-k]` sum එක.
+404|Sequences දෙකේ පිළිවෙළ වැදගත් නෑ.
+405q|LTI system එකක output එක දෙන formula එක මොකක්ද?
+406q|මේක input එකේයි impulse response එකේයි convolution එක.
+407q|`δ[n-k]` වලින් `h[n-k]` එනවා කියන්න පුළුවන් මොන property එකෙන්ද?
+412q|Shift කරපු input එකකින් ඒ විදිහටම shift වුණු output එකක් එනවා.
+413q|Scale කරපු impulses ඔක්කොමට එන responses එකතු කරන්න පුළුවන් මොන property එකෙන්ද?
+414q|Linear system එකක් inputs වල weighted sum එකක්, outputs වල ඒ weighted sum එකටම map කරනවා.
+415q|`h[n] * x[n]` සමාන වෙන්නේ මොකකටද?
+417|සමහර impulse responses samples කීපයකට පස්සේ නවතිනවා. මේ systems වලට **FIR** කියනවා.
+418|LTI system එකක impulse response එකට **finite duration** එකක් තියෙනවා නම්, ඒක **Finite Impulse Response (FIR)** system එකක්.
+419|පොඩි example එකක්
+420|මේ system එක **non-recursive**: ඒකෙන් කවදාවත් කලින් output එකක් පාවිච්චි කරන්නේ නෑ.
+421|Figure 3.14: `δ[n]` ඇතුළට, `h[n]` එළියට. සටහන: notes වල දකුණු plot එකට `x[n] = δ[n]` කියලා දාලා තියෙනවා. ඒක `y[n] = h[n]`.
+422|Fourth order system එකක්
+423|සටහන: notes වල පළවෙනි term එක `a0[n]` කියලා තියෙනවා. `x` එක නෑ.
+424|`x[n] = δ[n]` දාන්න. හැම step එකකදීම 1 වෙන්නේ එක `δ` එකක් විතරයි:
+425|`n = 5` ඉඳන් impulse එක system එකේ memory එකෙන් එළියට ගිහින්. `a0 … a4` වලට **coefficients** කියනවා (constants, positive හරි negative හරි). මේ වගේ FIR system එකක `h[n]` වල values, coefficients එක්ක එකමයි.
+426|Diagram එකෙන් කියවමු
+428|Finite Impulse Response: `h[n]` වලට finite duration එකක් තියෙනවා.
+430|Inputs විතරයි පාවිච්චි කරන්නේ, කලින් outputs කවදාවත් නෑ.
+431|Sample එකක් ගුණ කරන constant එකක්.
+432q|System එකක් FIR වෙන්නේ මොකෙන්ද?
+433q|ඒකේ input එක finite වෙන එකෙන්
+434q|ඒකේ impulse response එකට finite duration එකක් තියෙන එකෙන්
+435q|හැමදාටම කලින් outputs පාවිච්චි කරන එකෙන්
+436q|FIR කියන්නේ `h[n]` වල දිග ගැන.
+437q|`y[n] = 2x[n] - 0.5x[n-1]` වල `h[1]` කීයද?
+438q|`n = 1` වලදී nonzero වෙන්නේ `-0.5 x[0]` term එක විතරයි.
+439q|`y[n] = x[n] - x[n-2]` වල `h[n]` මොකක්ද?
+440q|Fourth order non-recursive system එකේ, ඊට පස්සේ හැම `n` එකකටම `h[n]` zero වෙන්නේ කවදා ඉඳන්ද?
+441q|`n = 3` ඉඳන්
+442q|`n = 4` ඉඳන්
+443q|`n = 5` ඉඳන්
+444q|අන්තිම nonzero value එක `h[4] = a4`.
+445|Output එක ආපහු feedback කරන system එකක් එක impulse එකකට හැමදාටම response දෙන්න පුළුවන්.
+446|LTI system එකක impulse response එකට **infinite duration** එකක් තියෙනවා නම්, ඒක **Infinite Impulse Response (IIR)** system එකක්. **Recursive** system එකක් කලින් outputs පාවිච්චි කරනවා.
+447|First-order recursive system එකක්
+448|Initial condition එක zero, `y[-1] = 0` එක්ක `x[n] = δ[n]` ගමු.
+449|`n < 0` ට `h[n] = 0`. ඒ නිසා හැම `n` එකකටම:
+450|අඩු වෙනවද වැඩි වෙනවද
+451|`0 < a < 1` නම්, `h[n]` 1 න් පටන් අරගෙන අඩු වෙනවා.
+452|`a > 1` නම්, `h[n]` 1 න් පටන් අරගෙන වැඩි වෙනවා.
+453|අලුතෙන් දාපු values: `a = 0.6` වලින් 1, 0.6, 0.36, 0.22, 0.13 ත්, `a = 1.3` වලින් 1, 1.3, 1.69, 2.2, 2.86 ත් එනවා.
+454|`a` වෙනස් කරන්න slider එක move කරන්න.
+455|කොහොම වුණත් ඒක ඉවරයක් වෙන්නේ නෑ. ඒ system එකම විදි දෙකකට අඳින්න පුළුවන්:
+456|මේකත් ඒකමයි
+458|Infinite Impulse Response: `h[n]` කවදාවත් ඉවර වෙන්නේ නෑ.
+460|දැන් output එක හදන්න කලින් outputs පාවිච්චි කරනවා.
+462|කලින් එක output එකක් පාවිච්චි කරනවා, `y[n-1]`.
+463q|At rest තියෙන `y[n] = a y[n-1] + x[n]` වල `h[n]` මොකක්ද?
+464q|1 න් පටන් අරගෙන, හැම step එකකදීම කලින් value එක `a` වලින් ගුණ වෙනවා.
+465q|මේ system එකේ `h[0]` කීයද?
+466q|System එකක් IIR වෙන්නේ මොකෙන්ද?
+467q|Infinite ලොකු input එකකින්
+468q|Infinite duration එකක් තියෙන impulse response එකකින්
+469q|Multipliers නැති එකෙන්
+470q|දැන් තියෙන input එක විතරක් පාවිච්චි කරන එකෙන්
+471q|IIR කියන්නේ `h[n]` වල දිග ගැන.
+472q|`a > 1` වෙද්දි `h[n]` වලට මොකද වෙන්නේ?
+473q|අඩු වෙනවා
+474q|1 වලම තියෙනවා
+475q|`n = 1` ට පස්සේ zero වෙනවා
+476q|වැඩි වෙනවා
+477q|හැම sample එකක්ම කලින් එකට වඩා ලොකුයි.
+478|මේ lab එකෙන් practise කරන්නේ L13, L15, L16.
+479|Problems දෙකම notes වලින්. එකින් එකට `h[n]` හොයලා, system එක FIR ද IIR ද කියන්න.
+482|System 1 ට කෙටි table එකක්, formula එකක්, System 2 ට numbers අටක්, labels දෙකක්.
+483q|System 1 ට, `x[n] = δ[n]` අරගෙන `n = 0, 1, 2, 3` වලට `v[n]`, `y[n]` පුරවන්න. `n < 0` ට `v[n] = 0` කියලා ගන්න.
+484q|`u` පාවිච්චි කරලා System 1 ට `h[n]` ලියන්න.
+485q|System 2 ට, `h[0]` ඉඳන් `h[7]` වෙනකන් ලියන්න.
+486q|හැම system එකකටම FIR හරි IIR හරි කියලා දාන්න.
+487q|`y[n]` කියන්නේ කලින් `v`, ඒ නිසා `y[0] = v[-1] = 0`.
+488q|System 2 එකේ `x[n-1]` වගේ නැති term එකක් කියන්නේ ඒකේ coefficient එක 0 කියන එක.
+489q|System 1 එකේ impulse එක දිගටම කැරකෙනවා, ඒ නිසා response එක ඉවර වෙන්නේ නෑ. System 2 non-recursive, ඒ නිසා `h[n]` කියන්නේ ඒකේ coefficients ම තමයි. Notes වල උත්තර නෑ, ඒ නිසා මේවා මෙතන හැදුවා.
+490|Sequences දෙකම කෙටි නම්, convolution එක පේළි කීපයකින් අතින් කරන්න පුළුවන්. Result එකත් finite.
+491|ප්‍රශ්නේ
+492|Sequences දෙකම `n = 0` වලින් පටන් ගන්නවා නම්, `y[n] = x[n] * h[n]` හොයන්න.
+493|පෙරළන්න, ඊට පස්සේ slide කරන්න
+494|`h` පෙරළන්න: `h[-i] = [4, 0, 5, 2]`. එකිනෙක යාන්තම් overlap වෙන්න පටන් ගන්න විදිහට ඒක `x` යටින් තියන්න. හැම shift එකකදීම, එක පෙළට එන values ගුණ කරලා products එකතු කරන්න.
+495|දිග check කරන්න
+497|ආපස්සට ලියපු sequence එක, `h[-i]`.
+499|පෙරළපු sequence එක එක තැනක් දකුණට ගෙනියන එක.
+501|Samples සීමිත ගාණක් තියෙන sequence එකක්.
+502q|`h = [2, 5, 0, 4]` වල `h[-i]` මොකක්ද?
+503q|පෙරළද්දි පිළිවෙළ අනිත් පැත්තට යනවා. Signs වෙනස් වෙන්නේ නෑ.
+504q|මේ example එකේ `y[1]` කීයද?
+505q|`x` වල samples 3 යි, `h` වල 4 යි. `x * h` කොච්චර දිගද?
+506q|(අලුතෙන් දාපු example එකක්) `[1, 2] * [1, 1]` කීයද?
+507|ඒ calculation එකම plots වලින් කරන්න පුළුවන්. මෙතන sum index එකට `i` කියනවා.
+508|Steps පහ
+509|එක value එකක් විස්තරාත්මකව
+510|(අලුතෙන් දාපු example එකක්, පොඩි numbers) දෙකම 0 ඉඳන්, `h = {1, 0.5, 0.25}`, `x = {1, 1, 1}` ගමු. `y[2]` හොයන්න.
+511|Steps 2 ඉඳන් 5 බලන්න `n` move කරන්න: shift කරපු sequence එක, product එක, මෙච්චර වෙලා හැදුණු output එක.
+512|මුළු output එකම
+513|(අලුතෙන් දාපු example එකක්) හැම `n` එකකටම ආයෙ කරාම:
+515|Sequence එකක් time එකේ කණ්ණාඩියකින් වගේ පෙරළන එක: `h[i]` එක `h[-i]` වෙනවා.
+516|`n` වලින් shift කරපු, fold කරපු sequence එක.
+517q|Graphical convolution වල පළවෙනි step එක මොකක්ද?
+518q|Products එකතු කරන එක
+519q|`h[-i]` ගන්න `h[i]` fold කරන එක
+520q|`x` එක `h` වලින් කෙලින්ම ගුණ කරන එක
+521q|`n` වෙනස් කරන එක
+522q|Shift කරන්න, ගුණ කරන්න කලින් fold කරනවා.
+523q|`h[-i]` වලින් `h[n-i]` ගන්නේ කොහොමද?
+524q|ආයෙ fold කරලා
+525q|`n` වලින් ගුණ කරලා
+526q|එකතු කරලා
+527q|`n` වලින් shift කරලා
+528q|Step 2 වලින් fold කරපු sequence එක `n` දුරක් ගෙනියනවා.
+529q|Products වල එක sum එකකින් එන්නේ මොකක්ද?
+530q|එක `y[n]` value එකක්
+531q|Impulse response එක
+532q|හැම shift එකකින්ම එක output sample එකක් හැදෙනවා.
+533q|`y[2]` ට product step එකේ ගුණ කරන sequences දෙක මොනවද?
+534q|`x[i]` සහ `h[i]`
+535q|`x[2]` සහ `h[i]`
+536q|`x[i]` සහ `h[2-i]`
+537q|`x[-i]` සහ `h[-i]`
+538q|Fold කරලා shift කරන්නේ එක sequence එකක් විතරයි.
+539|මේ lab එකෙන් practise කරන්නේ L18 එකයි L19 එකයි.
+540|මේ තියෙන්නේ notes වල exercise එක. මුලින්ම දිග කලින් කියලා, ඊට පස්සේ පෙරළලා, slide කරලා, ගුණ කරලා, එකතු කරන්න.
+541|මැද zeros ගොඩක් තියෙන numbers list එකක්.
+542q|`x2[n]` list එකක් විදිහට ලියලා, `y` වල දිග කලින් කියන්න.
+543q|පෙරළන්න කෙටි sequence එක තෝරන්න. ඒක පෙරළලා ලියන්න.
+544q|හැම `y[n]` එකක්ම හදන්න.
+545q|දිග `3 + 6 - 1`.
+546q|`[1, -2, 1]` පෙරළුවත් එන්නේ ඒ list එකමයි. ඒක සම්පූර්ණයෙන්ම ones ඇතුළේ තියෙද්දි sum එක `1 - 2 + 1`.
+547q|Output එක nonzero වෙන්නේ block එකේ දෙපැත්තේ අග වලදී විතරයි, එතන overlap වෙන්නේ කොටසක් විතරයි. Notes වල උත්තරයක් නෑ, ඒ නිසා මේක මෙතන හැදුවා.
+548|Convolution එකට laws තුනක් තියෙනවා. හැම එකකින්ම systems connect කරන විදිහ ගැන දෙයක් කියවෙනවා.
+551|Series තියෙන systems දෙකක් (**cascade**), `h[n] = h1[n] * h2[n]` තියෙන එක system එකක් වගේ වැඩ කරනවා. ඒවයේ පිළිවෙළ මාරු කරන්නත් පුළුවන්.
+553|Outputs එකතු කරන, ළඟින් ළඟ තියෙන systems දෙකක් (**parallel**), `h[n] = h1[n] + h2[n]` තියෙන එක system එකක් වගේ වැඩ කරනවා.
+554|Series: convolve කරන්න. Parallel: එකතු කරන්න.
+556|එක system එකක output එක ඊළඟ එකට යනවා.
+558|එකම input එක systems දෙකකට යනවා, ඒවයේ outputs එකතු කරනවා.
+559q|Cascade තියෙන systems දෙකක මුළු `h[n]` මොකක්ද?
+560q|Associative law එකෙන් impulse responses දෙක convolution එකකින් එකට ගන්නවා.
+561q|Parallel තියෙන systems දෙකක මුළු `h[n]` මොකක්ද?
+562q|Distributive law එකෙන් කියන්නේ responses එකතු වෙනවා කියලා.
+563q|Series තියෙන LTI systems දෙකක් මාරු කරොත් මොකද වෙන්නේ?
+564q|Output එක delay වෙනවා
+565q|මුළු response එක වෙනස් වෙන්නේ නෑ
+566q|Output එකේ sign එක මාරු වෙනවා
+567q|System එක parallel වෙනවා
+568q|Convolution එක commutative සහ associative.
+569q|`x * h = h * x` කියන්නේ මොන law එකද?
+572q|ඒකෙන් කියන්නේ පිළිවෙළ මාරු කරන්න පුළුවන් කියලා.
+573|මෙතන ඔයා associative law එක series තියෙන IIR systems දෙකකට පාවිච්චි කරනවා.
+574|`y = (x * h1) * h2 = x * (h1 * h2)` නිසා ඔයාට ඕන `h[n] = h1[n] * h2[n]`.
+575|sum එක ලියන්න
+576|සීමා ගන්න `u` පාවිච්චි කරන්න
+577|`n` term එක එළියට ගන්න
+579|Sum එක හදාගමු
+580|`k < 0` ට `u[k]` zero, `k > n` ට `u[n-k]` zero. ඒ නිසා sum එක `k = 0` ඉඳන් `n` වෙනකන් යනවා:
+581|ඉවර කරමු
+582|මෙතන geometric sum එක පාවිච්චි කරනවා:
+583|`n ≥ 0` ට result එක (`n < 0` ට 0):
+584|(අලුතෙන් දාපු check එකක්) `h[0] = 1`, `h[1] = 0.75`, `h[2] = 0.4375`.
+585|අනිත් පිළිවෙළෙනුත් එකම දේ එනවා
+587|Terms zero නොවෙන පළවෙනි සහ අන්තිම `k`.
+589|හැම term එකක්ම කලින් එක වගේ `r` වාරයක් වෙන sum එකක්.
+590q|Sum එක `k = 0` වලින් පටන් ගන්නේ ඇයි?
+591q|`n = 0` වලදී `h2[n]` zero
+592q|`k < 0` ට `u[k]` zero
+593q|Convolution හැමවෙලේම පටන් ගන්නේ 0 න්
+594q|`x[n]` zero
+595q|`h1[k]` ඇතුළේ step එකෙන් negative `k` ඔක්කොම අයින් වෙනවා.
+596q|Sum එක `k = n` වලින් ඉවර වෙන්නේ ඇයි?
+597q|`k > n` ට `u[n-k]` zero
+598q|`k > n` ට `u[k]` zero
+599q|Series එක diverge වෙනවා
+600q|`n` කියන්නේ sampling period එක
+601q|`u[n-k]` ට `n - k ≥ 0` ඕන.
+602q|`h[1]` කීයද?
+603q|Geometric sum `1 + r + … + r^(n-1)` කීයද?
+604q|Example එක ළඟ දීලා තියෙන formula එක මේක (`r ≠ 1` වලට).
+605|මේ lab එකෙන් practise කරන්නේ L14 එකයි L22 එකයි.
+606|මේ තියෙන්නේ notes වල exercise එක. System එක **relaxed** (at rest පටන් ගන්නවා, මුකුත් store වෙලා නෑ).
+607|`Σ` නැති, `y[n]` ට closed formula එකක්.
+608q|`y[n]` ට convolution sum එක ලියන්න.
+609q|සීමා හොයන්න `u` terms දෙක පාවිච්චි කරන්න.
+610q|Geometric sum එකෙන් සරල කරන්න.
+611q|`y[0]`, `y[1]` check කරන්න.
+612q|`k = 0` ඉඳන් `n` වෙනකන් `y[n] = Σ x[k] h[n-k]`.
+613q|`(1/2)^n` එළියට ගන්න. ඉතුරු වෙන්නේ `r = 4` තියෙන geometric sum එකක්.
+614q|අන්තිම පේළිය notes වල print වෙලා තියෙන උත්තරයට ගැළපෙනවා. Check එක: `y[1] = x[0] h[1] + x[1] h[0] = 0.5 + 2 = 2.5`.
+615|LTI system එකකට හැම bounded input එකක්ම දාලා බලන්න ඕන නෑ. `h[n]` බැලුවම ඇති.
+616|Stability factor එක
+617|LTD system එකක් stable වෙන්නේ, **stability factor** `S` finite නම්, finite නම් විතරමයි:
+618|වචන වලින් කිව්වොත්: impulse response එක **absolutely summable**.
+619|S finite වුණාම ඇති ඇයි
+620|Input එක bounded කියලා ගමු: `|x[n]| < M`.
+621|`M`, `S` දෙකම finite, ඒ නිසා output එක bounded. (Notes වල ඔප්පු කරන්නේ මේ පැත්ත විතරයි.)
+622|`y[n] = a y[n-1] + x[n]` check කරමු. `h[n] = a^n u[n]` කියලා ඔයා දන්නවා.
+623|`|a| ≥ 1` නම්, හැම term එකක්ම අඩුම ගානේ 1 ක්, ඒ නිසා `S` unbounded. **Unstable.**
+624|`|a| < 1` නම්, infinite geometric sum එකෙන් `S = 1 / (1 - |a|)` එනවා. **Stable.**
+625|සටහන: notes වල සීමාවන් `-∞` ඉඳන් `k` විදිහට ලියලා, term එකේ `n` පාවිච්චි කරනවා, "for all formula" කියලත් තියෙනවා (අදහස "for all n"). `u[n]` නිසා sum එක පටන් ගන්නේ `n = 0` වලින්.
+626|`|a|^n` එකයි ඒකේ එකතු වෙවී යන total එකයි බලන්න slider එක move කරන්න.
+627|මේ chapter එක ඉවර වෙද්දි ඔයා මේවා දැනගෙන ඉන්න ඕන:
+628|discrete-time system එකක definition එක, ඒකේ blocks: adder, multiplier, unit delay
+629|difference equation එකකින් block diagram එකකටයි ආපහුයි යන විදිහ
+630|Direct Form I, Direct Form II, canonic form, ඒවා සමාන වෙන්නේ ඇයි කියලා
+631|static, time-invariant, linear, causal, stable systems
+632|signal එකක් delay කරපු impulses වල weighted sum එකක් විදිහට
+633|convolution, අතිනුයි plots වලිනුයි
+634|LTI system එකක impulse response එක, ඒක හොයන විදිහ
+635|FIR සහ IIR (FIR: `h[n]` coefficients වලට සමානයි)
+636|cascade කරපු systems දෙකක මුළු impulse response එක
+638|`h[n]` වල absolute values වල එකතුව.
+640|ඒ එකතුව finite.
+641q|LTI system එකක් stable වෙන්නේ කවද්ද?
+642q|`h[0] = 1` වෙද්දි
+643q|`Σ |h[k]|` finite වෙද්දි
+644q|`h[n]` positive වෙද්දි
+645q|System එක causal වෙද්දි
+646q|මේක condition (3.13).
+647q|`y[n] = a y[n-1] + x[n]` stable වෙන්නේ මොන `a` වලටද?
+648q|ඕනම `a > 0`
+649q|`a = 1` විතරයි
+650q|එතකොට විතරයි geometric series එක finite number එකකට එකතු වෙන්නේ.
+651q|(අලුතෙන් දාපු example එකක්) `a = 0.5` ට `S` කීයද?
+653q|Input එක `|x[n]| < M`. Output එක සීමා කරන්නේ මොකෙන්ද?
+654q|Proof එකෙන් `|y[n]| ≤ M S` එනවා.
+655|මේ lab එකෙන් practise කරන්නේ L24, L10, L7, L8.
+656|පුළුවන් තැන් වල stability factor එක පාවිච්චි කරන්න. Task 3 කියන්නේ notes වල exercise එක. පරිස්සමෙන්: `S` test එක LTI systems වලට විතරයි.
+657|A ඉඳන් C ට තීරණයක් එක්ක `S` value එකක් (නැත්නම් "infinite"), D ට උත්තර තුනක්.
+658q|A, B ට, `h[n]` ලියලා, `S` හොයලා තීරණය කරන්න. (Systems ඔක්කොම at rest පටන් ගන්නවා.)
+659q|C ට, `h[n]` ලියලා, `S` හොයලා තීරණය කරන්න.
+660q|D ට, ඒක linear ද, time-invariant ද, BIBO stable ද කියලා බලන්න.
+661q|`h[n] = a^n u[n]` ට `S = 1 / (1 - |a|)` වෙන්නේ `|a| < 1` නම් විතරයි. FIR system එකකට, coefficients වල ගාණ (sign නැතුව) එකතු කරන්න.
+662q|D ට, `δ[n]` ට response එක `δ[n-1]` ට response එකත් එක්ක compare කරලා, `x[n] = u[n]` දාලා බලන්න.
+663q|D time variant නිසා ඒක linear time-invariant system එකක් නෙවෙයි. ඒ නිසා එක `h[n]` එකකුයි `S` එකකුයි පාවිච්චි කරන්න බෑ; unbounded output එකක් දෙන bounded input එකකින් ඒක තීරණය වෙනවා. Notes වල D ට උත්තරයක් නෑ, ඒ නිසා මේක මෙතන හැදුවා.
+666|මේ chapter එක discrete-time signal එකක් අරගෙන discrete-time signal එකක් දෙන systems ගැන. Adders, multipliers, delays වලින් ඒවා ඇඳලා, properties අනුව වෙන් කරලා, impulse response එකෙන් සහ convolution වලින් විස්තර කරනවා. මේක ඉවර වුණාම ඔයාට block diagrams අඳින්න, කියවන්න, system එකක් classify කරන්න, convolution එකක් හදන්න, system එකක් stable ද කියලා බලන්න පුළුවන්.
+667|Source එක: Professor Eliathamby Ambikairajah (UNSW) හදපු, Dr. T. Thiruvaran වෙනස් කරලා ඉගැන්නුව `Chapter 3_(Section-01).pdf` lecture notes. හැම page එකකම තියෙන page references, PDF page numbers (1 ඉඳන් 34). Page එකක යට print වෙලා තියෙන number එක, PDF page එකට 47 ක් එකතු කරපු එක.

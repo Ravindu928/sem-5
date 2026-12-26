@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L2 Data Model Operations · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="02-data-model-operations">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A data model does more than describe shapes. It also says what you can do with the data.</p>
+
+<h2>What operations do</h2>
+<p>Operations are used to specify <strong>retrievals</strong> (reading data) and <strong>updates</strong> (changing data). They do this by referring to the constructs of the data model, such as a record or a table.</p>
+
+<h2>Two kinds of operations</h2>
+<ul>
+<li><strong>Basic model operations</strong> are generic. Examples are <code>insert</code>, <code>delete</code> and <code>update</code>. They work on any data.</li>
+<li><strong>User-defined operations</strong> are made for one job. Examples are <code>compute_student_gpa</code> and <code>update_inventory</code>.</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th>Kind</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Basic model operation</td><td><code>insert</code>, <code>delete</code>, <code>update</code></td></tr>
+<tr><td>User-defined operation</td><td><code>compute_student_gpa</code>, <code>update_inventory</code></td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Retrieval</td><td>Reading data from the database</td></tr>
+<tr><td>Update</td><td>Changing data in the database</td></tr>
+<tr><td>Basic model operation</td><td>A generic operation, such as <code>insert</code></td></tr>
+<tr><td>User-defined operation</td><td>An operation written for a specific job</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is a user-defined operation?","options":["`insert`","`delete`","`compute_student_gpa`","`update`"],"answer":2,"why":"It is built for one specific job. The others are basic model operations."},
+{"q":"What are data model operations used to specify?","options":["Retrievals and updates","Screen colours and fonts","Disk sizes and speeds","Job titles and duties"],"answer":0,"why":"Operations say how data is read and changed."},
+{"q":"How do operations point at the data?","options":["By giving disk addresses only","By referring to the constructs of the data model","By naming the computer","By asking the DBA each time"],"answer":1,"why":"Operations are written in terms of the model's constructs."},
+{"q":"Which set holds only basic model operations?","options":["`insert`, `update_inventory`","`compute_student_gpa`, `delete`","`update_inventory`, `compute_student_gpa`","`insert`, `delete`, `update`"],"answer":3,"why":"These three are generic operations."}
+]</script>
+</body>
+</html>

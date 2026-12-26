@@ -168,6 +168,27 @@ window.SITE = {
             { n: 13, title: "Analysts and Behind the Scene", slug: "13-analysts-and-behind-the-scene", type: "LESSON", min: 6, xp: 15 },
             { n: 14, title: "Match Person to Role",          slug: "14-match-person-to-role",          type: "LAB",    min: 6, xp: 20 }
           ]
+        },
+        {
+          ch: 2, title: "Database System Concepts and Architecture", slug: "chapter02",
+          pages: [
+            { n: 1,  title: "What a Data Model Is",        slug: "01-what-a-data-model-is",        type: "LESSON", min: 6, xp: 15 },
+            { n: 2,  title: "Data Model Operations",       slug: "02-data-model-operations",       type: "LESSON", min: 4, xp: 10 },
+            { n: 3,  title: "Kinds of Data Models",        slug: "03-kinds-of-data-models",        type: "LESSON", min: 7, xp: 15 },
+            { n: 4,  title: "Sort the Data Model Ideas",   slug: "04-sort-the-data-model-ideas",   type: "LAB",    min: 6, xp: 20 },
+            { n: 5,  title: "Database Schemas",            slug: "05-database-schemas",            type: "LESSON", min: 6, xp: 15 },
+            { n: 6,  title: "Database States",             slug: "06-database-states",             type: "LESSON", min: 7, xp: 15 },
+            { n: 7,  title: "Check the Database State",    slug: "07-check-the-database-state",    type: "LAB",    min: 8, xp: 25 },
+            { n: 8,  title: "Three Schema Levels",         slug: "08-three-schema-levels",         type: "LESSON", min: 7, xp: 15 },
+            { n: 9,  title: "Mappings Between Levels",     slug: "09-mappings-between-levels",     type: "LESSON", min: 5, xp: 12 },
+            { n: 10, title: "Data Independence",           slug: "10-data-independence",           type: "LESSON", min: 7, xp: 15 },
+            { n: 11, title: "Which Level Changed",         slug: "11-which-level-changed",         type: "LAB",    min: 7, xp: 25 },
+            { n: 12, title: "Data Definition Languages",   slug: "12-data-definition-languages",   type: "LESSON", min: 6, xp: 15 },
+            { n: 13, title: "Data Manipulation Languages", slug: "13-data-manipulation-languages", type: "LESSON", min: 8, xp: 20 },
+            { n: 14, title: "DBMS Interfaces",             slug: "14-dbms-interfaces",             type: "LESSON", min: 6, xp: 15 },
+            { n: 15, title: "Programming Language Access", slug: "15-programming-language-access", type: "LESSON", min: 7, xp: 15 },
+            { n: 16, title: "Pick the Right Tool",         slug: "16-pick-the-right-tool",         type: "LAB",    min: 8, xp: 25 }
+          ]
         }
       ]
     },

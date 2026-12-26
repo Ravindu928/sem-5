@@ -1,0 +1,362 @@
+# 01-recover-the-am-message
+1|In AM, the message rides on the **envelope** of the carrier. The envelope is the outline that follows the carrier peaks. A detector follows that outline, but what comes out is not yet a clean message.
+2|Three things come out
+3|The output of a practical detector is approximately:
+4|`A_c` is a **DC offset**, a constant level.
+5|`A_c·k_a·m(t)` is the **message component**. This is the part you want. `k_a` is the constant from the AM equation that sets how strongly the message changes the carrier amplitude.
+6|`r(t)` is **carrier ripple**, a small high-frequency wobble left over from the carrier.
+7|Clean it up
+8|A **low-pass filter** reduces the high-frequency ripple and passes the message.
+9|A **DC-blocking coupling capacitor** removes the constant offset.
+10|Detector output
+11|Low-pass filter (removes ripple)
+12|DC-blocking capacitor (removes offset)
+13|Recovered message
+14|The signal that remains is proportional to the original message:
+15|A worked case
+16|Take `A_c = 1 V` and 50% sinusoidal modulation. The ideal envelope moves between `0.5 V` and `1.5 V`. Remove the `1 V` offset and the message moves between `-0.5 V` and `+0.5 V`.
+17|Filter the ripple, then block the DC.
+18|Envelope
+19|The outline that follows the peaks of the carrier.
+20|DC offset
+21|A constant level added to a signal.
+22|Carrier ripple
+23|Small high-frequency variation left over from the carrier.
+24|Low-pass filter
+25|A filter that passes low frequencies and reduces high ones.
+26|Coupling capacitor
+27|A capacitor in the signal path that blocks DC.
+28q|Which part of the detector output carries the information?
+29q|The sum of `A_c` and `r(t)`
+30q|Only this term changes with the message `m(t)`.
+31q|What removes the constant offset `A_c`?
+32q|A DC-blocking coupling capacitor
+33q|A low-pass filter
+34q|A product modulator
+35q|A local oscillator
+36q|A coupling capacitor blocks DC. A low-pass filter would let a constant level through.
+37q|What is the low-pass filter for?
+38q|To remove the message
+39q|To add a DC offset
+40q|To increase the carrier frequency
+41q|To reduce the high-frequency carrier ripple
+42q|The ripple is high-frequency, so a low-pass filter reduces it while passing the message.
+43q|With `A_c = 1 V` and 50% sinusoidal modulation, what range does the recovered message cover after the offset is removed?
+44q|The envelope is `0.5 V` to `1.5 V`. Subtracting `1 V` gives `-0.5 V` to `+0.5 V`.
+# 02-the-carrier-wastes-power
+45|Conventional AM is easy to detect, but it has a price. Its first limitation is that it uses power badly.
+46|What is inside an AM signal
+47|An AM signal contains a **carrier** and two **sidebands**. The sidebands are the new frequencies created on each side of the carrier.
+48|<b>A<sub>c</sub>·cos(2π f<sub>c</sub> t)</b><small>carrier</small>
+49|<b>A<sub>c</sub>·k<sub>a</sub>·m(t)·cos(2π f<sub>c</sub> t)</b><small>sideband-producing term</small>
+50|The carrier itself does not change with the message.
+51|The message information is carried by the sidebands.
+52|So sending the carrier uses power without adding any message information.
+53|Total power
+54|For **single-tone** AM (the message is one sinusoid) with modulation index `μ`:
+55|`P_c` is the carrier power. The rest, `P_c·μ²/2`, is in the sidebands.
+56|Efficiency
+57|**Efficiency** `η` is the share of the transmitted power that is in the sidebands.
+58|The best case in this lecture is 100% modulation (`μ = 1`):
+59|So even then, two-thirds of the transmitted power stays in the carrier.
+60|At 50% modulation (`μ = 0.5`), `η = 0.25 / 2.25 = 11.1%`. (added example)
+61|Even at 100% modulation, only one-third of the power carries the message.
+62|Carrier
+63|The high-frequency sinusoid that is modulated.
+64|Sideband
+65|A band of frequencies next to the carrier that holds the message.
+66|Modulation index `μ`
+67|A number for how deep the modulation is. 100% modulation is `μ = 1`.
+68|Efficiency `η`
+69|Sideband power divided by total transmitted power.
+70q|Where is the message information in a conventional AM signal?
+71q|In the carrier only
+72q|In the sidebands
+73q|Shared equally by the carrier and the DC offset
+74q|In the carrier ripple
+75q|The carrier does not change with the message. The sidebands carry the information.
+76q|What is the total power of single-tone AM?
+77q|It is the carrier power `P_c` plus the sideband power `P_c·μ²/2`.
+78q|What is the efficiency at 100% modulation?
+79q|Why is sending the carrier wasteful?
+80q|It doubles the bandwidth
+81q|It reverses the phase of the message
+82q|It uses power but adds no message information
+83q|It removes one sideband
+84q|The carrier does not vary with the message, yet it takes most of the power.
+# 03-am-wastes-bandwidth
+85|The second limitation of conventional AM is that it takes twice as much spectrum as the message needs.
+86|Two sidebands
+87|**Bandwidth** is the width of the range of frequencies a signal uses. For a message with bandwidth `W`:
+88|The **lower sideband** goes from `f_c - W` to `f_c`.
+89|The **upper sideband** goes from `f_c` to `f_c + W`.
+90|Both sidebands hold the same message information. Only the order of the frequencies is different.
+91|Total bandwidth
+92|Only one sideband is needed to convey the message.
+93|For example, a message bandwidth of `5 kHz` needs `10 kHz` with conventional AM.
+94|Two sidebands, one message.
+95|Bandwidth
+96|The width of the frequency range a signal uses.
+97|Lower sideband (LSB)
+98|The band from `f_c - W` to `f_c`.
+99|Upper sideband (USB)
+100|The band from `f_c` to `f_c + W`.
+101q|What is the bandwidth of conventional AM for a message of bandwidth `W`?
+102q|Which range is the upper sideband?
+103q|The upper sideband sits just above the carrier frequency.
+104q|How do the two sidebands compare?
+105q|They hold the same information in a different frequency order
+106q|Each holds half of the message
+107q|One holds the message and the other holds the carrier
+108q|The lower one holds noise only
+109q|Both contain the same message information, so only one is needed.
+110q|A message has a bandwidth of `5 kHz`. How much bandwidth does conventional AM need?
+# 04-measure-ams-waste
+111|This lab practises L1, L2 and L3.
+112|You are given one AM transmitter. Find what its receiver recovers, and how much power and bandwidth it wastes. (added example)
+113|Envelope `0.4 V` to `3.6 V`. Recovered message `-1.6 V` to `+1.6 V`. Total power `132 W`, sideband power `32 W`, `η ≈ 24.2%`. Sidebands `985–1000 kHz` and `1000–1015 kHz`. Bandwidth `30 kHz`.
+114q|Find the range of the ideal envelope, then the range of the message after the DC offset is removed.
+115q|Find the total transmitted power and the total sideband power.
+116q|Find the efficiency `η`.
+117q|Write the frequency range of each sideband.
+118q|Find the AM bandwidth.
+119q|The envelope is `A_c·(1 + k_a·m(t))`. The DC offset is `A_c`.
+120q|Use `P_(total) = P_c·(1 + μ²/2)`, then `η = μ²/(2 + μ²)`.
+121q|About three-quarters of the power goes into a carrier that says nothing, and half of the `30 kHz` repeats information.
+# 05-suppress-the-carrier
+122|The carrier wastes power, so why send it? **Double Sideband-Suppressed Carrier** (**DSB-SC**) modulation sends both sidebands and suppresses the separate carrier component.
+123|Multiply message and carrier
+124|You generate DSB-SC by multiplying the message by the carrier:
+125|The device that does this multiplication is called a **product modulator**.
+126|Used, but not sent
+127|The carrier is used during modulation.
+128|Ideally, no separate carrier tone is transmitted for a **zero-mean** message (a message whose average value is zero).
+129|What you gain
+130|Suppressing the carrier saves the carrier power. The bandwidth stays `2W`.
+131|Conventional AM
+132|DSB-SC
+133|Separate carrier sent
+134|Sidebands sent
+135|Double Sideband-Suppressed Carrier: both sidebands, no separate carrier.
+136|Product modulator
+137|A device that multiplies the message by the carrier.
+138|Zero-mean message
+139|A message whose average value is zero.
+140q|How is a DSB-SC signal generated?
+141q|By adding the carrier to the message
+142q|By multiplying the message and the carrier
+143q|By passing the message through a low-pass filter
+144q|By blocking the DC offset of the carrier
+145q|`s(t) = m(t)·c(t)`, done by a product modulator.
+146q|Which expression is the DSB-SC signal?
+147q|There is no separate carrier term. C is conventional AM.
+148q|What does DSB-SC save compared with conventional AM?
+149q|Half of the bandwidth
+150q|One sideband
+151q|The carrier power
+152q|The need for a carrier at the receiver
+153q|The separate carrier is suppressed. Both sidebands are still sent.
+154q|What is the bandwidth of DSB-SC?
+155q|Both sidebands are sent, so the bandwidth is the same as conventional AM.
+# 06-phase-reversals
+156|The message can be positive or negative. In DSB-SC, its sign changes the **phase** of the carrier in the output.
+157|Sign of the message
+158|Message value
+159|DSB-SC behaviour
+160|Same phase as the reference carrier
+161|Instantaneous signal amplitude becomes zero
+162|Carrier oscillations are inverted
+163|The 180° flip
+164|When the message changes sign, the carrier phase reverses by 180°, because:
+165|These **phase reversals** happen when the message crosses zero and changes sign.
+166|The wave pinches to zero and flips phase each time the message changes sign.
+167|What the envelope shows
+168|The amplitude envelope is:
+169|The bars mean "size only, ignore the sign". For a **bipolar** message (one with both positive and negative values), the envelope loses the difference between the two.
+170|Why an envelope detector fails
+171|A simple envelope detector cannot correctly recover a general DSB-SC message. You need **coherent detection**, which you meet in L9.
+172|Phase reversal
+173|A sudden 180° change in the phase of the carrier.
+174|Bipolar message
+175|A message that takes both positive and negative values.
+176|Envelope detector
+177|A circuit that follows the outline of the carrier peaks.
+178q|What does the DSB-SC wave do when `m(t) < 0`?
+179q|It stays at zero
+180q|Its carrier oscillations are inverted
+181q|Its carrier frequency doubles
+182q|It keeps the same phase as the reference carrier
+183q|A negative message flips the sign of the carrier, which is a 180° phase change.
+184q|When do phase reversals happen?
+185q|When the message is at its peak
+186q|Once in every carrier cycle
+187q|When the message crosses zero and changes sign
+188q|Only when the receiver has a phase error
+189q|The sign of the message decides the phase, so it flips at a sign change.
+190q|What is the envelope of a DSB-SC signal?
+191q|The envelope gives only the size of the message, not its sign.
+192q|Why can a simple envelope detector not recover a general DSB-SC message?
+193q|The bandwidth is too wide
+194q|The carrier power is too high
+195q|The signal has only one sideband
+196q|The envelope loses the sign of the message
+197q|Positive and negative message values give the same envelope.
+# 07-the-dsb-sc-spectrum
+198|A **spectrum** shows which frequencies a signal contains. DSB-SC moves the message spectrum up to sit around the carrier frequency.
+199|Shifting the message
+200|Assume the message spectrum is limited to:
+201|The positive-frequency copy in the DSB-SC signal fills:
+202|Part of the spectrum
+203|Frequency range
+204|Lower sideband
+205|Upper sideband
+206|The negative-frequency copy is the matching mirror representation of the real signal.
+207|The PDF table prints `Fc – W`. It means `f_c - W`.
+208|Same width as AM, but no carrier spike.
+209|DSB-SC uses power better, but it does not reduce the bandwidth compared with conventional AM.
+210|Spectrum
+211|A picture of the frequencies a signal contains.
+212|Negative-frequency copy
+213|The mirror image on the negative side of the frequency axis.
+214q|Which range holds the positive-frequency copy of the DSB-SC spectrum?
+215q|The message spectrum from `-W` to `W` is shifted to sit around `f_c`.
+216q|Which range is the lower sideband?
+217q|The lower sideband is just below the carrier frequency.
+218q|How does the DSB-SC bandwidth compare with conventional AM?
+219q|It is half as wide
+220q|It is the same
+221q|It is twice as wide
+222q|It is `W` narrower
+223q|Both send two sidebands, so both need `2W`.
+224q|What is the negative-frequency copy?
+225q|A third sideband that uses extra bandwidth
+226q|The suppressed carrier
+227q|A sign of carrier phase error
+228q|The mirror representation of the real signal
+229q|A real signal has a matching mirror image at negative frequencies.
+# 08-analyse-a-dsb-sc-signal
+230|This lab practises L5, L6 and L7.
+231|A single-tone message goes into a product modulator. Describe what comes out, in time and in frequency. (added example)
+232|`s(t) = 10·cos(2π·500t)·cos(2π·10000t)`, `E(t) = 10·|cos(2π·500t)|` with peak `10`, reversals at `0.5 ms` and `1.5 ms`, inverted at `1 ms`, sidebands `9.5–10 kHz` and `10–10.5 kHz`, bandwidth `1 kHz`.
+233q|Write `s(t)`.
+234q|Write the envelope `E(t)` and give its largest value.
+235q|Find the first two times after `t = 0` when a phase reversal happens.
+236q|At `t = 1 ms`, is the carrier in phase with the reference or inverted?
+237q|Give both sideband ranges and the bandwidth.
+238q|Use `s(t) = m(t)·c(t)` and `E(t) = A_c·|m(t)|`.
+239q|A reversal happens where `m(t)` crosses zero. A cosine is zero when its angle is `π/2`, `3π/2`, and so on.
+240q|The envelope is positive at `1 ms` even though the message is negative. Only the inverted carrier phase shows the sign.
+# 09-coherent-detection
+241|The envelope of a DSB-SC signal does not keep the sign of the message. To get it back you need **coherent detection**, also called **synchronous detection**.
+242|A carrier at the receiver
+243|The received signal is:
+244|The receiver makes its own **local carrier** with a **local oscillator**:
+245|`A_c'` is its amplitude. `φ` is its **phase error**, the amount it is out of step with the carrier used at the transmitter.
+246|Two steps
+247|Multiply the received signal by the local carrier.
+248|Pass the product through a low-pass filter.
+249|To recover the message accurately, the local carrier must match the carrier **frequency** and **phase**.
+250|Multiply, then filter.
+251|Coherent (synchronous) detection
+252|Demodulation using a local carrier matched to the transmitter carrier.
+253|Local oscillator
+254|The circuit in the receiver that generates the local carrier.
+255|Phase error `φ`
+256|The phase difference of the local carrier from the transmitter carrier.
+257q|What is another name for coherent detection?
+258q|Envelope detection
+259q|Synchronous detection
+260q|Product suppression
+261q|DC blocking
+262q|The receiver carrier must be in step, or synchronised, with the transmitter carrier.
+263q|What is the first step of coherent detection?
+264q|Multiply the received signal by the local carrier
+265q|Low-pass filter the received signal
+266q|Take the envelope of the received signal
+267q|Add the local carrier to the received signal
+268q|Multiplication comes first, and the low-pass filter follows.
+269q|What must the local carrier match for accurate recovery?
+270q|Only the amplitude of the message
+271q|The message bandwidth
+272q|The carrier frequency and phase
+273q|The DC offset
+274q|Accurate recovery needs both the carrier frequency and the phase to match.
+275q|Which block follows the product modulator?
+276q|High-pass filter
+277q|The product `v(t)` goes through a low-pass filter to give `v_o(t)`.
+# 10-filter-out-the-message
+278|The multiplier output contains two things: the message you want, and a copy of it around twice the carrier frequency. The low-pass filter keeps the first and rejects the second.
+279|Inside the product
+280|This step is not written on the slides. It uses the identity `cos A·cos B = ½[cos(A - B) + cos(A + B)]`. (added step)
+281|Choose the cutoff
+282|The filter must pass the message bandwidth and reject the part around `2 f_c`. For an ideal filter, a suitable **cutoff frequency** satisfies:
+283|This separation is possible when `f_c > W`.
+284|Put the cutoff in the gap between `W` and `2 f_c - W`.
+285|The output
+286|After filtering:
+287|With perfect synchronization (`φ = 0`):
+288|The recovered signal has the same shape as the original message, scaled by a constant.
+289|Cutoff frequency `f_(LPF)`
+290|The frequency where an ideal low-pass filter stops passing signals.
+291|Perfect synchronization
+292|The local carrier has the right frequency and no phase error.
+293q|Which component must the low-pass filter reject?
+294q|The message from `0` to `W`
+295q|The part around `2 f_c`
+296q|Everything below `W`
+297q|The factor `cos φ`
+298q|The multiplication makes a high-frequency part around `2 f_c`, which is not wanted.
+299q|Which cutoff condition is correct for an ideal filter?
+300q|The cutoff is above the message band and below the lowest high-frequency part.
+301q|When can the two parts be separated?
+302q|When `f_c > W`
+303q|When `f_c < W`
+304q|When `φ = 90°`
+305q|When `A_c = A_c'`
+306q|With `f_c > W`, there is a gap between `W` and `2 f_c - W`.
+307q|What is the output when `φ = 0`?
+308q|Zero
+309q|`cos 0 = 1`, leaving the message scaled by `A_c·A_c'/2`.
+# 11-carrier-phase-error
+310|What if the local carrier is out of step? The recovered message is multiplied by `cos φ`.
+311|One factor decides
+312|Common phase errors
+313|Recovered output
+314|Full reference amplitude
+315|Reduced amplitude
+316|Half amplitude
+317|Zero output
+318|Inverted message
+319|So at `90°` you get nothing at all, even though the signal is arriving. At `180°` you get the message upside down.
+320|The output follows `cos φ`. The dashed curve is the output with no phase error.
+321|Reference amplitude
+322|The output amplitude `K` times the message, obtained with no phase error.
+323|The message with its sign flipped.
+324q|What multiplies the recovered message when there is a phase error `φ`?
+325q|The filtered output is `K·cos φ·m(t)`.
+326q|What is the output when `φ = 90°`?
+327q|Full amplitude
+328q|A phase error gives half of the reference amplitude. Which value in the table is it?
+329q|What happens at `φ = 180°`?
+330q|The output is zero
+331q|The output doubles
+332q|Only the carrier comes out
+333q|The message comes out inverted
+334q|`cos 180° = -1`, so the sign of the message flips.
+# 12-design-a-coherent-receiver
+335|This lab practises L9, L10 and L11.
+336|You are building the receiver for a DSB-SC link. Pick a safe filter cutoff, then check how phase errors change the output. (added example)
+337|Unwanted part `195–205 kHz`. Cutoff between `5 kHz` and `195 kHz`. `K = 2`. Outputs `6cos`, `3cos`, `0` and `-6cos` (all at `1 kHz`).
+338q|Write the received signal `s(t)` and the local carrier `c_(LO)(t)`.
+339q|Find the frequency range of the unwanted part of the multiplier output.
+340q|Give the allowed range for the ideal filter cutoff `f_(LPF)`.
+341q|Find `K`.
+342q|Write `v_o(t)` for `φ` = 0°, 60°, 90° and 180°.
+343q|The unwanted part sits from `2 f_c - W` to `2 f_c + W`.
+344q|`K = A_c·A_c'/2`, and `v_o(t) = K·cos φ·m(t)`.
+345q|The condition `f_c > W` holds easily, so there is a wide gap for the filter. The phase of the local carrier matters far more: an error can shrink, remove or invert the message.
+# index
+346|Ch4 · Analogue and Digital Communications
+347|AM Limitations and DSB-SC Modulation
+348|This chapter finishes message recovery for AM, then shows why conventional AM wastes power and bandwidth. It introduces Double Sideband-Suppressed Carrier (DSB-SC) modulation and its coherent detector. After it, you can calculate AM efficiency and bandwidth, describe a DSB-SC wave and its spectrum, and work out what a coherent receiver puts out, even when its phase is wrong.
+349|Course: EC5020 Analogue &amp; Digital Communication. Lecturer: Miss Muhurdana Ravindran, Department of Electrical &amp; Electronic Engineering.

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L10 Data Independence · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="10-data-independence">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Databases change over time. <strong>Data independence</strong> means you can change one level without rewriting the level above it.</p>
+
+<h2>Logical data independence</h2>
+<p>This is the ability to change the <strong>conceptual</strong> schema without changing the <strong>external</strong> schemas and their application programs.</p>
+
+<h2>Physical data independence</h2>
+<p>This is the ability to change the <strong>internal</strong> schema without changing the <strong>conceptual</strong> schema.</p>
+<p>For example, you may reorganise file structures or create new indexes to improve performance.</p>
+
+<h2>Only the mappings change</h2>
+<p>In a DBMS that fully supports data independence, when a lower-level schema changes, only the <strong>mappings</strong> to the higher levels must change. The higher-level schemas stay the same.</p>
+<p>So application programs do not need to change, because they refer to the external schemas.</p>
+
+<table class="tbl">
+<thead><tr><th>Type</th><th>You change</th><th>Stays the same</th></tr></thead>
+<tbody>
+<tr><td>Logical</td><td>conceptual schema</td><td>external schemas and programs</td></tr>
+<tr><td>Physical</td><td>internal schema</td><td>conceptual schema</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Logical data independence</td><td>Change the conceptual schema without changing external schemas</td></tr>
+<tr><td>Physical data independence</td><td>Change the internal schema without changing the conceptual schema</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"You add a new index to speed up searches, and the conceptual schema stays the same. This is:","options":["Logical data independence","Physical data independence","A new external view","A new data model"],"answer":1,"why":"The index is in the internal schema, and the level above does not change."},
+{"q":"Logical data independence protects which of these from change?","options":["External schemas and application programs","The internal schema","The stored files","The database state"],"answer":0,"why":"You change the conceptual schema and the external level stays the same."},
+{"q":"In a DBMS with full data independence, what changes when a lower-level schema changes?","options":["All application programs","All external schemas","Only the mappings to the higher levels","Nothing at all, including mappings"],"answer":2,"why":"The mappings absorb the change."},
+{"q":"Why can application programs stay unchanged?","options":["They refer to the internal schema","They never read data","They are rewritten automatically","They refer to the external schemas"],"answer":3,"why":"The external schemas are unchanged, so the programs that use them still work."}
+]</script>
+</body>
+</html>
