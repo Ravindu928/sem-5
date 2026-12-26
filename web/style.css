@@ -355,7 +355,9 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
 @media (max-width: 1100px) {
   .lesson-grid { grid-template-columns: 1fr; }
   .practice { position: static; height: auto; border-left: 0; border-top: 1px solid var(--border); }
-  .reading { padding: 32px 24px; }
+  /* one column: centred, at most 720px of text */
+  .reading, .practice { padding: 32px max(24px, calc((100% - 720px) / 2)); }
+  .reading > * { max-width: none; }
 }
 @media (max-width: 700px) {
   .topbar { padding: 10px 14px; }
@@ -374,10 +376,14 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
 /* groups: wrap as one unit, never split their children across rows (NOT positioned, so .dd-menu anchors correctly) */
 .dd-group, .nav-group { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; }
 .nav-group { margin-left: auto; justify-content: flex-end; }
-@media (max-width: 1100px) {
+@media (max-width: 1700px) { .dots { display: none; } } /* no room next to the menus */
+@media (max-width: 1420px) {
   .topbar { gap: 8px 10px; }
   .spacer, .dots { display: none; }
-  .dd-group { flex: 2 1 340px; }
+  /* row 1: progress and tools, row 2: menus and Prev / Next */
+  .back, .level-wrap, .left-count, .bar-title, .topbar > .nbtn { order: -2; }
+  .tools { order: -1; }
+  .dd-group { flex: 2 1 calc(100% - 290px); }
   .dd-group .dd { flex: 1 1 0; min-width: 0; position: static; }
   .nav-group { flex: 1 1 170px; margin-left: auto; justify-content: flex-end; }
   .nav-group .nbtn { flex: 1 1 0; }
@@ -388,7 +394,12 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
   .level-wrap { flex: none; }
   .xpbar { width: 40px; }
 }
-@media (min-width: 481px) and (max-width: 1100px) { :lang(si) .nav-group { flex-basis: 230px; min-width: max-content; } } /* Sinhala labels are longer */
+@media (max-width: 700px) {
+  .topbar:has(.dd-group) :is(.xptext, .left-count) { display: none; }
+  .nbtn.account { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+  .nbtn.account span { display: none; }
+}
+@media (min-width: 481px) and (max-width: 1420px) { :lang(si) .nav-group { flex-basis: 230px; min-width: max-content; } } /* Sinhala labels are longer */
 @media (max-width: 480px) {
   .topbar { padding: 8px 10px; }
   .dd-group { flex-basis: 100%; }
@@ -485,7 +496,13 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
 .parts .btn.on { border-color: var(--accent); color: var(--accent); }
 
 /* account button and dialog */
-.nbtn.account { flex: none; background: transparent; color: var(--text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.nav-group + .tools { margin-left: 0; }
+.nbtn.account { flex: none; display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--text); max-width: 160px; cursor: pointer; }
+.nbtn.account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nbtn.account svg { flex: none; }
+.nbtn.account.in svg { color: var(--accent); }
+@media (max-width: 1420px) { .nav-group + .tools { margin-left: auto; } }
 .acct { width: min(360px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); }
 .acct::backdrop { background: rgba(0,0,0,.55); }
 .acct h2 { margin: 0 0 6px; font-size: 20px; overflow-wrap: anywhere; }
