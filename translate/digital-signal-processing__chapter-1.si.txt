@@ -1,0 +1,504 @@
+1|"Signal", "system" කියන වචන විදි ගොඩකට පාවිච්චි වෙනවා. මේ page එකෙන් electric circuit එකක් පාවිච්චි කරලා, ඒ දෙක ගැන හිතන්න සරල විදිහක් දෙනවා.
+2|System එකක් සහ ඒකේ signals
+3|**System** එකකට එක example එකක් තමයි electric network එකක්. ඒක හැදිලා තියෙන්නේ resistors, capacitors, inductors, energy sources වලින්.
+4|**Signals** කියන්නේ ඒ network එකේ voltages එක්ක currents. ඒ නිසා signals කියන්නේ time එකේ functions. Equations වලින් ඒවා එකිනෙකට සම්බන්ධයි.
+5|පොදුවේ කිව්වොත්:
+6|**Signal** එකක් කියන්නේ physical quantity එකක් පෙන්නන, **independent variable** එකක (time වගේ) function එකක්.
+7|**System** එකක් කියන්නේ එකිනෙකට connect කරපු physical හරි mathematical හරි කොටස් ටිකක්. ඒක input **excitations** process කරලා output **responses** හදනවා.
+8|Example circuit එකක්
+9|Voltage source එකක්, resistor `R` එකක්, capacitor `C` එකක් තියෙන loop එකක් හිතන්න. Loop එකේ current එක `i(t)`. Capacitor එක හරහා voltage එක `vC(t)`.
+10|මුළු circuit එකම system එක.
+11|`i(t)`, `vC(t)` කියන්නේ signals.
+12|System analysis මොකටද
+13|**System analysis** එකේ අරමුණ තමයි, නිශ්චිත input එකක් දුන්නම system එකක් හැසිරෙන්නේ කොහොමද, දෙන output response එක මොකක්ද කියලා හොයන එක. Input එකට **excitation** කියලත් කියනවා.
+14|System එකක් සරල box එකක් විදිහට අඳින එක ගොඩක් වෙලාවට ලේසියි. ඒකට සමහර වෙලාවට **black box** එකක් කියනවා. Inputs ඇතුළට යනවා. Outputs එළියට එනවා.
+15|System එකක් circuit එකක් විදිහටත්, box එකක් විදිහටත්.
+17|Voltage එකක්, current එකක් වගේ physical quantity එකක් පෙන්නන, time වගේ independent variable එකක function එකක්.
+19|Inputs process කරලා outputs හදන, connect කරපු කොටස්. උදාහරණයක් විදිහට resistors, capacitors, inductors, energy sources තියෙන electric network එකක්.
+21|System එකකට දෙන නිශ්චිත input එකක්.
+23|System එකක් හදන output එක.
+25|දෙන input එකකට system එකක් හැසිරෙන විදිහ හොයන එක.
+26q|Electric network example එකේ signals මොනවද?
+27q|Resistors එක්ක capacitors
+28q|Voltages එක්ක currents
+29q|Wires එක්ක box එකේ drawing එක
+30q|Energy sources විතරයි
+31q|Signals කියන්නේ network එකේ වෙනස් voltages, currents. කොටස් ඔක්කොම එකට ගත්තම system එක.
+32q|System analysis එකේ අරමුණ මොකක්ද?
+33q|නිශ්චිත input එකකට system එක හැසිරෙන විදිහ හොයන එක
+34q|Circuit එකේ කොටස් ගණන් කරන එක
+35q|හැම signal එකක්ම constant එකක් කරන එක
+36q|Energy sources අයින් කරන එක
+37q|System analysis වලින්, නිශ්චිත input එකක් නැත්නම් excitation එකක් දුන්නම system එකක හැසිරීම හොයනවා.
+38q|System එකක input එකට notes වල පාවිච්චි කරන තව වචනෙ මොකක්ද?
+41q|Notes වල කියන්නේ නිශ්චිත "input or excitation" එකක් ගැන.
+42q|System එකක් පොදුවේ අඳින්නේ ගොඩක් වෙලාවට කොහොමද?
+43q|Time එකට එදිරිව voltage graph එකක් විදිහට
+44q|Numbers list එකක් විදිහට
+45q|Inputs, outputs තියෙන box එකක් විදිහට
+46q|සිරස් ඊතලයක් විදිහට
+47q|Input, output ඊතල තියෙන box එකක් කියන්නේ ඕනම system එකකට ලේසි schematic එකක්.
+48|Signals වර්ග දෙකක් තියෙනවා: continuous-time signals සහ discrete-time signals. වෙනස තියෙන්නේ time variable එකේ.
+50|Continuous-time signal එකක් `x(t)` කියලා round brackets වලින් ලියනවා. **Independent variable** `t` කියන්නේ ඔයා කැමති විදිහට තෝරන දේ, මෙතන time. ඒක continuous, ඒ නිසා `t` වල හැම real value එකකටම `x(t)` define වෙලා තියෙනවා.
+52|Discrete-time signal එකක් define වෙලා තියෙන්නේ වෙන වෙනම (discrete) වෙලාවල් වල විතරයි. ඒ නිසා ඒකේ independent variable `n` ගන්නේ වෙන වෙනම values විතරයි: integers. Discrete-time signal එකක් කියන්නේ **sequence of numbers** එකක්. ඒක `x[n]` කියලා square brackets වලින් ලියනවා.
+53|කෙනෙක්ගේ ඇඟේ temperature එක continuous-time signal එකක්.
+54|දවසේ පත්තරේ එන stock prices discrete-time signal එකක්.
+55|Analogue circuit එකක තියෙන ඒවා වගේ voltages, currents සාමාන්‍යයෙන් පෙන්නන්නේ continuous-time signals විදිහට. `t` වල වෙන වෙනම values වලට විතරක් දීලා තියෙනවා නම් ඒවා discrete-time signals වෙන්නත් පුළුවන්.
+58|ලියන විදිහ
+63|`t`, ඕනම real value එකක්
+64|`n`, integers විතරයි
+65|Define වෙලා තියෙන්නේ
+66|හැම `t` එකකටම
+67|integer `n` වලට විතරයි
+68|ඇඟේ temperature එක
+69|පත්තරේ එන stock prices
+70|හැඩේ එකමයි. එකක් හැමතැනම define වෙලා, අනික whole sample numbers වල විතරයි.
+72|`t` හරි `n` හරි වගේ, signal එක රඳා පවතින variable එක.
+74|`t` වල හැම value එකකටම define වෙලා තියෙන `x(t)` signal එකක්.
+76|Discrete වෙලාවල් වල විතරක් define වෙලා තියෙන `x[n]` signal එකක්; numbers sequence එකක්.
+77q|Continuous-time signal `x(t)` එකක් ගැන හරි කතාව මොකක්ද?
+78q|Whole numbers `t` වලට විතරයි define වෙලා තියෙන්නේ
+79q|හරියටම numbers 20 ක list එකක්
+80q|`t` වල හැම value එකකටම define වෙලා තියෙනවා
+81q|Positive `t` වලට විතරයි define වෙලා තියෙන්නේ
+82q|`t` continuous, minus infinity ඉඳන් infinity වෙනකන් යනවා, ඒ නිසා `x(t)` හැම `t` එකකටම define වෙලා තියෙනවා.
+83q|මේවගෙන් discrete-time signal එකක් මොකක්ද?
+84q|දවසේ පත්තරේ එන stock prices
+85q|කෙනෙක්ගේ ඇඟේ temperature එක
+86q|හැම මොහොතකම තියෙන smooth voltage එකක්
+87q|`t` වල හැම value එකකදීම දන්න current එකක්
+88q|පත්තරෙන් දවසකට එක value එකක් දෙනවා, ඒ නිසා values තියෙන්නේ discrete වෙලාවල් වල විතරයි.
+89q|`n` ට ගන්න පුළුවන් values මොනවද?
+90q|ඕනම real number එකක්
+91q|Positive integers විතරයි
+92q|0 ත් 1 ත් අතර numbers විතරයි
+93q|-2, -1, 0, 1, 2 වගේ integers
+94q|`n` කියන්නේ discrete time, ඒකට integer values ගන්නවා, negative ඒවත් ඇතුළුව.
+95q|Voltage එකක් discrete-time signal එකක් විදිහට ගන්න පුළුවන් කවද්ද?
+96q|කවදාවත් බෑ, voltages හැමවෙලේම continuous
+97q|`t` වල වෙන වෙනම values වලට විතරක් දීලා තියෙද්දි
+98q|1 volt ට වඩා ලොකු වෙද්දි
+99q|කවදාවත් වෙනස් නොවෙද්දි
+100q|වෙන වෙනම වෙලාවල් වලට විතරක් voltage එක දෙනවා නම්, ඔයාට තියෙන්නේ discrete-time signal එකක්.
+101|Discrete-time signal එකක් ගොඩක් වෙලාවට හදන්නේ continuous-time signal එකක් **sample** කරලා. Sampling කියන්නේ තෝරගත්ත මොහොතවල් වලදී `x(t)` වල value එක ගන්න එක.
+102|Sampling rule එක
+103|Samples අතර කාලය සමාන නම්, `t` වෙනුවට `nT` දානවා.
+104|Brackets මතක තියාගන්න:
+105|Square brackets `[ ]` කියන්නේ discrete-time signal එකක්.
+106|Round brackets `( )` කියන්නේ continuous-time signal එකක්.
+107|(අලුතෙන් දාපු example එකක්) `T = 0.1` s නම්, `fs = 1/0.1 = 10` Hz. Sample number `n = 3` ගන්නේ `t = 0.3` s වලදී.
+108|තත්පරේකට `fs = 1/T` පාරක් close වෙන switch එකක්
+109|Figure 1.4: sampling වලින් discrete-time signal එකක් ගන්න එක.
+110|කඩ ඉරි: continuous x(t). Stems: sample කරපු x[n] = x(nT).
+111|Sample කරපු sequence එකක් කියවමු
+112|Picture එකේ curve එක `t = -T, 0, T, 2T, 3T, 4T` වලදී sample කරාම මේ sequence එක එනවා:
+113|Sampling වලින් t = nT වල values තියාගන්නවා, ඒ අතර මුකුත් තියාගන්නේ නෑ.
+114|ඒ නිසා `x[-1] = 3.5`, `x[0] = 4`, `x[2] = 2`, `x[4] = 3.0`.
+115|Undefined කියන්නේ zero නෙවෙයි
+116|`x[n]` define වෙලා තියෙන්නේ `n` වල integer values වලට විතරයි. `x[1.5]` zero කියලා හිතන එක වැරදියි. `x[1.5]` කියන්නේ නිකන්ම **undefined**.
+117|Formulas sample කරමු
+118|Formula එකක් sample කරන්න, `t` තියෙන හැමතැනම `nT` ලියන්න.
+119|සටහන: lecture notes වල දෙවෙනි උත්තරය print වෙලා තියෙන්නේ `10^(-nT) - 5e^(-0.5nT)` කියලා. `10` ට පස්සේ `e` එක නෑ. උඩ ඒක හදලා තියෙනවා.
+121|තෝරගත්ත වෙලාවල් වලදී `x(t)` වල values අරගෙන `x[n]` හදන එක.
+123|සමාන දුරින් තියෙන samples දෙකක් අතර කාලය.
+125|`fs = 1/T`, sampling rate එක.
+127|Sample එකක integer index එක.
+128q|සමාන දුරින් samples ගත්තම `x[n]` කියන්නේ මොකක්ද?
+129q|Equation (1.1) එකෙන් කියන්නේ `x[n]` කියන්නේ `t = nT` වලදී `x(t)` කියලා.
+130q|Sampling period එක `T` නම්, sampling frequency එක කීයද?
+131q|Sampling frequency එක කියන්නේ sampling period එකේ reciprocal එක.
+132q|Discrete-time signal `x[n]` එකක `x[1.5]` කියන්නේ මොකක්ද?
+135q|`x[1]`, `x[2]` වල average එක
+136q|`x[1]` ට සමානයි
+137q|`x[n]` define වෙලා තියෙන්නේ integer `n` වලට විතරයි. ඒ අතර zero නෙවෙයි, undefined.
+138q|ඔයා `x(t) = e^(at)` එක period `T` එකකින් sample කරනවා. `x[n]` මොකක්ද?
+139q|`t` වෙනුවට `nT` දාන්න, එතකොට `e^(anT)` එනවා.
+140|මුකුත් නැති නොවෙන්න කොච්චර වේගෙන් sample කරන්න ඕනද? Sampling theorem එකෙන් ඒකට උත්තර දෙනවා.
+141|Theorem එක
+142|මේ rule එකට **Nyquist–Shannon sampling criterion** කියලත් කියනවා.
+143|Analogue signal `x(t)` එකක තියෙන ලොකුම frequency එක `fmax` කියලා ගමු. ඒක මේ වගේ rate `fs` එකකින් sample කරන්න:
+144|එතකොට ideal **interpolation function** එකක් (samples අතර values ආයෙ හදන function එකක්) පාවිච්චි කරලා, sample values වලින් `x(t)` **හරියටම** ආපහු ගන්න පුළුවන්.
+146|Audio CDs වල පාවිච්චි වෙන්නේ `fs = 44.1 kHz`. Music වලට මිනිස්සුන්ට ඇහෙන උඩම සීමාව විදිහට සාමාන්‍යයෙන් ගන්නේ `fmax = 20 kHz`.
+148|හෙමින් sample කරොත් **aliasing** කියන ප්‍රශ්නේ එනවා. Notes වල ඒක දැනගන්න ඕන සීමාවක් විදිහට දාලා තියෙනවා, sources දෙකේම ඊට වඩා විස්තර කරලා නෑ. දැනට, ඒක නොවෙන්න sampling rate එක අඩුම ගානේ `2·fmax` වෙන්න ඕන කියලා මතක තියාගන්න.
+149|(අලුතෙන් දාපු example එකක්) `fmax = 4 kHz` තියෙන signal එකකට `fs ≥ 8 kHz` ඕන.
+150|Spectrum එකක් කියවමු
+151|**Spectrum** එකක් කියන්නේ frequency එකට එදිරිව magnitude plot එකක්. Theorem එක පාවිච්චි කරන්න, signal එකේ තාම content තියෙන ලොකුම frequency එක හොයන්න. ඒක තමයි `fmax`. ඊට පස්සේ ඒක දෙගුණ කරන්න.
+152|ලොකුම frequency `fmax` හොයන්න
+153|2 න් ගුණ කරන්න
+154|ඒ rate එකෙන් හරි ඊට වේගෙන් හරි sample කරන්න
+156|Audio CD වල ගාණ
+157|ලොකුම frequency එක
+158|අඩුම rate එක
+159|පාවිච්චි කරන rate එක
+160|Analogue signal එකේ තියෙන ලොකුම frequency එක.
+162|Nyquist–Shannon criterion කියලත් කියනවා. `fs ≥ 2·fmax` නම්, samples වලින් signal එක හරියටම ආපහු ගන්න පුළුවන්.
+164|Samples වලින් `x(t)` ආපහු ගන්න පාවිච්චි කරන function එක.
+165|Sampling වේගය මදි වුණාම එන සීමාවක්.
+167|Frequency එකට එදිරිව magnitude plot එකක්.
+168q|Signal එකක ලොකුම frequency එක `fmax`. ඒක හරියටම ආපහු ගන්න පුළුවන් වෙන condition එක මොකක්ද?
+169q|Sampling theorem එකට අනුව sampling rate එක අඩුම ගානේ ලොකුම frequency එක වගේ දෙගුණයක් වෙන්න ඕන.
+170q|Audio CDs පාවිච්චි කරන sampling rate එක කීයද?
+175q|CDs වල 44.1 kHz පාවිච්චි කරනවා, ඒක ඇහෙන සීමාව වෙන 20 kHz වගේ දෙගුණයට ටිකක් වැඩියි.
+176q|(අලුතෙන් දාපු example එකක්) Signal එකක ලොකුම frequency එක 5 kHz. අඩුම sampling frequency එක කීයද?
+181q|අඩුම ගාණ `2 × 5 kHz = 10 kHz`.
+182q|Sample values වලින් `x(t)` ආපහු ගන්න පාවිච්චි කරන්නේ මොකක්ද?
+183q|Derivative එකක්
+184q|Interpolation function එකක්
+185q|Unit impulse ගාණක්
+186q|දිග sampling period එකක්
+187q|Theorem එකෙන් කියන්නේ interpolation function එකකින් `x(t)` හරියටම ආපහු ගන්න පුළුවන් කියලා.
+188|මේ lab එකෙන් practise කරන්නේ L3 එකයි L4 එකයි.
+189|ඔයා sampling rule එකයි sampling theorem එකයි පොඩි problems වලට පාවිච්චි කරනවා. Solution එක open කරන්න කලින් ඔයාගේ උත්තර ලියන්න.
+190|Task 1 ට values හතරක් (ඒකෙන් එකක් number එකක් නෙවෙයි), `n`, `T` වලින් formula එකක් `n = 0` වලදී ඒකේ value එකත් එක්ක, හේතුවත් එක්ක එක අකුරක්, frequencies දෙකක්.
+191q|A එකෙන් `x[0]`, `x[1]`, `x[3]`, `x[1.5]` ලියන්න.
+192q|B එකෙන්, sampling period `T` එකකට `x[n]` ලියන්න. ඊට පස්සේ `x[0]` හොයන්න.
+193q|C එකෙන්, aliasing නොවෙන්න ඕන අඩුම sampling frequency එක තෝරන්න: (a) 30 kHz, (b) 60 kHz, (c) 45 kHz, (d) මේ එකක්වත් නෙවෙයි.
+194q|D එකෙන්, sampling frequency `fs` හොයන්න. ඊට පස්සේ මේ rate එකෙන් ප්‍රශ්නයක් නැතුව sample කරන්න පුළුවන් ලොකුම signal frequency එක හොයන්න.
+195q|A ට, `n = -1` ඉඳන් ගණන් කරගෙන යන්න. B ට, `t` වෙනුවට `nT` දාන්න.
+196q|C ට, `fmax` කියන්නේ spectrum එක ඉවර වෙන තැන, axis එක ඉවර වෙන තැන නෙවෙයි. D ට, `fs = 1/T` පාවිච්චි කරලා, ඊට පස්සේ `fs ≥ 2·fmax`.
+197q|`n` integer එකක් වෙන්නම ඕන නිසා `x[1.5]` undefined. Spectrum එකේ වැදගත් වෙන්නේ content තියෙන ලොකුම frequency එක විතරයි. 45 kHz ලකුණ axis එකේ කොටසක් විතරයි. Notes වල spectrum ප්‍රශ්නේ අහනවා, ඒත් උත්තරයක් නෑ. Slides වල ඒක දීලා තියෙනවා: `fs = 2 × 30 kHz = 60 kHz`.
+198|**Unit step** එක කියන්නේ time zero ට කලින් off වෙලා, time zero ඉඳන් on වෙන signal එකක්. ඒක මූලික building blocks වලින් එකක්, ඒවට **elementary** signals නැත්නම් sequences කියලත් කියනවා.
+200|Unit step එක `t = 0` වලදී **discontinuous**. ඒ කියන්නේ එතනදී ඒක පනිනවා.
+202|Unit step එක sample කරන්න, `u[n] = u(t)|t=nT`, එතකොට මේක එනවා:
+203|(අලුතෙන් දාපු example එකක්) `u[-2] = 0`, `u[0] = 1`, `u[5] = 1`.
+204|මායිම බලන්න
+205|Zero වල value එක අයිති "on" පැත්තට. Definitions දෙකේම `≥ 0` තියෙනවා. ඒ නිසා `u(0) = 1`, `u[0] = 1`.
+206|Negative time වලදී off, zero ඉඳන් on.
+208|`t ≥ 0` ට 1, `t < 0` ට 0.
+210|`n ≥ 0` ට 1, `n < 0` ට 0.
+212|එක පාරටම පැනීමක් තියෙනවා.
+213q|`u[0]` කීයද?
+214q|Definition එකෙන් `n ≥ 0` වලට 1 දෙනවා, `n = 0` ත් ඒකට අයිතියි.
+215q|`t < 0` වලට `u(t)` කීයද?
+216q|Time zero ට කලින් unit step එක 0.
+217q|Continuous-time unit step එක discontinuous වෙන්නේ කොහෙදිද?
+218q|හැම integer `t` එකකදීම
+219q|කොහෙදිවත් නෑ
+220q|`t = 0` වලදී 0 ඉඳන් 1 ට පනිනවා.
+221q|`u(t)` වලින් `u[n]` ගන්නේ කොහොමද?
+222q|`u(t)` differentiate කරලා
+223q|`u(t)` තත්පරයක් delay කරලා
+224q|`u(t)` දෙගුණ කරලා
+225q|`u(t)` එක `t = nT` වලදී sample කරලා
+226q|`u[n]` කියන්නේ `t = nT` වලදී `u(t)`.
+227|Signal එකක් time එකේ වමට හරි දකුණට හරි move කරන්න පුළුවන්. Signal එකක් වෙනස් කරන සරලම විදිහ මේක. Unit steps එකතු කරන්න මේක දැන්ම ඕන වෙනවා.
+228|Shift rule එක
+229|`x[n]` එක time එකේ shift කරන්න, `n` වෙනුවට `n - k` දාන්න, `k` කියන්නේ integer එකක්.
+230|ඒ නිසා `x[n - 2]` කියන්නේ samples 2 ක delay එකක්. `x[n + 1]` කියන්නේ sample 1 ක advance එකක් (මෙතන `k = -1`).
+231|**Delay** එකකදී, signal එකේ හැම දෙයක්ම samples `k` ක් **පහු වෙලා** වෙනවා.
+232|`x[n + |k|]` කියලා ලියන **advance** එකකදී, හැම දෙයක්ම samples `|k|` ක් **කලින්** වෙනවා.
+233|හදලා පෙන්නන picture එකක්
+234|මේ signal එක ගමු. List එකෙන් එළියේ values ඔක්කොම 0.
+235|Sample 1 කින් advance කරන්න:
+236|Samples 2 කින් delay කරන්න:
+237|(Values ගත්තේ Figure 1.10 එකෙන්.) හැඩේ වෙනස් වෙන්නේ නෑ. වෙනස් වෙන්නේ තැන විතරයි.
+238|Minus දකුණට move කරනවා (delay). Plus වමට move කරනවා (advance).
+239|බලන්න: slider එක move කරලා `k` තෝරලා peak එක බලන්න.
+240|Continuous time වලත් මේ විදිහමයි
+241|(අලුතෙන් දාපු විස්තරයක්) `x(t)` වලටත් පාවිච්චි කරන්නේ ඒ අදහසම. උදාහරණයක් විදිහට `u(t - 2)` කියන්නේ 2 ක් දකුණට move කරපු unit step එක, ඒ නිසා ඒක `t = 2` වලදී on වෙනවා. `u(t + 1)` 1 ක් වමට move වෙලා, ඒ නිසා `t = -1` වලදී on වෙනවා.
+243|`n` වෙනුවට `n - k` දාන එක.
+245|දකුණට shift එකක්, `k > 0`.
+247|වමට shift එකක්, `k < 0`.
+248q|`x[n - 3]` වලින් `x[n]` වලට වෙන්නේ මොකක්ද?
+249q|Samples 3 කින් advance වෙනවා
+250q|හැම value එකක්ම 3 කින් අඩු වෙනවා
+251q|Samples 3 කින් delay වෙනවා
+252q|Samples 3 ක් අයින් වෙනවා
+253q|`k = 3` positive, ඒ නිසා signal එක delay වෙනවා, ඒක දකුණට shift එකක්.
+254q|`x[n]` එක sample 1 කින් advance කරන expression එක මොකක්ද?
+255q|`k = -1` වලින් `x[n + 1]` එනවා, ඒක වමට shift එකක්.
+256q|`x[n]` වල peak එක `n = 0` වල. `x[n - 2]` වල peak එක කොහෙද?
+257q|2 ක delay එකකින් peak එක samples 2 ක් දකුණට යනවා.
+258q|(අලුතෙන් දාපු example එකක්) `u(t - 2)` on වෙන්නේ මොන වෙලාවෙද?
+259q|`t - 2 ≥ 0` වෙද්දි `u(t - 2)` එක 1, ඒ කියන්නේ `t = 2` ඉඳන්.
+260|Unit steps එකතු කරලා අලුත් හැඩ හදන්න පුළුවන්. හැම step එකක්ම shift, scale, එකතු, අඩු කරන්න පුළුවන්.
+261|Example 1, තනි pulse එකක්
+262|`y[n] = u[n] - u[n - 1]` අඳින්න.
+263|`u[n - 1]` කියන්නේ sample 1 කින් delay කරපු `u[n]`, ඒ නිසා ඒක පටන් ගන්නේ `n = 1` වලින්. Point එකෙන් point එක අඩු කරන්න.
+264|ඉතුරු වෙන්නේ `n = 0` වල එක sample එකක් විතරයි. මේ එක sample pulse එකට තමන්ගේම නමක් තියෙනවා, **unit impulse** `δ[n]`. පස්සේ lesson එකක ආයෙ ඒක හම්බවෙනවා.
+265|Example 2, පඩිපෙළක්
+266|`y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)` අඳින්න.
+267|මුලින්ම එක එක කොටස අඳින්න:
+268|`u(t + 1)`: උස 1, `t = -1` වලින් පටන් ගන්නවා.
+269|`2u(t)`: උස 2, `t = 0` වලින් පටන් ගන්නවා. මේක අඩු වෙනවා.
+270|`0.5u(t - 2)`: උස 0.5, `t = 2` වලින් පටන් ගන්නවා.
+271|ඊට පස්සේ හැම කාල පරාසයකම ඒවා එකතු කරන්න:
+272|හැමවෙලේම වැඩ කරන ක්‍රමයක්
+273|හැම step එකක්ම on වෙන වෙලාවල් හොයන්න.
+274|ඒ වෙලාවල් වලින් time axis එක කොටස් වලට බෙදන්න.
+275|හැම පරාසයකම කොටස් එකතු කරන්න.
+276|Result එක අඳින්න.
+277|On වෙන වෙලාවල් හොයන්න
+278|Axis එක බෙදන්න
+279|පරාසෙන් පරාසෙට එකතු කරන්න
+280|අඳින්න
+282|`2u(t)` වගේ, number එකකින් ගුණ කරපු unit step එකක්.
+284|`u(t - 2)` වගේ, වෙන වෙලාවක on වෙන unit step එකක්.
+286|හැම වෙලාවකම වෙන වෙනම හදලා signals එකතු කරන එක.
+287q|`y[n] = u[n] - u[n - 1]` වල, 1 ට සමාන samples මොනවද?
+288q|`n ≥ 0` තියෙන samples ඔක්කොම
+289q|`n = 0` විතරයි
+290q|`n = 1` විතරයි
+291q|`n = 0` සහ `n = 1`
+292q|`n = 1` ඉඳන් steps දෙක එකිනෙක කැපිලා යනවා, ඉතුරු වෙන්නේ `n = 0` sample එක විතරයි.
+293q|`y(t) = u(t + 1) - 2u(t) + 0.5u(t - 2)` වල `y(1)` කීයද?
+294q|`t = 1` වලදී එකතුව `1 - 2 + 0 = -1`.
+295q|ඒ `y(t)` එකටම, `t ≥ 2` වලට value එක කීයද?
+296q|`u(t + 1)` term එක on වෙන්නේ කවද්ද?
+297q|`t + 1 ≥ 0` වෙද්දි ඒක 1, ඒ කියන්නේ `t = -1` ඉඳන්.
+298|මේ lab එකෙන් practise කරන්නේ L6, L7, L8.
+299|මේ තියෙන්නේ chapter එකේ අඳින practice exercises. ඔයා unit steps වලින් signal එකකින් කොටසක් කපාගන්නවා (**windowed** exponential එකක්), ඊට පස්සේ step sequence එකක් පෙරළලා (**time-reverse** කරලා) shift කරනවා.
+300|`t = 0` ත් `t = 2` ත් අතර විතරක් තියෙන, අඩු වෙවී යන curve එකක්. වම් පැත්තේ "on", දකුණු පැත්තේ "off" වෙන, එකින් එක වෙනස් තැන් වලින් off වෙන stem plots තුනක්.
+301q|`u(t) - u(t - 2)` එක `t < 0`, `0 ≤ t < 2`, `t ≥ 2` පරාස වල හොයන්න.
+302q|`x(t)` අඳින්න. `t = 0` වලදීයි `t = 2` ට පොඩ්ඩක් කලිනුයි ඒකේ value එක ලකුණු කරන්න.
+303q|`n = -3 … 3` ට `p[n]` table එකක් හදලා, ඊට පස්සේ අඳින්න.
+304q|`q[n]`, `r[n]` වලටත් ඒකම කරන්න.
+305q|`u(t) - u(t - 2)` window එකක් වගේ වැඩ කරනවා: එක පරාසයක් ඇතුළේ 1, එළියේ 0.
+306q|(අලුතෙන් දාපු විස්තරයක්) `h[-1-n]` හොයන්න, `n` වල value එකක් `-1-n` වලට දාලා, එතන `h` කීයද කියලා අහන්න. උදාහරණයක් විදිහට `n = 0` වලදී ඔයාට ඕන `h[-1]`, ඒක 0.
+307q|`h[something]` 1 වෙන්නේ ඒ "something" එක 0 හරි ඊට වැඩි හරි නම් විතරයි.
+308q|Steps දෙකෙන් හැදෙන window එකෙන් exponential එක 0 ඉඳන් 2 වෙනකන් විතරක් තියාගන්නවා. `h[-n]` කියන්නේ වමේ ඉඳන් දකුණට පෙරළපු step එක. `p[n]` එක්ක බලද්දි `q[n]` sample 1 ක් වමට, `r[n]` sample 1 ක් දකුණට. Sources දෙකේම මේ exercises වලට උත්තර නෑ, ඒ නිසා මේ solution එක definitions වලින් හදපු එකක්.
+309|සමහර signals එකම හැඩේ දිගටම ආයෙ ආයෙ එනවා. මේවට **periodic signals** කියනවා, වැදගත් signals වර්ගයක්.
+310|Continuous-time signal `x(t)` එකක් periodic වෙන්නේ, හැම `t` එකකටම මේක වෙන positive value `P` එකක් තියෙනවා නම්:
+311|ඒ කියන්නේ `P` කින් time shift කරාම signal එක වෙනස් වෙන්නේ නෑ. `x(t)` කියන්නේ **period** එක `P` වෙන periodic එකක් කියලා කියනවා.
+312|සටහන: lecture notes වල Figure 1.6 එකේ `t = 0` වල hump එකක් නෑ, එහෙම වුණොත් period එක කැඩෙනවා. මෙතන 0 වලත් hump එකක් ඇඳලා තියෙනවා.
+313|Discrete-time signal `x[n]` එකක් period `N` එක්ක periodic වෙන්නේ, හැම `n` එකකටම මේක වෙනවා නම්. `N` කියන්නේ **positive integer** එකක්:
+314|Example sequence එකක්
+315|මේ sequence එක samples 3 න් 3 ට ආයෙ එනවා, ඒ නිසා `N = 3`.
+316|දෙක ළඟින් තියලා බලමු
+317|Periodic signal එකක් එක period එකකින් time shift කරාම එහෙමම තියෙනවා: continuous time වල `P`, discrete time වල samples `N`. පොඩිම period එකට **fundamental period** එක කියනවා. Discrete time වල `N` කියන්නේ සාමාන්‍යයෙන් මේ පොඩිම positive integer එක.
+318|ලක්ෂණය
+319|Define කරන condition එක
+321|positive real value `P` (තත්පර)
+322|පොඩිම positive integer `N` (samples)
+323|වැඩ කරන තැන
+324|-∞ ඉඳන් ∞ වෙනකන් හැම continuous time `t` එකකම
+325|හැම integer sample number `n` එකකම
+326|එක period එකකින් shift කරන්න, මුකුත් වෙනස් වෙන්නේ නෑ.
+328|එක period එකකින් time shift කරාම වෙනස් වෙන්නේ නැති signal එකක්.
+330|Continuous-time signal එකකට positive shift එක: `x(t) = x(t + P)`.
+332|Discrete-time signal එකකට positive integer shift එක: `x[n] = x[n + N]`.
+334|Signal එකක පොඩිම period එක.
+335q|Period `P` තියෙන periodic continuous-time signal එකක් define කරන equation එක මොකක්ද?
+336q|හැම `t` එකකටම `x(t) = x(t + P)`
+337q|හැම `t` එකකටම `x(t) = x(t) + P`
+338q|`t` වල එක value එකකට `x(t) = x(Pt)`
+339q|හැම `t` එකකටම `x(t) = -x(t + P)`
+340q|Periodic signal එකක් `P` කින් shift කරාම හැම `t` එකකදීම ඒක එහෙමම තියෙනවා.
+341q|Discrete-time signal එකක period `N` එක මොකක් වෙන්නම ඕනද?
+342q|Negative integer එකක්
+343q|`π` වල ගුණාකාරයක්
+344q|Positive integer එකක්
+345q|`N` වලින් samples ගණන් කරනවා, definition එකට positive integer එකක් ඕන.
+346q|`…, 1, 1, -1, 1, 1, -1, …` sequence එකේ period එක කීයද?
+350q|පොඩිම එක samples 6
+351q|`1, 1, -1` block එක samples 3 න් 3 ට ආයෙ එනවා.
+352q|Signal එකක් periodic. එක period එකකින් time shift කරාම ඒකට මොකද වෙන්නේ?
+353q|පෙරළෙනවා
+354q|දෙගුණ වෙනවා
+355q|එහෙමම තියෙනවා
+356q|Zero වෙනවා
+357q|Periodic signal එකක් define වෙන property එක ඒක තමයි.
+358|**Sinusoid** එකක් කියන්නේ sine හරි cosine හරි wave එකක්. එකක් sample කරාම අලුත් frequency වර්ගයක් එනවා: **digital frequency** එක.
+359|Analogue sinusoid එක
+360|ඒක sample කරමු
+361|`t` වෙනුවට `nT` දාන්න, `T = 1/fs` කියලා මතක තියාගන්න.
+362|Cosine එකක් වැඩ කරන්නෙත් ඒ විදිහටමයි:
+364|`θ` කියන්නේ digital frequency එක, මනින්නේ radians per sample වලින්. ඒකේ පරාසය `-π ≤ θ ≤ π`.
+365|(අලුතෙන් දාපු example එකක්) `fa = 1000` Hz, `fs = 8000` Hz නම්, `θ = 2π × 1000/8000 = π/4` radians.
+367|`t = nT` දාන්න
+368|`T = 1/fs` දාන්න
+369|Digital frequency එක fa, fs දෙකම මත රඳා පවතිනවා.
+371|Sine හරි cosine හරි wave එකක්.
+373|Continuous-time sinusoid එකේ frequency එක, Hz වලින්.
+374|Analogue frequency එක radians වලින්, `2π fa`.
+376|`θ = 2π fa/fs = ωa T`, radians per sample වලින්.
+377q|Digital frequency එක දෙන formula එක මොකක්ද?
+378q|Equation (1.8) එකෙන් analogue frequency එක sampling frequency එකෙන් බෙදලා `2π` වලින් ගුණ කරනවා.
+379q|`θ` ට සමාන expression එක මොකක්ද?
+380q|`ωa = 2π fa`, `T = 1/fs` නිසා, `ωa T = 2π fa/fs`.
+381q|(අලුතෙන් දාපු example එකක්) `fa = 2000` Hz, `fs = 8000` Hz. `θ` කීයද?
+382q|Digital frequency `θ` එකට notes වල දෙන පරාසය මොකක්ද?
+383q|Notes වල තියෙන්නේ `-π ≤ θ ≤ π`.
+384|Sample කරපු sinusoid එකක් ආයෙ මුල ඉඳන් එන්න samples කීයක් යනවද? Digital frequency එකෙන් ඒක හොයන්න පුළුවන්.
+385|Condition එක
+386|`x[n + N] = x[n]` වෙන **පොඩිම** (positive) integer එක `N` නම්, discrete-time signal එකක් period length `N` එක්ක periodic. Sinusoid එකකට:
+387|මේක හැම `n` එකකටම වැඩ කරන්නේ මෙහෙම නම් විතරයි:
+388|Formula එක
+389|පුළුවන් පොඩිම positive integer `k` එක තෝරන්න, සාමාන්‍යයෙන් `k = 1`. `N` එන්න ඕන integer එකක් විදිහට.
+390|(අලුතෙන් දාපු example එකක්) `fa = 3000` Hz, `fs = 8000` Hz නම්, `N = (8/3)k`. `k = 1` වලින් integer එකක් එන්නේ නෑ. වැඩ කරන පොඩිම `k` එක 3, ඒ නිසා `N = 8` samples.
+391|හදලා පෙන්නන examples
+392|සටහන: lecture notes වල තියෙන්නේ `N = fa / fs = 8` කියලා. ඒ fraction එක යටිකුරු. Equation (1.9) අනුව හරි එක `fs / fa`.
+393|**B.** `x[n] = 10 cos((2π/15)n + π/3)` වල fundamental period එක හොයන්න. **Fundamental period** එක කියන්නේ පොඩිම period එක.
+394|අමතර `+ π/3` (phase එකක්) නිසා period එක වෙනස් වෙන්නේ නෑ.
+395|**C.** Sinusoid එකක fundamental period එක `N = 10`. පොඩිම `θ` හොයන්න.
+396|සටහන: sources දෙකේම මේ උත්තරයට "radians/cycle" කියලා දාලා තියෙනවා. Digital frequency එක මනින්නේ radians per sample වලින්, ඒ නිසා මෙතන ඒ unit එක පාවිච්චි කරනවා.
+397|ඇහෙන් බලමු
+398|`x[n] = cos(2πn/12)` wave එකේ period එක `N = 12` samples.
+399|Nθ = 2πk: samples N කට පස්සේ angle එක whole number එකක වට ගාණක් ගිහින්.
+401|`x[n + N] = x[n]` වෙන පොඩිම positive integer එක.
+402|Integer එකක්; `N` integer එකක් වෙන පොඩිම positive එක.
+403q|`A sin(nθ)` samples `N` න් `N` ට ආයෙ එන්න ඕන condition එක මොකක්ද?
+404q|Samples `N` ක් ඇතුළේ එකතු වෙන angle එක සම්පූර්ණ වට whole number එකක් වෙන්නම ඕන.
+405q|`fa = 500` Hz, `fs = 8000` Hz (අලුතෙන් දාපු example එකක්). `k = 1` නම් `N` කීයද?
+407q|`10 cos((2π/15)n + π/3)` වල fundamental period එක කීයද?
+411q|Sinusoid එකක fundamental period එක `N = 10`. පොඩිම digital frequency එක කීයද?
+412q|`θ = 2πk/N` වලට `k = 1` දැම්මම `2π/10 = π/5` එනවා.
+413|මේ lab එකෙන් practise කරන්නේ L10, L11, L12.
+414|ඔයා analogue frequency, digital frequency, period අතර එහා මෙහා යනවා. හැම signal එකකටම `θ`, පාවිච්චි කරපු `k` value එක, `N` පෙන්නන්න.
+415|හැම උත්තරයකම radians වලින් `θ` තියෙනවා, A ඉඳන් C ට integer `N` එකකුත් තියෙනවා.
+416q|A ට, `x[n]` ලියලා, ඊට පස්සේ `θ`, `N` හොයන්න.
+417q|B ට, `θ`, `N` හොයන්න.
+418q|C ට, `θ`, පොඩිම `k`, `N` හොයන්න.
+419q|D ට, `θ = 2πk/N` formula එකෙන් එන පොඩිම positive digital frequency එක හොයන්න.
+420q|`θ = 2π fa/fs`. B, C වල `θ` කියන්නේ `n` ගුණ කරන number එක.
+421q|`N = 2πk/θ`. `N` integer එකක් වෙනකන් `k = 1, 2, 3, …` දාලා බලන්න. D වලට `k = 1` පාවිච්චි කරන්න.
+422q|`k` හැමවෙලේම 1 නොවෙන්නේ ඇයි කියලා C වලින් පේනවා. `k = 1` නම් 7.5 එනවා, ඒක samples whole number එකක් නෙවෙයි.
+423|තව මූලික signal එකක් තමයි **exponential** එක. හැම sample එකක්ම කලින් එක එකම number එකකින් ගුණ කරපු එක.
+424|ලියන විදිහ
+425|Discrete time වල real exponential signal එකක් සාමාන්‍යයෙන් ලියන්නේ:
+426|මෙතන `c`, `α` real numbers.
+427|වැඩි වෙනවද අඩු වෙනවද
+428|`α` වල ගාණ බලන්න, ලියන්නේ `|α|` කියලා (sign එක නැතුව ඒකේ value එක).
+429|`|α| > 1` නම්, `n` වැඩි වෙද්දි signal එකේ magnitude එක exponentially, සීමාවක් නැතුව **වැඩි වෙනවා**.
+430|`0 < |α| < 1` නම්, ඔයාට තියෙන්නේ **decaying** exponential එකක්. `n` ලොකු වෙද්දි ඒකේ magnitude එක zero පැත්තට අඩු වෙනවා.
+431|(අලුතෙන් දාපු example එකක්) `c = 1` එක්ක:
+432|Figure 1.8: discrete-time exponential signals වල examples.
+433|බලන්න: `α` වෙනස් කරන්න slider එක move කරන්න (`c = 1` එක්ක). සිරස් scale එක ඉබේම හැදෙනවා.
+436|`|α| > 1`: `n` එක්ක magnitude එක වැඩි වෙනවා.
+438|`0 < |α| < 1`: `n` වැඩි වෙද්දි magnitude එක zero පැත්තට අඩු වෙනවා.
+439q|Real discrete-time exponential එකක සාමාන්‍ය form එක මොකක්ද?
+440q|Equation (1.10) එකේ sample number `n` තියෙන්නේ exponent එකේ.
+441q|Decaying exponential එකක් දෙන `α` value එක මොකක්ද?
+442q|`|α| < 1` තියෙන්නේ 0.8 ට විතරයි.
+443q|`|α| > 1` වෙද්දි magnitude එකට මොකද වෙන්නේ?
+444q|එහෙමම තියෙනවා
+445q|Zero ට අඩු වෙනවා
+446q|`n` එක්ක exponentially වැඩි වෙනවා
+447q|Period `α` එකකින් ආයෙ ආයෙ එනවා
+448q|හැම step එකකදීම ගාණ 1 ට වැඩි එකකින් ගුණ වෙනවා.
+449q|(අලුතෙන් දාපු example එකක්) `x[n] = 3 · 2^n` වල `x[2]` කීයද?
+450|Linear systems theory එකේ **unit impulse** එක වැදගත් අදහසක්. ඒක එක මොහොතකට එකතු වුණු signal එකක්.
+452|Continuous-time unit impulse එකට **Dirac delta function** කියලත් කියනවා. ඒක `δ(t)` කියලා ලියනවා, අඳින්නේ `t = 0` වල 1 කියලා ලකුණු කරපු සිරස් ඊතලයක් විදිහට.
+453|Frequency domain එකේ (frequency එකට එදිරිව plot එකක), ඒකේ magnitude එක හැම frequency එකකදීම 1: flat line එකක්.
+454|Figure 1.9: impulse එක (a) time domain එකේ, (b) frequency domain එකේ.
+455|Impulse එකයි step එකයි
+456|Impulse එක කියන්නේ unit step එකේ **derivative** එක (වෙනස් වෙන වේගය).
+457|`t = 0` වල පැනීම ඇරෙන්න step එක හැමතැනම flat. Impulse එක තියෙන්නේ හරියටම එතන.
+460|Discrete-time එකට, `δ[n]` ට, **unit sample** කියලත් කියනවා.
+461|Discrete time වල step එකේ ඉඳන් impulse එකට
+462|Discrete time වලදී, step එකෙන් delay කරපු step එකක් අඩු කරාම impulse එක එනවා:
+463|මේකට **step–impulse difference identity** කියනවා. ඔයා මේක කලින් දැක්කා: `y[n] = u[n] - u[n - 1]` එක 1 වුණේ `n = 0` වලදී විතරයි.
+464|(අලුතෙන් දාපු විස්තරයක්) මේක equation (1.11) එකේ discrete ජෝඩුව. Continuous time වල derivative එකකට ගැළපෙන්නේ මෙතන ළඟ ළඟ samples අතර වෙනසක්.
+467|සම්බන්ධය
+469|Dirac delta function එක, සිරස් ඊතලයක් විදිහට අඳිනවා.
+471|`n = 0` වල 1, අනිත් හැම `n` එකකදීම 0.
+473|Signal එකක් time එකට එදිරිව බලන එක.
+475|Signal එකක් frequency එකට එදිරිව බලන එක.
+476q|`δ[n]` ට සමාන expression එක මොකක්ද?
+477q|`n = 0` ඇරෙන්න හැමතැනම steps දෙක කැපිලා යනවා, එතන result එක 1.
+478q|`δ(t)` එකයි `u(t)` එකයි අතර සම්බන්ධය මොකක්ද?
+479q|`δ(t)` කියන්නේ `u(t)` වල derivative එක
+480q|`δ(t)` කියන්නේ `u(t)` වල square එක
+481q|Equation (1.11) එකෙන් කියන්නේ `δ(t) = du(t)/dt`.
+482q|`δ[3]` කීයද?
+483q|0 ඇරෙන්න හැම `n` එකකටම `δ[n]` එක 0.
+484q|Frequency domain එකේ impulse එකේ magnitude එක පේන්නේ කොහොමද?
+485q|Zero frequency එකේ තනි spike එකක්
+486q|හැම frequency එකකටම 1 වල flat line එකක්
+487q|Sine wave එකක්
+488q|Decaying exponential එකක්
+489q|Figure 1.9(b) එකේ frequency පුරාම magnitude එක 1 වල එහෙමම තියෙනවා.
+490|දැන් ඔයා signals ගොඩක් දන්නවා. System එකක් signal එකක් ඇතුළට අරගෙන, rule එකක් අනුව signal එකක් එළියට දෙනවා. Systems ත් වර්ග දෙකකින් එනවා.
+492|**Continuous-time system** එකක input `x(t)`, output `y(t)` දෙකම rule එකකින් සම්බන්ධ වුණු continuous-time functions.
+494|Figure 1.11: continuous-time system එකක්.
+496|**Discrete-time system** එකක input `x[n]`, output `y[n]` දෙකම rule එකකින් සම්බන්ධ වුණු discrete-time functions.
+498|Figure 1.12: discrete-time system එකක්.
+499|Differential ද difference ද
+500|Maths පැත්තෙන් මේක වැදගත් වෙනසක්:
+501|Continuous-time systems විස්තර කරන්නේ **differential equations** වලින්. ඒවයේ `dy(t)/dt` වගේ derivatives තියෙනවා.
+502|Discrete-time systems විස්තර කරන්නේ **difference equations** වලින්. ඒවයේ `y[n]`, `y[n-1]` වගේ වෙනස් sample numbers වල values තියෙනවා.
+511|විස්තර කරන්නේ
+514|continuous වලට differen**TIAL**, discrete වලට differen**CE**.
+515|එක circuit එකයි, වර්ග දෙකමයි
+516|Resistor එකකුයි capacitor එකකුයි තියෙන RC low-pass filter circuit එකකින් පොඩි preview එකක් මෙන්න. පළවෙනි equation එකෙන් දෙවෙනි එකට යන්නේ කොහොමද කියලා ඊළඟ lesson එකෙන් පෙන්නනවා.
+517|Input, output දෙකම continuous-time functions.
+518|Input, output දෙකම discrete-time functions.
+520|Derivatives තියෙන equation එකක්; continuous-time systems විස්තර කරනවා.
+522|Samples එකිනෙකට සම්බන්ධ කරන equation එකක්; discrete-time systems විස්තර කරනවා.
+523q|Discrete-time system එකක් විස්තර කරන්නේ මොකෙන්ද?
+524q|Differential equation එකකින්
+525q|Difference equation එකකින්
+526q|Circuit diagram එකකින් විතරයි
+527q|Sampling theorem එකෙන්
+528q|Discrete-time systems විස්තර වෙන්නේ difference equations වලින්.
+529q|Continuous-time system එකක් විස්තර කරන්නේ මොකෙන්ද?
+530q|Samples table එකකින්
+531q|Stem plot එකකින්
+532q|Continuous-time systems විස්තර වෙන්නේ differential equations වලින්.
+533q|Discrete-time system එකක input එකයි output එකයි මොනවද?
+534q|`x[n]` සහ `y[n]`
+535q|`x(t)` සහ `y(t)`
+536q|`x(t)` සහ `y[n]`
+537q|`T` සහ `fs`
+538q|දෙකම discrete-time functions, square brackets වලින් ලියනවා.
+539q|Difference equation එකක් මොකක්ද? (අලුතෙන් දාපු example එකක්)
+540q|ඒකෙන් `n` වල වෙනස් values වල samples සම්බන්ධ කරනවා, derivatives නෑ.
+541|Continuous-time system එකකින් discrete-time system එකක් හදන්න පුළුවන්. මෙතන ඔයා ඒක සරල RC circuit එකකට කරනවා.
+542|Circuit එක
+543|මේ RC circuit එකට **low-pass filter** නැත්නම් **integrator** කියනවා. ඒකේ source `e(t)` එකක්, series තියෙන resistor `R` එකක්, capacitor `C` එකක් තියෙනවා. Input signal එක `e(t)`. Output signal එක capacitor voltage `vC(t)`.
+544|Figure 1.13: RC low-pass circuit එක.
+545|සරල circuit analysis එකකින් මේක එනවා:
+546|(අලුතෙන් දාපු විස්තරයක්) මේක එන්නේ `i(t) = C dvC(t)/dt` එක්ක `e(t) = R i(t) + vC(t)` වලින්.
+547|Derivative එක approximate කරමු
+548|Step 1 of 3. Sampling period `T` ඇති තරම් පොඩි නම්, `t = nT` වල slope එක දළ වශයෙන් අන්තිම sample එක ඇතුළේ වෙච්ච වෙනස `T` වලින් බෙදපු එක. මේකට **Backward Euler approximation** කියනවා.
+549|(`T` ඇති තරම් පොඩියි කියන condition එකත් එක්ක lecture notes වල මෙතන `=` ලියනවා. Slides වල `≈` ලියනවා.)
+550|Figure 1.14: එක sampling period එකක slope එක.
+551|සටහන: lecture notes වල මේ slope sketch එකට "Figure 1.34" කියලා දාලා තියෙනවා. ඒක 1.14 වෙන්න ඕන.
+552|Substitute කරලා rearrange කරමු
+553|Step 2: (1.14) එක (1.13) එකට දාලා, `t` වෙනුවට `nT` දාන්න. ඊට පස්සේ samples square brackets වලින් ලියන්න.
+554|Step 3: `vC[n]` හොයන්න:
+555|<span class="tok"><b>vC[n]</b><small>output</small></span> <span class="tok"><b>=</b></span> <span class="tok"><b>RC/(RC+T) · vC[n-1]</b><small>කලින් output එකෙන්</small></span> <span class="tok"><b>+</b></span> <span class="tok hl"><b>T/(RC+T) · e[n]</b><small>input එකෙන්</small></span>
+556|මේක තමයි **difference equation** එක. ඒක **recursive**: හැම අලුත් output එකකටම කලින් output එකයි දැන් තියෙන input එකයි පාවිච්චි කරනවා.
+557|සටහන: lecture notes වල මේ box එකේ equation එකට (1.10) කියලා අංක දාලා තියෙනවා, ඒත් (1.10) දැනටමත් exponential signal එකට පාවිච්චි කරලා. ඒක අංක වැරදීමක්. Slides වල ඒකට අංකයක් නෑ.
+559|`t = nT` දාන්න
+560|(අලුතෙන් දාපු example එකක්) `RC = 1`, `T = 0.25`, `e[n] = u[n]`, `vC[-1] = 0` කියලා ගමු. එතකොට `vC[n] = 0.8 vC[n-1] + 0.2 e[n]`:
+561|මේ chapter එක ඉවර වෙද්දි ඔයා මේවා දැනගෙන ඉන්න ඕන:
+562|Signals එක්ක systems අතර වෙනස.
+563|Uniform sampling `x[n] = x(nT)`, sampling frequency `fs = 1/T`, sampling theorem `fs ≥ 2·fmax` එක, ඒකේ සීමාවන් (aliasing වගේ) එක්ක.
+564|Continuous (analogue) signals, discrete-time (digital) signals වලින් වෙන් කරලා අඳුරගන්නේ කොහොමද කියලා.
+565|Differential equations, difference equations වලින් වෙන් කරලා අඳුරගන්නේ කොහොමද කියලා.
+566|Continuous සහ discrete periodic signals, ඒවයේ definitions.
+567|Analogue frequency එකයි digital frequency එකයි අතර සම්බන්ධය: `θ = 2π fa/fs`.
+568|Period එකක samples ගාණ: `N = 2πk/θ = fs k/fa`.
+569|Elementary sequences: sinusoids, exponentials `c α^n`, unit step `u[n]`, unit impulse `δ[n]`.
+570|Time shifting `x[n - k]` වගේ, discrete-time signals වෙනස් කරන විදිහ.
+571|Unit impulse එකයි ඒකේ properties යි.
+572|Backward Euler approximation එකෙන් differential equation එකක් difference equation එකකට හරවන විදිහ.
+574|Output එක capacitor එක හරහා ගන්න RC circuit එක.
+576|Derivative එකක් වෙනුවට `(current sample - previous sample) / T` දාන එක.
+578|එක sample එකකට කලින් output එක, `vC[n-1]`.
+579q|Low-pass RC circuit එකේ output signal එක මොකක්ද?
+580q|`e(t)` input එක විදිහටත්, capacitor voltage `vC(t)` output එක විදිහටත් ගන්නවා.
+581q|`t = nT` වලදී `dvC(t)/dt` වෙනුවට දාන්නේ මොකක්ද?
+582q|ඒක එක sampling period එකක් ඇතුළේ වෙච්ච වෙනස, ඒ period එකෙන් බෙදපු එක.
+583q|මේ approximation එක හරියන්නේ කවද්ද?
+584q|`R` zero වෙද්දි
+585q|Input එක unit step එකක් වෙද්දි විතරයි
+586q|Sampling period `T` ඇති තරම් පොඩි වෙද්දි
+587q|`T` එක `RC` ට වඩා ලොකු වෙද්දි
+588q|Notes වල කියන්නේ `T` ඇති තරම් පොඩි වෙන්න ඕන කියලා.
+589q|Difference equation එකේ input `e[n]` ගුණ වෙන්නේ මොකෙන්ද?
+590q|`vC[n]` හොයද්දි, input එකට coefficient එක `T/(RC+T)` ත්, කලින් output එකට `RC/(RC+T)` ත් එනවා.
+591|මේ lab එකෙන් practise කරන්නේ L16 එකයි L17 එකයි.
+592|Resistor එකයි capacitor එකයි තැන් මාරු කරාම **high-pass filter** එකක් එනවා, ඒකට **differentiator** කියලත් කියනවා. ඒකේ output එක input එකට සම්බන්ධ කරන difference equation එකක් හදන්න.
+593|කලින් output `vR[n-1]`, දැන් තියෙන input `e[n]`, කලින් input `e[n-1]` වලින් `vR[n]` දෙන difference equation එකක්.
+594q|`e(t)`, capacitor voltage `vC(t)`, `vR(t)` සම්බන්ධ කරන loop equation එක ලියන්න.
+595q|`i(t) = C dvC(t)/dt`, `vR(t) = R i(t)` පාවිච්චි කරලා, `e(t)`, `vR(t)` විතරක් තියෙන differential equation එකක් ගන්න.
+596q|හැම derivative එකක් වෙනුවටම Backward Euler approximation එක දාලා, result එක `[n]` වලින් ලියන්න.
+597q|`vR[n]` හොයන්න.
+598q|(අලුතෙන් දාපු example එකක්) `RC = 1`, `T = 0.25`, `e[n] = u[n]`, `vR[-1] = 0` නම්, `vR[0]`, `vR[1]`, `vR[2]` හදන්න.
+599q|Source voltage එක කොටස් දෙක අතර බෙදෙනවා: `e(t) = vC(t) + vR(t)`.
+600q|Element equations දෙකෙන් `dvC(t)/dt = vR(t)/(RC)` එනවා. Loop equation එක differentiate කරලා මේක දාන්න. Input එකටත් derivative එකක් තියෙනවා, `e[n-1]` එන්නේ ඒකෙන්. ඒ වගේම `e[-1] = u[-1] = 0`.
+601q|Input එක පනිද්දි output එකත් පනිනවා, ඊට පස්සේ input එක එහෙමම තියෙද්දි output එක හෙමින් අඩු වෙනවා. හෙමින් උඩට ගිය, කලින් lesson එකේ low-pass output එකත් එක්ක මේක compare කරන්න: හැම `n` එකකදීම outputs දෙක එකතු කරාම 1 එනවා, ඒක තමයි input එක. මේ exercise එක තියෙන්නේ lecture notes වල විතරයි, උත්තරයක් නෑ, ඒ නිසා මේක හැදුවේ low-pass example එකේ ක්‍රමයටම.
+604|මේ chapter එකෙන් signals, systems හඳුන්වලා දීලා, sampling වලින් continuous time ඉඳන් discrete time ට යන විදිහ පෙන්නනවා. මූලික signals හම්බවෙනවා: unit step, periodic signals, sinusoids, exponentials, unit impulse. මේක ඉවර වුණාම ඔයාට signal එකක් sample කරන්න, digital frequency, period හොයන්න, signals shift කරලා අඳින්න, සරල circuit equation එකක් difference equation එකකට හරවන්න පුළුවන්.
+605|Sources: මේ chapter එකේ PDFs දෙකක් එකතු කරලා තියෙනවා. ප්‍රධාන source එක **notes** (`Chapter 1.pdf`, pages 18). ඒවා හැදුවේ Professor Eliathamby Ambikairajah (UNSW), වෙනස් කරලා ඉගැන්නුවේ Dr. T. Thiruvaran. **Slides** (`slide_chapter_1.pdf`, PDF pages 22) ඒ notes වලින් කෙටි කරපු deck එකක්. Notes වල contents page එකේ "Problem Sheet 1" එකක් තියෙනවා, ඒත් PDFs දෙකේම ඒක නෑ, ඒ නිසා මෙතන ඒක නෑ.
