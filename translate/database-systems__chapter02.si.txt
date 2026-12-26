@@ -1,0 +1,427 @@
+1|Database එකක් හදන්න කලින්, ඒක විස්තර කරන්න ක්‍රමයක් ඕන. ඒ ක්‍රමයට තමයි data model කියන්නේ.
+2|**Data model** එකක් කියන්නේ දේවල් තුනක් විස්තර කරන concepts ටිකක්:
+3|database එකක **structure** එක,
+4|ඒ structure එකට වැඩ කරන **operations**,
+5|database එක පිළිපදින්න ඕන **constraints**.
+7|**Constructs** කියන්නේ structure එක define කරන්න පාවිච්චි කරන කෑලි. සාමාන්‍යයෙන් ඒවට අයිති:
+8|**elements**, සහ ඒවයේ **data types**,
+9|**entity** එකක්, **record** එකක්, **table** එකක් වගේ elements groups,
+10|මේ groups අතර **relationships**.
+11|උදාහරණයක් විදිහට `Name`, `Class` කියන්නේ elements. අනිත් elements ත් එක්ක එකතු වෙලා ඒවායින් `STUDENT` group එකක් හැදෙනවා. (අලුතෙන් දාපු example එකක්)
+13|**Constraint** එකක් කියන්නේ valid data මොනවද කියලා දාන සීමාවක්. Constraints හැමවෙලේම enforce වෙන්න ඕන.
+14|උදාහරණයක් විදිහට, "grade එකක් `A`, `B`, `C`, `D`, `F` වලින් එකක් වෙන්නම ඕන" කියන එක constraint එකක්. (අලුතෙන් දාපු example එකක්)
+15|<span class="tok hl"><b>Data model</b><small>concepts ඔක්කොම</small></span> <span class="tok"><b>=</b></span> <span class="tok"><b>Structure</b><small>elements, data types, groups, relationships</small></span> <span class="tok"><b>+</b></span> <span class="tok"><b>Operations</b><small>retrieve, update</small></span> <span class="tok"><b>+</b></span> <span class="tok"><b>Constraints</b><small>valid data වලට rules</small></span>
+17|Database එකක structure, operations, constraints විස්තර කරන concepts
+19|Structure එක define කරන්න පාවිච්චි කරන කෑල්ලක්
+21|Data type එකක් තියෙන තනි data item එකක්
+23|Elements groups අතර link එකක්
+25|Valid data වලට දාන සීමාවක්
+26q|Data model එකකින් විස්තර කරන දේවල් තුන මොනවද?
+27q|Structure, operations, constraints
+28q|Users, programs, files
+29q|Tables, screens, reports
+30q|Storage, network, backup
+31q|Data model එකකින් structure එක, ඒකට කරන operations, ඒක පිළිපදින්න ඕන constraints විස්තර කරනවා.
+32q|මේවගෙන් elements group එකක් මොකක්ද?
+37q|Elements groups වලට examples තමයි entity, record, table.
+38q|Constraints enforce වෙන්න ඕන කවද්ද?
+39q|මුලින්ම data load කරද්දි විතරයි
+40q|DBA check කරද්දි විතරයි
+41q|හැමවෙලේම
+42q|Retrievals වලදී විතරයි
+43q|Constraints වලින් valid data සීමා කරනවා, ඒවා හැමතිස්සෙම තියෙන්නම ඕන.
+44q|Constructs පාවිච්චි කරන්නේ මොකටද?
+45q|Computer එක වේගවත් කරන්න
+46q|Data print කරන්න
+47q|User accounts හදන්න
+48q|Database structure එක define කරන්න
+49q|Constructs කියන්නේ structure එක හදන කෑලි.
+50|Data model එකකින් හැඩේ විතරක් නෙවෙයි විස්තර කරන්නේ. Data එකට මොනවද කරන්න පුළුවන් කියලත් කියනවා.
+51|Operations කරන දේ
+52|**Retrievals** (data කියවන එක) සහ **updates** (data වෙනස් කරන එක) කියලා දෙන්න operations පාවිච්චි කරනවා. ඒක කරන්නේ record එකක්, table එකක් වගේ data model එකේ constructs වලට refer කරලා.
+53|Operations වර්ග දෙක
+54|**Basic model operations** generic. Examples: `insert`, `delete`, `update`. ඕනම data එකකට වැඩ කරනවා.
+55|**User-defined operations** එක වැඩකටම හදපු ඒවා. Examples: `compute_student_gpa`, `update_inventory`.
+56|වර්ගය
+60|Database එකෙන් data කියවන එක
+62|Database එකේ data වෙනස් කරන එක
+63|`insert` වගේ generic operation එකක්
+64|නිශ්චිත වැඩකට ලියපු operation එකක්
+65q|User-defined operation එකක් මොකක්ද?
+66q|ඒක හදලා තියෙන්නේ එක නිශ්චිත වැඩකට. අනිත් ඒවා basic model operations.
+67q|Data model operations වලින් කියලා දෙන්නේ මොනවද?
+68q|Retrievals සහ updates
+69q|Screen colours සහ fonts
+70q|Disk sizes සහ speeds
+71q|Job titles සහ duties
+72q|Data කියවන්නෙයි වෙනස් කරන්නෙයි කොහොමද කියලා operations වලින් කියනවා.
+73q|Operations data එකට point කරන්නේ කොහොමද?
+74q|Disk addresses දීලා විතරයි
+75q|Data model එකේ constructs වලට refer කරලා
+76q|Computer එකේ නම කියලා
+77q|හැම පාරම DBA ගෙන් අහලා
+78q|Operations ලියන්නේ model එකේ constructs වලින්.
+79q|Basic model operations විතරක් තියෙන set එක මොකක්ද?
+80q|මේ තුන generic operations.
+81|Data models වෙනස් වෙන්නේ ඒවා මිනිස්සුන්ට කොච්චර ළඟද, machine එකට කොච්චර ළඟද කියන එක අනුව.
+83|**Conceptual** models (high-level නැත්නම් semantic කියලත් කියනවා) users ගොඩක් data දකින විදිහට ළඟ concepts පාවිච්චි කරනවා. ඒවට **entity-based** නැත්නම් **object-based** data models කියලත් කියනවා.
+85|**Physical** models (low-level නැත්නම් internal කියලත් කියනවා) computer එකේ data store වෙන්නේ කොහොමද කියලා විස්තර කරනවා. මේ විස්තර සාමාන්‍යයෙන් ad-hoc විදිහට, DBMS design, administration manuals වල දෙනවා. **Ad-hoc** කියන්නේ හැම system එකක්ම තමන්ගේම විදිහට කරනවා කියන එක. (අලුතෙන් දාපු example එකක්)
+87|**Implementation** models (representational කියලත් කියනවා) තියෙන්නේ උඩ දෙක අතර මැද. Commercial DBMS ගොඩක් පාවිච්චි කරන්නේ මේවා. **Relational** data model එක example එකක්.
+89|**Self-describing** models, data එකේ description එකයි data values යි එකට තියාගන්නවා. Examples: **XML**, **key-value stores**, සමහර **NOSQL** systems.
+90|මෙතන tags වලින් ඒ ළඟ තියෙන values විස්තර කරනවා. (අලුතෙන් දාපු example එකක්)
+91|Conceptual (users ලට ළඟයි)
+92|Implementation (මැද, උදා. relational)
+93|Physical (storage එකට ළඟයි)
+95|Description + values එකට
+97|Users data දකින විදිහට ළඟයි
+99|Data store වෙන විදිහ විස්තර කරනවා
+101|මැද තියෙන එක; commercial DBMS ගොඩක් පාවිච්චි කරනවා
+103|Description එකයි values යි එකට තියෙනවා
+104q|Users data දකින විදිහට ළඟම category එක මොකක්ද?
+109q|Conceptual models වල concepts users ලට ළඟයි. අනිත් නම් තුනෙන්ම කියන්නේ storage level එක.
+110q|Relational model එක සාමාන්‍යයෙන් example එකක් වෙන්නේ මොන category එකටද?
+112q|Relational model එක වගේ implementation models commercial systems ගොඩක පාවිච්චි වෙනවා.
+113q|XML, key-value stores examples වෙන්නේ:
+116q|ඒවා data එකේ description එකයි data values යි එකතු කරනවා.
+117q|Physical data model එකකට කියන තව නමක් මොකක්ද?
+121q|Physical models වලට low-level නැත්නම් internal කියලත් කියනවා.
+122|මේ lab එකෙන් practise කරන්නේ L1, L2, L3.
+123|ඔයා පොඩි items හරි groups වලට බෙදනවා. Data models වල කොටසුයි වර්ගයි වෙන් කරලා අඳුරගන්න පුළුවන්ද කියලා මේකෙන් බලනවා.
+124|හැම item එකකටම හරියටම එක label එකයි. Operations දෙක basic ද user-defined ද කියලත් mark කරලා.
+125q|Items 1 ඉඳන් 5 වෙනකන් Structure, Operation, Constraint කියලා label කරන්න.
+126q|හැම operation එකක්ම basic ද user-defined ද කියලා කියන්න.
+127q|Items 6 ඉඳන් 9 වෙනකන් data model category එකක් දාන්න.
+128q|දාන්න පුළුවන් values මොනවද කියන rule එකක් constraint එකක්. Action එකක් operation එකක්.
+129q|Description එක ළඟ කාටද කියලා අහන්න: user ටද, DBMS product එකටද, disk එකටද. Data එකේම තමන්ගේ description එක තියෙනවා නම් ඒක self-describing.
+130q|Structure කියන්නේ data එක පේන විදිහ, operations කියන්නේ ඔයා කරන දේ, constraints කියන්නේ rules. Model categories වෙනස් වෙන්නේ users ලටද storage එකටද ළඟ කියන එක අනුව.
+131|Database එකකට description එකකුයි data ත් තියෙනවා. මේ page එකේ තියෙන්නේ description එක ගැන.
+133|**Database schema** එකක් කියන්නේ database එකක description එක. Structure, data types, constraints වල descriptions ඒකට අයිතියි.
+134|Schema diagram සහ schema construct
+135|**Schema diagram** එකක් කියන්නේ schema එකක දේවල් වැඩි හරියක් පෙන්නන drawing එකක්. "වැඩි හරියක්" කියන එක වැදගත්: diagram එකක හැමදේම පෙන්නන්නේ නෑ.
+136|**Schema construct** එකක් කියන්නේ schema එකේ එක component එකක්, නැත්නම් ඒක ඇතුළේ object එකක්. `STUDENT`, `COURSE` කියන්නේ schema constructs.
+137|University schema එකක්
+138|Slides වල තියෙන schema diagram එක මේක (Figure 2.1).
+158|Schema diagram එකක්: නම් එක්ක structure එක විතරයි, data නෑ.
+159|Diagram එකේ පෙන්නන්නේ නම් විතරයි. ඒකේ data නෑ.
+161|Database එකක description එක
+163|Schema එකක දේවල් වැඩි හරියක් පෙන්නන drawing එකක්
+165|`STUDENT` වගේ, schema එකේ component එකක්
+166q|Database schema එකක් කියන්නේ මොකක්ද?
+167q|දැන් store වෙලා තියෙන data
+168q|Database එක කියවන program එකක්
+169q|Database එකේ copy එකක්
+170q|Schema එකෙන් structure, data types, constraints විස්තර කරනවා.
+171q|Schema construct එකක් මොකක්ද?
+172q|`A` කියන grade එක
+173q|`COURSE` කියන්නේ schema එකේ component එකක්. අනිත් ඒවා data values.
+174q|Schema diagram එකකින් පෙන්නන්නේ මොකක්ද?
+175q|හැම table එකකම හැම row එකක්ම
+176q|Database schema එකේ දේවල් වැඩි හරියක්
+177q|Disk layout එක විතරයි
+178q|Users ලගේ list එක
+179q|ඒකෙන් පෙන්නන්නේ schema එකේ දේවල් වැඩි හරියක්, data නෙවෙයි.
+180q|Figure 2.1 එකේ `Prerequisite_number` තියෙන construct එක මොකක්ද?
+181q|`PREREQUISITE` එකේ `Course_number`, `Prerequisite_number` තියෙනවා.
+182|Schema එක කියන්නේ description එක. **State** එක කියන්නේ ඇත්තටම එතන තියෙන data.
+183|State එකක් කියන්නේ මොකක්ද
+184|**Database state** එකක් කියන්නේ එක්තරා මොහොතක database එකේ store වෙලා තියෙන ඇත්ත data. ඒ කියන්නේ data ඔක්කොම, ඒකේ content එක.
+185|State එකකට **database instance**, **occurrence**, **snapshot** කියලත් කියනවා. <em>Instance</em> කියන වචනෙ තනි කොටස් වලටත් පාවිච්චි කරනවා: record instance එකක්, table instance එකක්, entity instance එකක්.
+186|Initial සහ valid states
+187|**Initial database state** එක කියන්නේ database එක මුලින්ම system එකට load කරද්දි තියෙන state එක.
+188|**Valid state** එකක් කියන්නේ database එකේ structure එකටයි constraints වලටයි ගැළපෙන state එකක්.
+189|Example state එකක්
+190|Slides වල පෙන්නන state එකේ කොටසක් (Figure 1.2):
+191|Schema එකයි state එකයි
+192|Schema එක වෙනස් වෙන්නේ හරිම කලාතුරකින්. State එක database එක update කරන හැම පාරම වෙනස් වෙනවා.
+193|Schema එකට **intension** කියලත් කියනවා. State එකට **extension** කියලත් කියනවා.
+194|ප්‍රශ්නේ
+196|ඒක මොකක්ද
+198|ඇත්ත data
+199|කොච්චර නිතර වෙනස් වෙනවද
+200|හරිම කලාතුරකින්
+201|හැම update එකකදීම
+202|තව නම
+206|එක මොහොතක database එකේ තියෙන data
+208|State එකකට කියන වෙන නම්
+210|මුලින්ම load කරද්දි තියෙන state එක
+212|Structure එකයි constraints යි පිළිපදින state එකක්
+214|Schema එකට තව නමක්
+216|State එකට තව නමක්
+217q|ඔයා `SECTION` එකට අලුත් row එකක් දානවා. වෙනස් වෙන්නේ මොකක්ද?
+218q|Schema එක
+219q|State එක
+220q|Data model එක
+221q|Database එක update කරන හැම පාරම state එක වෙනස් වෙනවා. Structure එක එහෙමම තියෙනවා.
+222q|Schema එකට කියන තව නමක්:
+225q|Schema එක තමයි intension, state එක තමයි extension.
+226q|Valid state එකක් කියන්නේ මොකක්ද?
+227q|Structure එකටයි constraints වලටයි ගැළපෙන state එකක්
+228q|Disk එකේ save කරපු ඕනම state එකක්
+229q|පළවෙනි state එක විතරයි
+230q|හිස් tables නැති state එකක්
+231q|Valid කියන්නේ data එක database එකේ structure එකයි rules යි පිළිපදිනවා කියන එක.
+232q|Initial database state එක කියන්නේ මොකක්ද?
+233q|හිස් schema diagram එක
+234q|අන්තිම update එකට පස්සේ state එක
+235q|Design එකකටත් කලින් state එක
+236q|Database එක මුලින්ම load කරද්දි තියෙන state එක
+237q|ඒක තමයි data මුලින්ම system එකට load කරද්දි තියෙන state එක.
+238|මේ lab එකෙන් practise කරන්නේ L5, L6.
+239|ඔයා university database එකට කරන වෙනස්කම් බලනවා. එකින් එකට, වෙනස් වෙන්නේ මොකක්ද, result එක තාම valid ද කියලා කියන්න.
+240|එක වෙනසකින් schema එකට බලපානවා. හතරකින් state එක වෙනස් කරන්න හදනවා, ඒවගෙන් දෙකකින් invalid state එකක් හැදෙනවා.
+241q|හැම වෙනසකින්ම වෙනස් වෙන්නේ schema එකද state එකද කියලා කියන්න.
+242q|හැම state වෙනසකටම, අලුත් state එක valid ද කියලා කියන්න.
+243q|හැම invalid state එකකටම, කැඩෙන constraint එක කියන්න.
+244q|අලුත් rows, අලුත් values වලින් state එක වෙනස් වෙනවා. අලුත් column එකකින් description එක වෙනස් වෙනවා.
+245q|වෙනස 2, C1 එක්කත්, වෙනස 4, C2 එක්කත් check කරන්න.
+246q|Data වෙනස්කම් වලින් අලුත් states හැදෙනවා. Description එක වෙනස් කළාම schema එක වෙනස් වෙනවා. Constraints හැමවෙලේම enforce වෙන්න ඕන නිසා, system එක වෙනස්කම් 2 යි 4 යි භාරගන්න හොඳ නෑ.
+247|එක database එකක් levels තුනකින් විස්තර කරන්න පුළුවන්. මේ අදහසට **three-schema architecture** කියනවා.
+248|මේක යෝජනා කළේ ඇයි
+249|මේක යෝජනා කළේ DBMS features දෙකකට support කරන්න:
+250|**program-data independence** (data store වෙන විදිහ මත programs රඳා පවතින්නේ නෑ),
+251|data එකේ **multiple views**.
+252|Commercial DBMS products මේක හරියටම මේ විදිහට පාවිච්චි කරන්නේ නෑ. ඒත් database systems organise වෙලා තියෙන විදිහ පැහැදිලි කරන්න මේක තාම වැදගත්.
+253|Levels තුන
+254|**Internal schema** එකෙන් physical storage structures, සහ **indexes** වගේ access paths විස්තර කරනවා. සාමාන්‍යයෙන් physical data model එකක් පාවිච්චි කරනවා.
+255|**Conceptual schema** එකෙන් users community එකකට මුළු database එකේම structure එකයි constraints යි විස්තර කරනවා. Conceptual හරි implementation හරි data model එකක් පාවිච්චි කරනවා.
+256|**External schemas** වලින් වෙනස් **user views** විස්තර කරනවා. සාමාන්‍යයෙන් conceptual schema එකේ data model එකම පාවිච්චි කරනවා.
+257|**Index** එකක් කියන්නේ data ඉක්මනට හොයාගන්න උදව් වෙන අමතර structure එකක්. (අලුතෙන් දාපු example එකක්)
+258|Picture එක
+259|End users බලන්නේ external views. ඒ views ඔක්කොම එක conceptual schema එකකට connect වෙනවා. ඒක stored database එක උඩ තියෙන එක internal schema එකකට connect වෙනවා.
+260|Figure 2.2: three-schema architecture එක
+262|Database එකක් internal, conceptual, external levels වලින් විස්තර කරන එක
+264|Physical storage සහ access paths
+266|මුළු database එකේම structure සහ constraints
+268|User view එකක්
+270|Index එකක් වගේ, stored data වලට යන මාර්ගයක්
+271q|Indexes විස්තර කරන schema එක මොකක්ද?
+273q|Internal schema එකෙන් physical storage structures, access paths විස්තර කරනවා.
+274q|Users community එකකට මුළු database එකම විස්තර කරන schema එක මොකක්ද?
+275q|එක external schema එකක්
+277q|Conceptual schema එකට මුළු database එකේම structure එකයි constraints යි අයිතියි.
+278q|Three-schema architecture එකේ අරමුණක් මොකක්ද?
+279q|වේගවත් processors
+280q|Data එකේ multiple views වලට support කරන එක
+281q|Constraints ඔක්කොම අයින් කරන එක
+282q|Schema එකක් නැතුව data store කරන එක
+283q|ඒක program-data independence වලටයි multiple views වලටයි support කරනවා.
+284q|හරි කතාව මොකක්ද?
+285q|හැම commercial DBMS එකක්ම ඒක හරියටම පාවිච්චි කරනවා
+286q|ඒකේ තියෙන්නේ එක external schema එකයි
+287q|ඒකෙන් විස්තර කරන්නේ disk storage විතරයි
+288q|Commercial products වල හරියටම මේ විදිහට පාවිච්චි කරන්නේ නෑ, ඒත් database organisation එක පැහැදිලි කරන්න උදව් වෙනවා
+289q|ඒක ප්‍රධාන වශයෙන් database system එකක් organise වෙලා තියෙන විදිහ පැහැදිලි කරන්න හොඳ ක්‍රමයක්.
+290|Levels තුනෙන් එකම data එක වෙනස් විදි වලට විස්තර කරනවා. ඒ අතර යන්න DBMS එකට ක්‍රමයක් ඕන.
+291|Mapping එකක් කරන දේ
+292|Schema levels අතර **mappings** වලින් requests එක්ක data transform කරනවා. දෙකක් තියෙනවා:
+293|**external/conceptual** mapping එක,
+294|**conceptual/internal** mapping එක.
+295|පහළට ගිහින් ආපහු එන එක
+296|Program එකක් refer කරන්නේ external schema එකකට. DBMS එක ඒ request එක run කරන්න internal schema එකට map කරනවා.
+297|ඊට පස්සේ internal level එකෙන් හම්බුණු data, user ගේ external view එකට ගැළපෙන විදිහට reformat කරනවා. උදාහරණයක් විදිහට SQL query එකක results, Web page එකක පෙන්නන්න format කරනවා.
+298|Program එක external view එකකින් ඉල්ලනවා
+299|DBMS එක conceptual schema එකට map කරනවා
+300|DBMS එක internal schema එකට map කරලා run කරනවා
+301|Data කියවනවා
+302|Data external view එකට reformat කරනවා
+304|Schema levels දෙකක් අතර requests එක්ක data translate කරන එක
+306|එක users group එකක් data දකින විදිහ
+307q|Mappings ඕන ඇයි?
+308q|Schema levels අතර requests එක්ක data transform කරන්න
+309q|Servers වල maps අඳින්න
+310q|පරණ data delete කරන්න
+311q|අලුත් users හදන්න
+312q|හැම level එකකින්ම data විස්තර කරන්නේ වෙනස් විදිහට, ඒ නිසා requests එක්ක results translate කරන්න ඕන.
+313q|Programs refer කරන්නේ මොන schema එකටද?
+315q|Programs external schema එකක් එක්ක වැඩ කරනවා, DBMS එක request එක පහළට map කරනවා.
+316q|Internal level එකෙන් කියවපු data වලට මොකද වෙන්නේ?
+317q|ඒක අලුත් conceptual schema එක වෙනවා
+318q|Store වෙලා තියෙන විදිහටම පෙන්නනවා
+319q|User ගේ external view එකට ගැළපෙන්න reformat කරනවා
+320q|වෙන disk එකකට move කරනවා
+321q|Result එක පේන්න ඕන user ගේ view එකේ තියෙන විදිහට.
+322q|Mappings දෙකේ නම් තියෙන්නේ මොකේද?
+323q|External/internal සහ user/disk
+324q|Schema/state සහ state/instance
+325q|DDL/DML සහ SDL/VDL
+326q|External/conceptual සහ conceptual/internal
+327q|හැම mapping එකකින්ම ළඟ ළඟ තියෙන levels දෙකක් එකතු කරනවා.
+328|Databases කාලයත් එක්ක වෙනස් වෙනවා. **Data independence** කියන්නේ උඩ level එක ආයෙ ලියන්නේ නැතුව එක level එකක් වෙනස් කරන්න පුළුවන් කියන එක.
+330|මේ කියන්නේ **external** schemas එක්ක ඒවයේ application programs වෙනස් කරන්නේ නැතුව **conceptual** schema එක වෙනස් කරන්න පුළුවන් හැකියාව.
+332|මේ කියන්නේ **conceptual** schema එක වෙනස් කරන්නේ නැතුව **internal** schema එක වෙනස් කරන්න පුළුවන් හැකියාව.
+333|උදාහරණයක් විදිහට, performance එක වැඩි කරන්න file structures ආයෙ organise කරන්න හරි අලුත් indexes හදන්න හරි පුළුවන්.
+334|වෙනස් වෙන්නේ mappings විතරයි
+335|Data independence සම්පූර්ණයෙන්ම support කරන DBMS එකක, පහළ level එකක schema එකක් වෙනස් වුණාම, වෙනස් වෙන්න ඕන උඩ levels වලට තියෙන **mappings** විතරයි. උඩ levels වල schemas එහෙමම තියෙනවා.
+336|Application programs refer කරන්නේ external schemas වලට නිසා, ඒවා වෙනස් කරන්න ඕන නෑ.
+338|ඔයා වෙනස් කරන්නේ
+339|එහෙමම තියෙන්නේ
+342|external schemas සහ programs
+344|External schemas වෙනස් කරන්නේ නැතුව conceptual schema එක වෙනස් කරනවා
+345|Conceptual schema එක වෙනස් කරන්නේ නැතුව internal schema එක වෙනස් කරනවා
+346q|Searches වේගවත් කරන්න ඔයා අලුත් index එකක් දානවා, conceptual schema එක එහෙමම තියෙනවා. මේක:
+347q|අලුත් external view එකක්
+348q|අලුත් data model එකක්
+349q|Index එක තියෙන්නේ internal schema එකේ, උඩ level එක වෙනස් වෙන්නේ නෑ.
+350q|Logical data independence එකෙන් වෙනස් වෙන්න නොදී බේරගන්නේ මේවගෙන් මොකක්ද?
+351q|External schemas සහ application programs
+352q|Internal schema එක
+353q|Store කරපු files
+354q|Database state එක
+355q|ඔයා conceptual schema එක වෙනස් කරනවා, external level එක එහෙමම තියෙනවා.
+356q|සම්පූර්ණ data independence තියෙන DBMS එකක, පහළ level එකක schema එකක් වෙනස් වුණාම වෙනස් වෙන්නේ මොනවද?
+357q|Application programs ඔක්කොම
+358q|External schemas ඔක්කොම
+359q|උඩ levels වලට තියෙන mappings විතරයි
+360q|Mappings ත් ඇතුළුව මොකුත්ම නෑ
+361q|වෙනස mappings වලින් අල්ලගන්නවා.
+362q|Application programs වෙනස් නොකර තියන්න පුළුවන් ඇයි?
+363q|ඒවා refer කරන්නේ internal schema එකට
+364q|ඒවා කවදාවත් data කියවන්නේ නෑ
+365q|ඒවා ඉබේම ආයෙ ලියවෙනවා
+366q|ඒවා refer කරන්නේ external schemas වලට
+367q|External schemas වෙනස් වෙලා නෑ, ඒ නිසා ඒවා පාවිච්චි කරන programs තාම වැඩ කරනවා.
+368|මේ lab එකෙන් practise කරන්නේ L8, L9, L10.
+369|University database එක බලාගන්නේ ඔයා. හැම වෙනසකටම, level එක හොයලා, එහෙමම තියෙන්න ඕන මොනවද කියලා තීරණය කරන්න.
+370|හැම item එකකටම level එකක් තියෙනවා. Items 1 ඉඳන් 3 ට independence type එකකුයි mapping එකකුයි තියෙනවා.
+371q|හැම item එකකටම, වෙනස් වෙන schema level එක කියන්න: internal, conceptual, external.
+372q|Items 1 ඉඳන් 3 ට, උඩ level එක ආරක්ෂා කරන data independence වර්ගය කියන්න.
+373q|Items 1 ඉඳන් 3 ට, වෙනස් කරන්න වෙන්න පුළුවන් mapping එක කියන්න.
+374q|Files, indexes කියන්නේ storage. මුළු database එකටම අලුත් element එකක් කියන්නේ structure. View එකක් තියෙන්නේ users ලට.
+375q|Internal වෙනස්කම් physical independence වලට අදාළයි. Conceptual වෙනස්කම් logical independence වලට අදාළයි.
+376q|පහළ level එකක් වෙනස් වුණාම, ඊට උඩින්ම තියෙන mapping එක වෙනස අල්ලගන්නවා, ඒ නිසා උඩ schema එකයි programs යි එහෙමම තියෙන්න පුළුවන්. Item 4 එකෙන් අලුත් external schema එකක් එකතු වෙනවා විතරයි.
+377|DBMS එකක ප්‍රධාන වැඩ දෙකකට languages තියෙනවා. **Data Definition Language (DDL)** එකෙන් database එක විස්තර කරනවා. **Data Manipulation Language (DML)** එකෙන් data එක්ක වැඩ කරනවා. මේ page එකේ තියෙන්නේ definition කොටස.
+379|DBA (database administrator) යි database designers ලයි **conceptual schema** එක කියලා දෙන්න DDL එක පාවිච්චි කරනවා. DBMS ගොඩක, DDL එකෙන් internal, external schemas (views) ත් define කරනවා.
+380|මේ SQL command එකෙන් structure එකක් define කරනවා. Data එකතු කරන්නේ නෑ. (අලුතෙන් දාපු example එකක්)
+381|SDL සහ VDL
+382|සමහර DBMS වල වෙන වෙනම languages තියෙනවා:
+383|**Storage Definition Language (SDL)** එකෙන් internal schema එක define කරනවා.
+384|**View Definition Language (VDL)** එකෙන් external schemas define කරනවා.
+385|SDL එක සාමාන්‍යයෙන් දෙන්නේ DBA ටයි database designers ලටයි DBMS commands විදිහට.
+387|Define කරන්නේ
+388|conceptual schema (ගොඩක් වෙලාවට internal, external ත්)
+393|Storage Definition Language, internal schema එකට
+394|View Definition Language, external schemas වලට
+397q|DDL එකෙන් ප්‍රධාන වශයෙන් කියලා දෙන්නේ මොකක්ද?
+398q|Conceptual schema එක
+399q|Delete කරන්න ඕන rows
+400q|Web pages වල layout එක
+401q|User ගේ password එක
+402q|DBA යි designers ලයි conceptual schema එක කියලා දෙන්න ඒක පාවිච්චි කරනවා.
+403q|සමහර DBMS වල internal schema එක define කරන language එක මොකක්ද?
+406q|SDL කියන්නේ storage definition language එක.
+407q|සමහර DBMS වල user views define කරන language එක මොකක්ද?
+409q|VDL කියන්නේ view definition language එක.
+410q|DDL එක සාමාන්‍යයෙන් පාවිච්චි කරන්නේ කවුද?
+411q|End users විතරයි
+412q|Mobile app users විතරයි
+413q|Computer operator විතරයි
+414q|DBA යි database designers ලයි
+415q|Database එක define කරන අය ඒ අය තමයි.
+416|**Data Manipulation Language (DML)** එකකින් retrievals, updates කියලා දෙනවා.
+417|DML පාවිච්චි කරන ක්‍රම දෙක
+418|**Stand-alone:** DML commands ඔයා කෙලින්ම පාවිච්චි කරනවා. මේකට **query language** එකක් කියනවා.
+419|**Embedded:** DML commands (**data sublanguage** එකක්) general-purpose programming language එකක් ඇතුළේ තියෙනවා. ඒ language එකට **host language** එක කියනවා. Examples: COBOL, C, C++, Java.
+420|Program එකකට DBMS එක access කරන්න functions library එකකුත් දෙන්න පුළුවන්.
+422|SQL එක example එකක්. ඒක **set-oriented**: records set එකකට එක පාර වැඩ කරනවා. ඔයා කියන්නේ **මොන** data ද ඕන කියලා, ඒක ගන්නේ **කොහොමද** කියලා නෙවෙයි. මේවට **declarative** languages කියලත් කියනවා. Stand-alone හරි embedded හරි පාවිච්චි කරන්න පුළුවන්.
+423|Example data එකට මේකෙන් `Intro to Computer Science`, `Data Structures`, `Database` return වෙනවා. (අලුතෙන් දාපු example එකක්)
+425|මේකෙන් data ගන්නේ **එක පාරකට එක record එක** ගානේ. Records ගොඩක් ගන්න loops වගේ constructs එක්ක, ඔයා ඉන්න තැන මතක තියාගන්න pointers ත් ඕන. Programming language එකක් ඇතුළේ embed කරන්නම ඕන.
+426|(අලුතෙන් දාපු example එකක්, pseudocode)
+429|තව නම්
+432|වැඩ කරන්නේ
+433|records sets වලට
+434|එක පාරකට එක record එකකට
+435|ඔයා කියන්නේ
+436|මොකක්ද කියලා
+437|කොහොමද කියලා
+438|පාවිච්චිය
+439|stand-alone හරි embedded හරි
+440|embedded විතරයි
+443|DML commands තියෙන programming language එක
+445|Host language එකක් ඇතුළේ embed කරපු DML එක
+447|කෙලින්ම පාවිච්චි කරන stand-alone DML
+449|ඔයා කියන්නේ ඕන දේ මොකක්ද කියලා, කොහොමද කියලා නෙවෙයි
+451|ඔයා record එකෙන් record එක වැඩ කරලා, කොහොමද කියලත් කියනවා
+452q|Declarative language එකකින් කියලා දෙන්නේ මොකක්ද?
+453q|Pointers move කරන විදිහ
+454q|ගන්න ඕන data මොනවද කියලා
+455q|Disk එක තියෙන තැන
+456q|Records උඩ loop කරන විදිහ
+457q|Declarative languages වලින් කියන්නේ ඔයාට ඕන දේ මොකක්ද කියලා, ඒක ගන්නේ කොහොමද කියලා නෙවෙයි.
+458q|Programming language එකක් ඇතුළේ embed කරන්නම ඕන DML එක මොකක්ද?
+463q|Procedural DML එකට host language එකෙන් loops, වෙන constructs ඕන.
+464q|ඔයා SQL commands Java program එකක් ඇතුළේ දානවා. මෙතන Java කියන්නේ මොකක්ද?
+469q|DML එක තියෙන general-purpose language එක තමයි host language එක.
+470q|Procedural DML එකකින් data ගන්නේ:
+471q|එක command එකකින් මුළු sets විදිහට
+472q|Drawings විදිහට විතරයි
+473q|එක පාරකට එක record එක ගානේ
+474q|Views වලින් විතරයි
+475q|Records කීපයක් ගන්න loops එක්ක positioning pointers ඕන.
+476|**Interface** එකක් කියන්නේ කෙනෙක් හරි program එකක් හරි DBMS එකත් එක්ක කතා කරන විදිහ. වෙනස් users ලට වෙනස් ඒවා ඕන.
+477|ප්‍රධාන වර්ග
+478|**Stand-alone query language interfaces.** Oracle වල `SQL*Plus` වගේ, interactive prompt එකක ඔයා SQL type කරනවා.
+479|DML, programming languages ඇතුළේ embed කරන්න **programmer interfaces**.
+481|**Mobile interfaces**, mobile apps වලින් transactions කරන්න users ලට පුළුවන්.
+483|**Menu-based** (Web-based): web එකේ browse කරන්න ජනප්‍රියයි.
+484|**Forms-based:** form එකක entries පුරවලා පුරුදු naive users ලට හදපු ඒවා. **Naive** user කියන්නේ database training එකක් නැති කෙනෙක්. (අලුතෙන් දාපු example එකක්)
+485|**Graphics-based:** point and click, drag and drop, නැත්නම් schema diagram එකක් උඩ query එකක් හදන එක.
+486|**Natural language:** English වලින් ලියන requests.
+487|**Combinations:** උදාහරණයක් විදිහට, Web database interfaces වල menus, forms දෙකම ගොඩක් පාවිච්චි වෙනවා.
+489|පාවිච්චි කරන විදිහ
+490|Interactive prompt එකක SQL type කරනවා
+492|Programming language එකක් ඇතුළේ DML embed කරනවා
+494|Web එකේ menus හරහා browse කරනවා
+496|Form එකක entries පුරවනවා
+498|Point and click, drag and drop, නැත්නම් schema diagram එකක් උඩ query එකක් හදනවා
+500|English වලින් requests ලියනවා
+502|Mobile apps වලින් transactions කරනවා
+503|ඔයා DBMS එකත් එක්ක වැඩ කරන විදිහ
+505|ඔයා form එකක entries පුරවනවා
+507|ඔයා point, click, drag කරනවා නැත්නම් diagram එකක් පාවිච්චි කරනවා
+509|ඔයා English වලින් requests ලියනවා
+510q|Stand-alone query language interface එකක් මොකක්ද?
+511q|කඩදාසි form එකක්
+512q|C++ compiler එකක්
+513q|Print කරපු schema diagram එකක්
+514q|ඒකේ interactive prompt එකේ ඔයා SQL කෙලින්ම type කරනවා.
+515q|Entries පුරවලා පුරුදු naive users ලට ගැළපෙන interface එක මොකක්ද?
+519q|Forms-based interfaces හදලා තියෙන්නේ මේ group එකට.
+520q|Schema diagram එකක් උඩ query එකක් හදන එක අයිති මොන interface එකටද?
+523q|Point and click වගේම ඒකෙත් visual diagram එකක් පාවිච්චි කරනවා.
+524q|User කෙනෙක් English වලින් "Show me all CS courses" කියලා type කරනවා. මේක:
+525q|Menu-based interface එකක්
+526q|Forms-based interface එකක්
+527q|Programmer interface එකක්
+528q|Natural language interface එකක්
+529q|Natural language interfaces, English වලින් ලියපු requests භාරගන්නවා.
+530|Programmers ලට තමන්ගේ programs ඇතුළෙන් DML පාවිච්චි කරන්න ඕන. ඒකට ක්‍රම කීපයක් තියෙනවා.
+532|Program code එක ඇතුළෙම database commands ලියනවා. Examples: C, C++ වලට **embedded SQL**, Java වලට **SQLJ**.
+534|Program එක **API** (application programming interface) එකකින් functions call කරනවා. Examples: Java වලට **JDBC**, අනිත් programming languages වලට **ODBC** (Open Database Connectivity).
+536|Language එක හදලා තියෙන්නෙම database එක වටේ. Oracle වල SQL මත හදපු **PL/SQL** කියලා programming language එකක් තියෙනවා. SQL එකයි ඒකේ data types යි ඒකේම කොටස්.
+538|Database programs ලියන්න **PHP**, **Python** පාවිච්චි කරනවා.
+539|Slide එකේ PHP වලට "client-side scripting" කියලත්, Python වලට "server-side scripting" කියලත් කියනවා. සටහන: PHP සාමාන්‍යයෙන් run වෙන්නේ server එකේ, ඒ නිසා මේක ඔයාගේ lecturer ගෙන් අහලා බලන්න.
+548|Program code එක ඇතුළේ ලියපු SQL
+550|Application programming interface: program එකකට call කරන්න පුළුවන් functions
+552|Java වලින් database access කරන API එක
+555|SQL මත හදපු Oracle වල programming language එක
+556q|JDBC example එකක් වෙන්නේ මොන approach එකටද?
+557q|Java program එකක් API එකක් හරහා JDBC functions call කරනවා.
+558q|Java වල embedded approach එකට පාවිච්චි කරන්නේ මොකක්ද?
+560q|SQLJ එකෙන් Java ඇතුළේ SQL embed කරනවා.
+561q|PL/SQL කියන්නේ මොකක්ද?
+562q|Web browser එකක්
+563q|Storage device එකක්
+564q|SQL එකයි ඒකේ data types යි ඒකේම කොටස් විදිහට තියෙනවා.
+565q|ODBC කියන්නේ මොකක්ද?
+569q|ODBC කියන්නේ database access වලට API එකක්.
+570|මේ lab එකෙන් practise කරන්නේ L12, L13, L14, L15.
+571|පහළ හැම job එකකටම එක tool එකක් ඕන. ඒක තෝරලා කෙටි හේතුවක් දෙන්න.
+572|Matches අටක්, approach names දෙකක්, කෙටි explanation එකක්.
+573q|හැම job එකක්ම එක choice එකකට match කරන්න. එක choice එකක් පාවිච්චි කරන්නේ එක පාරයි.
+574q|Jobs 4 ටයි 7 ටයි, programming approach එක කියන්න.
+575q|Job 5 ට, මෙතන SQL declarative ද procedural ද, ඒ ඇයි කියලා කියන්න.
+576q|Definition jobs වලින් පටන් ගන්න: එකින් එකෙන් විස්තර කරන්නේ මොන level එකද?
+577q|Functions call කරන එක procedure call approach එක. SQL මත හදපු language එකක් කියන්නේ database programming language approach එක.
+578q|Job 5 එකේ SQL declarative: analyst කියන්නේ මොන data ද ඕන කියලා, ඒවා ගන්නේ කොහොමද කියලා නෙවෙයි. Definition languages, schema levels වලට match වෙනවා: conceptual වලට DDL, internal වලට SDL, external වලට VDL.
+581|මේ chapter එකෙන් database එකක් විස්තර කරන විදිහ පැහැදිලි කරනවා: data models, schemas, states. ඊට පස්සේ three-schema architecture එක, data independence, DBMS එකක languages එක්ක interfaces පෙන්නනවා. මේක ඉවර වුණාම ඔයාට වෙනසක් වෙන්නේ මොන level එකේද කියලා කියන්නයි, වැඩකට හරි language එක හරි interface එක හරි තෝරන්නයි පුළුවන්.
+582|සටහන: slide outline එකේ History of Data Models, Database System Utilities and Tools, Centralized and Client-Server Architectures, Classification of DBMSs කියන ඒවත් තියෙනවා. මේ PDF එකේ ඒවට slides නෑ, ඒ නිසා මෙතන ඒවා නෑ.

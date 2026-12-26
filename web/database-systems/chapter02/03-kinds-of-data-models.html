@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Kinds of Data Models · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="03-kinds-of-data-models">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Data models differ in how close they are to people or to the machine.</p>
+
+<h2>Conceptual data models</h2>
+<p><strong>Conceptual</strong> models (also called high-level or semantic) use concepts that are close to the way many users see data. They are also called <strong>entity-based</strong> or <strong>object-based</strong> data models.</p>
+
+<h2>Physical data models</h2>
+<p><strong>Physical</strong> models (also called low-level or internal) describe how data is stored in the computer. These details are usually specified in an ad-hoc way, through DBMS design and administration manuals. <strong>Ad-hoc</strong> means each system does it its own way. (added example)</p>
+
+<h2>Implementation data models</h2>
+<p><strong>Implementation</strong> models (also called representational) sit between the two above. Many commercial DBMSs use them. The <strong>relational</strong> data model is an example.</p>
+
+<h2>Self-describing data models</h2>
+<p><strong>Self-describing</strong> models keep the description of the data together with the data values. Examples are <strong>XML</strong>, <strong>key-value stores</strong> and some <strong>NOSQL</strong> systems.</p>
+<pre data-lang="xml"><code>&lt;student&gt;
+  &lt;name&gt;Smith&lt;/name&gt;
+  &lt;class&gt;1&lt;/class&gt;
+&lt;/student&gt;</code></pre>
+<p>Here the tags describe the values next to them. (added example)</p>
+
+<ol class="steps" aria-label="From close to users to close to storage">
+<li>Conceptual (close to users)</li>
+<li>Implementation (in between, e.g. relational)</li>
+<li>Physical (close to storage)</li>
+</ol>
+<div class="box"><span class="label">Self-describing</span><div class="node">Description + values together</div></div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Conceptual data model</td><td>Close to how users see data</td></tr>
+<tr><td>Physical data model</td><td>Describes how data is stored</td></tr>
+<tr><td>Implementation data model</td><td>In between; used by many commercial DBMSs</td></tr>
+<tr><td>Self-describing data model</td><td>Description and values are kept together</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which category is closest to the way users see data?","options":["Physical","Conceptual","Internal","Low-level"],"answer":1,"why":"Conceptual models use concepts close to users. The other three names all mean the storage level."},
+{"q":"The relational model is usually an example of which category?","options":["Implementation","Physical","Self-describing","Low-level"],"answer":0,"why":"Implementation models, such as the relational model, are used in many commercial systems."},
+{"q":"XML and key-value stores are examples of:","options":["Physical data models","Entity-based data models","Schema diagrams","Self-describing data models"],"answer":3,"why":"They combine the description of data with the data values."},
+{"q":"Which is another name for a physical data model?","options":["Semantic","Representational","Internal","Object-based"],"answer":2,"why":"Physical models are also called low-level or internal."}
+]</script>
+</body>
+</html>

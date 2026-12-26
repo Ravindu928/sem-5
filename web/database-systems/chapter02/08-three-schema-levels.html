@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Three Schema Levels · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="08-three-schema-levels">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>One database can be described at three levels. This idea is called the <strong>three-schema architecture</strong>.</p>
+
+<h2>Why it was proposed</h2>
+<p>It was proposed to support two DBMS features:</p>
+<ul>
+<li><strong>program-data independence</strong> (programs do not depend on how data is stored),</li>
+<li><strong>multiple views</strong> of the data.</li>
+</ul>
+<p>Commercial DBMS products do not use it explicitly. It is still useful to explain how database systems are organised.</p>
+
+<h2>The three levels</h2>
+<ul>
+<li>The <strong>internal schema</strong> describes physical storage structures and access paths, such as <strong>indexes</strong>. It typically uses a physical data model.</li>
+<li>The <strong>conceptual schema</strong> describes the structure and constraints of the whole database, for a community of users. It uses a conceptual or an implementation data model.</li>
+<li>The <strong>external schemas</strong> describe the various <strong>user views</strong>. They usually use the same data model as the conceptual schema.</li>
+</ul>
+<p>An <strong>index</strong> is an extra structure that helps find data faster. (added example)</p>
+
+<h2>The picture</h2>
+<p>End users look at external views. Those views connect to one conceptual schema. That connects to one internal schema, which sits on the stored database.</p>
+
+<figure class="fig">
+<svg class="narrow" viewBox="0 0 420 400" role="img" aria-label="Three-schema architecture. End users use external views at the external level. The views connect through the external/conceptual mapping to the conceptual schema, which connects through the conceptual/internal mapping to the internal schema and the stored database.">
+<text x="210" y="18" text-anchor="middle" class="big">End users</text>
+<path class="wire" d="M210 26V44M203 41L210 48L217 41"/>
+<text x="10" y="64" class="acc">External level</text>
+<rect x="40" y="72" width="130" height="40" rx="6" class="blk"/><text x="105" y="97" text-anchor="middle" class="big">External view</text>
+<text x="210" y="97" text-anchor="middle" class="big">. . .</text>
+<rect x="250" y="72" width="130" height="40" rx="6" class="blk"/><text x="315" y="97" text-anchor="middle" class="big">External view</text>
+<path class="wire" d="M113 120L180 172M307 120L240 172"/>
+<path class="head bd" d="M105 114L118 117L112 125ZM188 178L175 175L181 167ZM315 114L308 125L302 117ZM232 178L239 167L245 175Z"/>
+<text x="210" y="130" text-anchor="middle">External/Conceptual</text><text x="210" y="145" text-anchor="middle">mapping</text>
+<text x="8" y="174" class="acc">Conceptual level</text>
+<rect x="125" y="180" width="170" height="36" rx="6" class="blk"/><text x="210" y="203" text-anchor="middle" class="big">Conceptual schema</text>
+<path class="wire" d="M210 224V272"/>
+<path class="head bd" d="M210 217L215 228L205 228ZM210 279L205 268L215 268Z"/>
+<text x="224" y="245">Conceptual/Internal</text><text x="224" y="260">mapping</text>
+<text x="10" y="282" class="acc">Internal level</text>
+<rect x="135" y="282" width="150" height="36" rx="6" class="blk"/><text x="210" y="305" text-anchor="middle" class="big">Internal schema</text>
+<path class="wire" d="M210 318V332M150 332H270M150 332V342M210 332V342M270 332V342"/>
+<path class="blk" d="M128 348V372C128 382 172 382 172 372V348M188 348V372C188 382 232 382 232 372V348M248 348V372C248 382 292 382 292 372V348"/>
+<ellipse cx="150" cy="348" rx="22" ry="6" class="blk"/><ellipse cx="210" cy="348" rx="22" ry="6" class="blk"/><ellipse cx="270" cy="348" rx="22" ry="6" class="blk"/>
+<text x="210" y="396" text-anchor="middle" class="big">Stored database</text>
+</svg>
+<figcaption>Figure 2.2: The three-schema architecture</figcaption>
+</figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Three-schema architecture</td><td>Describing a database at internal, conceptual and external levels</td></tr>
+<tr><td>Internal schema</td><td>Physical storage and access paths</td></tr>
+<tr><td>Conceptual schema</td><td>Structure and constraints of the whole database</td></tr>
+<tr><td>External schema</td><td>A user view</td></tr>
+<tr><td>Access path</td><td>A way to reach stored data, such as an index</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which schema describes indexes?","options":["External schema","Conceptual schema","Internal schema","View schema"],"answer":2,"why":"The internal schema describes physical storage structures and access paths."},
+{"q":"Which schema describes the whole database for a community of users?","options":["Conceptual schema","Internal schema","One external schema","Physical schema"],"answer":0,"why":"The conceptual schema covers the structure and constraints of the whole database."},
+{"q":"Which is a goal of the three-schema architecture?","options":["Faster processors","Support of multiple views of the data","Removing all constraints","Storing data without a schema"],"answer":1,"why":"It supports program-data independence and multiple views."},
+{"q":"Which statement is true?","options":["Every commercial DBMS uses it exactly","It has only one external schema","It describes only disk storage","It is not explicitly used in commercial products but helps explain database organisation"],"answer":3,"why":"It is mainly a useful way to explain how a database system is organised."}
+]</script>
+</body>
+</html>

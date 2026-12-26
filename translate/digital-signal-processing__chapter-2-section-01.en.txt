@@ -1,0 +1,732 @@
+# 01-why-use-dsp
+1|**Digital Signal Processing (DSP)** is a fast-growing technology for scientists and engineers. The digital signal processing revolution started in the 1990s, with a consumer boom in digital audio and telecommunications and wide use in industry.
+2|Why it spread
+3|Digital signal processors became cheap. Manufacturers now produce plug-in DSP boards for PCs, with high-level tools to control them.
+4|Where it is used
+5|**Medicine:** recording, analysing and interpreting ECG (heart) signals.
+6|**Hearing:** audiologists and speech therapists test a person's hearing, then use DSP hearing-aid filtering.
+7|**Music:** spectrum analysers, digital filtering and sampling conversion filters. The professional music industry is one of the biggest users of DSP.
+8|**Also:** control and power systems, biomedical engineering, test and measurement, automotive engineering, telecommunications, mobile communication, speech analysis and synthesis, audio and video processing, seismic, radar and sonar processing, and neural computing.
+9|Field
+10|DSP job
+11|Medicine
+12|ECG analysis
+13|Hearing
+14|Hearing tests and hearing-aid filtering
+15|Music
+16|Spectrum analysis and filtering
+17|The advantages
+18|High reliability and reproducibility (you get the same result every time).
+19|Flexibility and programmability.
+20|No **component drift** problem (analogue parts slowly change their values; digital processing does not).
+21|Compressed storage.
+22|Reliable and reproducible
+23|Flexible and programmable
+24|No component drift
+25|Compressed storage
+26|DSP hardware is programmable. You change what it does by changing the software.
+27|DSP
+28|Digital Signal Processing: working on signals in digital form.
+29|Component drift
+30|The slow change in the values of analogue parts.
+31|Programmable
+32|Its job can be changed through software.
+33q|Which of these is an advantage of DSP given in this chapter?
+34q|No need to sample the signal
+35q|No component drift problem
+36q|No error of any kind
+37q|No need for any hardware
+38q|The listed advantages are reliability and reproducibility, programmability, no component drift and compressed storage.
+39q|How do you change the function of DSP hardware?
+40q|Replace its resistors
+41q|Increase its supply voltage
+42q|Modify the software
+43q|Add more capacitors
+44q|DSP hardware allows programmable operations through software.
+45q|What helped DSP spread into PCs and industry?
+46q|Low-cost digital signal processors
+47q|The end of analogue signals
+48q|Larger capacitors
+49q|A ban on analogue filters
+50q|Cheap processors led to plug-in DSP boards and tools.
+51q|In medicine, DSP is widely used to analyse which signals?
+52q|Radar
+53q|Seismic
+54q|Sonar
+55q|ECG
+56q|DSP systems record, analyse and interpret ECG signals.
+# 02-the-dsp-signal-chain
+57|An analogue system takes an analogue signal in and gives an analogue signal out. A DSP system does the same job, but does the processing on numbers in the middle.
+58|The analogue way
+59|In an analogue system, the input is `x(t) = s(t) + n(t)`.
+60|An analogue signal processor, for example a **low-pass filter** (it keeps low frequencies and cuts high ones), gives an output `ŝ(t) ≈ s(t)`. The hat means "estimate".
+61|The digital way
+62|A digital system is an alternative way to process the analogue signal.
+63|`xa(t)` is the low-pass filtered signal. `x[n]` and `s[n]` are **discrete-time** signals. The sampling frequency is `fs = 1/T`, where `T` is the sampling period.
+64|Click a block to see its function.
+65|Anti-aliasing filter
+66|Limits the band of the analogue input before digitising, to reduce aliasing.
+67|A/D converter
+68|Converts the analogue input into a digital signal by sampling (`fs = 1/T`).
+69|Digital signal processor
+70|The heart of the system. Processes the digital signal by pre-defined rules.
+71|D/A converter
+72|Converts the digital signal back to analogue by interpolating (filling in between the samples).
+73|Reconstruction filter
+74|Smooths the D/A output and removes unwanted high frequencies.
+75|The response sketched for both the anti-aliasing and the reconstruction filter.
+76|What each block does
+77|Block
+78|Function
+79|Anti-aliasing filter (cutoff `fc = fs/2`)
+80|Limits the band of the analogue input before digitising, to reduce **aliasing** (see "Aliasing and Nyquist").
+81|Analogue-to-digital (A/D) converter
+82|Digital-to-analogue (D/A) converter
+83|Converts the digital signal back to analogue by **interpolating** (filling in between the samples).
+84|Reconstruction filter (cutoff `fc = fs/2`)
+85|Smooths the D/A output and removes unwanted high frequencies. It is the same as the pre-filter.
+86|Inside the processor
+87|The processor may run one of many DSP algorithms. For example, a digital low-pass filter maps the input `x[n]` to the output `s[n]`.
+88|Note: the notes number both the analogue block diagram and the digital one "Figure 2.1".
+89|Low-pass filter
+90|A filter that keeps low frequencies and reduces high ones.
+91|The analogue pre-filter in front of the A/D converter.
+92|Turns an analogue signal into a digital one.
+93|Turns a digital signal into an analogue one.
+94|The analogue filter after the D/A converter.
+95q|Which block comes directly before the A/D converter?
+96q|The signal is band-limited before it is digitised.
+97q|What is the cutoff frequency of the anti-aliasing filter in this chain?
+98q|Table 2.1 gives `fc = fs/2`.
+99q|In `x(t) = s(t) + n(t)`, what is `n(t)`?
+100q|The sample number
+101q|The desired signal
+102q|The noise
+103q|The filter output
+104q|`s(t)` is the desired signal and `n(t)` is the noise added to it.
+105q|What does the reconstruction filter do?
+106q|Samples the signal
+107q|Smooths the D/A output and removes unwanted high frequencies
+108q|Encodes samples into bits
+109q|Runs the DSP algorithm
+110q|It is the last block and cleans up the staircase from the D/A converter.
+# 03-sample-quantise-encode
+111|Before any DSP algorithm can run, the signal must be in digital form. The A/D converter does this in three steps.
+112|The three steps
+113|**Sample.** The band-limited signal is sampled. This gives a discrete-time signal.
+114|**Quantise.** The amplitude of each sample is rounded to one of `2^B` levels. `B` is the number of bits used for one sample.
+115|**Encode.** Each level is written as a binary word `B` bits long.
+116|Sample
+117|Quantise
+118|Encode
+119|Sample and hold
+120|The first block is **sample and hold (S/H)**. It takes a snapshot of the analogue signal every `T` seconds. Then it holds that value constant for `T` seconds, until the next snapshot.
+121|Sample and hold output, the analogue signal and the quantisation levels.
+122|A 3-bit example
+123|With `B = 3` there are `2^3 = 8` levels, numbered 0 to 7. In the table, MSB is the most significant bit and LSB is the least significant bit.
+124|Takes a value every `T` seconds and holds it until the next one.
+125|Quantisation
+126|Assigning each sample to one of a fixed set of levels.
+127|Encoding
+128|Writing each level as a binary word.
+129|Number of bits per sample.
+130q|What is the correct order of the A/D steps?
+131q|Quantise, sample, encode
+132q|Encode, sample, quantise
+133q|Sample, quantise, encode
+134q|Sample, encode, quantise
+135q|You first pick the times, then the levels, then write the levels in bits.
+136q|How many levels does a `B`-bit quantiser have?
+137q|`B` bits can form `2^B` different words.
+138q|What does the sample and hold block do between two snapshots?
+139q|Follows the analogue signal exactly
+140q|Holds the last value constant
+141q|Sets the output to zero
+142q|Doubles the last value
+143q|It holds the value for `T` seconds until the next snapshot.
+144q|With 3 bits, what is the code for level 5?
+145q|5 in 3-bit binary is `101`.
+# 04-quantiser-types-and-codes
+146|A quantiser is a staircase. The analogue value goes in along the horizontal axis, and a fixed level comes out on the vertical axis.
+147|Two types of quantiser
+148|**Mid-riser:** used when the number of levels `L` is even. There is no output level at zero. The staircase has a jump (a riser) at zero input. The outputs are `±Δ/2`, `±3Δ/2`, `±5Δ/2`, …
+149|**Mid-tread:** there is an output level at zero. The staircase has a flat step (a tread) around zero. The outputs are `0`, `±Δ`, `±2Δ`, …
+150|Here `Δ` is the step size. If nothing is mentioned, assume **mid-tread**.
+151|Note: the figure in the notes labels the mid-tread case "L = odd", but its drawing uses 8 three-bit codes, which is an even number of levels.
+152|Riser: jumps at zero. Tread: flat at zero.
+153|A bipolar 4-bit converter
+154|**Bipolar** means the input can be positive or negative. A 4-bit A/D converter can use **two's complement** codes. The first bit is 0 for positive values and 1 for negative values. This is the middle part of its linear (equal-step) staircase.
+155|The figure shows levels -5 to 5 only. It does not print the code for level 0; `0000` is added here.
+156|The first bit of each code is the sign: **0** positive, **1** negative.
+157|Mid-riser
+158|A quantiser with a jump at zero input and no zero output.
+159|Mid-tread
+160|A quantiser with a flat step at zero, so zero is an output.
+161|Bipolar
+162|Handles both positive and negative inputs.
+163|Two's complement
+164|A binary code for signed whole numbers.
+165q|Which quantiser has an output level of exactly zero?
+166q|Neither type
+167q|Only a 1-bit mid-riser
+168q|A mid-tread quantiser has a flat step around zero.
+169q|No quantiser type is mentioned in a question. Which do you assume?
+170q|Logarithmic
+171q|Unipolar
+172q|The notes say to assume mid-tread.
+173q|In the 4-bit two's complement converter, what is the code for -3?
+174q|The figure shows `1101` for level -3.
+175q|In these two's complement codes, what does a first bit of 1 tell you?
+176q|The value is positive
+177q|The value is zero
+178q|The value is negative
+179q|The value is out of range
+180q|Negative levels start with 1.
+# 05-step-size-and-error
+181|Quantisation assigns each sample to one of `2^B` values. This introduces an error that cannot be removed.
+182|Step size
+183|The gap between two levels is the **quantisation step size**, or **resolution**, `ΔV`.
+184|The approximation holds when `B` is large (say more than 10 bits). The step is also the value of one **least significant bit (LSB)**.
+185|If the voltage goes from `-mp` to `mp` and there are `L` levels, the step is drawn as `2mp / L`.
+186|For a sine wave of amplitude `A`, the peak-to-peak value is `2A`, so `ΔV ≈ 2A / 2^B`.
+187|A 12-bit bipolar A/D converter has an input range of ±10 V.
+188|Move the slider to change `B` for a ±10 V range (dashed: input, solid: rounded to the nearest level).
+189|Quantisation error
+190|The **quantisation error** is the actual amplitude minus the quantised amplitude.
+191|A sample is rounded up or down to the nearest level, so the error is at most half a step:
+192|It is normally assumed to be random and **uniformly distributed** (every value in the range is equally likely) with zero mean.
+193|Note: a box in the notes writes "e = ΔV/2". That is the largest size of the error, not the error of every sample.
+194|Sketch: input, A/D output and the small saw-tooth error trace.
+195|Resolution `ΔV`
+196|The gap between neighbouring levels.
+197|LSB
+198|Least significant bit; one LSB is worth one step.
+199|Peak-to-peak
+200|The distance from the lowest value to the highest.
+201q|Which formula gives the step size of a `B`-bit converter with peak-to-peak range `V`?
+202q|The range is divided into `2^B - 1` gaps.
+203q|A 12-bit converter covers ±10 V. What is its resolution?
+204q|About 4.9 mV
+205q|About 2.4 mV
+206q|About 9.8 mV
+207q|About 1.7 V
+208q|`20 / 4095` V is about 4.9 mV.
+209q|What is the largest size of the quantisation error when samples are rounded to the nearest level?
+210q|No sample is more than half a step from a level.
+211q|(added example) The actual amplitude is 2.37 V and the quantised amplitude is 2.40 V. What is `e[n]`?
+# 06-quantisation-noise-and-sqnr
+212|The quantisation error acts like noise added to your signal. You can measure how strong it is.
+213|Noise power
+214|The error is uniform between `-ΔV/2` and `ΔV/2`. So its **probability density function** (how likely each value is) is flat: `P(e) = 1/ΔV`.
+215|The noise power, or **variance** `σe²`, is:
+216|This is for **uniform quantisation**, where all steps have the same size.
+217|SQNR
+218|The **signal-to-quantisation noise ratio (SQNR)** is signal power divided by noise power.
+219|`log` here is base 10, and `dB` means decibels.
+220|(added example) If `Pin = 1` and `PN = 0.01`, then SQNR is `10 log 100 = 20 dB`.
+221|In terms of range and levels
+222|The **dynamic range** of the signal is `R = max x[n] - min x[n]`. With `L` levels, `ΔV = R / L`. Put this into `ΔV²/12`:
+223|<span class="tok"><b>10 log Pin</b><small>signal power</small></span> <span class="tok hl"><b>+ 20 log L</b><small>more levels help</small></span> <span class="tok"><b>+ 10 log 12</b><small>from the noise formula</small></span> <span class="tok"><b>- 20 log R</b><small>wider range</small></span>
+224|Variance `σe²`
+225|The noise power of the zero-mean error, `ΔV²/12`.
+226|Uniform quantisation
+227|All steps have equal size.
+228|Signal power divided by quantisation noise power.
+229|Dynamic range `R`
+230|Largest sample minus smallest sample.
+231q|What is the noise power of a uniform quantiser with step `ΔV`?
+232q|Integrating `e²/ΔV` over `±ΔV/2` gives `ΔV²/12`.
+233q|What is SQNR?
+234q|Signal power divided by quantisation noise power
+235q|Noise power divided by signal power
+236q|Signal power minus noise power
+237q|Step size divided by range
+238q|If the step size `ΔV` is halved, what happens to the noise power?
+239q|It is halved
+240q|It doubles
+241q|It stays the same
+242q|It becomes one quarter
+243q|Noise power depends on `ΔV²`.
+244q|(added example) A signal runs from -3 to 5. What is its dynamic range `R`?
+# 07-six-decibels-per-bit
+245|For a sine wave input, SQNR depends only on the number of bits.
+246|The derivation
+247|A sine wave of amplitude `A` has average power `A²/2` (its rms value `A/√2`, squared). Its step size is `ΔV ≈ 2A/2^B`.
+248|What it means
+249|SQNR rises with `B`. Each extra bit adds about 6 dB. In many DSP applications, an A/D resolution of 12 to 16 bits is adequate.
+250|Typical values
+251|Bits
+252|Levels
+253|From `6.02B + 1.76`
+254|Printed in the notes
+255|Note: the table in the notes does not exactly match the formula. The third column is calculated from the formula.
+256|One more bit: about 6 dB more.
+257|rms value
+258|Root mean square; for a sine wave, `A/√2`.
+259|Decibel (dB)
+260|A logarithmic unit for ratios; `10 log` of a power ratio.
+261q|Which formula gives the SQNR for a sine wave input?
+262q|The derivation gives `10 log(1.5 × 2^(2B))`.
+263q|About how much does SQNR rise when you add one bit?
+264q|The coefficient of `B` is 6.02.
+265q|What is the average power of a sine wave with amplitude `A`?
+266q|It is the square of the rms value `A/√2`.
+267q|What A/D resolution is adequate in many DSP applications?
+268q|2 to 4 bits
+269q|6 to 8 bits
+270q|12 to 16 bits
+271q|48 to 64 bits
+272q|The notes give 12 to 16 bits.
+# 08-measure-a-quantiser
+273|This lab practises L3, L5, L6 and L7.
+274|You will size a converter and then do the chapter exercise: prove the general SQNR formula and use it for a cosine input.
+275|Numbers with units for A and C, four 3-bit words for B, and two short derivations for D.
+276|Note: the solution on this page is **not from the lecture notes**. The notes give exercise D without an answer, and parts B and C are added examples. The answers are worked out from the chapter formulas.
+277q|For A, find `ΔV`, the largest error size and the noise power `ΔV²/12`.
+278q|For B, write the 3-bit binary code of each level.
+279q|For C, find the SQNR.
+280q|For D, prove the first formula.
+281q|For D, use it to reach `6.02B + 1.76`.
+282q|Start D with `SQNR = 10 log (Ps / (ΔV²/12))` and `ΔV = R/L`.
+283q|For the cosine, `Ps = A²/2`, `R = 2A` and `L = 2^B`.
+284q|The amplitude `A` cancels, so the result depends only on the number of bits. Not from the lecture notes: the notes give the exercise without an answer, so this solution is worked out from the chapter formulas.
+# 09-the-fourier-transform
+285|To understand sampling, you need to see a signal by its frequencies. The **Fourier transform (FT)** moves a signal between the **time domain** and the **frequency domain**.
+286|The transform pair
+287|Most signals of practical importance are non-periodic (they do not repeat). For them:
+288|The FT turns `x(t)` into `X(ω)`. The inverse Fourier transform (IFT) turns `X(ω)` back into `x(t)`.
+289|Fourier coefficients
+290|A periodic signal can be written as a sum of cosines and sines (a Fourier series). Here `T` is the period of the signal, not a sampling period.
+291|A rectangular pulse
+292|Let `x(t) = A` for `-τ/2 ≤ t ≤ τ/2`, and 0 elsewhere.
+293|The shape `sin x / x` is called the **sinc function**. The result is a continuous function of frequency. It crosses zero at `ω = ±2π/τ`, `±4π/τ`, …
+294|A pulse in time is a sinc in frequency.
+295|Fourier transform
+296|Turns a time signal into its frequency representation.
+297|Inverse Fourier transform
+298|Turns the frequency representation back into the time signal.
+299|Spectrum
+300|The frequency representation of a signal.
+301|Sinc function
+302|The shape `sin x / x`.
+303q|Which is the Fourier transform?
+304q|The forward transform integrates over time with a negative exponent.
+305q|What does the inverse Fourier transform give you?
+306q|`x(t)` from `X(ω)`
+307q|`X(ω)` from `x(t)`
+308q|The sampling frequency
+309q|The quantisation error
+310q|It goes from the frequency domain back to the time domain.
+311q|What shape is the transform of a rectangular pulse?
+312q|Another rectangle
+313q|A sinc function
+314q|A single impulse
+315q|A straight line
+316q|The result is `Aτ sin(ωτ/2)/(ωτ/2)`.
+317q|(added example) For a pulse with `A = 2` and `τ = 3`, what is the value at `ω = 0`?
+318q|The peak of the sinc is `Aτ = 6`.
+# 10-common-transform-pairs
+319|A few transforms come up again and again.
+320|The unit impulse
+321|An impulse contains every frequency equally.
+322|A complex exponential
+323|This uses `∫ e^(jωt) dt = 2πδ(ω)` and `δ(ω - ω1) = δ(ω1 - ω)`. The spectrum is one impulse of size `2π` at `ω1`.
+324|A cosine
+325|Two impulses of size `π`, at `+ω1` and `-ω1`.
+326|A decaying exponential
+327|Here `u(t)` is the unit step and `a > 0`.
+328|`|X(ω)|` is the **magnitude** and `arg X(ω)` is the **phase**.
+329|Signal
+330|Transform
+331|Magnitude
+332|The size of `X(ω)`.
+333|Phase
+334|The angle of `X(ω)`.
+335|Complex exponential
+336|`e^(jω1t)`, a rotation at one frequency.
+337q|What is the Fourier transform of `δ(t)`?
+338q|The impulse picks out the value of `e^(-jωt)` at `t = 0`, which is 1.
+339q|What is the spectrum of `cos ω1t`?
+340q|One impulse of size `2π` at `ω1`
+341q|A flat line
+342q|Impulses of size `π` at `+ω1` and `-ω1`
+343q|A cosine is the average of two complex exponentials.
+344q|What is the transform of `e^(jω1t)`?
+345q|It has a single frequency, `ω1`.
+346q|What is the phase of `1/(a + jω)`?
+347q|The denominator has angle `arctan(ω/a)`, and dividing makes it negative.
+# 11-practise-fourier-transforms
+348|This lab practises L9 and L10.
+349|Apply the chapter results to three signals. You do not need to integrate again.
+350|A sinc formula with two numbers, a pair of impulses, and one magnitude with one angle.
+351q|For A, write `X(ω)`, its value at `ω = 0` and its first zero crossings.
+352q|For B, write `X(ω)` and say where its impulses are.
+353q|For C, find the magnitude and phase at `ω = 4`.
+354q|A uses `Aτ sin(ωτ/2)/(ωτ/2)`. In B, read `ω1` from the signal.
+355q|For C, `|X| = 1/(a² + ω²)^(1/2)` and `arg X = -arctan(ω/a)` with `a = 3`.
+356q|Each answer is the standard pair with the numbers put in.
+# 12-spectrum-of-a-sampled-signal
+357|Sample `x(t)` every `T` seconds and you get `x[n]`. What happens to its spectrum?
+358|Two frequencies
+359|`X(ω)` is the analogue spectrum. `X(θ)` is the digital spectrum. `fa` is the analogue frequency in Hz.
+360|The DTFT pair
+361|For discrete-time signals you use the **Discrete-Time Fourier Transform (DTFT)**.
+362|Ideal sampling
+363|Multiply the analogue signal `xa(t)` by a **periodic impulse train** `p(t)`: unit impulses every `T` seconds. You get impulses whose sizes match the signal at the sampling instants.
+364|Multiplication in time becomes **convolution** (a sliding combination) of the spectra. The spectrum of the impulse train is also a train of impulses, of size `1/T`, every `fs`.
+365|**In time:** signal × impulse train = samples.
+366|**In frequency:** spectrum * impulses = repeated spectrum.
+367|* (convolution)
+368|Sample in time, repeat in frequency.
+369|The result
+370|Using the inverse transforms in continuous and discrete time, you can show (see tutorial 2):
+371|So the spectrum of the sampled signal is **copies** of the analogue spectrum, scaled by `1/T`, at every multiple of `fs = 1/T` (that is, `ωs = 2π/T`).
+372|Digital frequency `θ`
+373|DTFT
+374|The Fourier transform for discrete-time signals.
+375|Impulse train
+376|Unit impulses spaced `T` apart.
+377|Convolution
+378|The operation on spectra that matches multiplication in time.
+379q|What does the spectrum of a sampled signal look like?
+380q|The analogue spectrum, unchanged and appearing once
+381q|Copies of the analogue spectrum at multiples of `fs`
+382q|A single impulse at `fs`
+383q|Sampling repeats the spectrum every `fs`.
+384q|What are analogue signal and impulse train combined with in the time domain?
+385q|Multiplication
+386q|Addition
+387q|Subtraction
+388q|Division
+389q|Ideal sampling multiplies them; their spectra are convolved.
+390q|Over what range of `θ` is the inverse DTFT integral taken?
+391q|The pair is given with `-π ≤ θ ≤ π`.
+392q|By what factor are the copies scaled?
+# 13-aliasing-and-nyquist
+393|**Aliasing** happens when you sample too slowly to capture the changes in a signal. If it happens, the original signal cannot be recovered.
+394|The sampling theorem
+395|The **Nyquist sampling theorem** says the sampling frequency `fs` should be at least twice the highest frequency `fc` in the signal.
+396|(Here `fc` is the highest frequency in the signal.)
+397|Case 1, the theorem holds
+398|`X(ω) = 0` for `|ω| ≥ π/T` (that is, `|f| ≥ fs/2`). The copies sit side by side without overlapping. The digital spectrum is the same as the analogue spectrum (height `A/T` instead of `A`) and repeats every `fs`.
+399|`f0` is a frequency in the fundamental region. Each `fk` is its copy outside that region.
+400|Figure 2.6 puts the `θ` and `f` scales together:
+401|Case 2, the copies overlap
+402|Now the signal goes up to `ω = 3π/(2T)`, which is above `π/T`. The copy centred on `fs` **folds over** into the base band. The overlap is aliasing.
+403|To avoid it, the analogue signal must be band-limited:
+404|Note: the caption of Figure 2.7 says the highest frequency is "larger than the sampling frequency". In the figure it is larger than **half** the sampling frequency.
+405|(added) Try it: the highest frequency here is 3 kHz. Move `fs` and watch the copies.
+406|Remember
+407|`fs/2` corresponds to `θ = π`.
+408|`fs/2` is the highest frequency that can be represented uniquely with sampling rate `fs`.
+409|`fs/2` is called the **folding frequency**.
+410|Aliasing
+411|Frequencies folding into other frequencies because of slow sampling.
+412|Folding frequency
+413|Fundamental region
+414|Band-limited
+415|No content above a certain frequency.
+416q|When does aliasing occur?
+417q|When the sampling rate is too low for the signal
+418q|When the sampling rate is very high
+419q|When the signal is quantised with many bits
+420q|When a filter removes high frequencies
+421q|The spectrum copies overlap.
+422q|What is `fs/2` called?
+423q|Nyquist period
+424q|Digital frequency
+425q|Bit rate
+426q|Frequencies above it fold back.
+427q|What value of `θ` corresponds to `f = fs/2`?
+428q|(added example) A signal has highest frequency 4 kHz. Which sampling rate causes aliasing?
+429q|8.5 kHz
+430q|10 kHz
+431q|16 kHz
+432q|6 kHz
+433q|6 kHz is below `2 × 4 = 8` kHz.
+# 14-find-the-nyquist-rate
+434|The **Nyquist rate** is twice the highest frequency in a signal: `fN = 2 fmax`.
+435|Each frequency is the number in front of `t` divided by `2π`.
+436|A second example
+437|Sampling exactly at the Nyquist rate
+438|Take `x(t) = 10 sin 300πt` and `fs = 300 Hz`.
+439|You sample at the zero crossings and miss the signal completely.
+440|All samples are zero.
+441|Now give the sine a phase `φ`:
+442|So if `φ` is not 0 or `π`, the samples are not all zero.
+443|Note: the notes end this example with "If θ = 0 or θ = π, … are not all zero". The equations show the opposite: when the phase `φ` is 0 or `π`, all samples are zero.
+444|Nyquist rate
+445|Highest frequency in the signal.
+446|Phase `φ`
+447|A shift of a sinusoid.
+448q|What is the Nyquist rate of `3 cos 50πt + 10 sin 300πt - cos 100πt`?
+449q|The highest frequency is 150 Hz.
+450q|What frequency does `cos(12000πt)` have?
+451q|12 kHz
+452q|24 kHz
+453q|3 kHz
+454q|You sample `10 sin 300πt` at 300 Hz, starting at `t = 0`. What are the samples?
+455q|All zero
+456q|All 10
+457q|Alternating 10 and -10
+458q|The same as the original curve
+459q|Every sample lands on `sin(πn) = 0`.
+460q|(added example) With phase `φ = π/2` at the same sampling rate, what are the samples?
+461q|All 5
+# 15-find-aliased-frequencies
+462|Sample this signal at only `fs = 5 kHz`, well below its Nyquist rate of 12 kHz.
+463|Method 1, simplify the angles
+464|Adding or removing a whole number of turns (`2πn`) does not change a sample.
+465|Method 2, move each frequency
+466|Subtract a whole multiple of `fs` until the result lies between `-fs/2` and `fs/2`:
+467|Both methods give the same `x[n]`.
+468|Original
+469|After sampling
+470|1 kHz cos, amplitude 3
+471|1 kHz
+472|3 kHz sin, amplitude 5
+473|-2 kHz
+474|6 kHz cos, amplitude 10
+475|What you get back
+476|With ideal interpolation, only the 1 kHz and 2 kHz parts exist:
+477|This is different from `x(t)`. The low sampling rate caused aliasing and distorted the signal.
+478|Aliased frequency
+479|The frequency in the fundamental region that a high frequency turns into.
+480|Ideal interpolation
+481|Perfect rebuilding of a signal from its samples.
+482q|Which formula finds the aliased frequency?
+483q|Subtract whole multiples of `fs` until the result is in the fundamental region.
+484q|With `fs = 5 kHz`, what does 3 kHz become?
+485q|8 kHz
+486q|In the example, why do the 3 and 10 amplitudes add to 13?
+487q|The 6 kHz cosine aliases to 1 kHz, the same frequency as the first cosine
+488q|Quantisation adds them
+489q|Every sampled amplitude is added together
+490q|The 3 kHz sine aliases to 1 kHz
+491q|Two cosines at the same frequency combine: `3 + 10 = 13`.
+492q|(added example) `fs = 8 kHz` and a tone is at 5 kHz. What is its aliased frequency?
+493q|5 kHz
+494q|13 kHz
+495q|-3 kHz
+496q|`5 - 8 = -3` kHz.
+# 16-sketch-aliased-spectra
+497|To sketch a digital spectrum, place copies of the analogue spectrum every `fs`. Where copies overlap, you have aliasing. Then label the axis with `θ`, where `f = fs` sits at `θ = 2π`.
+498|Example 1, overlapping triangle
+499|`|X(f)|` is a triangle with peak 1 at 0, reaching zero at ±3 kHz. Sample at `fs = 2 kHz`.
+500|Copies of height `1/T` are centred at 0, ±2 kHz, ±4 kHz, …
+501|Each copy is 3 kHz wide on each side, so neighbours overlap heavily.
+502|The combined spectrum is a zigzag that peaks at `θ = 0, ±2π` and dips at `θ = ±π`.
+503|Note: the figure in the notes marks `1/T` at the peak. `1/T` is the height of one copy. (added explanation) If the overlapping copies add directly, the peaks reach `5/(3T)` and the dips `4/(3T)`.
+504|Example 2, a band-pass signal
+505|The signal lives only between 2 and 3 kHz. Sample at `fs = 2 kHz`.
+506|The positive band lands on 0 to 1 kHz. The negative band lands on -1 to 0 kHz. Together they make a triangle of height `A/T` at `θ = 0`, falling to zero at `θ = ±π`. It repeats every `2π`. Here `A` is the value at `|f| = 2` (so `A = 1`). These copies do not overlap.
+507|Shaded pieces come from the negative band.
+508|The steps
+509|Draw the analogue spectrum.
+510|Shift it by every multiple `k fs`.
+511|Scale by `1/T`.
+512|Add where copies overlap.
+513|Mark `θ`: `fs/2` is `π`.
+514|Band-pass signal
+515|A signal whose content sits in a band away from zero.
+516|Digital spectrum
+517|`|X(θ)|`, the spectrum of the sampled signal.
+518q|How far apart are the spectrum copies?
+519q|A copy appears at every multiple of `fs`.
+520q|With `fs = 2 kHz`, what is `θ` at `f = 1 kHz`?
+521q|1 kHz is `fs/2`.
+522q|In example 2 with `k = 1`, where does 3 kHz land?
+523q|-1 kHz
+524q|0 kHz
+525q|`3 - 2 = 1` kHz.
+526q|In example 1, why is there aliasing?
+527q|The signal reaches 3 kHz, above `fs/2 = 1` kHz
+528q|The peak height is 1
+529q|The spectrum is symmetric
+530q|The signal is below 1 kHz
+531q|Content above the folding frequency overlaps with neighbouring copies.
+# 17-solve-aliasing-problems
+532|This lab practises L13, L14, L15 and L16.
+533|This is the chapter exercise. You have to work out the sampling rate from the bit rate first.
+534|A sampling rate, two digital frequencies and a two-term expression for `x[n]`.
+535|Note: the solution on this page is **not from the lecture notes**. The notes give the exercise without an answer. This solution follows the chapter method.
+536q|Find the number of bits per sample and the sampling frequency `fs`.
+537q|Find the Nyquist rate of `x(t)`. Is there aliasing?
+538q|Find the frequencies in the discrete-time signal `x[n]`.
+539q|Write `x[n]`.
+540q|`1024 = 2^B`, and bit rate = `fs × B`.
+541q|Any frequency above `fs/2` must be moved with `f0 = fk - k fs`.
+542q|The 900 Hz tone appears as 100 Hz. Its sign does not matter for a cosine, because `cos(-a) = cos(a)`. Not from the lecture notes: the notes give the exercise without an answer, so this solution follows the chapter method.
+# 18-digital-to-analogue
+543|After processing, you often need an analogue signal again, for example to drive a loudspeaker or sound an alarm. That is the job of **digital-to-analogue (D/A) conversion**, also called signal recovery.
+544|The chain
+545|The low-pass filter is the **reconstruction** or **smoothing** filter.
+546|A **register** (a small store) buffers the input of the D/A. It keeps the output the same until the next digital value arrives.
+547|The staircase
+548|The inputs to the D/A are a series of impulses. Each one is held for `T` seconds, so the output has a staircase shape. A D/A that does this is called a **zero-order hold**.
+549|The output approximates the analogue signal by rectangular pulses. Each pulse has the height of the matching signal value.
+550|D/A converter (DAC)
+551|Turns digital values into an analogue signal.
+552|Register
+553|Holds the current digital input.
+554|Zero-order hold
+555|Holds each value constant for `T` seconds.
+556q|What shape is the output of a zero-order hold D/A converter?
+557q|A smooth sine
+558q|A series of thin impulses
+559q|A triangle wave
+560q|A staircase
+561q|Each value is held for `T` seconds.
+562q|Why is a register used at the D/A input?
+563q|To keep the output the same until the next digital input
+564q|To remove high frequencies
+565q|To sample the analogue signal
+566q|To add noise
+567q|It buffers the input.
+568q|How long is each value held?
+569q|`fs` seconds
+570q|`2T` seconds
+571q|`T` seconds
+572q|Forever
+573q|One sampling period.
+574q|What follows the D/A converter in the chain?
+575q|An anti-aliasing filter and an A/D converter
+576q|A low-pass reconstruction filter
+577q|A quantiser
+578q|An encoder
+579q|It smooths the staircase.
+# 19-aperture-distortion
+580|Holding each value changes the spectrum of the signal. To see how, look at one held pulse.
+581|One pulse
+582|The magnitude has a `|sin x / x|` shape with `x = ωT/2`. It is zero at `ω = ±2π/T, ±4π/T, …`
+583|Note: the notes print `T/2` in front of this expression and at the peak of Figure 2.9. The integral gives `T`.
+584|The effect
+585|The output spectrum is multiplied by `sin x / x`. This acts like a low-pass filter and strongly reduces high frequencies. It is an amplitude distortion called **`sin x / x` distortion** or **aperture distortion**. It is caused by the holding action.
+586|At `fs/2` the gain has fallen by about 4 dB. The notes call this an average error of about 36.4%.
+587|(added explanation) At `f = fs/2`, `x = π/2`, so the gain is `2/π ≈ 0.64`. The loss of about 36% is the value at this frequency.
+588|The fix
+589|Use **equalisation**. Before converting to analogue, pass the signal through a **digital filter** whose amplitude response has the shape `x / sin x`. It boosts what the hold will reduce.
+590|Added sketch: the hold, the correcting filter and their product.
+591|Aperture distortion
+592|The `sin x / x` amplitude loss caused by the hold.
+593|Equalisation
+594|Applying the opposite shape to cancel a distortion.
+595q|What causes `sin x / x` distortion?
+596q|Quantisation rounding
+597q|Aliasing in the A/D converter
+598q|The holding action of the DAC
+599q|The register losing bits
+600q|Each rectangular pulse has a sinc-shaped spectrum.
+601q|About how much has the gain fallen at `fs/2`?
+602q|The function falls to about 4 dB below its value at zero.
+603q|What shape should the correcting digital filter have?
+604q|It is the inverse of the distortion.
+605q|In `sin x / x` here, what is `x`?
+606q|The notes define `x = ωT/2`.
+# 20-the-reconstruction-filter
+607|The D/A output still is not the signal you want.
+608|What is left over
+609|The D/A output contains the wanted frequencies, plus unwanted high frequencies at multiples of the sampling frequency.
+610|The job of the filter
+611|The output filter smooths out the steps and so removes the unwanted high frequencies. It is called the **reconstruction filter** or **anti-imaging filter**. In general, its requirements are similar to those of the anti-aliasing filter.
+612|The two filters
+613|Filter
+614|Where
+615|Job
+616|Anti-aliasing
+617|Before the A/D
+618|Band-limits the input to reduce aliasing.
+619|Reconstruction (anti-imaging)
+620|After the D/A
+621|Smooths the steps and removes high frequencies.
+622|Image
+623|An unwanted spectrum copy at a multiple of `fs`.
+624|Anti-imaging filter
+625|Another name for the reconstruction filter.
+626q|Where do the unwanted components in the D/A output appear?
+627q|At multiples of the sampling frequency
+628q|Only at 0 Hz
+629q|Only below the signal band
+630q|At multiples of the bit count
+631q|Copies of the spectrum appear around multiples of `fs`.
+632q|What kind of filter is the reconstruction filter?
+633q|High-pass
+634q|Low-pass
+635q|An all-pass filter
+636q|It keeps the wanted low frequencies and removes the high ones.
+637q|Which filter has similar requirements to the reconstruction filter?
+638q|The `x / sin x` digital filter
+639q|A high-pass filter
+640q|The sample and hold
+641q|The anti-aliasing filter
+642q|The notes say their requirements are similar in general.
+643q|What does the filter do to the steps of the D/A output?
+644q|Makes them sharper
+645q|Counts them
+646q|Smooths them out
+647q|Doubles their height
+648q|Removing high frequencies smooths the staircase.
+# 21-calculate-bit-rates
+649|**Bit rate** is the number of bits produced or carried each second.
+650|Three examples
+651|Note: the diagram for (a) in the notes says `fs = 8,000 kHz`. It should be 8,000 Hz.
+652|System
+653|12-bit A/D
+654|96 kbit/s
+655|Telephone PCM
+656|64 kbit/s
+657|Audio CD
+658|44.1 kHz
+659|705.6 kbit/s
+660|CD playback chain:
+661|CD reader
+662|16-bit D/A
+663|Amplifier
+664|Speaker
+665|By the end of this chapter you should know:
+666|The block diagram from analogue to digital and back, and what each block does.
+667|Amplitude quantisation, quantisation error, and how to calculate SQNR.
+668|The Fourier transform and its inverse.
+669|The link between analogue and digital spectra after sampling.
+670|The DTFT and its inverse.
+671|The sampling theorem and the Nyquist frequency.
+672|How to show aliasing with sketched magnitude spectra.
+673|D/A conversion and the role of the reconstruction filter.
+674|Aliased frequencies: `f0 = fk - k fs`, where `fk` is a frequency outside the Nyquist frequency.
+675|Bits per second.
+676|PCM
+677|Pulse Code Modulation: sending samples as binary codes.
+678q|How do you find the bit rate?
+679q|Each of the `fs` samples per second carries that many bits.
+680q|What is the bit rate of telephone PCM in the example?
+681q|64,000 bits/s
+682q|8,000 bits/s
+683q|96,000 bits/s
+684q|3,400 bits/s
+685q|Above what frequency are telephone speech components removed?
+686q|3.4 kHz
+687q|20 kHz
+688q|Speech is filtered to 0–3.4 kHz before sampling at 8 kHz.
+689q|(added example) A 10-bit converter samples at 2 kHz. What is the bit rate?
+690q|2,000 bits/s
+691q|200 bits/s
+692q|2,010 bits/s
+693q|20,000 bits/s
+# 22-recover-the-signal
+694|This lab practises L18, L19, L20 and L21.
+695|You follow a digital signal on its way out to a loudspeaker, then check how many bits it needs.
+696|A list of five held values, four gains, one bit rate, one bit count and the name of a filter.
+697q|For A, give the zero-order hold output `ŷ(t)` for each time interval.
+698q|For B, find the gain `sin x / x` at both frequencies, with `x = ωT/2 = πf/fs`.
+699q|For B, find the gain the correcting filter needs at both frequencies.
+700q|For C, find the bit rate.
+701q|For D, find the number of bits.
+702q|Say which filter removes the steps from `ŷ(t)`.
+703q|Each value lasts from `nT` to `(n+1)T`.
+704q|`x` is `π/4` at 2 kHz and `π/2` at 4 kHz. The correcting gain is `1` divided by the hold gain.
+705q|The hold loses more as the frequency rises, so the correcting filter must boost more there.
+# index
+706|Ch2 · Digital Signal Processing
+707|Digital Signal Processing Fundamentals
+708|This chapter follows a signal through a digital signal processing system: filter it, sample it, quantise it, process it and turn it back into an analogue signal. It also covers the Fourier transform, the spectrum of a sampled signal and aliasing. After it, you can calculate quantisation noise, choose a sampling rate, find aliased frequencies and explain how a signal is recovered.
+709|Source: the lecture notes prepared by Professor Eliathamby Ambikairajah (UNSW), modified and delivered by Dr. T. Thiruvaran. The contents page lists a "Problem Sheet 2", but it is not in the PDF, so it is not included here.

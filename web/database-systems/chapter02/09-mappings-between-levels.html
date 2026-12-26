@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L9 Mappings Between Levels · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="09-mappings-between-levels">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>The three levels describe the same data in different ways. The DBMS needs a way to move between them.</p>
+
+<h2>What a mapping does</h2>
+<p><strong>Mappings</strong> among the schema levels transform requests and data. There are two:</p>
+<ul>
+<li>the <strong>external/conceptual</strong> mapping,</li>
+<li>the <strong>conceptual/internal</strong> mapping.</li>
+</ul>
+
+<h2>Going down and coming back</h2>
+<p>A program refers to an external schema. The DBMS maps its request down to the internal schema to run it.</p>
+<p>The data found at the internal level is then reformatted to match the user's external view. For example, the results of an SQL query are formatted for display in a Web page.</p>
+
+<ol class="steps" aria-label="A request through the three levels">
+<li>Program asks using an external view</li>
+<li>DBMS maps to conceptual schema</li>
+<li>DBMS maps to internal schema and runs it</li>
+<li>Data is read</li>
+<li>Data is reformatted to the external view</li>
+</ol>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Mapping</td><td>A translation of requests and data between two schema levels</td></tr>
+<tr><td>External view</td><td>The data as one group of users sees it</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Why are mappings needed?","options":["To transform requests and data between schema levels","To draw maps of the servers","To delete old data","To create new users"],"answer":0,"why":"Each level describes data differently, so requests and results must be translated."},
+{"q":"Which schema do programs refer to?","options":["Internal","External","Physical","None"],"answer":1,"why":"Programs work with an external schema, and the DBMS maps the request down."},
+{"q":"What happens to data read from the internal level?","options":["It becomes the new conceptual schema","It is shown exactly as stored","It is reformatted to match the user's external view","It is moved to another disk"],"answer":2,"why":"The result must look the way the user's view expects."},
+{"q":"Which pair names the two mappings?","options":["External/internal and user/disk","Schema/state and state/instance","DDL/DML and SDL/VDL","External/conceptual and conceptual/internal"],"answer":3,"why":"Each mapping joins two neighbouring levels."}
+]</script>
+</body>
+</html>

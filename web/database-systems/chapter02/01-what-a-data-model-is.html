@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L1 What a Data Model Is · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="01-what-a-data-model-is">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>Before you build a database, you need a way to describe it. That way is called a data model.</p>
+
+<h2>The definition</h2>
+<p>A <strong>data model</strong> is a set of concepts that describes three things:</p>
+<ul>
+<li>the <strong>structure</strong> of a database,</li>
+<li>the <strong>operations</strong> that work on that structure,</li>
+<li>certain <strong>constraints</strong> that the database should obey.</li>
+</ul>
+
+<h2>Structure</h2>
+<p><strong>Constructs</strong> are the building blocks you use to define the structure. They typically include:</p>
+<ul>
+<li><strong>elements</strong>, and their <strong>data types</strong>,</li>
+<li>groups of elements, such as an <strong>entity</strong>, a <strong>record</strong> or a <strong>table</strong>,</li>
+<li><strong>relationships</strong> among these groups.</li>
+</ul>
+<p>For example, <code>Name</code> and <code>Class</code> are elements. Together with other elements they form a <code>STUDENT</code> group. (added example)</p>
+
+<h2>Constraints</h2>
+<p>A <strong>constraint</strong> is a restriction on what data is valid. Constraints must be enforced at all times.</p>
+<p>For example, "a grade must be one of <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> or <code>F</code>" is a constraint. (added example)</p>
+
+<div class="tokens" role="img" aria-label="Data model equals Structure plus Operations plus Constraints">
+<span class="tok hl"><b>Data model</b><small>the whole set of concepts</small></span>
+<span class="tok"><b>=</b></span>
+<span class="tok"><b>Structure</b><small>elements, data types, groups, relationships</small></span>
+<span class="tok"><b>+</b></span>
+<span class="tok"><b>Operations</b><small>retrieve, update</small></span>
+<span class="tok"><b>+</b></span>
+<span class="tok"><b>Constraints</b><small>rules for valid data</small></span>
+</div>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Data model</td><td>Concepts that describe structure, operations and constraints of a database</td></tr>
+<tr><td>Construct</td><td>A building block used to define the structure</td></tr>
+<tr><td>Element</td><td>A single item of data, with a data type</td></tr>
+<tr><td>Relationship</td><td>A link among groups of elements</td></tr>
+<tr><td>Constraint</td><td>A restriction on valid data</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which three things does a data model describe?","options":["Structure, operations and constraints","Users, programs and files","Tables, screens and reports","Storage, network and backup"],"answer":0,"why":"A data model describes the structure, the operations on it, and the constraints it must obey."},
+{"q":"Which of these is a group of elements?","options":["A data type","A record","A constraint","An operation"],"answer":1,"why":"Entity, record and table are examples of groups of elements."},
+{"q":"When must constraints be enforced?","options":["Only when data is first loaded","Only when the DBA checks","At all times","Only during retrievals"],"answer":2,"why":"Constraints restrict valid data, and they must always hold."},
+{"q":"What are constructs used for?","options":["To speed up the computer","To print the data","To create user accounts","To define the database structure"],"answer":3,"why":"Constructs are the building blocks of the structure."}
+]</script>
+</body>
+</html>

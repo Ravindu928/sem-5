@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L4 Sort the Data Model Ideas · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="04-sort-the-data-model-ideas">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L1, L2, L3.</p>
+<h2>Brief</h2>
+<p>You will sort short items into the right groups. This checks that you can tell the parts and the kinds of data models apart.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Part A: Structure, Operation or Constraint?
+ 1. A STUDENT table with a Name element
+ 2. delete a record
+ 3. Credit_hours must be greater than 0
+ 4. compute_student_gpa
+ 5. A relationship between students and sections
+
+Part B: Conceptual, Implementation, Physical or Self-describing?
+ 6. Relational model
+ 7. A description of which files and indexes hold the data on disk
+ 8. A key-value store
+ 9. An entity-based model that matches how users think</code></pre>
+<p>(added example)</p>
+<h2>Expected result</h2>
+<p>Each item has exactly one label, and both operations are also marked basic or user-defined.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Label items 1 to 5 as Structure, Operation or Constraint.","For each operation, say if it is basic or user-defined.","Label items 6 to 9 with a data model category."],
+"hints":["A rule about which values are allowed is a constraint. An action is an operation.","Ask who the description is closest to: the user, the DBMS product, or the disk. If the data carries its own description, it is self-describing."],
+"solution":{"code":"1. Structure\n2. Operation (basic)\n3. Constraint\n4. Operation (user-defined)\n5. Structure\n6. Implementation\n7. Physical\n8. Self-describing\n9. Conceptual","note":"Structure is what the data looks like, operations are what you do, and constraints are the rules. Model categories differ by how close they are to users or to storage."}
+}</script>
+</body>
+</html>

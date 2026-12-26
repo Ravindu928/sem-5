@@ -1,0 +1,241 @@
+1|Course එකක් පටන් ගන්න කලින් ඒකේ මූලික විස්තර දැනගන්න. ඒවා ඔක්කොම පොඩි table එකකට දාන්න පුළුවන්.
+2|මූලික විස්තර
+10|මේවයේ තේරුම
+11|**Course code** එක කියන්නේ course එකේ කෙටි නම.
+12|**Academic credits** කියන්නේ course එකට ලැබෙන credits ගාණ. මේකට 3 යි.
+13|**Prerequisite** එකක් කියන්නේ course එකක් ගන්න කලින් ඉවර කරන්නම ඕන දෙයක්. මේ course එකට එහෙම එකක් නෑ.
+14|අපි යන්නේ කොහෙටද
+15|Title එකේ communication වර්ග දෙකක් කියනවා: **analogue** සහ **digital**. Syllabus එකේ units පහකින් ඒ දෙකයි, noise එක්ක information theory ත් කවර් කරනවා.
+26|Course එකක් අඳුරගන්න කෙටි නම. මෙතන ඒක `EC5020`.
+27|Course එකකට ලැබෙන credits ගාණ.
+28|Course එකක් ගන්න කලින් ඉවර කරන්නම ඕන දෙයක්.
+29q|මේ course එකේ code එක මොකක්ද?
+30q|Outline එකේ code එක තියෙන්නේ `EC5020` කියලා.
+31q|Course එකට academic credits කීයක් ලැබෙනවද?
+32q|Academic credits `03` යි.
+33q|මේ course එක ගන්න කලින් ඉවර කරන්න ඕන මොකක්ද?
+34q|මුකුත් දාලා නෑ
+35q|Signals course එකක්
+36q|Networking course එකක්
+37q|Information theory course එකක්
+38q|Prerequisite තැන තියෙන්නේ "None" කියලා.
+39q|Syllabus එකේ units කීයක් තියෙනවද?
+40q|Units වලට 1 ඉඳන් 5 වෙනකන් අංක දාලා තියෙනවා.
+41|**Learning outcome** එකකින් කියන්නේ අන්තිමට ඔයාට කරන්න පුළුවන් වෙන්න ඕන දේ. මේ course එකට හතරක් තියෙනවා.
+42|Outcomes හතර
+43|මේ course unit එක ඉවර වෙද්දි ඔයාට මේවා පුළුවන් වෙන්න ඕන:
+44|Analogue සහ digital modulation, demodulation techniques **design** කරන්න.
+45|Random signals, noise processes තේරුණා කියලා පෙන්නන්න (**demonstrate**).
+46|වෙනස් modulation schemes වලදී, received signals වලට noise එකෙන් වෙන බලපෑම **evaluate** කරන්න.
+47|Information theory වල මූලික දේවල් **describe** කරන්න.
+48|Verbs ටික බලන්න
+49|හැම outcome එකක්ම පටන් ගන්නේ action word එකකින්.
+51|ඒක මොකක් ගැනද
+57|Received signals වලට noise එකේ බලපෑම
+59|Information theory වල මූලික දේවල්
+60|Outcomes හතරයි: design, demonstrate, evaluate, describe.
+61|පාඩම් කරද්දි ඔයාවම check කරගන්න මේ lines හතර පාවිච්චි කරන්න.
+63|Course එක ඉවර වෙද්දි ඔයාට කරන්න පුළුවන් වෙන්න ඕන දෙයක්.
+64q|Modulation, demodulation techniques එක්ක යන verb එක මොකක්ද?
+65q|පළවෙනි outcome එක තමයි analogue සහ digital modulation, demodulation techniques design කරන එක.
+66q|ඔයාට evaluate කරන්න පුළුවන් වෙන්න ඕන මොකක්ද?
+67q|වෙනස් modulation schemes වලදී received signals වලට noise එකේ බලපෑම
+68q|Transmitter එකක් හදන්න යන වියදම
+69q|Information theory වල මූලික දේවල්
+70q|Analogue communication වල ඉතිහාසය
+71q|තුන්වෙනි outcome එක received signals වලට noise එක බලපාන විදිහ ගැන.
+72q|Information theory වලට, outcome එකෙන් ඔයාට කරන්න කියන්නේ මොකක්ද?
+73q|අලුත් codes design කරන්න
+74q|මූලික දේවල් describe කරන්න
+75q|හැම theorem එකක්ම ඔප්පු කරන්න
+76q|Hardware evaluate කරන්න
+77q|හතරවෙනි outcome එක තමයි information theory වල මූලික දේවල් describe කරන එක.
+78q|දෙවෙනි outcome එකේ කියන දෙක මොනවද?
+79q|Transmitters සහ receivers
+80q|Line codes සහ eye diagrams
+81q|Channels සහ source coding
+82q|දෙවෙනි outcome එක random signals, noise processes තේරුම් ගන්න එක ගැන.
+83|Unit 1 තමයි **Analogue modulation and demodulation**. ඒකේ මොනවද තියෙන්නේ කියලා මේ page එකෙන් පෙන්නනවා. විස්තර පස්සේ ඉගෙනගන්නවා, ඒ නිසා හැම නමක්ම දැන්ම තේරුම් ගන්න ඕන නෑ.
+84|Modulation වර්ග
+85|Unit එකේ මේවා තියෙනවා:
+86|`AM`, forms තුනක් එක්ක: `DSB`, `SSB`, `VSB`
+87|ඒවයේ **frequency representations**, **demodulation schemes** ත් ඔයා ඉගෙනගන්නවා.
+89|Analogue modulation වලට **transmitters and receivers** මේ unit එකේ තියෙනවා. එක receiver එකක නමක් කියලා තියෙනවා: **super-heterodyne receiver**.
+91|Unit එක ඉවර වෙන්නේ **analogue pulse modulation** වලින්. වර්ග තුනක් දාලා තියෙනවා:
+100|Analogue modulation සහ demodulation.
+101|`AM` යටතේ දාලා තියෙන forms තුන.
+102|දාලා තියෙන analogue pulse modulation වර්ග තුන.
+103q|`AM` යටතේ තියෙන forms තුන මොනවද?
+104q|Outline එකේ ලියලා තියෙන්නේ "AM (DSB, SSB, VSB)" කියලා.
+105q|Unit 1 එකේ නම කියන receiver එක මොකක්ද?
+110q|Super-heterodyne receiver එක කියන්නේ Unit 1 එකේ. අනිත් තුන තියෙන්නේ Unit 4 එකේ.
+111q|මේවගෙන් මේ unit එකේ තියෙන analogue pulse modulation එකක් මොකක්ද?
+112q|Unit 1 එකේ `PAM`, `PWM`, `PPM` තියෙනවා.
+113q|`AM`, `FM`, `PM` ගැන ඔයා තව මොනවද ඉගෙනගන්නේ?
+114q|ඒවයේ channel capacity
+115q|ඒවයේ constellation diagrams
+116q|ඒවයේ frequency representations
+117q|ඒවයේ source coding
+118q|Unit එකේ මේ modulations "and their frequency representations" කියලා තියෙනවා.
+119|Unit 2 තමයි **Principle of digital transmission of data**. මේක දිග list එකක්. Groups වලට බෙදුවම මතක තියාගන්න ලේසියි. (මේ page එකේ groups කරලා තියෙන්නේ පාඩම් කරන්න ලේසි වෙන්න, ඒක අලුතෙන් දාපු දෙයක්.)
+120|Digital pulse modulation සහ multiplexing
+121|Digital pulse modulation: `PCM`, `DM`, `DPCM`
+124|Unit එකේ **baseband digital transmission system** එකකුයි මේ topics යි තියෙනවා:
+125|Line codes සහ power spectra
+132|Unit එකේ **digital passband modulation techniques** තියෙනවා:
+133|`BASK`, `PSK`, `FSK`, `QAM`
+134|Binary සහ M-ary modulation schemes
+139|Unit 2, groups තුනකට බෙදලා.
+142|දාලා තියෙන digital pulse modulation methods.
+143|දාලා තියෙන digital passband modulation techniques.
+144q|Digital pulse modulation විදිහට දාලා තියෙන set එක මොකක්ද?
+145q|Outline එකේ ලියලා තියෙන්නේ "Digital Pulse Modulation (PCM, DM, DPCM)" කියලා.
+146q|Pulse shaping එක්ක කියන criterion එක මොකක්ද?
+151q|Outline එකේ තියෙන්නේ "Pulse Shaping (Nyquist Criterion)" කියලා.
+152q|Zero-forcing කියන්නේ මොන topic එකත් එක්කද?
+155q|Outline එකේ තියෙන්නේ "Equalization (Zero-Forcing)" කියලා.
+156q|මේවගෙන් digital passband modulation technique එකක් මොකක්ද?
+157q|`QAM` එක `BASK`, `PSK`, `FSK` එක්ක දාලා තියෙනවා.
+158|Unit 3 තමයි **Random process and noise**. හරියටම කලින් කියන්න බැරි signals ගැනයි noise ගැනයි කතා කරන්න ඕන tools මේකෙන් ලැබෙනවා.
+159|Signals සහ noise
+160|Unit එකේ තියෙන්නේ:
+161|Random signals සහ processes
+162|Thermal noise සහ white noise
+165|Measures සහ theorems
+166|Correlation සහ covariance
+168|Wiener-Khinchin theorem එක
+170|`PSD` කියන්නේ **power spectral density** වල කෙටි නම.
+171|Random process වර්ග
+172|වර්ග හතරක් කියලා තියෙනවා:
+182q|`PSD` කියන්නේ මොකක්ද?
+187q|Unit එකේ `PSD` කියලත්, "Power spectral density" කියලා සම්පූර්ණයෙනුත් ලියලා තියෙනවා.
+188q|Unit 3 එකේ කියන theorem එක මොකක්ද?
+193q|Unit 3 එකේ "PSD and Wiener-Khinchin theorem" කියලා තියෙනවා.
+194q|මේවගෙන් දාලා තියෙන process වර්ගයක් මොකක්ද?
+198q|දාලා තියෙන වර්ග strict sense stationary, wide sense stationary, ergodic, Gaussian.
+199q|කියලා තියෙන noise වර්ග දෙක මොනවද?
+200q|Shot සහ flicker
+201q|Pink සහ white
+202q|Thermal සහ impulse
+203q|Thermal සහ white
+204q|Unit එකේ "thermal, white noise" කියලා තියෙනවා.
+205|Unit 4 තමයි **Performance of analogue and digital communication under noise**. Noise තියෙද්දි එක එක system එක කොච්චර හොඳට වැඩ කරනවද කියලා මේකෙන් බලනවා. කොටස් දෙකක් තියෙනවා.
+206|Analogue communication වල noise
+209|Coherent receivers වල noise
+210|Incoherent receivers වල noise
+211|`FM` detection වල noise
+212|Digital communication වල noise
+213|Noise එක්ක තනි pulse එකක් detect කරන එක
+214|Binary `PAM` වල optimum detection
+215|`BPSK` වල optimum detection
+216|Noise එක්ක `QPSK`, `QAM` detect කරන එක
+217|Binary `FSK` වල optimum detection
+220|Unit 4: system වර්ග දෙකකින් අහන එකම ප්‍රශ්නේ.
+222|Noise යටතේ analogue සහ digital communication වල performance එක.
+223|Digital කොටසේ topic එකක්. පස්සේ lecture එකක ඒක විස්තර කරනවා.
+224q|Analogue කොටසට අයිති topic එක මොකක්ද?
+225q|`FM` detection වල noise
+226q|`BPSK` වල optimum detection
+227q|`FM` detection තියෙන්නේ analogue communication වල noise යටතේ.
+228q|Digital කොටසට අයිති topic එක මොකක්ද?
+229q|Digital communications වල noise යටතේ තියෙන පළවෙනි topic එක `BER`.
+230q|Analogue noise වලදී බලන receiver අවස්ථා දෙක මොනවද?
+231q|Coherent සහ incoherent
+232q|Binary සහ M-ary
+233q|Strict සහ wide sense
+234q|Baseband සහ passband
+235q|Unit එකේ coherent receivers වලයි incoherent receivers වලයි noise තියෙනවා.
+236q|Noise එක්ක `QPSK` ඉගෙනගන්නේ මොන technique එකත් එක්කද?
+237q|Outline එකේ තියෙන්නේ "detection of QPSK and QAM in noise" කියලා.
+238|Unit 5 තමයි **Introduction to Information Theory**. මේක කෙටිම unit එක.
+239|Topics තුන
+242|Source coding වලට හැඳින්වීමක්
+243|Outcomes එක්ක ගැළපෙන විදිහ
+244|එක learning outcome එකක් තමයි **information theory වල මූලික දේවල් describe කරන** එක. ඔයා ඒක කරන්නේ මේ unit එකේ.
+245|මේකට `L` column එකේ පැය `02` ක් තියෙනවා. මේ unit එකට අනිත් columns හිස්.
+249q|Unit 5 එකට අයිති topic එක මොකක්ද?
+250q|Unit 5 එකේ channel capacity, binary symmetric channels, source coding තියෙනවා.
+251q|කියලා තියෙන channel වර්ගය මොකක්ද?
+256q|Outline එකේ "Binary Symmetric Channels" කියලා තියෙනවා.
+257q|හඳුන්වලා දෙන coding වර්ගය මොකක්ද?
+261q|Unit එකේ source coding වලට හැඳින්වීමක් තියෙනවා. Line codes තියෙන්නේ Unit 2 එකේ.
+262q|Unit 5 එකට `L` පැය කීයක් තියෙනවද?
+263q|Unit 5 එකේ `L` column එකේ `02` තියෙනවා.
+264|මේ lab එකෙන් practise කරන්නේ L3, L4, L5, L6, L7.
+265|Topic එකක් දැක්කම ඒක course එකේ කොතනටද අයිති කියලා ඔයා දැනගන්න ඕන. මේ topics දහය Units 1 ඉඳන් 5 ට බෙදන්න.
+266|Topics දහයෙන් හැම unit එකකටම හරියටම දෙක ගානේ. "Noise in FM detection" යන්නේ Unit 4 එකට.
+267q|`a` ඉඳන් `j` වෙනකන් හැම topic එකක් ළඟම unit අංකය ලියන්න.
+268q|හැම unit එකකටම topics දෙක ගානේ තියෙනවද කියලා check කරන්න.
+269q|"Noise in FM detection" ඉගෙනගන්න ඔයා බලන්නේ මොන unit එකද, ඒ ඇයි කියලා කියන්න.
+270q|Noise එක්ක system එකක් signal එකක් කොච්චර හොඳට detect කරනවද කියන topics යන්නේ Unit 4 එකට.
+271q|Unit 3 තියෙන්නේ noise, random processes ගැනම විතරයි. Unit 5 තියෙන්නේ channels, coding ගැන.
+272q|Unit 1 එකට `b`, `f`. Unit 2 එකට `a`, `g`. Unit 3 එකට `c`, `h`. Unit 4 එකට `d`, `i`. Unit 5 එකට `e`, `j`. `FM` හඳුන්වලා දෙන්නේ Unit 1 එකේ වුණාට, "Noise in FM detection" තියෙන්නේ Unit 4 එකේ, මොකද ඒක noise යටතේ system එකක performance එක ගැන නිසා.
+273|Syllabus එකේ හැම unit එකකටම පැය ගාණ දීලා තියෙනවා. ඒවා columns හතරකට බෙදලා: `L`, `T`, `L/F`, `A`.
+274|මේ letters වල තේරුම outline එකේ කියලා නෑ. දැනගන්න ඕන නම් lecturer ගෙන් අහන්න.
+275|සම්පූර්ණ table එක
+282|**එකතුව**
+283|හිස් cell එකක් කියන්නේ එතන පැය දාලා නෑ කියන එක.
+284|කැපිලා පේන දේවල්
+285|Unit 2 එකට තමයි වැඩිම `L` පැය තියෙන්නේ: 11.
+286|Unit 5 එකට තමයි අඩුම `L` පැය තියෙන්නේ: 2.
+287|`T` පැය තියෙන්නේ Unit 3 එකට විතරයි.
+288|`L/F` පැය තියෙන්නේ Units 1, 2, 4 වලට.
+294|Unit එකකට `L` පැය ගාණ.
+295|Syllabus එකේ පැය ගාණ තියෙන columns හතර. ඒවයේ තේරුම outline එකේ දීලා නෑ.
+296q|වැඩිම `L` පැය තියෙන්නේ මොන unit එකටද?
+297q|Unit 2 එකට `L` column එකේ පැය 11 ක් තියෙනවා.
+298q|`L` column එකේ එකතුව කීයද?
+299q|`T` පැය තියෙන එකම unit එක මොකක්ද?
+300q|Unit 3 එකේ `T` යටතේ `02` තියෙනවා. වෙන කිසිම unit එකකට එතන මුකුත් නෑ.
+301q|Unit 4 එකට `A` පැය කීයක් තියෙනවද?
+302q|Unit 4 එකේ `A` යටතේ `06` තියෙනවා.
+303|ඔයාගේ final mark එක එන්නේ වැඩ හතරකින්. හැම එකකටම fixed percentage එකක් තියෙනවා.
+304|Assessments හතර
+314|බාග දෙකක්
+315|In-course කොටස් එකතු කරන්න: 10 + 20 + 20 = 50.
+316|ඒ කියන්නේ marks වලින් බාගයක් ලැබෙන්නේ course එක **අතරතුර**. අනිත් බාගය එන්නේ end semester examination එකෙන්.
+317|බාගයක් course එක අතරතුර, බාගයක් අන්තිමට.
+318|Course එක අතරතුර marks දෙන වැඩ: assignment, lab / field work, mid semester assessment.
+319|End semester examination එක.
+320q|End semester examination එකට කීයක් තියෙනවද?
+321q|End semester examination එක marks වලින් 50% යි.
+322q|In-course assessment එකේ එකතුව කීයද?
+323q|අඩුම ගාණක් තියෙන කොටස මොකක්ද?
+324q|Assignment එක 10% යි.
+325q|ගාණ සමාන කොටස් දෙක මොනවද?
+326q|Assignment සහ lab / field work
+327q|Mid semester assessment සහ end semester examination
+328q|Lab / field work සහ mid semester assessment
+329q|Assignment සහ end semester examination
+330q|දෙකම 20% ගානේ.
+331|මේ lab එකෙන් practise කරන්නේ L10.
+332|Percentages පාවිච්චි කරලා student කෙනෙක්ගේ final mark එක හදන්න. පහළ හැම score එකක්ම 100 න්. Scores practice එකට හිතලා දාපු ඒවා (අලුතෙන් දාපු example එකක්).
+333|50 න් in-course එකතුව, 100 න් final mark එක, 75 ක් ගන්න ඕන exam score එක.
+334q|හැම in-course කොටසකින්ම ලැබුණු marks හොයන්න: `score × weight / 100`.
+335q|50 න් in-course එකතුව ගන්න ඒවා එකතු කරන්න.
+336q|Student end semester examination එකට 64 ක් ගන්නවා. 100 න් final mark එක හොයන්න.
+337q|වෙනස් target එකක්: student ට final mark එක 75 ක් ඕන. End semester score එක කීයක් ගන්න ඕනද?
+338q|Assignment එකෙන් marks `80 × 10 / 100 = 8` ක් ලැබෙනවා.
+339q|Task 4 ට, 75 න් in-course එකතුව අඩු කරන්න. Exam එකේ එක point එකකට mark බාගයක් ලැබෙනවා.
+340q|Examination එකට 64 ක් ගත්තම final mark එක 67 යි. 75 ක් ගන්න නම්, end semester examination එකට 80 ක් ඕන.
+341|Outline එකේ **reference books** තුනක් තියෙනවා. Topic එකක් ගැන වැඩිපුර කියවන්න ඕන වුණාම ඒවා පාවිච්චි කරන්න.
+342|Haykin සහ Moher
+343|<em>Introduction to Analog &amp; Digital Communications</em>, Simon Haykin සහ Michael Moher. 2nd Edition, John Wiley &amp; Sons, Inc., 2007.
+344|Proakis සහ Salehi
+345|<em>Communication Systems Engineering</em>, John G. Proakis සහ Masoud Salehi. 2nd Edition, Prentice Hall, 2001.
+346|Ziemer සහ Tranter
+347|<em>Principles of Communications: Systems, Modulation and Noise</em>, Rodger E. Ziemer සහ William H. Tranter. 7th Edition, Wiley &amp; Sons, Inc., 2014.
+353|Simon Haykin සහ Michael Moher
+355|John G. Proakis සහ Masoud Salehi
+357|Rodger E. Ziemer සහ William H. Tranter
+359|වැඩිපුර කියවන්න course එකෙන් දීලා තියෙන පොතක්.
+360q|"Communication Systems Engineering" ලිව්වේ කවුද?
+361q|Haykin සහ Proakis
+362q|ඒ පොත John G. Proakis සහ Masoud Salehi ගේ.
+363q|Title එකේ "Noise" තියෙන පොත මොකක්ද?
+365q|ඒකේ සම්පූර්ණ title එක "Principles of Communications: Systems, Modulation and Noise".
+366q|Ziemer සහ Tranter පොතේ දාලා තියෙන edition එක මොකක්ද?
+367q|Outline එකේ තියෙන්නේ 7th Edition එක.
+368q|දාලා තියෙන Haykin සහ Moher edition එක publish කළේ මොන අවුරුද්දෙද?
+369q|Outline එකේ 2nd Edition එකට දීලා තියෙන්නේ 2007.
+372|මේ chapter එක `EC5020` course එකේ map එක. Course එකෙන් ඔයාගෙන් බලාපොරොත්තු වෙන්නේ මොනවද, units පහේ තියෙන්නේ මොනවද, පැය බෙදිලා තියෙන්නේ කොහොමද, marks දෙන්නේ කොහොමද කියලා ඉගෙනගන්නවා. මේක ඉවර වුණාම ඔයාට topic එකක් හරි unit එකට දාන්නයි final mark එක හදාගන්නයි පුළුවන්.

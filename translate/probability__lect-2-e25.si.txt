@@ -1,0 +1,472 @@
+1|Experiments ගොඩක් ඉවර වෙන්නේ "heads, tails" වගේ වචන වලින්. Maths වලට ලේසි numbers එක්ක. Random variable එකකින් හැම outcome එකකටම number එකක් දෙනවා.
+2|Random variable එකක් කියන්නේ මොකක්ද?
+3|**Random variable** එකක් කියන්නේ values තීරණය වෙන්නේ **chance** එකෙන් වෙන quantitative variable එකක්. "Quantitative" කියන්නේ ඒකේ values numbers කියන එක.
+4|Random variable එකට නම දාන්න `X` වගේ capital letter එකක් පාවිච්චි කරනවා. ඒකට එන්න පුළුවන් values ලියන්න `x_1, x_2, …` වගේ small letters පාවිච්චි කරනවා. හැම value එකකටම probability එකක් තියෙනවා, ලියන්නේ `P(x_i)` කියලා.
+5|Coin එකක් දෙපාරක් toss කරමු
+6|ඔයා coin එකක් දෙපාරක් toss කරනවා. `X` කියන්නේ **heads ගාණ** කියලා ගමු. **Sample space** `S` කියන්නේ වෙන්න පුළුවන් outcomes ඔක්කොම තියෙන set එක. `H` කියන්නේ heads, `T` කියන්නේ tails.
+9|Probability distribution එක
+10|දැන් `X` වල value එක අනුව outcomes groups කරන්න. ඒකෙන් එන්නේ `X` වල **probability distribution** එක.
+11|TH සහ HT දෙක x = 1 ට එකතු වෙනවා.
+12|`X = 1` විදි දෙකකින් වෙනවා බලන්න: `TH` හරි `HT` හරි. ඒ නිසා ඒ දෙක එකතු කරනවා: `P(X = 1) = P(TH) + P(HT) = {1//4} + {1//4} = {1//2}`.
+14|Value එක chance එකෙන් තීරණය වෙන numeric variable එකක්
+16|වෙන්න පුළුවන් outcomes ඔක්කොම තියෙන set එක
+18|`X` වල values, ඒවයේ probabilities එක්ක
+19q|Random variable එකක value එක තීරණය වෙන්නේ මොකෙන්ද?
+20q|Experiment එක කරන කෙනාගෙන්
+21q|Chance එකෙන්
+22q|Fixed formula එකකින් විතරයි
+23q|අකුරු වල පිළිවෙළෙන්
+24q|Random variable එකක් කියන්නේ values chance එකෙන් තීරණය වෙන quantitative variable එකක්.
+25q|Random variable එකටයි ඒකේ values වලටයි සාමාන්‍යයෙන් නම් දාන්නේ කොහොමද?
+26q|Variable එකට capital letter, values වලට small letters
+27q|Variable එකට small letter, values වලට capital letters
+28q|දෙකටම capital letters
+29q|දෙකටම numbers
+30q|`X` කියන්නේ random variable එක, `x_1, x_2, …` කියන්නේ ඒකට ගන්න පුළුවන් values.
+31q|Coin එකක් දෙපාරක් toss කරනවා, `X` කියන්නේ heads ගාණ. Outcome එක `HT` නම් `X` කීයද?
+32q|`HT` වල හරියටම එක head එකක් තියෙනවා.
+33q|ඒ experiment එකේම `P(X = 1)` කීයද?
+34q|එක head එකක් එන්නේ `TH`, `HT` කියන outcomes දෙකෙන්. `{1//4} + {1//4} = {1//2}`.
+35|Random variables වර්ග දෙකකින් එනවා: **discrete** සහ **continuous**. පාවිච්චි කරන tools තීරණය වෙන්නේ වර්ගය අනුව. මේ chapter එක discrete වර්ගය ගැන.
+36|වර්ග දෙක
+37|**Discrete** random variable එකකට ගන්න පුළුවන් වෙන වෙනම, වෙනස් values විතරයි. සාමාන්‍යයෙන් ඒක **ගණන් කරනවා**. (අලුතෙන් දාපු සටහනක්)
+38|**Continuous** random variable එකක් කියන්නේ length එකක්, time එකක් වගේ, සාමාන්‍යයෙන් **මනින** දෙයක්. (අලුතෙන් දාපු සටහනක්)
+41|Sales ගාණ
+43|Calls ගාණ
+47|Line එකේ ඉන්න මිනිස්සු ගාණ
+49|එක page එකක වැරදි ගාණ
+51|Engineering වලදී
+52|Discrete: batch එකක defective items ගාණ; toll booth එකකට එන vehicles ගාණ.
+53|Continuous: component එකක් fail වෙන්න යන වෙලාව (h); concrete වල compressive strength (MPa).
+55|වෙන වෙනම values විතරයි ගන්නේ
+57|Length, time වගේ, මනින ගාණක්
+58q|Discrete random variable එකක් මොකක්ද?
+59q|Beam එකක බර
+60q|Component එකක් fail වෙන්න යන වෙලාව
+61q|Batch එකක defective items ගාණ
+62q|ගඟක ගැඹුර
+63q|Defective items ඔයා ගණන් කරනවා: 0, 1, 2 එහෙම.
+64q|Continuous random variable එකක් මොකක්ද?
+65q|MPa වලින් concrete වල compressive strength
+66q|Strength මනිනවා, ගණන් කරන්නේ නෑ.
+67q|Discrete distribution එකකට ගැළපෙන picture එක මොකක්ද?
+68q|එක smooth curve එකක්
+69q|වෙන වෙනම values වල වෙන් වෙච්ච bars
+70q|කෙලින් line එකක්
+71q|පාට කරපු circle එකක්
+72q|Discrete variable එකක values වෙන වෙනම තියෙනවා, ඒ නිසා හැම value එකකටම තමන්ගේ bar එකක් තියෙනවා.
+73q|"Toll booth එකකට එන vehicles ගාණ" කියන්නේ:
+74q|Continuous, වෙලාව යන නිසා
+75q|Random variable එකක් නෙවෙයි
+76q|Continuous, vehicles ගොඩක් එන්න පුළුවන් නිසා
+77q|Discrete, vehicles ගණන් කරන නිසා
+78q|ගණන් කරාම එන්නේ වෙන වෙනම whole values විතරයි.
+79|හැම numbers table එකක්ම probability distribution එකක් නෙවෙයි. Check කරන්න rules තුනක් තියෙනවා.
+80|Conditions තුන
+81|Random variable එක **discrete**. ඒකේ තියෙන්නේ වෙන වෙනම values විතරයි.
+82|**Probability mass function** (**pmf**) එකෙන් හැම value එකකම probability එක දෙනවා, හැම probability එකක්ම 0 ත් 1 ත් අතර.
+83|Probabilities ඔක්කොම එකතු කරාම 1 එනවා.
+84|`P(x)` කියන්නේ `P(X = x)` කෙටියෙන් ලියන විදිහ.
+85|Bars විදිහට බලමු
+86|Bars වල උස එකතු කරාම 1 එනවා.
+87|Example: grade distribution එක
+88|සාමාන්‍ය elementary statistics course එකක, (drops, withdrawals අයින් කරාට පස්සේ) grades බෙදිලා තියෙන්නේ මෙහෙමයි.
+91|එකතුව
+92|`0.1253 + 0.3419 + 0.4218 + 0.0812 + 0.0298 = 1.0000`, හැම probability එකක්ම 0 ත් 1 ත් අතර. ඒ නිසා මේක valid discrete probability distribution එකක්.
+94|Probability mass function: හැම value `x` එකකටම `P(X = x)` දෙනවා
+95|"මේ ඔක්කොම එකතු කරන්න"
+96q|Discrete distribution එකක probabilities ඔක්කොම එකතු කරාම එන්න ඕන කීයද?
+97q|Values ගාණ
+98q|තුන්වෙනි condition එකෙන් කියන්නේ `Σ P(X = x) = 1`.
+99q|කවදාවත් probability එකක් වෙන්න බැරි value එක මොකක්ද?
+100q|Probability එකක් 0 ඉඳන් 1 වෙනකන් වෙන්නම ඕන.
+101q|Table එකක probabilities `0.5, 0.3, 0.3`. ඒක valid distribution එකක්ද?
+102q|නෑ, එකතුව 1.1 නිසා
+103q|ඔව්, හැම value එකක්ම 1 ට අඩු නිසා
+104q|ඔව්, values තුනක් තියෙන නිසා
+105q|නෑ, values දෙකක් සමාන නිසා
+106q|හැම value එකක්ම තනියම ගත්තම හරි, ඒත් එකතුව හරියටම 1 වෙන්නම ඕන.
+107q|`pmf` කියන්නේ මොකක්ද?
+112q|Probability mass function එකෙන් හැම discrete value එකකම probability එක දෙනවා.
+113|මේ lab එකෙන් practise කරන්නේ L1, L2, L3.
+114|ඔයා තමයි check කරන කෙනා. Conditions තුනෙන් හැම table එකක්ම test කරන්න. ඊට පස්සේ distribution එකක් ඔයාම හදන්න. මෙතන data ඔක්කොම අලුත්. (අලුතෙන් දාපු example එකක්)
+115|A, B, C වලට හේතුවත් එක්ක තීරණයක්, `k` ට value එකක්, 1 ට එකතු වෙන `P(Y = y)` එක්ක `y` table එකක්.
+116q|Tables A, B, C valid ද කියලා කියන්න. හේතුව දෙන්න.
+117q|Table D valid වෙන්න `k` හොයන්න.
+118q|`Y` වල probability distribution එක ලියන්න.
+119q|හැම table එකකම දේවල් දෙකක් check කරන්න: හැම value එකක්ම 0 ඉඳන් 1 වෙනකන්, එකතුව 1.
+120q|`Y` වලට, `HH, HT, TH, TT` ලියලා හැම එකකම tails ගණන් කරන්න.
+121q|එකතුව 1 වෙන එක විතරක් මදි කියලා table C එකෙන් පේනවා. හැම probability එකක්ම 0 ත් 1 ත් අතර වෙන්නත් ඕන.
+122|Experiment එකක් ගොඩක් පාරක් කරොත්, average එක විදිහට ලැබෙන value එක මොකක්ද? **Expected value** එකෙන් ඒකට උත්තර දෙනවා.
+123|Formula එක
+124|Pmf එක `P(x)` වෙන discrete random variable `X` එකක **mean** එක, නැත්නම් **expected value** එක:
+125|හැම value එකක්ම ඒකේ probability එකෙන් ගුණ කරන්න. ඊට පස්සේ ඒවා එකතු කරන්න. Expected value එක කියන්නේ ආයෙ ආයෙ trials කරද්දි `X` වල long-run average එක.
+126|Example: බලාපොරොත්තු වෙන defects ගාණ
+127|Quality-control engineer කෙනෙක් components 5 ගානේ batches බලනවා. `X` කියන්නේ batch එකක defective components ගාණ.
+128|Average එකක් විදිහට batch එකක defective components 1.25 ක් තියෙනවා. තනි batch එකකවත් defects 1.25 ක් නෑ. ඒක average එකක්. (අලුතෙන් දාපු සටහනක්)
+130|`X` වල long-run average value එක
+131|Mean එකට symbol එක
+132q|`E(X)` හොයන්නේ කොහොමද?
+133q|`x` වල values ඔක්කොම එකතු කරලා
+134q|Probabilities ඔක්කොම එකතු කරලා
+135q|හැම `x` එකක්ම `P(x)` වලින් ගුණ කරලා, ඒවා එකතු කරලා
+136q|ලොකුම `P(x)` තියෙන `x` එක අරගෙන
+137q|Expected value එකෙන් කියන්නේ මොකක්ද?
+138q|`X` වල long-run average එක
+139q|ඊළඟ trial එකේදී ලැබෙන value එක
+140q|`X` වල ලොකුම value එක
+141q|`X` කොච්චර විසිරිලාද කියලා
+142q|ඒක ආයෙ ආයෙ කරපු trials ගොඩක average එක.
+143q|`X` එක probability 0.5 කින් 0, probability 0.5 කින් 10. `E(X)` කීයද? (අලුතෙන් දාපු example එකක්)
+144q|Defect example එකේ `E(X)` කීයද?
+145q|`x · P(x)` products එකතු කරාම 1.25 එනවා.
+146|Mean එකෙන් කියන්නේ මැද. ඒක වටේ values කොච්චර දුරට විසිරිලාද කියලා කියන්නේ නෑ. Variance එකයි standard deviation එකයි ඒක කියනවා.
+148|`X` වල **variance** එක:
+149|`E(X²)` කියන්නේ: මුලින්ම හැම value එකක්ම square කරලා, ඊට පස්සේ ඒකේ probability එකෙන් ගුණ කරලා, ඊට පස්සේ එකතු කරන්න.
+151|**Standard deviation** එක කියන්නේ variance එකේ square root එක.
+152|ආයෙ defect example එක
+153|අපිට තිබුණේ `x = 0, 1, 2, 3, 4`, `P(x) = 0.30, 0.35, 0.20, 0.10, 0.05`, `μ = 1.25`.
+154|μ හොයන්න
+155|E(X²) හොයන්න
+156|σ² ගන්න μ² අඩු කරන්න
+157|σ ගන්න square root එක ගන්න
+159|Mean එක වටේ විසිරීම මනින එකක්
+161|Variance එකේ square root එක
+162q|Variance එක දෙන formula එක මොකක්ද?
+163q|Variance එක කියන්නේ squares වල mean එකෙන් mean එකේ square එක අඩු කරපු එක.
+164q|`σ² = 4` නම් `σ` කීයද? (අලුතෙන් දාපු example එකක්)
+165q|Defect example එකේ `E(X²)` කීයද?
+166q|හැම value එකකටම `x² · P(x)` එකතු කරාම 2.85 එනවා.
+167q|`E(X²)` හොයන්න, හැම value එකකටම කරන්නේ මොකක්ද?
+168q|Probability එක square කරනවා
+169q|`x · P(x)` square කරනවා
+170q|අන්තිම mean එක square කරනවා
+171q|`x` square කරලා, ඊට පස්සේ `P(x)` වලින් ගුණ කරනවා
+172q|Square කරන්නේ value එක විතරයි. Probability එක එහෙමම තියෙනවා.
+173|මේ lab එකෙන් practise කරන්නේ L5 එකයි L6 එකයි.
+174|මේ තියෙන්නේ lecture එකේ Exercise 1. `E(X) = Σ x · P(x)`, `Var(X) = E(X²) − [E(X)]²` පාවිච්චි කරන්න.
+175|Problem 1: බලාපොරොත්තු වෙන breakdowns ගාණක්, dollars වලින් cost එකක්, `σ`. Problem 2: mean එකක්, variance එකක්.
+176q|Problem 1 ට, `E(X)` හොයන්න.
+177q|සතියකට බලාපොරොත්තු වෙන repair cost එක හොයන්න.
+178q|`X` වල standard deviation එක හොයන්න.
+179q|Problem 2 ට, `E(X)`, `Var(X)` හොයන්න.
+180q|බලාපොරොත්තු වෙන cost එක කියන්නේ එක breakdown එකක cost එක, බලාපොරොත්තු වෙන breakdowns ගාණෙන් ගුණ කරපු එක. (අලුතෙන් දාපු සටහනක්)
+181q|Variance එක හොයන්න කලින් `E(X²)` හොයන්න.
+182q|Machine එක සතියකට average breakdowns 1.75 ක් වෙනවා, ඒ නිසා සතියකට repairs වලට $875 විතර plan කරන්න. දවසකට average power surge 1 ක් තියෙනවා.
+183|Chapter එකේ ඉතුරු ටික discrete distributions හතරක් ගැන: Bernoulli, Binomial, Poisson, Hypergeometric. එකින් එකේ conditions, pmf, mean සහ variance, engineering examples ඉගෙනගන්නවා. සරලම එක Bernoulli.
+184|Outcomes දෙකයි
+185|Procedure එකකට **වෙන්න පුළුවන් outcomes දෙකක්** විතරක් තියෙනවා නම්, ඒකට **Bernoulli experiment** එකක් නැත්නම් **Bernoulli trial** එකක් කියනවා. එක outcome එකක් "success" විදිහටත් අනික "failure" විදිහටත් තෝරනවා. `X` කියන්නේ successes ගාණ.
+186|හදපු component එකක් quality inspection එකක් pass වෙනවා නැත්නම් fail වෙනවා.
+187|Communication bit එකක් හරියට receive වෙනවා නැත්නම් error එකක් එක්ක receive වෙනවා.
+188|Structural element එකක් load එකක් දරාගන්නවා නැත්නම් fail වෙනවා.
+189|Trigger කරාම circuit breaker එකක් වැඩ කරනවා නැත්නම් වැඩ කරන්නේ නෑ.
+190|අනිත් සාමාන්‍ය trials: coin එකක් toss කරන එක, die එකක් roll කරන එක, test එකක් pass වෙනවද නැද්ද කියන එක. Die එකකට faces හයක් තියෙනවා, ඒ නිසා ඒක Bernoulli trial එකක් වෙන්නේ faces ටික "success", "failure" කියලා groups කරොත් විතරයි. (අලුතෙන් දාපු සටහනක්)
+191|Pmf එක
+192|`X` වෙන්න පුළුවන් 0 ("failure") හරි 1 ("success") හරි විතරයි. Probabilities fixed, ඒත් සාමාන්‍යයෙන් දන්නේ නෑ. `p` කියන්නේ success වල probability එක, `1 − p` කියන්නේ failure වල probability එක, මෙතන `0 < p < 1`.
+195|උස ඇඳලා තියෙන්නේ p = 1/3 ට.
+196|මේක තමයි **Bernoulli probability distribution** එක, `X` කියන්නේ **Bernoulli random variable** එකක්.
+197|හදලා පෙන්නන example එකක්: fair die එකක් roll කරනවා. පළවෙනි පාර 4 ක් හරි 5 ක් හරි වැටුණොත් විතරක් `X = 1` කියලා ගමු.
+198|Mean සහ variance
+199|`X ~ Bernoulli(p)` වලට (`~` කියවන්නේ "follows" කියලා):
+200|Engineering example: component එකක් defective (`X = 1`) වෙන්න probability එක `p = 0.08`.
+202|හරියටම වෙන්න පුළුවන් outcomes දෙකක් තියෙන procedure එකක්
+203|Success වල probability එක
+204|`X` එක success probability `p` තියෙන Bernoulli distribution එකක් follow කරනවා
+205q|Procedure එකක් Bernoulli trial එකක් වෙන්නේ මොකෙන්ද?
+206q|ගොඩක් පාරක් ආයෙ ආයෙ කරන එකෙන්
+207q|හරියටම වෙන්න පුළුවන් outcomes දෙකක් තියෙන එකෙන්
+208q|Outcomes දෙකේම probability එක 0.5 වෙන එකෙන්
+209q|Coin එකක් පාවිච්චි කරන එකෙන්
+210q|Outcomes දෙකක් තිබුණම ඇති. ඒවයේ probabilities සමාන වෙන්න ඕන නෑ.
+211q|Bernoulli random variable එකකට ගන්න පුළුවන් values මොනවද?
+212q|ඕනම whole number එකක්
+213q|1 සහ 2
+214q|0 ඉඳන් 1 වෙනකන් ඕනම number එකක්
+215q|0 සහ 1
+216q|0 කියන්නේ failure, 1 කියන්නේ success.
+217q|`X ~ Bernoulli(p)` වලට `Var(X)` කීයද?
+218q|Mean එක `p`, variance එක `p(1 − p)`.
+219q|Fair die එකක් roll කරනවා, success කියන්නේ "4 or 5". `p` කීයද?
+220q|Faces හයෙන් දෙකක් successes: `{2//6} = {1//3}`.
+221|මේ lab එකෙන් practise කරන්නේ L8.
+222|මේ තියෙන්නේ lecture එකේ Exercise 2. මුලින්ම "success" කියන්නේ මොකක්ද කියලා තෝරන්න. ඊට පස්සේ `E(X) = p`, `Var(X) = p(1 − p)` පාවිච්චි කරන්න.
+223|Lines දෙකක pmf එකක්, හැම problem එකකටම mean එකයි variance එකයි, `E(X)` වල තේරුම ගැන එක වාක්‍යයක්.
+224q|Problem 1 ට `X` වල pmf එක ලියන්න.
+225q|`E(X)`, `Var(X)` හොයන්න.
+226q|මේ process එකට expected value එකේ තේරුම මොකක්ද කියලා කියන්න.
+227q|Problem 2 ට, detection වලට Bernoulli random variable එකක් define කරලා, ඒකේ mean එකයි variance එකයි හොයන්න.
+228q|Pmf එකේ probabilities දෙක 1 ට එකතු වෙන්නම ඕන.
+229q|Problem 2 එකේ, `Y = 1` කියන්නේ "intruder ව detect කළා" කියලා ගන්න.
+230q|මෙතන "success" කියන්නේ ඔයා ගණන් කරන event එක. Problem 1 එකේ ඒක defective item එකක්, defect එකක් නරක දෙයක් වුණත්.
+231|එක Bernoulli trial එකකින් වැඩේ ඉවර වෙන්නේ කලාතුරකින්. ගොඩක් වෙලාවට items ගොඩක් test කරනවා. එතකොට successes ගණන් කරන්න ඕන වෙනවා.
+232|Binomial experiment එකක්
+233|Bernoulli trial එකක් **independent විදිහට** `n` පාරක් ආයෙ ආයෙ කරොත්, ඒක **binomial experiment** එකක්. `X` කියන්නේ මේ trials `n` වල successes ගාණ.
+234|BINS criteria
+235|Binomial distribution එකක් පාවිච්චි කරන්න පුළුවන් කවද්ද කියලා මතක තියාගන්න **BINS** කියන වචනෙ උදව් වෙනවා.
+236|අකුර
+237|නම
+239|"Success", "failure" කියන categories දෙකක්, දෙකම එකට වෙන්න බෑ, හැම අවස්ථාවක්ම ඒකට අයිතියි
+241|එක observation එකක outcome එක තව එකකට බලපාන්නේ නෑ
+243|Fixed trials ගාණක් `n`, coin tosses 15 ක්, warehouse එකකින් light bulbs 10 ක් වගේ
+245|හැම trial එකකටම success probability `p` එකමයි, හැම toss එකකම tail එකක් වැටෙන්න තියෙන ඉඩ වගේ
+246|මෙතන "Bivariate" කියන්නේ වෙන්න පුළුවන් categories දෙකක් කියන එක විතරයි. (අලුතෙන් දාපු සටහනක්)
+247|✓ **B** · categories දෙකක්
+249|✓ **N** · fixed trials ගාණක්
+250|✓ **S** · success probability එක එකමයි
+251|හතරම tick වුණොත් විතරයි ඒක binomial වෙන්නේ.
+252|ඔයාම බලන්න
+253|මේවගෙන් binomially distributed වෙන්න පුළුවන් මොනවද? උත්තරය open කරන්න කලින් හිතන්න.
+254|Test කරපු resistors 50 ක batch එකක defective resistors ගාණ.
+255|පැයක් ඇතුළේ toll booth එකක් පහු කරලා යන vehicles ගාණ.
+256|Bits 1000 ක packet එකක bit errors ගාණ, හැම bit එකකටම error probability එක එකමයි, errors independent.
+257|අවුරුද්දකට පළාතක වෙන earthquakes ගාණ.
+258|උත්තරය පෙන්නන්න
+259|1 සහ 3. දෙකේම fixed `n` එකකුයි හැම trial එකකටම outcomes දෙකකුයි තියෙනවා. Item 1 ට, resistors එකම defect probability එකක් තියෙන, independent ඒවා වෙන්නත් ඕන. Items 2, 4 වලට fixed trials ගාණක් නෑ. (අලුතෙන් දාපු උත්තරයක්)
+260|Slide එකේ මේවත් අහනවා: (a) herd එකක tuberculosis තියෙන cows ගාණ, (b) seeds `n` ක packet එකකින් ගත්ත seed එකක් පැළ වෙනවද නැද්ද කියන එක, (c) size `n` වෙන litters වල boars (පිරිමි piglets) ගාණ, (d) trees `n` ක් තියෙන forest එකක tree එකක් infect වෙලාද නැද්ද කියන එක.
+261|හොඳටම ගැළපෙන්නේ (c). (b), (d) වල තියෙන්නේ එක yes/no result එකක්, ඒ නිසා ලියලා තියෙන විදිහට එකින් එක Bernoulli trial එකක්; independent නම්, `n` ම ගණන් කරොත් binomial වෙන්න පුළුවන්. (a), (d) වල ලෙඩේ පැතිරෙන්න පුළුවන්, ඒ නිසා independence එක සැකයි. (අලුතෙන් දාපු උත්තරයක්)
+263|Independent විදිහට `n` පාරක් කරපු Bernoulli trial එකක්
+264|එක result එකකින් තව එකක් වෙන්න තියෙන ඉඩ වෙනස් වෙන්නේ නෑ
+265q|BINS වල N කියන්නේ මොකක්ද?
+267q|Fixed trials ගාණක්
+269q|Zero ට වඩා ලොකු numbers
+270q|පටන් ගන්න කලින් trials ගාණ `n` දැනගෙන ඉන්නම ඕන.
+271q|BINS rules කඩන්නේ මොකක්ද?
+272q|Coin tosses 15 ක heads ගණන් කරන එක
+273q|එකම defect ඉඩක් තියෙන, independent bulbs 10 ක defective ඒවා ගණන් කරන එක
+274q|Independent bits 1000 ක bit errors ගණන් කරන එක
+275q|පැයක් ඇතුළේ booth එකක් පහු කරන vehicles ගණන් කරන එක
+276q|Fixed trials ගාණක් නෑ.
+277q|Binomial experiment එකක `p`:
+278q|හැම trial එකකටම එකම වෙන්න ඕන
+279q|0.5 ට සමාන වෙන්න ඕන
+280q|හැම success එකකට පස්සෙම ලොකු වෙන්න ඕන
+281q|`{1//n}` ට සමාන වෙන්න ඕන
+282q|S කියන්නේ success වල probability එක වෙනස් වෙන්නේ නෑ කියන එක.
+283q|Binomial experiment එකක `X` වලින් ගණන් කරන්නේ මොකක්ද?
+284q|Trials ගාණ
+285q|පළවෙනි success එකට කලින් failures ගාණ
+286q|Trials `n` වල successes ගාණ
+287q|Success වල probability එක
+288q|`X` කියන්නේ independent trials `n` වල successes ගාණ.
+289|දෙයක් binomial කියලා දැනගත්තම, එක formula එකකින් හැම probability එකක්ම එනවා.
+290|`X` කියන්නේ **binomial random variable** එකක්. Failure වල probability එකට `q = 1 − p` කියලා ලියනවා.
+292|Independent trials ගාණ
+293|හැම trial එකකම success වල probability එක
+294|Successes ගාණ, `0 ≤ x ≤ n`
+295|`{n¦x} = {n!//x! (n − x)!}` වලින්, successes වෙන trials `x` මොනවද කියලා තෝරන්න පුළුවන් විදි ගාණ දෙනවා. Slides වල ඒක `nCx` කියලත් ලියනවා. `n!` කියන්නේ `n × (n − 1) × … × 1`. (අලුතෙන් දාපු සටහනක්)
+296|කොටස් තුන
+297|<span class="tok hl"><b><span class="binom"><span>n</span><span>x</span></span></b><small>විදි ගාණ</small></span> <span class="tok"><b>p<sup>x</sup></b><small>successes</small></span> <span class="tok"><b>q<sup>n − x</sup></b><small>failures</small></span>
+298|`{n¦x}`: ඔයාට ඕන result එක ගන්න පුළුවන් විදි ගාණ.
+299|`p^x`: ඕන successes ගාණ ලැබෙන්න තියෙන probability එක.
+300|`q^(n - x)`: ඕන failures ගාණ ලැබෙන්න තියෙන probability එක.
+301|තුනම එකට ගුණ කරන්න.
+302|Coin එකක් තුන් පාරක් flip කරමු
+303|`P(H) = 0.5`, `P(T) = 1 − 0.5 = 0.5`. එක flip එකක head එකක් වැටුණා කියලා ඊළඟ එකේ `P(H)` වෙනස් වෙන්නේ නෑ.
+311|`{3¦1} = 3`, මොකද එක head එකකට තැන් තුනෙන් ඕනම එකක වැටෙන්න පුළුවන්.
+312|Items `n` න් `x` ක් තෝරන්න පුළුවන් විදි ගාණ
+313|Failure වල probability එක, `1 − p`
+314q|`{n¦x} p^x q^(n - x)` වල `q^(n - x)` කියන්නේ මොකක්ද?
+315q|විදි ගාණ
+316q|Successes වල probability එක
+317q|Failures වල probability එක
+318q|Failures `n − x` ක් තියෙනවා, හැම එකකම probability එක `q`.
+319q|`p = 0.2` නම් `q` කීයද? (අලුතෙන් දාපු example එකක්)
+320q|Fair coin එකක් 3 පාරක් flip කරනවා. `X` = heads ගාණ නම්, `P(X = 2)` කීයද?
+321q|Outcomes අටෙන් තුනක heads දෙකක් තියෙනවා: `HHT, HTH, THH`.
+322q|`Binomial(n, p)` වල `x` ට ගන්න පුළුවන් values මොනවද?
+323q|0 සහ 1 විතරයි
+324q|1, 2, 3, … උඩ සීමාවක් නෑ
+325q|0 ඉඳන් `p` වෙනකන් ඕනම number එකක්
+326q|Trials ගාණට වඩා successes තියෙන්න බෑ.
+327|Exam questions වල නිතර එන phrases කීපයක් තියෙනවා. එකතු කරන්න ඕන probabilities මොනවද කියලා එකින් එකෙන් කියනවා.
+328|`X ~ Binomial(n, p)` වලට:
+329|Quality control example එක
+330|Production line එකක resistors හදනවා. හැම එකක්ම defective වෙන්න probability එක 0.05. ඔයා 20 ක random sample එකක් ගන්නවා. ඒ නිසා `X ~ Binomial(20, 0.05)`.
+331|හරියටම 2 ක් defective:
+332|උපරිම 2 ක් defective කියන්නේ 0, 1, 2:
+333|Terms තුන තමයි `P(X = 0)`, `P(X = 1)`, `P(X = 2)`.
+334|සටහන: slide එකේ තියෙන්නේ 0.9246, ඒක round කරපු terms වල එකතුව. කලින් round නොකර හැදුවොත් 0.9245 එනවා.
+335|බලාපොරොත්තු වෙන ගාණයි standard deviation එකයි:
+336|වචන කියවන්න
+337|"Exactly 2" (හරියටම 2): `P(X = 2)`.
+338|"At most 2" (උපරිම 2): `P(X ≤ 2)`.
+339|"At least 2" (අඩුම ගානේ 2): `P(X ≥ 2) = 1 − P(X = 0) − P(X = 1)`. (අලුතෙන් දාපු සටහනක්)
+341|`k` හරි ඊට අඩු හරි
+343|`k` හරි ඊට වැඩි හරි
+344q|`X ~ Binomial(n, p)` වලට `E(X)` කීයද?
+345q|Successes වල mean එක `n` වාරයක් `p`.
+346q|`P(X ≤ 2)` වලට අයිති මොනවද?
+347q|`X = 2` විතරයි
+348q|`X = 2` සහ ඊට උඩ
+349q|"At most 2" කියන්නේ 2 හරි ඊට අඩු හරි.
+350q|`n = 20`, `p = 0.05` නම් `E(X)` කීයද?
+351q|"අඩුම ගානේ 1" success එකක් දෙන්නේ මොකෙන්ද? (අලුතෙන් දාපු example එකක්)
+352q|අතහැරෙන එකම අවස්ථාව successes zero වෙන එක.
+353|මේ lab එකෙන් practise කරන්නේ L10, L11, L12.
+354|මේ තියෙන්නේ lecture එකේ Exercise 3. හැම problem එකකදීම, හදන්න කලින් `n`, `p` ලියාගන්න.
+355|Packets වලට උත්තර දෙකක්, bridge එකට තුනක්.
+356q|Packet එකක් acceptable වෙන්න තියෙන probability එක හොයන්න.
+357q|Packets 100 ක් යවනවා නම්, බලාපොරොත්තු වෙන acceptable packets ගාණ හොයන්න.
+358q|Bridge එකට, හරියටම එක cable එකක් fail වෙන්න තියෙන probability එක හොයන්න.
+359q|අඩුම ගානේ cables දෙකක්වත් fail වෙන්න තියෙන probability එක හොයන්න.
+360q|Fail වෙන cables ගාණේ mean එකයි variance එකයි හොයන්න.
+361q|"No more than 1 error" කියන්නේ `X = 0` හරි `X = 1` හරි.
+362q|Task 2 ට, හැම packet එකක්ම අලුත් trial එකක්, success probability එක task 1 එකේ උත්තරයට සමානයි.
+363q|"අඩුම ගානේ දෙකක්" කියන්නේ එකෙන් zero හරි එකක් හරි වෙන්න තියෙන ඉඩ අඩු කරපු එක.
+364q|Task 2 එකේ binomial mean එක දෙපාරක් පාවිච්චි වෙනවා: එක පාරක් packet එකක් ඇතුළේ, එක පාරක් packets 100 පුරාම.
+365|මේ තියෙන්නේ lecture එකේ Exercise 4. ඇත්ත වගේ numbers එක්ක, signing rate එකක් ගැන කියන කතාවක් ඔයා test කරනවා. අන්තිම කොටස් වලට calculator එකක් හරි spreadsheet එකක් හරි ඕන.
+366|සටහන: මේ exercise එකේ `q` කියන්නේ proxy signature එකක් වෙන්න තියෙන ඉඩ (ඒක තමයි "success"), failure වෙන්න තියෙන ඉඩ නෙවෙයි.
+367|`n`, `p` එක්ක distribution එකේ නම, mean එකක්, variance එකක්, probabilities දෙකක්, කෙටි නිගමනයක්.
+368q|`Y` වල distribution එක කියලා, ඒකේ pmf එක ලියන්න.
+369q|`E(Y)`, `Var(Y)` හොයන්න.
+370q|හරියටම proxy signatures 15 ක් වෙන්න තියෙන probability එක හොයන්න.
+371q|අඩුම ගානේ proxy signatures 15 ක්වත් වෙන්න තියෙන probability එක හොයන්න.
+372q|Task 4 පාවිච්චි කරලා, proxy signatures 15 කින් rate එක 10% ට වැඩියි කියලා පෙන්නනවද කියලා කියන්න.
+373q|යාළුවෙක් වෙනුවට sign කරන්න පුළුවන් ආපු students ලට විතරයි, ඒ නිසා `n` වෙන්නේ 156, 191 නෙවෙයි.
+374q|`P(Y ≥ 15) = 1 - P(Y ≤ 14)`. Spreadsheet එකක නම් `=1-BINOM.DIST(14, 156, 0.1, TRUE)`. (අලුතෙන් දාපු example එකක්)
+375q|15 එක expected value එකත් එක්ක compare කරන්න.
+376q|නෑ. Rate එක 10% නම්, 15 ක් හරි වැඩි ගාණක් හරි එන එක 60% ක් විතර වෙලාවට වෙනවා. ඒ වගේම 15 කියන්නේ බලාපොරොත්තු වෙන 15.6 ට ටිකක් අඩුයි. Rate එක 10% ට වැඩියි කියලා data වලින් ලකුණක්වත් පේන්නේ නෑ.
+377|මේ තියෙන්නේ අමතර binomial engineering problems දෙක. දෙකෙන්ම අහන්නේ successes "අඩුම ගානේ" ගාණක් ගැන, ඒ නිසා terms කීපයක් එකතු කරනවා.
+378|නම් එක්ක distributions දෙකක්, probabilities තුනක්, එක mean එකක්, එක variance එකක්.
+379q|Condition එක detect කරන sensors ගාණ වෙන `X` වල distribution එක කියන්න.
+380q|System එක alarm වෙන්න තියෙන probability එක හොයන්න.
+381q|Cubes වලට, binomial variable එකක් define කරලා ඒකේ parameters කියන්න.
+382q|Batch එක භාරගන්න තියෙන probability එක හොයන්න.
+383q|හරියටම cubes 9 ක් specification එකට ගැළපෙන්න තියෙන probability එක හොයන්න.
+384q|"At least 4 of 6" කියන්නේ 4, 5, 6.
+385q|"At least 10 of 12" කියන්නේ 10, 11, 12.
+386q|එකක් 90% detection තියෙන sensors හයකින්, 98% ක් විතර වෙලාවට alarm වෙන system එකක් එනවා. Engineers ලා redundancy එකතු කරන්නේ ඒ නිසා.
+387|සමහර වෙලාවට fixed trials ගාණක් නෑ. දෙයක් average කොච්චර නිතර වෙනවද කියලා විතරයි දන්නේ. එතකොට Poisson distribution එක පාවිච්චි කරන්න පුළුවන්.
+388|පාවිච්චි කරන්න පුළුවන් කවද්ද
+389|Time, length, area, volume වගේ එකක fixed interval එකක් ඇතුළේ event එකක් වෙන පාරවල් ගාණ, **Poisson distribution** එකෙන් model කරනවා. ඒ මෙහෙම වෙද්දි:
+390|events එකිනෙකට **independent** විදිහට වෙනවා,
+391|**average rate** `λ` (interval එකකට events වල mean ගාණ) **වෙනස් වෙන්නේ නෑ**, සහ
+392|events දෙකක් හරියටම එකම මොහොතේ වෙන්න බෑ.
+393|<span class="tok hl"><b>e<sup>−λ</sup></b><small>λ වලින් fix වෙනවා</small></span> <span class="tok"><b>λ<sup>x</sup></b><small>rate එකේ x වෙනි බලය</small></span> <span class="tok"><b>x!</b><small>factorial එකෙන් බෙදන්න</small></span>
+394|λ කියන එක number එකෙන් මුළු distribution එකම විස්තර වෙනවා.
+395|`e ≈ 2.71828` කියන්නේ natural logarithm එකේ base එක. `x!` කියන්නේ `x × (x − 1) × … × 1`, `0! = 1`. (අලුතෙන් දාපු සටහනක්)
+396|Mean, variance, examples
+397|`X ~ Poisson(λ)` වලට:
+398|මිනිත්තුවකට toll booth එකකට එන vehicles.
+399|Sheet metal වර්ග මීටරේකට defects.
+400|Transmit කරන packet එකකට bit errors.
+401|පැයකට technical helpline එකකට එන calls.
+402|Fixed operating period එකක් ඇතුළේ component එකක failures.
+403|Toll booth example එක
+404|Vehicles මිනිත්තුවකට average `λ = 4` rate එකකින් එනවා. Poisson process එකක් කියලා ගමු.
+405|මිනිත්තුවකට හරියටම 3 ක්:
+406|(Round කරපු 0.0183 එකෙන් 0.1952 එනවා. 0.1954 එන්නේ round නොකරපු `e^(-4)` එකෙන්.)
+407|2 ට අඩු:
+408|Mean සහ variance: `E(X) = λ = 4`, `Var(X) = λ = 4`.
+409|Interval එකකට events වල average ගාණ
+411|වෙනස් නොවෙන average rate එකකින්, independent විදිහට වෙන events
+412q|`X ~ Poisson(λ)` වලට mean එකයි variance එකයි මොනවද?
+417q|Poisson distribution එකක දෙකම `λ` ට සමානයි.
+418q|Poisson distribution එකේ condition එකක් නොවෙන්නේ මොකක්ද?
+419q|Fixed trials ගාණක් `n` තියෙනවා
+420q|Events independent විදිහට වෙනවා
+421q|Average rate එක වෙනස් වෙන්නේ නෑ
+422q|Events දෙකක් හරියටම එකම මොහොතේ වෙන්න බෑ
+423q|Fixed `n` එකක් අයිති binomial distribution එකට.
+424q|`X ~ Poisson(λ)` වලට `P(X = 0)` කීයද?
+425q|`x = 0` නම්, `λ^0 = 1`, `0! = 1`.
+426q|"Fewer than 2" කියන්නේ ඔයා එකතු කරන්නේ:
+427q|`P(2)` විතරයි
+428q|2 ට අඩු කියද්දි 2 අයිති නෑ.
+429|ඔයාට දෙන rate එක වර්ග මීටර් 1 කට වෙන්න පුළුවන්, ඒත් ප්‍රශ්නෙන් අහන්නේ 2 කට. මුලින්ම rate එක scale කරන්න ඕන.
+430|Proportional rule එක
+431|Events **unit interval** එකකට වෙනස් නොවෙන average rate `λ` එකකින් වෙනවා නම්, දිග units `t` වෙන interval එකකට:
+432|ප්‍රධාන අදහස
+433|Events වල mean ගාණ **interval එකේ දිගට සමානුපාතිකයි**.
+434|Sheet panel example එක
+435|Defects m² එකකට `λ = 0.5` ගානේ වෙනවා. 2 m² panel එකකට mean එක `0.5 × 2 = 1`.
+436|Interval එක දෙගුණ වුණාම mean එකත් දෙගුණයි.
+438|Rate `λ` එක දීලා තියෙන interval size එක
+439|ඒ units වලින්, ඔයාගේ interval එකේ දිග
+440q|Rate එක පැයකට 3 යි. පැය 4 කට mean එක කීයද? (අලුතෙන් දාපු example එකක්)
+441q|දිග `t` වෙන interval එකකට `Var(X)` කීයද?
+442q|Mean එකයි variance එකයි දෙකම `λt` ට සමානයි.
+443q|Defects m² එකකට 0.5 ගානේ වෙනවා. 2 m² panel එකකට `λt` කීයද?
+444q|Rate එක පැයකට 6 යි. මිනිත්තු 10 කට mean එක කීයද? (අලුතෙන් දාපු example එකක්)
+445q|මිනිත්තු 10 කියන්නේ පැයකින් `{1//6}`, `6 × {1//6} = 1`.
+446|මේ lab එකෙන් practise කරන්නේ L16 එකයි L17 එකයි.
+447|මේ තියෙන්නේ lecture එකේ Exercises 5 යි 6 යි. හැම ගණනකටම කලින්, ඔයාගේ rate එක ප්‍රශ්නේ interval එකට ගැළපෙනවද කියලා check කරන්න.
+448|එක pmf එකකුයි probabilities හයකුයි.
+449q|Packet එකක හරියටම errors 0 ක් වෙන්න තියෙන probability එක හොයන්න.
+450q|2 m² panel එකක හරියටම defects 2 ක් තියෙන්න තියෙන probability එක හොයන්න.
+451q|දීලා තියෙන පැයකදී helpline එකට හරියටම calls 4 ක් එන්න තියෙන probability එක හොයන්න.
+452q|Call centre එකට, `X` වල distribution එක කියලා ඒකේ pmf එක ලියන්න.
+453q|පැයකට හරියටම calls 4 ක් එන්න තියෙන probability එක හොයන්න.
+454q|පැයකට අඩුම ගානේ calls 2 ක්වත් එන්න තියෙන probability එක හොයන්න.
+455q|දවසකට (පැය 24) හරියටම calls 2 ක් එන්න තියෙන probability එක හොයන්න.
+456q|"අඩුම ගානේ 2" කියන්නේ `1 - P(0) - P(1)`.
+457q|මුළු දවසකටම mean එක `1.8 × 24`.
+458q|අන්තිම උත්තරය zero ම වගේ. ඒක තේරෙනවා: දවසකට calls 43 ක් විතර බලාපොරොත්තු වෙනවා, ඒ නිසා 2 ක් විතරක් එන එක වෙන්න බැරි තරම්.
+459|මේ තියෙන්නේ අමතර Poisson engineering problems දෙක. හැම කොටසකදීම, මුලින්ම අහන interval එකට `λt` හොයන්න.
+460|Probabilities තුනක්, එක mean එකකුයි variance එකකුයි, එක expected count එකක්.
+461q|1 m² sheet එකක defects නැති වෙන්න තියෙන probability එක හොයන්න.
+462q|3 m² sheet එකක හරියටම defects 2 ක් තියෙන්න තියෙන probability එක හොයන්න.
+463q|3 m² sheet එකක defects ගාණේ mean එකයි variance එකයි හොයන්න.
+464q|Operating hours 2000 කදී හරියටම failure 1 ක් වෙන්න තියෙන probability එක හොයන්න.
+465q|Operating hours 4000 කදී අඩුම ගානේ failures 2 ක්වත් වෙන්න තියෙන probability එක හොයන්න.
+466q|Operating hours 10,000 කදී බලාපොරොත්තු වෙන failures ගාණ හොයන්න.
+467q|Pump එකට unit interval එක පැය 1000 යි, ඒ නිසා පැය 2000 කියන්නේ `t = 2`.
+468q|Rate එක කවදාවත් වෙනස් වෙන්නේ නෑ. වෙනස් වෙන්නේ interval එකේ දිග විතරයි, ඒකත් එක්ක `λt` වෙනස් වෙනවා.
+469|ඔයා box එකකින් part එකක් අරගෙන ආපහු දාන්නේ නෑ. Box එකේ ඉතුරු මිශ්‍රණය දැන් වෙනස්. ඒ නිසා trials **independent නෑ**, binomial model එක පාවිච්චි කරන්න බෑ.
+470|Successes `K` ක් තියෙන, size `N` වෙන finite population එකකින් **without replacement** ගන්න size `n` sample එකක "successes" ගාණ, **hypergeometric distribution** එකෙන් model කරනවා.
+471|උඩ: successes `x` තෝරන විදි ගාණ, අනිත් `n − x` ටික non-successes වලින් තෝරන විදි ගාණෙන් ගුණ කරලා. යට: ඕනම `n` ක sample එකක් තෝරන විදි ගාණ. (අලුතෙන් දාපු සටහනක්)
+472|`X ~ Hypergeometric(N, K, n)` වලට:
+473|Lot එකකින් without replacement ගත්ත sample එකක defective items.
+474|Inspection batch එකක ගැළපෙන්නේ නැති components.
+475|Warehouse bin එකකින් ගත්ත sample එකක faulty resistors.
+476|Resistor lot example එක
+477|Lot එකක resistors `N = 20` ක් තියෙනවා, ඒකෙන් `K = 5` ක් defective. ඔයා `n = 4` ක් without replacement ගන්නවා.
+479|ගත්ත item එකක් ආපහු දාන්නේ නෑ
+481|Population එකේ successes ගාණ
+483q|Binomial එක වෙනුවට hypergeometric distribution එක පාවිච්චි කරන්නේ කවද්ද?
+484q|Outcomes දෙකකට වඩා තියෙද්දි
+485q|Finite population එකකින් without replacement sample කරද්දි
+486q|Average rate එක විතරක් දන්නකොට
+487q|`n = 1` වෙද්දි
+488q|Without replacement නම් trials independent නෑ.
+489q|`Hypergeometric(N, K, n)` වල `K` කියන්නේ මොකක්ද?
+490q|Sample size එක
+491q|Population size එක
+492q|Sample එකේ successes ගාණ
+493q|Population එකේ successes ගාණ
+494q|`x` වලින් sample එකේ successes ගණන් කරනවා. `K` වලින් මුළු population එකේම ගණන් කරනවා.
+495q|`E(X)` කීයද?
+496q|ඒක sample size එක, population එකේ successes වල කොටසෙන් ගුණ කරපු එක.
+497q|20 ක lot එකක defective items 5 ක් තියෙනවා, ඔයා 4 ක් ගන්නවා. බලාපොරොත්තු වෙන defective ගාණ කීයද?
+498|මේ lab එකෙන් practise කරන්නේ L20.
+499|මේ තියෙන්නේ lecture එකේ Exercise 7. මුලින්ම හැම problem එකකටම `N`, `K`, `n` ලියාගන්න.
+500|Probabilities තුනකුයි එක mean එකකුයි.
+501q|හරියටම component 1 ක් faulty වෙන්න තියෙන probability එක හොයන්න.
+502q|එකක්වත් faulty නොවෙන්න තියෙන probability එක හොයන්න.
+503q|Sample එකේ faulty components වල mean ගාණ හොයන්න.
+504q|උපරිම bolt 1 ක් undersized වෙන්න තියෙන probability එක හොයන්න.
+505q|Problem 1 එකේ `N = 30`, `K = 6`, `n = 5`.
+506q|"At most 1" කියන්නේ `P(0) + P(1)`.
+507q|Bolts 10 ක sample එකක උපරිම undersized bolt එකක් තියෙන්න 49% ක් විතර ඉඩක් තියෙනවා.
+508|දැන් ඔයා distributions හතරක් දන්නවා. ප්‍රශ්නෙක අමාරුම කොටස ගොඩක් වෙලාවට හරි එක තෝරන එක.
+509|ප්‍රධාන අදහස්
+510|**Random variable** එකකින් outcomes, numbers වලට map කරනවා. ඒකේ values තීරණය වෙන්නේ chance එකෙන්.
+511|**Discrete distribution** එකක `0 ≤ P(x) ≤ 1`, `Σ P(x) = 1`.
+514|Distributions හතර
+521|Bernoulli line එක කෙටි form එකක්: `x = 0` දාලා `1 − p` ත්, `x = 1` දාලා `p` ත් ගන්න.
+522|මොන එකද?
+523|Outcomes දෙකක් තියෙන එක trial එකක්: **Bernoulli**.
+524|Independent trials `n` ක successes (BINS): **Binomial**.
+525|වෙනස් නොවෙන average rate `λ` එකක් එක්ක fixed interval එකක events ගණන් කරන එක: **Poisson**.
+526|Finite population එකකින් **without** replacement ගත්ත sample එකක successes: **Hypergeometric**.
+528|Distribution එකක හැඩේ හරියටම තීරණය කරන number එකක්
+529q|"Chips 100 ක box එකකින් 10 ක් without replacement ගත්තම faulty ඒවා ගණන් කරන්න." මොන distribution එකද? (අලුතෙන් දාපු example එකක්)
+530q|Finite population එකකින් sample එක ගන්නේ without replacement.
+531q|"වෙනස් නොවෙන average rate එකකින්, server එකකට මිනිත්තුවකට එන emails ගණන් කරන්න." මොන distribution එකද? (අලුතෙන් දාපු example එකක්)
+532q|ඒක වෙනස් නොවෙන average rate එකක් එක්ක, fixed interval එකක events ගණන් කරන එකක්.
+533q|"Independent coin tosses 20 ක heads ගණන් කරන්න." මොන distribution එකද? (අලුතෙන් දාපු example එකක්)
+534q|එකම `p` එක තියෙන, independent trials fixed ගාණක් තියෙනවා.
+535q|Parameter එක `λ` විතරක් වෙන distribution එක මොකක්ද?
+536q|Average rate `λ` එකෙන් විතරක් Poisson distribution එකක් define වෙනවා.
+539|මේ chapter එකෙන් random variables, ඒවයේ mean සහ variance, discrete distributions හතරක් පැහැදිලි කරනවා: Bernoulli, Binomial, Poisson, Hypergeometric. මේක ඉවර වුණාම ඔයාට engineering problem එකකට හරි distribution එක තෝරලා, ඒකේ probabilities, mean, variance හදන්න පුළුවන්.
+540|Slides ටික MC3020 Discrete Probability Distributions, Dr. T. Mayooran, University of Jaffna.

@@ -1,0 +1,1145 @@
+1|මේ course එකේ පාවිච්චි කරන්නේ Java. Code ලියන්න කලින්, "Java" කියන වචනෙට මොනවද අයිති කියලා දැනගන්න ඕන.
+2|Cross-platform system එකක්
+3|Java කියන්නේ cross platform development system එකක්. ඒ කියන්නේ networks වලයි Internet එකෙයි හැමතැනම පාවිච්චි කරන්න පුළුවන්. NetBeans, Eclipse වගේ IDEs ගොඩක් Java වලට support කරනවා. IDE එකක් කියන්නේ code ලියන්නයි run කරන්නයි උදව් කරන program එකක්.
+4|හැම දේකටම කියන්නේ Java
+5|Java වල එක වචනෙන් දේවල් ගොඩක් කියවෙනවා:
+6|**syntax specification** එක: code ලියන්න ඕන rules
+7|**Java API** (Applications Programming Interface) එක: පාවිච්චි කරන්න පුළුවන් කලින්ම හදපු classes
+8|**Java Development Kit (JDK)** එක: programs හදන tools
+9|**Java Virtual Machine (JVM)** එක, **Java Runtime Environment (JRE)** කියලත් කියනවා: programs run කරන කොටස
+10|<span class="tok"><b>Syntax</b><small>language එකේ rules</small></span> <span class="tok"><b>API</b><small>කලින්ම හදපු classes</small></span> <span class="tok"><b>JDK</b><small>development tools</small></span> <span class="tok hl"><b>JVM / JRE</b><small>program එක run කරනවා</small></span>
+12|NetBeans, Eclipse වගේ code ලියලා run කරන tool එකක්
+14|Applications Programming Interface: කලින්ම හදපු classes තියෙන library එක
+18|Java Virtual Machine, Java Runtime Environment කියලත් කියනවා
+19q|Java වලට "cross platform" කියන්නේ මොකක්ද?
+20q|ඒක run වෙන්නේ එක operating system එකක විතරයි
+21q|Networks වලයි Internet එකෙයි හැමතැනම පාවිච්චි කරන්න පුළුවන්
+22q|IDE එකක් ඇතුළේ විතරයි run වෙන්නේ
+23q|ඒකට syntax rules නෑ
+24q|Slide එකේ කියන්නේ Java කියන්නේ networks වලයි Internet එකෙයි පාවිච්චි කරන්න පුළුවන් cross platform development system එකක් කියලා.
+25q|ඔයාගේ program එක run කරන්නේ Java වල මොන කොටසද?
+26q|JDK එක
+27q|Java API එක
+28q|Syntax specification එක
+29q|JVM එක, JRE කියලත් කියනවා
+30q|Java programs run කරන කොටස JVM එක. ඒකට Java Runtime Environment කියලත් කියනවා.
+31q|API කියන්නේ මොකක්ද?
+36q|Slide එකේ ඒක ලියලා තියෙන්නේ Applications Programming Interface කියලා.
+37q|Slide එකේ කියන IDE එකක් මොකක්ද?
+41q|IDE examples දෙක NetBeans එකයි Eclipse එකයි. JVM, JDK, JRE කියන්නේ Java එකේම කොටස්.
+42|හැම Java program එකක්ම හැදිලා තියෙන්නේ statements වලින්. හැම statement එකකම දේවල් වලට නම් පාවිච්චි වෙනවා. මේ page එකේ ඒ දෙකයි, නම් විදිහට දාන්න බැරි වචන ටිකයි තියෙනවා.
+44|**Statement** එකක් කියන්නේ සම්පූර්ණ programming instruction එකක්. ඒක තියෙන්නේ class එකක හරි class එකක method එකක හරි. Statement එකක් ඉවර වෙන්නේ semicolon `;` එකකින්.
+46|**Identifier** එකක් කියන්නේ දෙයකට දාන local නමක්.
+47|අකුරකින්, underscore එකකින් නැත්නම් dollar sign එකකින් පටන් ගන්න පුළුවන්.
+48|අකුරු, underscores, dollar signs, digits තියෙන්න පුළුවන්.
+49|Identifiers වලට **scope** කියලා ගුණයක් තියෙනවා. Scope කියන්නේ identifier එකක් තියෙන්නේ කොහෙද කියලා තීරණය කරන rules ටික. Scope ගැන මේ chapter එකේ පස්සේ ආයෙ ඉගෙනගන්නවා.
+51|අකුරකින් පටන් ගන්නවා
+52|Underscore එකකින් පටන් ගන්නවා
+53|Dollar sign එකකින් පටන් ගන්නවා
+54|පළවෙනි character එකට පස්සේ digits තියෙන්න පුළුවන්
+56|**Keywords** කියන්නේ reserved words. ඒවා identifiers විදිහට දාන්න බෑ. මෙතෙක් දැකපු examples: `package`, `public`, `class`, `static`, `void`.
+57|ඔයාගේ editor එක (IDE) keywords අනිත් text වලට වඩා වෙනස් පාටකින් පෙන්නනවා. ඒකට **syntax highlighting** කියනවා.
+58|`;` එකෙන් ඉවර වෙන සම්පූර්ණ instruction එකක්
+59|දෙයකට දාන local නමක්
+61|Identifier එකක් තියෙන්නේ කොහෙද කියලා කියන rules
+63|Identifier එකක් විදිහට දාන්න බැරි reserved word එකක්
+65|IDE එක keywords වෙනස් පාටකින් පෙන්නනවා
+66q|හැම Java statement එකක්ම ඉවර වෙන්නේ මොකෙන්ද?
+67q|Colon එකකින්
+68q|Period එකකින්
+69q|Semicolon එකකින්
+70q|Closing brace එකකින් විතරයි
+71q|Slide එකේ කියන්නේ statement එකක් semicolon (`;`) එකකින් ඉවර වෙනවා කියලා.
+72q|Valid identifier එකක් මොකක්ද?
+73q|Identifier එකක් අකුරකින්, underscore එකකින් නැත්නම් dollar sign එකකින් පටන් ගන්න පුළුවන්. `2total` පටන් ගන්නේ digit එකකින්, `class` කියන්නේ keyword එකක්, `-` දාන්න බෑ.
+74q|Scope කියන්නේ මොකක්ද?
+75q|Variable එකක data type එක
+76q|Identifier එකක් තියෙන්නේ කොහෙද කියලා තීරණය කරන rules ටික
+77q|Comment වර්ගයක්
+78q|Class එකක file නම
+79q|Slide එකේ scope කියන්නේ identifier එකක් තියෙන්නේ කොහෙද කියලා තීරණය කරන rules ටික කියලයි.
+80q|Variable එකකට `static` කියලා නම දාන්න බැරි ඇයි?
+81q|ඒක කෙටි වැඩියි
+82q|ඒක අකුරකින් පටන් ගන්නවා
+83q|ඒක reserved keyword එකක්
+84q|ඒක data type එකක්
+85q|Keywords කියන්නේ reserved words, ඒවා identifiers විදිහට දාන්න බෑ.
+86|Java code තියෙන්නේ classes ඇතුළේ. Classes, packages වලට group කරනවා. මේ structure එකේ දෙයක් තියෙන තැන වැදගත්, ඒ නිසා Java එකේ නම් කියන්නේ තියෙන තැන අනුව.
+87|Package සහ relative location
+88|**Package** එකකින් එකිනෙකට සම්බන්ධ Java classes, interfaces group කරනවා. හරියට computer එකක files folders වලට දානවා වගේ.
+89|Java දෙයකට නම කියන්නේ path එකකින්. Path එක යන්නේ වමේ ඉඳන් දකුණට, ලොකුම එකේ ඉඳන් පොඩිම එකට. කොටස් වෙන් කරන්නේ **member access operator** එකෙන්, ඒ කියන්නේ තිත `.`.
+90|Syntax එක (`[]` කියන්නේ optional, නැත්නම් ඕන ගානක් repeat කරන්න පුළුවන්):
+91|Examples: `java.util.Scanner` (`java`, `util` කියන packages, ඊට පස්සේ `Scanner` class එක) සහ `Math.pow(double, double)` (`Math` class එක, `pow` කියන member method එක).
+93|**Class** එකක් කියන්නේ Java code තියෙන්න පුළුවන් පොඩිම unit එක. ඒක data type එකක්, library එකක්, නැත්නම් සම්පූර්ණ program එකක් වෙන්නත් පුළුවන්. හැම Java program එකක්ම පටන් ගන්නේ class definition එකකින්. Class එක තියෙන file එකේ නම `class-name.java` වෙන්නම ඕන.
+94|Package එකක් ඇතුළේ class එකක්
+95|Class එකක් package එකකට දාන්න, file එක පටන් ගන්න `package package-name;` එකෙන්. Package නම කියන්නේ class file එක තියෙන folder එක.
+96|Program එක පටන් ගනිද්දිම run වෙන code එක තියෙන්නේ `main` method එකේ. (`public static void` කියන වචන ටික chapter එකේ පස්සේ පැහැදිලි කරනවා.)
+97|<span class="tok"><b>package example;</b><small>class file එක තියෙන folder එක</small></span> <span class="tok"><b>public class Example</b><small>class identifier එක</small></span> <span class="tok hl"><b>main</b><small>පටන් ගනිද්දිම run වෙන code එක</small></span> <span class="tok"><b>Example.java</b><small>class එක තියෙන file එක</small></span>
+99|Folder එකක් වගේ, සම්බන්ධ classes සහ interfaces group එකක්
+101|Path එකක කොටස් වෙන් කරන `.` තිත
+102|Java code තියෙන පොඩිම unit එක
+103|Program එක පටන් ගනිද්දි run වෙන code එක තියෙන method එක
+104q|Class එකක නම `WaterMain`. ඒකේ file එකේ නම මොකක් වෙන්න ඕනද?
+105q|Class definition එකක් තියෙන file එකේ නම `class-name.java` වෙන්නම ඕන.
+106q|`java.util.Scanner` වල `Scanner` කියන්නේ මොකක්ද?
+107q|Package එකක්
+108q|Method එකක්
+109q|Class එකක්
+110q|Keyword එකක්
+111q|`java`, `util` කියන්නේ packages. `Scanner` කියන්නේ class එක.
+112q|`package example;` line එකෙන් කියන්නේ මොකක්ද?
+113q|Class file එක තියෙන folder එක
+114q|Main method එකේ නම
+115q|Class එකේ data type එක
+116q|Compiler එකට comment එකක්
+117q|Slide එකේ `package example;` එකෙන් පෙන්නන්නේ class file එක තියෙන folder එක.
+118q|Program එකක code එක run වෙන්න පටන් ගන්නේ කොහෙන්ද?
+119q|File එකේ පළවෙනි line එකෙන්
+120q|`main` method එකෙන්
+121q|Package statement එකෙන්
+122q|අන්තිම method එකෙන්
+123q|Program එකක් පටන් ගනිද්දි run වෙන code එක තියෙන්නේ `main` method එකේ.
+124|Braces වලින් code group කරනවා. Comments වලින් code එක පැහැදිලි කරනවා. Java වල මේ දෙක හැමතැනම තියෙනවා.
+125|Block of code එකක්
+126|**Block of code** එකක් කියන්නේ code දාන container එකක්. ඒක `{` open brace එකෙන් පටන් අරගෙන `}` closing brace එකෙන් ඉවර වෙනවා. ඒකට **compound statement** එකක් කියලත් කියනවා.
+127|Identifiers වල scope එකේ මූලික unit එක block එක. Scope කියන්නේ identifier එකක් තියෙන්නේ කොහෙද කියන එක.
+128|Python වල indentation වලින් කරන වැඩේම තමයි block එකකින් කරන්නේ. Java වල indentation තියෙන්නේ ලස්සනට පේන්න ("pretty-printing") විතරයි. Java program එකේ logic එකට indents වලින් බලපෑමක් නෑ.
+130|Compiler එක comments ගණන් ගන්නේ නෑ. Java වල වර්ග තුනක් තියෙනවා:
+131|Line එකක `//` වලට දකුණු පැත්තේ තියෙන ඕනම දෙයක් comment එකක්.
+132|`/*` එකයි `*/` එකයි අතර තියෙන ඕනම දෙයක් comment එකක්, lines ගොඩක් වුණත්.
+133|<code>/**</code> එකයි <code>*/</code> එකයි අතර තියෙන දේවලුත් compiler එක ගණන් ගන්නේ නෑ, lines ගොඩක් වුණත්. ඒත් Java documentation utility එක ඒවා පාවිච්චි කරනවා.
+134|පටන් ගන්න
+135|ඉවර වෙන
+136|සටහන
+137|line එකේ අන්තිමට
+138|එක line එකයි
+139|lines ගොඩක්
+140|lines ගොඩක්, documentation utility එක පාවිච්චි කරනවා
+142|`{` එකයි `}` එකයි අතර තියෙන code එක; scope එකේ මූලික unit එක
+144|Block එකකට කියන තව නමක්
+146|Compiler එක ගණන් නොගන්න text
+148|Java documentation utility එක පාවිච්චි කරන <code>/** ... */</code> comment එකක්
+149q|Java වල block එකක් පටන් ගන්නෙයි ඉවර වෙන්නෙයි මොනවගෙන්ද?
+154q|Block එකක් `{` වලින් පටන් අරගෙන `}` වලින් ඉවර වෙනවා. Java වල indentation තියෙන්නේ ලස්සනට පේන්න විතරයි.
+155q|Indentation වලින් Java program එකක් වැඩ කරන විදිහ වෙනස් වෙනවද?
+156q|ඔව්, Python වල වගේ
+157q|ඔව්, ඒත් methods ඇතුළේ විතරයි
+158q|Classes ඇතුළේ විතරයි
+159q|නෑ, logic එකට බලපෑමක් නෑ
+160q|Slide එකේ කියන්නේ Java programming logic එකට indents වලින් බලපෑමක් නෑ කියලා.
+161q|Java documentation utility එකත් පාවිච්චි කරන comment එක මොකක්ද?
+162q|`/**` එකයි `*/` එකයි අතර තියෙන comments, documentation utility එක පාවිච්චි කරනවා.
+163q|`//` comment එකකට compiler එක මොකද කරන්නේ?
+164q|ගණන් ගන්නේ නෑ
+165q|Run කරනවා
+166q|Print කරනවා
+167q|Error එකක් දෙනවා
+168q|Line එකක `//` වලට දකුණු පැත්තේ තියෙන දේවල් compiler එක ගණන් ගන්නේ නෑ.
+169|Java වල හැම variable එකකටම data type එකක් තියෙනවා. මේ page එකේ තියෙන්නේ built-in types, text values, කවදාවත් වෙනස් නොවෙන values.
+171|**Data type** එකක් කියන්නේ තියෙන්න පුළුවන් values මොනවද, ඒවට කරන්න පුළුවන් operations මොනවද කියලා කියන rules ටිකක්. Math වල integer, real, Boolean, imaginary ඔයා දන්නවනේ.
+172|Java වල built-in (**primitive**) data types තියෙනවා:
+173|හැම Java variable එකකටම data type එකක් තියෙනවා.
+175|තියාගන්න දේ
+176|true හරි false හරි
+177|තනි characters
+180|real numbers, high precision එකක් එක්ක
+182|**String literal** එකක් කියන්නේ double quotes ඇතුළේ තියෙන characters ටිකක්, `"The Year is 2015!"` වගේ.
+183|Concatenation operator `+` එකෙන් strings එකතු කරනවා. වෙන types, strings බවට convert කරන්නත් ඒකට පුළුවන්.
+184|Literal සහ named constants
+185|**Literal constant** එකක් කියන්නේ expression එකක තියෙන literal value එකක්, උදාහරණයක් විදිහට `3`.
+186|**Named constant** එකක් කියන්නේ කවදාවත් වෙනස් නොවෙන literal value එකකට දාන identifier එකක්. ඒක `final` එක්ක declare කරන්න:
+187|(PDF එකේ තියෙන්නේ `final float PI = 3.14;` කියලා. Java වල නිකන් `3.14` කියන්නේ `double` එකක්, ඒ නිසා මෙතන `f` suffix එක දැම්මා. ඒක අතපසු වීමක් වෙන්න ඇති.)
+189|තියෙන්න පුළුවන් values වලටයි operations වලටයි තියෙන rules
+191|Built-in type එකක්: `boolean`, `char`, `int`, `float`, `double`
+192|Double quotes ඇතුළේ තියෙන characters
+194|`+` එකෙන් strings එකතු කරන එක
+196|වෙනස් නොවෙන value එකකට දාන identifier එකක්, `final` එක්ක declare කරනවා
+197q|`true` හරි `false` හරි තියාගන්නේ මොන type එකද?
+198q|True හරි false හරි තියාගන්න primitive type එක `boolean`.
+199q|`"five times three is " + (5 * 3)` එකෙන් එන්නේ මොකක්ද?
+200q|Error එකක්
+201q|`+` operator එකෙන් string එකයි expression එකේ result එකයි එකතු කරනවා, ඒ නිසා `"five times three is 15"` එනවා.
+202q|Named constant එකක් හදන keyword එක මොකක්ද?
+203q|Slide එකේ named constant එකක් declare කරන්නේ `final type identifier = value;` විදිහට.
+204q|High precision real numbers වලට තියෙන type එක මොකක්ද?
+205q|Slide එකේ `double` කියන්නේ high precision real numbers කියලා. `float` කියන්නේ සාමාන්‍ය real numbers.
+206|Expressions වල values එක්ක operators එකතු වෙනවා. Java ඒවා evaluate කරන්නේ fixed order එකකට.
+211|දෙපැත්තම integers නම් `/` එකෙන් integer division කරනවා. එක පැත්තක් real number එකක් නම්, result එකත් real number එකක්.
+213|මේ operators වලින් variable එකක් ඒකේම value එකෙන් වෙනස් කරනවා.
+215|මේකට සමානයි
+216|Increment සහ decrement
+217|`++`, `--` කියන unary operators වලින් operand එකට එකක් එකතු කරනවා නැත්නම් එකක් අඩු කරනවා. Statement එකක් විදිහට හරි expression එකක් ඇතුළේ හරි පාවිච්චි කරන්න පුළුවන්.
+218|`variable++` : expression එකේ variable එක evaluate වුණාට පස්සේ value එක වෙනස් වෙනවා.
+219|`++variable` : expression එකේ variable එක evaluate වෙන්න කලින් value එක වෙනස් වෙනවා.
+220|`variable--`, `--variable` දෙකත් subtraction වලට ඒ විදිහටම වැඩ කරනවා.
+222|Java operators evaluate කරන්නේ මේ order එකට, මුල් එකේ ඉඳන් අන්තිම එකට:
+225|cast එකයි `!` එකයි
+229|Integers දෙකක් අතර `/`; දශම කොටස අයින් වෙනවා
+231|`a += 3;` වගේ shortcut එකක්
+233|Expression එකේ පාවිච්චි වුණාට පස්සේ value එක වෙනස් වෙනවා
+235|Expression එකේ පාවිච්චි වෙන්න කලින් value එක වෙනස් වෙනවා
+237|Operators evaluate වෙන order එක
+238q|Numbers දෙකම integers නම් Java වල `7 / 2` කීයද?
+239q|Integer division එකෙන් දශම කොටස අයින් වෙනවා, ඒ නිසා result එක 3.
+240q|`7 % 2` කීයද?
+241q|`%` එකෙන් remainder එක එනවා. 7, 2 න් බෙදුවම ඉතුරු 1 යි.
+242q|`a += 3;` සමාන වෙන්නේ මොන statement එකටද?
+243q|Table එකේ පෙන්නන්නේ `+=` එක `a = a + 3;` එකට සමානයි කියලා.
+244q|`2 + 3 * 4` evaluate කළාම කීයද?
+245q|`+` වලට වඩා `*` වලට precedence වැඩියි. ඒ නිසා මුලින්ම 3 * 4 = 12, ඊට පස්සේ 2 + 12 = 14.
+246|මේ lab එකෙන් practise කරන්නේ <a href="06-operators-and-precedence.html">L6</a> එක.
+247|හැම expression එකක්ම Java කරන විදිහටම අතින් evaluate කරන්න. Precedence rules පාවිච්චි කරන්න. Expressions හරි order එකට කියවන පුරුද්ද මේකෙන් හැදෙනවා. (Expressions ටික අලුතෙන් දාපු examples.)
+248|අතින් හොයාගත්ත values හයක්: `c`, `d`, `e`, `a`, `b`, `f`.
+249q|`c` වලයි `d` වලයි values හොයන්න.
+250q|`e` වල value එක හොයන්න.
+251q|Lines ඔක්කොම run වුණාට පස්සේ `a` යි `b` යි කීයද කියලා හොයන්න.
+252q|`f` හොයන්න. `b++` දැනටමත් run වෙලා කියලා මතක තියාගන්න.
+253q|`a` යි `b` යි `int`, ඒ නිසා `a / b` කියන්නේ integer division.
+254q|`a / 4.0` වල එක පැත්තක real number එකක් තියෙනවා.
+255q|`f` වලට පාවිච්චි වෙන්නේ `b` වල අලුත් value එක.
+256q|`c` වල දශම කොටස අයින් වෙනවා. `d` කියන්නේ remainder එක. `4.0` `double` එකක් නිසා `e` real number එකක්. `a` යි `b` යි තිබුණු තැනම වෙනස් වෙනවා, `f` වලට පාවිච්චි වෙන්නේ `b = 5`.
+257|සමහර වෙලාවට එක type එකක value එකක් වෙන type එකක් විදිහට ගන්න ඕන වෙනවා. Java වල ඒකට casting කියනවා.
+258|Casting කියන්නේ මොකක්ද
+259|**Casting** කියන්නේ value එකක් එක type එකකින් තව type එකකට තාවකාලිකව convert කරන එක.
+261|**Implicit casting** ඉබේම වෙනවා. සරල primitive type එකක් ඊට වඩා complex primitive type එකකට Java විසින්ම convert කරනවා. උදාහරණයක් විදිහට integer value එකක් assignment එකකින් floating point value එකක් වෙන්න පුළුවන්.
+262|(PDF එකේ දෙවෙනි line එකේ අන්තිම semicolon එක නෑ. මෙතන ඒක දාලා තියෙන්නේ.)
+264|**Explicit casting** කියන්නේ ඔයා ඉල්ලලා කරවන conversion එකක්. Syntax එක:
+265|`1.234`, `int` වලට cast කළාම දශම කොටස අයින් වෙනවා.
+269|Value එකක් වෙන type එකකට තාවකාලිකව convert කරන එක
+270|ඉබේම වෙන conversion එක, `int` එකක් `double` වෙනවා වගේ
+271|`(new-type) value` විදිහට ඔයා ලියන conversion එකක්
+272q|Implicit casting තියෙන්නේ මොන line එකේද?
+273q|`double d = a;` (`a` කියන්නේ `int` එකක්)
+274q|Assign කරද්දි Java ඉබේම `int` එක `double` එකකට convert කරනවා.
+275q|`(int) 1.234` කීයද?
+276q|Slide එකේ කියන්නේ `(int) 1.234` එකෙන් 1 එනවා කියලා.
+277q|Explicit cast එකක syntax එක මොකක්ද?
+278q|Slide එකේ තියෙන්නේ `(new-type) value` සහ `(new-type) (expression)`.
+279q|`(double) 1/2` වල result එක කීයද?
+280q|`1` එක `1.0` වලට cast වෙනවා, ඒ නිසා බෙදුවම `.5` එනවා.
+281|Program එකකට results පෙන්නන්න ඕන. Java වල console එකට ලියන්නේ `System` class එකෙන්.
+282|print සහ println
+283|`System` class එකේ `out` කියලා member එකක් තියෙනවා. ඒක console එකට ලියන object එකකට තියෙන reference එකක්. ඒක ගන්න `System.out` කියලා type කරන්න. `out` object එකටත් ඒකේම members තියෙනවා:
+284|`print(parameter-expression)` එකෙන් expression එකේ result එක print කරනවා.
+285|`println(parameter-expression)` එකෙන් result එක print කරලා ඊළඟ line එකට යනවා.
+286|ඒවා call කරන්නේ `System.out.print()`, `System.out.println()` විදිහට.
+287|(Slide එකේ කියන්නේ `out` කියන්නේ `PrintWriter` එකක් කියලා. Chapter එකේ තව slide එකක කියන්නේ `System.out` කියන්නේ `PrintStream` class එකේ instance එකක් කියලා. Java වල ඒක ඇත්තටම `PrintStream` එකක්, ඒ නිසා මේ page එකේ ඒ නම පාවිච්චි කරනවා.)
+289|කරන දේ
+290|x print කරනවා
+291|x print කරලා අලුත් line එකක් පටන් ගන්නවා
+292|format specifiers පාවිච්චි කරලා print කරනවා
+293|printf එක්ක formatted output
+294|Call එකේ syntax එක:
+295|Format string එකේ **format specifiers** තියෙනවා. එක specifier එකකින් එක item එකක් පෙන්නනවා.
+297|මේ වර්ගේ item එකකට
+301|සම්පූර්ණ example එකක්
+302|`Circle.java` file එක `+` එකෙන් message එකක් හදනවා:
+303|ඒකේ output එක: `A circle with a radius of 1.2 has a diameter of 2.4, a circumference of 7.5398223686155035 and an area of 4.523893421169302`
+304|Console එකට ලියන object එක
+305|Print කරලා ඊළඟ line එකට යනවා
+306|Format string එකක් පාවිච්චි කරලා print කරනවා
+307|`%d`, `%f` නැත්නම් `%s`. Item එකක් යන තැන පෙන්නනවා
+308q|`print` එකයි `println` එකයි අතර වෙනස මොකක්ද?
+309q|`println` එක print කළාට පස්සේ ඊළඟ line එකට යනවා
+310q|`print` එක print කළාට පස්සේ ඊළඟ line එකට යනවා
+311q|`println` එක numbers විතරයි print කරන්නේ
+312q|වෙනසක් නෑ
+313q|`println` එක result එක print කරලා ඊළඟ line එකට යනවා. `print` එක එහෙම කරන්නේ නෑ.
+314q|Integer එකකට තියෙන format specifier එක මොකක්ද?
+315q|Table එකේ decimal/integer වලට `%d`, floating-point වලට `%f`, string වලට `%s`.
+316q|Console output object එක ගන්නේ කොහොමද?
+317q|`System` class එකේ `out` member එක ගන්නේ `System.out` කියලා.
+318q|Circle example එකේ `Math.PI * Math.pow(radius, 2)` එකෙන් හොයන්නේ මොකක්ද?
+319q|Diameter එක
+320q|Circumference එක
+321q|Area එක
+322q|Radius එක
+323q|Pi වාරයක් radius squared කියන්නේ circle එකක area එක. Program එක ඒක print කරන්නේ "an area of" කියලා.
+324|Programs වලට input එකකුත් ඕන. `System.in` එකෙන් keyboard එක ලැබෙනවා, ඒත් raw විදිහට විතරයි. `Scanner` එකෙන් ඒක ලේසි වෙනවා.
+325|System.in විතරක් මදි
+326|`System.in` එක point කරන්නේ standard input stream එකට connect වෙන `InputStream` object එකකට. Keyboard එකෙන් characters ගන්නවා, ඒත් byte values විදිහට විතරයි. ඒක කෙලින්ම පාවිච්චි කරන්න අමාරුයි.
+328|`java.util.Scanner` class එක data type එකක් විදිහට ගන්න. `System.in` pass කරලා, keyboard එකට connect වුණු object එකකුයි reference variable එකකුයි හදන්න:
+329|ඊට පස්සේ `Scanner` එකේ members call කරන්න:
+331|`System.in` (bytes)
+332|ඔයාගේ variables
+333|Import statement එක
+334|**Import** statement එකකින් class එකක (නැත්නම් classes වල) නම program එකේ කෙලින්ම පාවිච්චි කරන්න ගේනවා. ඒක type කරන එක අඩු කරන shortcut එකක් විතරයි. Syntax එකේ `|` කියන්නේ මේක හරි අරක හරි:
+335|සම්පූර්ණ program එකක්
+336|Standard input stream එක; keyboard input, bytes විදිහට දෙනවා
+337|Type කරපු values කියවන, `java.util` එකේ class එකක්
+338|Int එකක්, double එකක්, line එකක් කියවන `Scanner` methods
+339|Class names program එකකට ගේන typing shortcut එකක්
+340q|`System.in` විතරක් නැතුව `Scanner` පාවිච්චි කරන්නේ ඇයි?
+341q|`System.in` වැඩ කරන්නේ Windows වල විතරයි
+342q|`System.in` එකෙන් දෙන්නේ byte values විතරයි
+343q|`System.in` එකට keyboard එක කියවන්න බෑ
+344q|`Scanner` කියන්නේ keyword එකක්
+345q|`System.in` එක keyboard characters ගන්නේ byte values විදිහට විතරයි. `Scanner` එක සම්පූර්ණ values කියවනවා.
+346q|Keyboard එක කියවන්න `new Scanner(...)` එකට pass කරන්නේ මොකක්ද?
+347q|Slide එකේ `Scanner` එකක් keyboard එකට connect කරන්නේ `System.in` pass කරලා.
+348q|`int` එකක් කියවන method එක මොකක්ද?
+349q|Slides වල integer එකක් කියවන්නේ `input.nextInt()` එකෙන්.
+350q|`import java.util.Scanner;` එකෙන් කරන්නේ මොකක්ද?
+351q|Scanner එක run කරනවා
+352q|මුළු path එකම type කරන්නේ නැතුව `Scanner` පාවිච්චි කරන්න දෙනවා
+353q|Class එක delete කරනවා
+354q|Package එකක් හදනවා
+355q|Import එකක් කියන්නේ class එකේ නම program එකට ගේන typing shortcut එකක් විතරයි.
+356|මේ lab එකෙන් practise කරන්නේ <a href="08-casting.html">L8</a>, <a href="09-print-to-the-console.html">L9</a>, <a href="10-read-from-the-keyboard.html">L10</a>.
+357|Input, expressions, output එකතු කරන්න. Keyboard එකෙන් radius එකක් කියවලා, diameter, circumference, area print කරන්න. (Task එක `Circle.java` program එකෙන් හදාගත්ත, අලුතෙන් දාපු example එකක්.)
+358|Input එක `1.2` නම්, program එකෙන් diameter එක 2.40, circumference එක 7.54, area එක 4.52 කියලා print වෙනවා.
+359q|`System.in` එකට connect වුණු `Scanner` එකක් හදන්න.
+360q|`print` එකෙන් prompt එකක් පෙන්නලා, `nextDouble()` එකෙන් `double` radius එකක් කියවන්න.
+361q|Diameter එක, circumference එක (`Math.PI * diameter`), area එක (`Math.PI * Math.pow(radius, 2)`) calculate කරන්න.
+362q|`printf` එකෙන් `%.2f` පාවිච්චි කරලා values තුන print කරන්න.
+363q|Import line එක `import java.util.Scanner;`.
+364q|`%.2f` එකෙන් real number එකක් දශම දෙකකට print කරනවා.
+365q|ඊළඟ line එකට යන්න format string එකේ අන්තිමට `%n` දාන්න.
+366q|`Scanner` එක radius එක කියවනවා. Formulas තුන `Circle.java` example එකේ ඒවම තමයි. `printf` එකේ `%.2f` එකෙන් හැම value එකක්ම දශම දෙකකට round කරනවා. (`%.2f`, `%n` අලුතෙන් දාපුවා; slide එකේ තව example එකක `%6.2f` තියෙනවා.)
+367|Program එකකට actions අතරින් එකක් තෝරන්න වෙනවා. Java ඒකට true/false conditions පාවිච්චි කරනවා. Conditions හදන්නේ logical operators වලින්.
+376|Boolean values දෙකක combinations හතරම (අලුතෙන් දාපු example එකක්):
+378|Method එකක body එක කියන්නේ statements පිළිවෙලකට තියෙන block එකක්: declarations, expression statements, return statements, block statements. එක call එකකට ඒ ඔක්කොම දීලා තියෙන order එකට එක පාරක් run වෙනවා.
+379|Repetition වලටයි conditional execution වලටයි තියෙන statements වලට control statements කියනවා, control structures කියලත් කියනවා. (Slide එකේ පළවෙනි නමේ "control" කියන වචනෙ නෑ.)
+381|විදි තුනක් තියෙනවා:
+382|Ifs එකක් ඇතුළේ එකක් දාන්නත් පුළුවන්:
+384|**Conditional expression** එකක් (**ternary expression** කියලත් කියනවා) boolean expression එකකින්, expressions දෙකෙන් කොයි එකේ value එකද ගන්නේ කියලා තෝරනවා.
+386|Logical and; දෙපැත්තම true නම් විතරයි true වෙන්නේ
+387|Logical or; අඩුම ගානේ එක පැත්තක්වත් true නම් true
+388|Exclusive or; හරියටම එක පැත්තක් විතරක් true නම් true
+390q|`5 > 4 && 3 < 5` එකෙන් එන්නේ මොකක්ද?
+393q|`5 > 4` එකයි `3 < 5` එකයි දෙකම true, ඒ නිසා `&&` එකෙන් true එනවා.
+394q|`3 > 4 ^ 3 < 5` එකෙන් එන්නේ මොකක්ද?
+395q|`3 > 4` false, `3 < 5` true. Exclusive or එක true වෙන්නේ හරියටම එක පැත්තක් true වුණාම.
+396q|`a > b` true නම් `e = (a > b) ? d * 3 : d * 4;` එකෙන් මොකද වෙන්නේ?
+397q|`e` වලට `d * 4` එනවා
+398q|`e` වලට `d * 3` එනවා
+399q|`e` වලට `true` එනවා
+400q|මොකුත් වෙන්නේ නෑ
+401q|Boolean expression එක true නම්, value එක එන්නේ `?` එකට පස්සේ තියෙන පළවෙනි expression එකෙන්.
+402q|Conditional expression එකක `?` එකට කලින් එන්නේ මොකක්ද?
+403q|Statement එකක්
+404q|Comment එකක්
+405q|Boolean expression එකක්
+406q|Data type එකක්
+407q|Syntax එක `boolean-expression ? expression_1 : expression_2`.
+408|`String` සරල type එකක් වගේ පෙනුණට ඒක class එකක්. ඒ නිසා strings compare කරන විදිහ වෙනස්.
+409|Reference variable එකයි object එකයි
+410|Class එකක් data type එකක් විදිහට පාවිච්චි කරන්න පුළුවන්. එතකොට එකට වැඩ කරන variables දෙකක් හැදෙනවා:
+411|**Reference variable** එකක් කියන්නේ class type එකේ object එකක address එක තියාගන්න පුළුවන්, නමක් තියෙන variable එකක්.
+412|**Object** එකක් කියන්නේ class type එකේ, නමක් නැති variable එකක්. ඒකට තියෙන්නේ address එකක් විතරයි.
+413|මේක layers of abstraction වලට example එකක්. සමහර classes වලට `new` ඕන නෑ: `String`, `Integer`, `Double` වලට compiler එකම `new` call කරනවා.
+414|String class එක
+415|`String` කියන්නේ methods ගොඩක් තියෙන Java class එකක්. Data type එකක් විදිහට නිතරම පාවිච්චි වෙනවා.
+416|Strings compare කරන එක
+417|`String` කියන්නේ class එකක්, primitive type එකක් නෙවෙයි. Objects, boolean operators වලින් compare කරන්න බෑ. එහෙම කළොත් compare වෙන්නේ objects දෙකේ addresses විතරයි. Objects compare කරන්නේ method calls වලින්.
+418|`String` objects දෙකක් compare කරන්න මේ `String` methods වලින් එකක් call කරන්න: `compareTo`, `compareToIgnoreCase`, `equals` නැත්නම් `equalsIgnoreCase`.
+419|(අලුතෙන් දාපු සටහනක්) Lines තුනෙන් `true`, `false`, `true` print වෙනවා. `c` හැදුවේ `new` එක්ක, ඒ නිසා ඒක වෙන address එකක තියෙන වෙන object එකක්. `a == c` false වෙන්නේ ඒකයි. `equals` එක text එක compare කරනවා.
+420|<span class="tok"><b>a</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>"Java"</b><small>object</small></span> <span class="tok"><b>c</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>"Java"</b><small>වෙන object එකක්</small></span>
+421|`==` එක addresses compare කරනවා. `equals` එක content එක compare කරනවා.
+423|Object එකක address එක තියෙන, නමක් තියෙන variable එකක්
+425|Class type එකක, නමක් නැති variable එකක්. අඳුරගන්නේ address එකෙන්
+426|Text එක compare කරන `String` method එක
+427|Strings දෙකක් compare කරන `String` method එක
+428q|`String` primitive type එකක් නොවෙන්නේ ඇයි?
+429q|ඒක class එකක්
+430q|ඒකට methods නෑ
+431q|ඒකට text තියාගන්න බෑ
+432q|ඒක semicolon එකකින් ඉවර වෙන්නම ඕන
+433q|Slide එකේ කියන්නේ `String` class එකක්, primitive type එකක් නෙවෙයි කියලා.
+434q|`String` objects දෙකකට `==` දැම්මම compare වෙන්නේ මොනවද?
+435q|ඒවයේ length එක
+436q|ඒවයේ text එක
+437q|ඒවයේ addresses
+438q|ඒවයේ data types
+439q|Boolean operators වලින් compare වෙන්නේ objects දෙකේ addresses විතරයි.
+440q|අකුරු capital ද simple ද කියලා බලන්නේ නැතුව strings දෙකක් compare කරන method එක මොකක්ද?
+441q|`equalsIgnoreCase` කියන්නේ `String` comparison methods වලින් එකක්, ඒක case එක බලන්නේ නෑ. `equals` එක බලනවා.
+442q|`s` එක `"Once"` නම් `s.length()` එකෙන් print වෙන්නේ මොකක්ද?
+444q|Slide එකේ පෙන්නන්නේ `"Once"` වල length එක 4 කියලා.
+445|එක value එකක් cases ගොඩකට ගැළපෙන්න පුළුවන් නම්, දිග `if` statements දාමයකට වඩා `switch` එකක් පැහැදිලියි.
+447|`break` statement එකෙන්, ඒක තියෙන control statement එකෙන් එළියට යනවා. ඊට පස්සේ තියෙන code එකෙන් program එක දිගටම යනවා. Syntax: `break;`
+448|(අලුතෙන් දාපු සටහනක්) මේකෙන් 1, 2, 3, 4 print වෙලා, `i` 5 වුණාම loop එකෙන් එළියට යනවා.
+449|switch syntax එක
+450|`[]` කියන්නේ optional කියන එක. ඒක syntax එකේ කොටසක් නෙවෙයි.
+451|switch example එකක්
+452|`case 3:` එකේ statements නෑ, ඒ නිසා ඒක `case 1:` එකට fall through වෙනවා. 1 යි 3 යි එකම code එක share කරන්නේ එහෙමයි.
+453|`a` වල value එක
+454|`case` එකකට ගැළපෙනවා
+455|statements run වෙනවා
+456|`break` එකෙන් switch එකෙන් එළියට
+457|ගැළපෙන එකක් නැත්නම් `default` run වෙනවා.
+458|එක value එකක් cases එක්ක ගළපලා code එක තෝරනවා
+459|ගළපන්න තියෙන එක constant එකක්
+460|ඒක තියෙන control statement එකෙන් එළියට යනවා
+461|කොයි case එකක්වත් ගැළපෙන්නේ නැත්නම් run වෙනවා
+462q|`switch` එකක් ඇතුළේ `break;` එකෙන් කරන්නේ මොකක්ද?
+463q|ඊළඟ case එක පටන් ගන්නවා
+464q|Switch එක ඉවර කරලා ඊට පස්සේ තියෙන තැනින් යනවා
+465q|Switch එක ආයෙ මුල ඉඳන් පටන් ගන්නවා
+466q|Variable එක delete කරනවා
+467q|`break` එකෙන් control statement එකෙන් එළියට ගිහින්, ඊළඟට තියෙන code එකට යනවා.
+468q|Example එකේ `b = c;` run වෙන්නේ `a` වල මොන values වලටද?
+469q|1 ට විතරයි
+470q|3 ට විතරයි
+471q|1 ටයි 3 ටයි
+472q|`case 3:` එකේ statements නෑ, ඒක `case 1:` එකට fall through වෙනවා. ඒ නිසා 1 යි 3 යි දෙකටම `b = c;` run වෙනවා.
+473q|`default:` එක run වෙන්නේ කවද්ද?
+474q|හැමතිස්සෙම මුලින්ම
+475q|කොයි case එකක්වත් ගැළපෙන්නේ නැති වෙලාවට
+476q|`break` එකට පස්සේ විතරයි
+477q|Slide එකේ කියන්නේ `a`, 3 වත් 1 වත් 17 වත් නොවුණාම default එක run වෙනවා කියලා.
+478q|Syntax slide එක අනුව `switch` එකකට දාන්න පුළුවන් මොන වගේ expressions ද?
+479q|Atomic නැත්නම් string expressions
+480q|Boolean expressions විතරයි
+481q|Arrays විතරයි
+482q|ඕනම object එකක්
+483q|Syntax එක `switch (atomic-or-string-expression)`.
+484|Loop එකකින් code එක ආයෙ ආයෙ run කරනවා. Java වල loop වර්ග තුනක් තියෙනවා. වෙනස තියෙන්නේ condition එක test කරන වෙලාවේ.
+487|`while` loop එක මුලින්ම condition එක test කරනවා. පටන් ගනිද්දිම ඒක false නම්, body එක කවදාවත් run වෙන්නේ නෑ.
+490|`do-while` loop එක මුලින්ම body එක run කරලා, ඊට පස්සේ condition එක test කරනවා. (අලුතෙන් දාපු සටහනක්) ඒ නිසා body එක අඩුම ගානේ එක පාරක්වත් run වෙනවා.
+492|`for` loop එක Boolean expression එක false වෙනකන් හරි `break` එකක් එනකන් හරි loop body එක ආයෙ ආයෙ run කරනවා.
+493|වැඩ කරන විදිහ: initial action එක එක පාරක් run වෙනවා, ඊට පස්සේ Boolean expression එක evaluate වෙනවා. True නම් statement එක run වෙනවා, ඊට පස්සේ after-action එක run වෙනවා, ඊට පස්සේ ආයෙ Boolean expression එක evaluate වෙනවා.
+496|Boolean expression එක evaluate
+499|ආපහු evaluate වලට
+500|Boolean expression එක false වුණාම loop එකෙන් එළියට යනවා.
+502|ආයෙ ආයෙ run වෙන code
+503|හැම pass එකකටම කලින් condition එක test කරනවා
+504|Body එක run කරලා, ඊට පස්සේ condition එක test කරනවා
+505|Initial action එකක්, Boolean expression එකක්, after-action එකක් තියෙනවා
+506q|`while` example එකෙන් print වෙන්නේ මොකක්ද?
+507q|`i` 10 න් පටන් අරගෙන `i > 0` වෙනකන් එක ගානේ අඩු වෙනවා.
+508q|`do-while` example එකේ output එක මොකක්ද?
+509q|`i` 1, 3, 5, 7, 9 වෙනවා, ඒ නිසා `sum` 1 + 3 + 5 + 7 + 9 = 25. ඊට පස්සේ `i` 11 වෙලා loop එක නවතිනවා.
+510q|`for (int i=0; i<10; i++)` වල `i++` කියන්නේ මොකක්ද?
+511q|Initial action එක
+512q|Boolean expression එක
+513q|Loop body එක
+514q|After-action එක
+515q|කොටස් තුන initial-action, Boolean-expression, after-action. `i++` කියන්නේ අන්තිම එක.
+516q|`for` example එකෙන් print වෙන්නේ මොකක්ද?
+517q|`i` 0 ඉඳන් 9 ට යනවා, `sum` එකෙන් ඒවා එකතු කරනවා: 0 + 1 + ... + 9 = 45.
+518|සමහර වෙලාවට loop එකක් කලින් නවත්තන්න හරි එක pass එකක් මඟ අරින්න හරි ඕන වෙනවා. ඒකට statements දෙකක් තියෙනවා.
+520|loop එකෙන් එළියට යනවා
+521|ඊළඟ pass එකට පනිනවා
+522|loop එකක break
+523|Loop එකකින් එළියට යන්න `break` පාවිච්චි කරන්න පුළුවන්.
+524|Example run එකේ 15, 12, -9, ඊට පස්සේ -1 දෙනවා. Program එකෙන් `18` print වෙනවා.
+525|(PDF එකේ sample run එකේ prompt එක "(0 quits)" කියලා තියෙනවා, ඒත් code එක නවතින්නේ -1 ට. මෙතන පාවිච්චි කරලා තියෙන්නේ code එකේ prompt එක.)
+526|loop එකක continue
+527|`continue` එකෙන් loop එක short-circuit කරනවා. දැන් යන pass එකේ ඉතුරු ටික මඟ ඇරලා ඊළඟ එකට යනවා.
+528|Example run එකේ 5, 222222, 7, ඊට පස්සේ 0 දෙනවා. Even numbers මඟ අරිනවා, ඒ නිසා sum එක 5 + 7 = `12`.
+529|Loop එකෙන් එළියට යනවා
+530|මේ pass එකේ ඉතුරු ටික මඟ ඇරලා ඊළඟ එක පටන් ගන්නවා
+531|`break` එකෙන් විතරක් නවතින loop එකක්
+532q|Loop එකක් ඇතුළේ `break` එකෙන් කරන්නේ මොකක්ද?
+533q|එක pass එකක් මඟ අරිනවා
+534q|Program එක ආයෙ පටන් ගන්නවා
+535q|Message එකක් print කරනවා
+536q|Slide එකේ කියන්නේ loop එකකින් එළියට යන්න `break` පාවිච්චි කරන්න පුළුවන් කියලා.
+537q|`continue` එකෙන් කරන්නේ මොකක්ද?
+538q|Program එක ඉවර කරනවා
+539q|දැන් යන pass එක short-circuit කරලා දිගටම යනවා
+540q|Variable එකක් declare කරනවා
+541q|Slide එකේ කියන්නේ loop එකක් short circuit කරන්න `continue` පාවිච්චි කරන්න පුළුවන් කියලා.
+542q|`continue` example එකේ 222222, sum එකට එකතු නොවෙන්නේ ඇයි?
+543q|ඒක ලොකු වැඩියි
+544q|ඒක even, ඒ නිසා `continue` එකෙන් මඟ අරිනවා
+545q|ඒක negative
+546q|ඒක zero
+547q|Even numbers වලට `value % 2 == 0` true වෙනවා, ඒ නිසා `continue` එකෙන් `sum += value;` මඟ අරිනවා.
+548q|Inputs 15, 12, -9, -1 නම් `break` example එකෙන් print වෙන්නේ මොකක්ද?
+549q|15 + 12 - 9 = 18. -1 එකෙන් loop එක ඉවර වෙනවා, ඒක එකතු වෙන්නේ නෑ.
+550|මේ lab එකෙන් practise කරන්නේ <a href="12-logic-and-decisions.html">L12</a>, <a href="14-switch-and-break.html">L14</a>, <a href="15-loops.html">L15</a>, <a href="16-break-and-continue.html">L16</a>.
+551|හැම code කෑල්ලක්ම කියවලා, run කරන්නේ නැතුව output එක ලියන්න. Run කරන්න කලින් වැරදි හොයාගන්නේ මේ විදිහට අතින් trace කරලා තමයි. (Code එක lessons වල තියෙන දේවල් විතරක් පාවිච්චි කරපු, අලුතෙන් දාපු example එකක්.)
+552|Block A එකෙන් එක line එකක්, block B එකෙන් lines දෙකක්, block C එකෙන් එක number එකක් print වෙනවා.
+553q|Block A එකේ output එක ලියන්න.
+554q|Block B එකේ output එක ලියන්න. නැති `break` එක ගැන බලාගන්න.
+555q|Block C එකේ output එක ලියන්න. හැම pass එකකටම `i` යි `total` යි ලියන්න.
+556q|B වල `case 2:` එකට `break` එකක් නෑ, ඒ නිසා ඊළඟ case එකත් run වෙනවා.
+557q|C වල `i` 5 වුණාම `break` එකෙන් loop එක නවතිනවා.
+558q|C වල `i` even වුණාම `continue` එකෙන් මඟ අරිනවා.
+559q|A: 7 % 2 කියන්නේ 1, ඒ නිසා condition එක false, `r` එක `"odd"`. B: `day` එක 2, ඒ නිසා `Tue` print වෙලා, `case 3` එකට fall through වෙලා, `Wed` print වෙලා, ඊට පස්සේ `break` එකට එනවා. C: i=1 pass එකේ 1 එකතු වෙනවා (total 1); i=2 මඟ අරිනවා; i=3 එකේ 3 එකතු වෙනවා (total 4); i=4 මඟ අරිනවා; i=5 එකේ break වෙනවා. Total එක 4.
+560|Method එකක් කියන්නේ ආයෙ ආයෙ run කරන්න පුළුවන්, නමක් තියෙන code block එකක්. Java වල හැම function එකක්ම method එකක්.
+561|Method එකක් කියන්නේ මොකක්ද
+562|**Method** එකක් කියන්නේ class එකක member කෙනෙක් වෙන function එකක්. ඒකට "method function" කියලත් නිතර කියනවා. Java වල functions ඔක්කොම methods. Examples:
+563|`println()` කියන්නේ `System.out` instance object එකේ method එකක්. ඒ object එක `PrintStream` class එකේ instance object එකක්.
+564|`length()` කියන්නේ `String` class එකේ method එකක්.
+565|`nextInt()` කියන්නේ `Scanner` class එකේ method එකක්.
+566|Static method එකක් define කරන එක
+567|Syntax එක:
+568|Parameter list එකේ නම් වලයි body එක ඇතුළේ define කරපු නම් වලයි scope එක **local**. ඒවා තියෙන්නේ හදපු block එක ඇතුළේ විතරයි. Local identifier එකකින් non-local identifier එකක් hide වෙනවා.
+569|<span class="tok"><b>public static</b><small>modifiers</small></span> <span class="tok"><b>int</b><small>return type</small></span> <span class="tok"><b>sum</b><small>method නම</small></span> <span class="tok hl"><b>(int a, int b)</b><small>formal parameters</small></span> <span class="tok"><b>{ ... }</b><small>method body</small></span> <span class="tok"><b>return c;</b><small>value එකක copy එකක් return කරනවා</small></span>
+570|කොටස් ටික: `public static` කියන්නේ modifiers, `int` කියන්නේ return value type එක, `sum` කියන්නේ method identifier එක, `a` යි `b` යි formal parameters, `c` කියන්නේ local variable එකක්, `return c;` එකෙන් value එකක copy එකක් return කරනවා.
+571|(Slide එකේ මේ example එකට දාලා තියෙන්නේ `showSum` කියලා, ඊළඟ slide එකේ call කරන්නේ `sum` කියලා. මේ page එකේ හැමතැනම `sum` පාවිච්චි කරනවා.)
+572|Static method එකක් call කරන එක
+573|Call කරනවා කියන එකට **invoking** කියලත් කියනවා. එකම class එකේදී මෙහෙම ලියන්න:
+574|ඔයා pass කරන values වලට කියන්නේ **actual parameters**.
+575|`void` method එකක call එක තනි statement එකක් වෙන්නම ඕන.
+576|`void` නෙවෙයි වෙන return type එකක් තියෙන method එකක call එකක් කියන්නේ expression එකක්, නැත්නම් expression එකක් ඇතුළේ operand එකක්.
+577|සම්පූර්ණ program එකක්:
+578|Output: `7`, ඊට පස්සේ `1`.
+580|Class එකක member කෙනෙක් වෙන function එකක්
+582|Method definition එකේ value එකක් ගන්න variable එක
+584|Method එක call කරද්දි ඔයා pass කරන value එක
+585|Value එකක copy එකක් caller ට ආපහු යවනවා
+586|Method එක value එකක් return කරන්නේ නෑ
+588|ඒකේම block එකේ විතරක් තියෙන නමක්
+589q|Java වල functions ඔක්කොටම කියන්නේ මොනවද?
+594q|Slide එකේ කියන්නේ Java වල functions ඔක්කොම methods කියලා.
+595q|`void` method එකක් call කරන්න ඕන කොහොමද?
+596q|තනි statement එකක් විදිහට
+597q|`if` condition එකක් ඇතුළේ
+598q|`=` එකේ දකුණු පැත්තේ
+599q|Call කරන්න බෑ
+600q|`void` methods call කරන්නේ තනි statement එකක් විදිහටමයි.
+601q|`System.out.println(sum(59, -58));` එකෙන් print වෙන්නේ මොකක්ද?
+602q|"A local identifier hides a non-local identifier" කියන්නේ මොකක්ද?
+603q|Local නම delete වෙනවා
+604q|Non-local නම delete වෙනවා
+605q|Block එක ඇතුළේ, එළියේ තියෙන නම වෙනුවට local නම පාවිච්චි වෙනවා
+606q|නම් දෙකම public වෙනවා
+607q|Method එකක් ඇතුළේ declare කරපු නමක්, එකම නම තියෙන non-local එකකට වඩා ඉස්සර වෙනවා.
+608|Static methods, program එක පටන් ගන්න වෙලාවේ ඉඳන්ම තියෙනවා. ඒ නිසා class එකක් code library එකක් විදිහට පාවිච්චි කරන්න පුළුවන්.
+610|Static methods program එක පටන් ගනිද්දිම තියෙන නිසා, class එකක් code library එකක් වෙන්න පුළුවන්. වෙන class එකක static method එකක් call කරන්නේ මෙහෙමයි:
+611|`Math` class එකේ static methods එක්ක fields තියෙනවා:
+613|`Math.random()` එකෙන් 0.0 ඉඳන් 1.0 වෙනකන් pseudo-random `double` එකක් return වෙනවා, 1.0 ඇතුළත් නෑ. ඒ කියන්නේ range එක `[0,1)`.
+614|පැති 6 ක die එකක් roll කරනවා වගේ simulate කරන්න:
+615|(අලුතෙන් දාපු සටහනක්) `Math.random() * 6` තියෙන්නේ `[0,6)` ඇතුළේ. `int` වලට cast කළාම දශම කොටස අයින් වෙලා 0 ඉඳන් 5 ට එනවා. 1 ක් එකතු කළාම 1 ඉඳන් 6 ට එනවා.
+617|`Math` වගේ, static methods ආයෙ ආයෙ පාවිච්චි කරන class එකක්
+618|`Math` class එකේ static field එකක්
+619|Static method එකක්; x වල y වෙනි බලය
+620|`[0,1)` ඇතුළේ pseudo-random double එකක් return කරනවා
+621q|වෙන class එකක static method එකක් call කරන්නේ කොහොමද?
+622q|Slide එකේ තියෙන්නේ `class-name.static-method-name(parameter-list)`.
+623q|`Math.random()` එකෙන් return වෙන range එක මොකක්ද?
+624q|0.0 ඉඳන් 1.0 ට, 1.0 ත් ඇතුළුව
+625q|0.0 ඉඳන් 1.0 ට, ඒත් 1.0 නැතුව
+626q|`[0,1)` ඇතුළේ pseudo-random double එකක් return වෙනවා, 1.0 ඒකට අයිති නෑ.
+627q|පැති 6 ක die එකක් simulate කරන expression එක මොකක්ද?
+628q|Slide එකේ පාවිච්චි කරන්නේ `(int) (Math.random() * 6) + 1`, ඒකෙන් 1 ඉඳන් 6 ට එනවා.
+629q|`Math` object එකක් හදන්නේ නැතුව `Math.pow` call කරන්න පුළුවන් ඇයි?
+630q|`pow` කියන්නේ keyword එකක්
+631q|Static methods program එක පටන් ගනිද්දිම තියෙනවා
+632q|`Math` කියන්නේ primitive type එකක්
+633q|`pow` කියන්නේ comment එකක්
+634q|Static methods අයිති class එකට, program එක පටන් ගනිද්දිම තියෙනවා, ඒ නිසා object එකක් ඕන නෑ.
+635|Parameter lists වෙනස් නම්, methods කීපයකට එකම නම දාන්න පුළුවන්.
+637|**Method signature** එක කියන්නේ method එකක identifier එකයි parameter list එකයි. Parameter list එක වෙනස් කරලා, එකම identifier එක තියෙන වෙනස් methods හදන්න පුළුවන්. ඒකට **overloading** කියනවා.
+639|Call එකකට ගැළපෙන overloaded method එක මොකක්ද කියලා Java එකට තීරණය කරන්න බැරි නම්, compile error එකක් එනවා.
+640|`sum(1, .25)` ගැළපෙන්නේ `(int, double)` එකට. `sum(1.3, 2)` ගැළපෙන්නේ `(double, int)` එකට. `sum(5, 6)` වල ints දෙකක් තියෙනවා. (අලුතෙන් දාපු සටහනක්) ඕනම int එකක් double එකකට convert කරන්න පුළුවන්, ඒ නිසා methods දෙකම ගැළපෙනවා, Java එකට තෝරන්න බෑ. ඒක ambiguous call එකක්.
+641|ගැළපෙන්නේ
+642|දෙකටම, ඒ නිසා compile-time error එකක්
+643|Method එකක identifier එකයි parameter list එකයි
+645|එකම නම, ඒත් වෙනස් parameter lists තියෙන methods
+647|Methods එකකට වඩා සමානව ගැළපෙන call එකක්; compile error එකක් එනවා
+648q|Method signature එකක් කියන්නේ මොකක්ද?
+649q|Return type එක විතරයි
+650q|Identifier එකයි parameter list එකයි
+651q|Method body එක
+652q|Class නම
+653q|Slide එකේ signature එක කියන්නේ method එකක identifier එකයි parameter list එකයි කියලා.
+654q|Overloading කියන්නේ මොකක්ද?
+655q|Method එකක් ඕනවට වඩා call කරන එක
+656q|Method එකක් define කරන්න කලින් පාවිච්චි කරන එක
+657q|එකම නම තියෙන classes දෙකක්
+658q|එකම නම, ඒත් වෙනස් parameter lists තියෙන methods
+659q|Parameter list එක වෙනස් කරලා, එකම identifier එක තියෙන වෙනස් methods හදන්න පුළුවන්.
+660q|Example එකේ compile-time error එකක් එන්නේ මොන call එකටද?
+661q|Int arguments දෙකක් දුන්නම `sum` methods දෙකම ගැළපෙනවා, ඒ නිසා call එක ambiguous.
+662q|Ambiguous call එකක් ගැන කියන්නේ කවද්ද?
+663q|Compile time එකේදී
+664q|Program එක run වෙද්දි
+665q|Program එක ඉවර වුණාට පස්සේ
+666q|Slide එකේ ඒක compile time error එකක් විදිහට දාලා තියෙනවා.
+667|මේ lab එකෙන් practise කරන්නේ <a href="18-define-and-call-methods.html">L18</a>, <a href="19-static-methods-in-other-classes.html">L19</a>, <a href="20-overloading-methods.html">L20</a>.
+668|පොඩි static methods ලියලා `main` එකෙන් call කරන්න. Return value එකක් තියෙන method එකක්, `void` method එකක්, overloaded methods දෙකක් ඔයා define කරනවා. (Task එක අලුතෙන් දාපු example එකක්.)
+669|Program එකෙන් `Area: 12`, ඊට පස්සේ `3.0` print වෙනවා.
+670q|`w * h` return කරන `public static int rectArea(int w, int h)` ලියන්න.
+671q|Overloaded `public static double rectArea(double w, double h)` එකකුත් ලියන්න.
+672q|`Area: ` කියලයි area එකයි print කරන `public static void printArea(int area)` ලියන්න.
+673q|`main` එකේ `printArea(rectArea(3, 4));` call කරලා, `rectArea(1.5, 2.0)` print කරන්න.
+674q|Return type එකක් තියෙන method එකක `return` තියෙන්නම ඕන.
+675q|`rectArea` methods දෙකේ parameter types වෙනස්, ඒ නිසා ඒවා overloaded.
+676q|`void` method එකක් call කරන්නේ statement එකක් විදිහට. Return value එකක් තියෙන method එකක් expression එකක් ඇතුළේ පාවිච්චි කරන්න පුළුවන්.
+677q|`rectArea(3, 4)` එක `int` version එක පාවිච්චි කරලා 12 return කරනවා. `printArea` කියන්නේ `void` method එකක්, ඒ නිසා statement එකක් විදිහට call කරනවා. `rectArea(1.5, 2.0)` එක `double` version එක පාවිච්චි කරලා 3.0 return කරනවා.
+678|Array එකක එකම type එකේ values ගොඩක් එක නමක් යටතේ තියාගන්නවා. Java වල array එකක් කියන්නේ object එකක්, ඒ නිසා ඒකටත් reference variable එකක් තියෙනවා.
+679|Reference variable එකයි array object එකයි
+680|මේ line එකෙන් `myArray` කියලා reference variable එකක් හැදෙනවා. ඒ එක්කම 0 ඉඳන් 3 ට අංක දාපු elements 4 ක් තියෙන array object එකකුත් හැදෙනවා. Reference variable එකේ තියෙන්නේ array object එකේ address එක.
+682|Reference එක point කරන්නේ array object එකට. Index 2 එකේ තියෙන element එකේ `3.7` තියෙනවා.
+683|Elements ගන්න විදිහ
+684|Array variable එකට integer subscript (index) එකක් දෙන්න. Java ඒ subscript එක element type එකක size එකෙන් වැඩි කරලා, පළවෙනි element එකේ address එකට එකතු කරනවා. එතකොට ඔයාට ඕන element එකේ address එක එනවා.
+685|මේකෙන් index 2 එකේ element එකේ, ඒ කියන්නේ තුන්වෙනි box එකේ, `3.7` store කරනවා.
+686|length property එක
+687|Array objects වල `length` කියලා read-only property එකක් තියෙනවා. ඒකේ තියෙන්නේ elements ගාන.
+689|**Array initializer** එකකින් එක statement එකෙන්ම reference variable එක declare කරලා, array object එක හදලා, elements ටික set කරනවා. Syntax එක:
+690|(PDF එකේ syntax line එකේ `=` එක නෑ. Example එකේ තියෙන විදිහට මෙතන ඒක දාලා තියෙන්නේ.)
+692|0 ඉඳන් අංක දාපු, එකම type එකේ elements group එකක්
+694|එක element එකක් තෝරන integer එක
+695|Read-only property එකක්: elements ගාන
+697|Array එකක් හදලා පුරවන `{ v0, v1, ... }`
+698q|Array එකක පළවෙනි element එකේ index එක කීයද?
+699q|Diagram එකේ, elements 4 ක් තියෙන array එකක elements 0 ඉඳන් 3 ට අංක දාලා තියෙනවා.
+700q|`double[] myArray = new double[4];` එකෙන් හැදෙන්නේ මොනවද?
+701q|Reference variable එකක් විතරයි
+702q|Array object එකක් විතරයි
+703q|Reference variables හතරක්
+704q|Reference variable එකකුයි, elements 4 ක් තියෙන array object එකකුයි
+705q|`myArray` කියන reference variable එකයි, ඒක point කරන array object එකයි හැදෙනවා.
+706q|`myArray` එකේ හැම element එකකටම යන loop header එක මොකක්ද?
+707q|Indexes යන්නේ 0 ඉඳන් `length - 1` ට, ඒ නිසා condition එක `i < myArray.length`.
+708q|`int[] myNumbers = {100, 200, 50, 75};` එකෙන් කරන්නේ මොකක්ද?
+709q|Elements 4 ක් තියෙන array එකක් හදලා පුරවනවා
+710q|Elements 75 ක් තියෙන array එකක් හදනවා
+711q|Arrays හතරක් හදනවා
+712q|Error එකක් එනවා
+713q|Array initializer එකකින් reference variable එකයි array object එකයි හදලා values set කරනවා.
+714|Java වලට අලුත් අය පුදුම වෙන දේවල් දෙකක් තියෙනවා. Loop variable එක copy එකක් විතරයි. Array variable එකක් copy කළාට array එක copy වෙන්නේ නෑ.
+716|Enhanced `for` loop එකක (slide එකේ කියන්නේ "augmented for" කියලා), array එකේ එක element එක ගානේ loop variable එකට copy වෙනවා. Loop variable එකේ තියෙන්නේ element එකේ value එකේ copy එකක්. Loop variable එක වෙනස් කළාට array එකේ තියෙන element එක වෙනස් වෙන්නේ නෑ.
+719|Array variable එකක් copy කරන එක **shallow copy** එකක්. එතකොට එකම array object එකට reference කරන array variables දෙකක් ලැබෙනවා.
+720|Output: `99` සහ `99`
+721|<span class="tok"><b>array1</b><small>reference</small></span> <span class="tok"><b>array2</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>10, 99, 30</b><small>එක array object එකයි</small></span>
+722|Variables දෙකම point කරන්නේ එකම array object එකට.
+724|`for (type v : array)`; හැම element එකක්ම `v` වලට copy කරනවා
+725|Reference එක විතරක් copy කරන එක; variables දෙකම එක object එකක් share කරනවා
+726q|`for (double d : myArray) d = 3;` එකෙන් array එකට මොකද වෙන්නේ?
+727q|හැම element එකක්ම 3 වෙනවා
+728q|පළවෙනි element එක 3 වෙනවා
+729q|Array එක delete වෙනවා
+730q|මොකුත් වෙනස් වෙන්නේ නෑ
+731q|`d` කියන්නේ element එකේ copy එකක් විතරයි, ඒ නිසා ඒක වෙනස් කළාට array එක වෙනස් වෙන්නේ නෑ.
+732q|`int[] array2 = array1;` එකට පස්සේ array objects කීයක් තියෙනවද?
+733q|දෙකයි
+734q|එකයි
+735q|තුනයි
+736q|එකක්වත් නෑ
+737q|Shallow copy එකකින් එකම array object එකට reference කරන variables දෙකක් ලැබෙනවා.
+738q|`array2[1] = 99;` එකට පස්සේ `println` lines දෙකෙන් print වෙන්නේ මොනවද?
+739q|`20` සහ `99`
+740q|`99` සහ `20`
+741q|`20` සහ `20`
+742q|`99` සහ `99`
+743q|Variables දෙකම point කරන්නේ එකම array එකට, ඒ නිසා දෙකෙන්ම 99 එනවා.
+744q|`for (double e : myArray) System.out.print(e + " ");` loop එකෙන් කරන්නේ මොකක්ද?
+745q|Elements එකින් එක print කරනවා
+746q|හැම element එකක්ම වෙනස් කරනවා
+747q|පළවෙනි element එක විතරක් print කරනවා
+748q|Array එක sort කරනවා
+749q|හැම element එකක්ම `e` වලට copy වෙලා print වෙනවා.
+750|Arrays එක්ක methods එකට වැඩ කරනවා. Array variable එකක තියෙන්නේ address එකක් නිසා, method එකකට මුල් array එකම වෙනස් කරන්න පුළුවන්.
+751|Method එකකට array එකක් pass කරන එක
+753|Method එකට ලැබුණේ array එකේ address එක, ඒ නිසා ඒක වෙනස් කළේ ඒ array එකම තමයි.
+754|Array එකක් return කරන එක
+755|Array variable එකක් return කළාම return වෙන්නේ array එකේ address එකේ copy එකක්. Array එක copy වෙන්නේ නෑ.
+757|java.util.Arrays class එක
+758|මේ class එකේ arrays එක්ක වැඩ කරන්න methods ගොඩක් තියෙනවා:
+759|sort කරපු array එකක value එකක් binary search algorithm එකෙන් හොයනවා
+760|කියන length එකට array එකක අලුත් copy එකක් හදනවා
+761|array එකක elements range එකක් copy කරනවා
+762|හැම element එකකටම එකම value එක දානවා
+763|elements ascending order එකට sort කරනවා
+764|(Slide එකේ ලියලා තියෙන්නේ "binary search", "Sort" කියලා. Java method names `binarySearch`, `sort`.)
+765|Array එකක් pass කරන එක
+766|Method එකට ලැබෙන්නේ address එකේ copy එකක්, ඒ නිසා ඒකට පේන්නේ එකම array එක
+767|Array එකක් return කරන එක
+768|ආපහු එන්නේ address එකේ copy එකක්; array එක copy වෙන්නේ නෑ
+769|කලින්ම හදපු array methods තියෙන class එකක්
+770q|`changeArray(myArray);` එකට පස්සේ print වෙන පළවෙනි element එක මොකක්ද?
+771q|Method එක ඒ array එකේම හැම element එකකටම 1 ක් එකතු කළා, ඒ නිසා 1.2 එක 2.2 වෙනවා.
+772q|Method එකක් array variable එකක් return කරද්දි, return වෙන්නේ මොකක්ද?
+773q|Array එකේ සම්පූර්ණ copy එකක්
+774q|Array එකේ address එකේ copy එකක්
+775q|Array එකේ length එක
+776q|Slide එකේ කියන්නේ copy වෙන්නේ address එක, array එක නෙවෙයි කියලා.
+777q|Array එකක් ascending order එකට sort කරන `Arrays` method එක මොකක්ද?
+778q|`sort` එකෙන් array එකක elements ascending order එකට sort කරනවා.
+779q|හැම element එකකටම එකම value එක දෙන `Arrays` method එක මොකක්ද?
+780q|`fill` එකෙන් array එකක හැම element එකකටම එකම value එක දානවා.
+781|මේ lab එකෙන් practise කරන්නේ <a href="22-array-basics.html">L22</a>, <a href="23-enhanced-for-and-copies.html">L23</a>, <a href="24-arrays-and-methods.html">L24</a>.
+782|Array එකක් හදලා, method එකකින් ඒක වෙනස් කරලා, variable එකක් copy කළාම array එක share වෙනවා කියලා ඔප්පු කරන code එකක් ලියන්න. (Task එක අලුතෙන් දාපු example එකක්.)
+783|Loop එකෙන් `8 16 30 32` print වෙනවා. Copy එක වෙනස් කළාට පස්සේ `nums[0]` එකෙන් `0` print වෙනවා. Length එක `4` print වෙනවා.
+784q|හැම element එකක්ම දෙගුණ කරන `public static void doubleAll(int[] a)` ලියන්න.
+785q|`main` එකේ `doubleAll(nums)` call කරලා, enhanced `for` එකකින් elements print කරන්න.
+786q|`int[] other = nums;` හදලා, `other[0] = 0;` දාලා, `nums[0]` print කරන්න.
+787q|Array එකේ elements කීයක් තියෙනවද කියලා print කරන්න `nums.length` පාවිච්චි කරන්න.
+788q|`doubleAll` එකේ index loop එකක් පාවිච්චි කරන්න, මොකද ඔයාට elements වෙනස් කරන්න ඕන.
+789q|Print කරන්න enhanced `for` එක හොඳටම ඇති, මොකද values කියවනවා විතරයි.
+790q|`other = nums` එකෙන් copy වෙන්නේ address එක, array එක නෙවෙයි.
+791q|`doubleAll` එකට ලැබෙන්නේ `nums` වල address එක, ඒ නිසා ඒක ඇත්ත array එකම වෙනස් කරනවා. `other` කියන්නේ shallow copy එකක්, ඒ නිසා `other[0]` වෙනස් කළාම `nums[0]` ත් වෙනස් වෙනවා. `length` එක 4.
+792|මෙතෙක් ඔයාගේ classes ඔක්කොම සම්පූර්ණ programs. Class එකකින් real world එකේ දෙයක් model කරන්නත් පුළුවන්. Object-oriented programming පටන් ගන්නේ මෙතනින්.
+793|Java class එකක් මොනවා වෙන්න පුළුවන්ද
+794|Java class එකක් මේවා වෙන්න පුළුවන්:
+795|Static methods විතරක් තියෙන සම්පූර්ණ program එකක්. මෙතෙක් ලියපු Java programs ඔක්කොම එහෙම ඒවා.
+796|Static methods group කරන library එකක්. Example: `Math` class එක.
+797|Real-world object එකක model එකක්. Real-world object එකක් කියන්නේ අල්ලන්න පුළුවන් දෙයක් හරි abstract concept එකක් හරි. එහෙම class එකක් කියන්නේ reference variables එක්ක objects හදන්න පාවිච්චි කරන data type එකක්.
+798|Object-oriented programming process එක
+799|ප්‍රශ්නේ තේරුම් ගන්න.
+800|Solution එකට ඕන real-world objects ඔක්කොම හොයාගන්න.
+801|හැම real-world object එකක්ම class එකකින් model කරන්න.
+802|Class types වල instance object variables හදලා, ඒවා පාවිච්චි කරලා solution code එක ලියන්න.
+804|**Dynamic variables** කියන්නේ ඕන වෙලාවට හදලා, ඕන නැති වුණාම අයින් කරන ඒවා. Java වල objects ඔක්කොම dynamic variables, ඒවට **instance objects** කියලත් කියනවා. Java වල dynamic variables වලට තියෙන්නේ addresses විතරයි. ඒ නිසා නමක් තියෙන variable එකක් ඕන: **reference variable** එකක් කියන්නේ නමක් නැති dynamic variable එකක address එක තියාගන්න, නමක් තියෙන variable එකක්.
+805|new එකෙන් object එකක් හදන එක
+806|Class එකකින් variable එකක් හදන්න හැමතිස්සෙම වගේ `new` operator එක ඕන. සාමාන්‍ය syntax එක:
+807|`class` කියන්නේ data type එක වෙන class එකේ නම.
+808|`reference-variable` කියන්නේ අලුත් dynamic variable එකට reference කරන reference variable එක.
+809|`parameter-list` කියන්නේ class එකේ තෝරපු constructor එකට pass කරන parameters list එක.
+810|<span class="tok hl"><b>class reference-variable</b><small>reference variable එක</small></span> <span class="tok"><b>=</b></span> <span class="tok hl"><b>new class(parameter-list)</b><small>object එක</small></span>
+811|Reference variable එකේ store වෙන්නේ object එකේ address එක.
+812|මේ line එකෙන් දේවල් දෙකක් වෙනවා. Reference variable එකක් හැදෙනවා, object එකක් හැදෙනවා. ඊට පස්සේ object එකේ address එක reference variable එකේ store වෙනවා. Class types වල variables වලට instance object variables කියනවා, නැත්නම් නිකන්ම objects, instance objects, instance variables කියනවා.
+813|සමහර classes වලට `new` ඕන නෑ. Java compiler එක ඒවට ඉබේම `new` call කරනවා. Java ඒවා special විදිහට බලනවා. Examples: `String`, `Integer`, `Double`.
+815|Class එකකින් හදපු object එකක්; dynamic variable එකක්
+817|ඕන වෙලාවට හදලා, ඕන නැති වුණාම අයින් කරන variable එකක්
+818|Object එකක address එක තියාගන්න, නමක් තියෙන variable එකක්
+819|Object එකක් හදන operator එක
+820q|Object-oriented programming process එකේ පළවෙනි step එක මොකක්ද?
+821q|Instance objects හදන එක
+822q|හැම object එකක්ම class එකකින් model කරන එක
+823q|ප්‍රශ්නේ තේරුම් ගන්න එක
+824q|Main method එක ලියන එක
+825q|Process එක පටන් ගන්නේ ප්‍රශ්නේ තේරුම් අරගෙන. ඊට පස්සේ real-world objects හොයාගෙන model කරනවා.
+826q|Reference variable එකක තියෙන්නේ මොකක්ද?
+827q|Object එකක address එක
+828q|Object එකම
+829q|Class එකේ copy එකක්
+830q|Reference variable එකක් කියන්නේ නමක් නැති dynamic variable එකක address එක තියෙන, නමක් තියෙන variable එකක්.
+831q|Class එකක object එකක් හදන operator එක මොකක්ද?
+832q|Syntax එක `class reference-variable = new class(parameter-list);`.
+833q|මේ classes වලින් `new` නැතුව compiler එකම objects හදන්නේ මොකකටද?
+834q|Slide එකේ Java special විදිහට බලන classes විදිහට `String`, `Integer`, `Double` දාලා තියෙනවා.
+835|Class එකකට header එකකුයි body එකකුයි තියෙනවා. Header එකෙන් කියන්නේ class එක පාවිච්චි කරන්න පුළුවන් කාටද කියලා. Body එකේ members තියෙනවා.
+837|Class එකකට දාන්න පුළුවන් modifiers කීපයක්:
+838|`public`: package එකෙන් එළියේ ඉඳනුත් class එක පාවිච්චි කරන්න පුළුවන්.
+839|(මොකුත් නෑ): package access. එකම package එකේ files තියෙන classes වලට පාවිච්චි කරන්න පුළුවන්. Package එකෙන් එළියේ classes වලට බෑ.
+840|`private`: class එක private වෙන්නේ ඒක හදපු class එකට.
+842|Body එක කියන්නේ class members වටේ තියෙන braces දෙක:
+843|Class members මේවා:
+844|**fields**: data variables නැත්නම් reference identifiers. Class එකේ instance එකක state එක තියෙන්නේ ඒවායේ. මුළු class එකෙන්ම access කරන්න පුළුවන්.
+845|**methods**: functions. Class එකේ run වෙන code එක තියෙන්නේ ඒවායේ.
+846|**constructors**: නම class එකේ නමම තමයි. Class එකේ instances හදලා data members initialize කරනවා. Methods වගේ, ඒත් සාමාන්‍ය විදිහට call කරන්න බෑ.
+851|run වෙන code
+853|start-up code; නම class එකේ නමම
+854|static modifier එක
+855|Variable එකකට දැම්මම: ඒක හැදෙන්නේ එක පාරයි. Static variable එකක් ඒ class type එකේ instance objects ඔක්කොම share කරනවා.
+856|Method එකකට දැම්මම: ඒක අයිති class එකට, instance object එකකට නෙවෙයි. මුලින් object එකක් හදන්නේ නැතුව call කරන්න පුළුවන්.
+857|Modifiers, `class`, class නම, optional inheritance information
+859|Class level එකේ තියෙන, object එකේ state එක තියාගන්න variable එකක්
+861|Class නමම තියෙන, method එකක් වගේ member එකක්; objects හදලා initialize කරනවා
+863|Instance objects ඔක්කොම share කරන එක copy එකක්
+865|Class එකට අයිතියි; object එකක් නැතුව call කරන්න පුළුවන්
+866q|Package එකෙන් එළියේ class එක පාවිච්චි කරන්න දෙන class modifier එක මොකක්ද?
+867q|(මොකුත් නෑ)
+868q|`public` class එකක් package එකෙන් එළියේ ඉඳනුත් පාවිච්චි කරන්න පුළුවන්.
+869q|Class members වර්ග තුන මොනවද?
+870q|Fields, methods, constructors
+871q|Packages, classes, imports
+872q|Comments, blocks, statements
+873q|Variables, loops, arrays
+874q|Slide එකේ තියෙන්නේ fields, methods, constructors.
+875q|Static variable එකක විශේෂත්වය මොකක්ද?
+876q|හැම object එකකටම වෙනම හැදෙනවා
+877q|වෙනස් කරන්න බෑ
+878q|එක පාරක් විතරයි හැදෙන්නේ, class එකේ objects ඔක්කොම share කරනවා
+879q|ඒක private
+880q|Static variable එකක් එක පාරක් හැදිලා, ඒ class type එකේ instance objects ඔක්කොම අතර share වෙනවා.
+881q|Static method එකක් ගැන හරි කතාව මොකක්ද?
+882q|Call කරන්න කලින් object එකක් ඕන
+883q|මුලින් object එකක් හදන්නේ නැතුව call කරන්න පුළුවන්
+884q|ඒකට parameters ගන්න බෑ
+885q|ඒක private වෙන්නම ඕන
+886q|Static method එකක් අයිති class එකට, මුලින් instance object එකක් හදන්නේ නැතුව call කරන්න පුළුවන්.
+887|Member එකක් පාවිච්චි කරන්න පුළුවන් කාටද කියලා access modifiers වලින් තීරණය වෙනවා. Class එකක් ඇතුළේ විස්තර හංගන්නේ මෙහෙමයි.
+888|Levels තුන
+889|**`public`**: public members, instance object එකක් ඇතුළෙනුයි එළියෙනුයි access කරන්න පුළුවන්. Class එකේ code එකට පාවිච්චි කරන්න පුළුවන්. Class එකෙන් එළියේ code එකට instance object එකක් හරහා පාවිච්චි කරන්න පුළුවන්.
+890|**(මොකුත් නෑ), package access**: class එක ඇතුළෙනුයි, එකම package එකේ classes වලිනුයි access කරන්න පුළුවන්.
+891|**`private`**: private members **encapsulated**. Class එකේ code එකට පාවිච්චි කරන්න පුළුවන්. Class එකෙන් එළියේ code එකට බෑ.
+892|Summary table එක
+894|Class එක ඇතුළේ access කරන්න පුළුවන්ද
+895|Package එක ඇතුළේ access කරන්න පුළුවන්ද
+896|Package එකෙන් එළියේ access කරන්න පුළුවන්ද
+900|හැමතැනින්ම access කරන්න පුළුවන්
+902|Modifier එකක් නෑ; class එකෙනුයි ඒකේ package එකෙනුයි access කරන්න පුළුවන්
+903|Class එක ඇතුළේ විතරයි access කරන්න පුළුවන්
+905|Class එකෙන් එළියේ code එකට පේන්නේ නැති විදිහට හංගලා
+906q|`private` member එකක් පාවිච්චි කරන්න පුළුවන් කාටද?
+907q|Class එක ඇතුළේ code එකට විතරයි
+908q|එකම package එකේ code එකට
+909q|හැමෝටම
+910q|කාටවත් බෑ
+911q|Private member එකක් class එකේ code එකට පාවිච්චි කරන්න පුළුවන්. Class එකෙන් එළියේ code එකට බෑ.
+912q|Member එකකට modifier එකක් නෑ. ඒක පාවිච්චි කරන්න පුළුවන් මොන code එකටද?
+913q|ඕනම තැනක ඕනම code එකකට
+914q|Class එකේ code එකට විතරයි
+915q|Class එකේ code එකටයි, එකම package එකේ code එකටයි
+916q|වෙන packages වල subclasses වලට විතරයි
+917q|Package access කියන්නේ class එකටයි, එකම package එකේ classes වලටයි පාවිච්චි කරන්න පුළුවන් කියන එක.
+918q|Table එක අනුව `public` member එකක් package එකෙන් එළියේ access කරන්න පුළුවන්ද?
+919q|Main එකේ විතරයි
+920q|Static නම් විතරයි
+921q|Table එකේ `public` වලට columns තුනේම තියෙන්නේ Yes.
+922q|"Encapsulated" කියන්නේ මොකක්ද?
+923q|Class එකෙන් එළියේ code එකෙන් හංගපු member එකක්
+924q|Objects ඔක්කොම share කරන member එකක්
+925q|වෙනස් කරන්න බැරි member එකක්
+926q|Package එකක තියෙන member එකක්
+927q|Private members encapsulated, instance object එකකින් එළියේ ඉඳන් access කරන්න බෑ.
+928|Object එකක state එක තියෙන්නේ fields වල. Object එක හැදෙද්දි ඒ state එක set කරන්නේ constructors වලින්.
+929|Field එකක් declare කරන එක
+930|Field එකක් කියන්නේ class level එකේ declare කරපු variable එකක්. Syntax එක:
+931|Constructor එකක්:
+932|method එකක් වගේ, ඒත් return type එකක් නෑ
+933|class එකේ identifier එකම පාවිච්චි කරනවා
+934|class එකේ object එකක් හදද්දි `new` එකෙන් call කරනවා
+935|අලුත් object එකේ data members initialize කරන "start up code" එක තියෙනවා
+936|class එකක කීපයක් ලියන්න පුළුවන්. එකින් එකට වෙනස් parameters set එකක් තියෙන්න ඕන (overloading).
+937|Method සහ constructor syntax
+938|දෙකටම header එකකුයි code block එකකුයි තියෙනවා.
+941|නෑ
+942|ඕනම identifier එකක්
+943|class එකේ නමම
+944|Call කරන්නේ
+945|method call එකකින්
+946|මුලින්ම fields
+947|Constructor එකේ code එක run වෙන්න කලින් fields හැදෙනවා, initialize කරන code එක තියෙනවා නම් initialize වෙනවා.
+948|Class level එකේ declare කරපු variable එකක්
+949|`new` එකෙන් object එකක් හදද්දි run වෙන start-up code එක
+951|වෙනස් parameter lists තියෙන constructors කීපයක්
+952q|Method header එකකට වඩා constructor header එකක වෙනස මොකක්ද?
+953q|Return type එකක් නෑ, class නම පාවිච්චි කරනවා
+954q|ඒක `static` වෙන්නම ඕන
+955q|ඒක `private` වෙන්නම ඕන
+956q|ඒකට parameter list එකක් නෑ
+957q|Constructor එකකට return type එකක් නෑ, class එකේ identifier එකම පාවිච්චි කරනවා.
+958q|Constructor එකක් call කරන්නේ මොකෙන්ද?
+959q|Class එකේ instance object එකක් හදද්දි `new` එකෙන් constructor එක call වෙනවා.
+960q|Class එකකට constructors කීපයක් තියෙන්න පුළුවන් කොහොමද?
+961q|එකින් එකට වෙනස් class නමක් තියෙනවා
+962q|එකින් එකට වෙනස් return type එකක් තියෙනවා
+963q|එකින් එක වෙනස් file එකක තියෙනවා
+964q|එකින් එකට වෙනස් parameters set එකක් තියෙනවා
+965q|Constructors කීපයක් තියෙනවා නම් parameter sets වෙනස් වෙන්නම ඕන. ඒක තමයි overloading.
+966q|Object එකක් හැදෙද්දි මුලින්ම වෙන්නේ මොකක්ද?
+967q|Constructor code එක run වෙනවා
+968q|Fields හැදිලා initialize වෙනවා
+969q|Program එක ඉවර වෙනවා
+970q|Object එක delete වෙනවා
+971q|Constructor code එක run වෙන්න කලින් fields හැදිලා initialize වෙනවා.
+972|මේ page එකේ class එකක කොටස් ඔක්කොම එක example එකකට එකතු කරනවා: length එකක්, width එකක්, draft එකක් තියෙන boat එකක්.
+973|කොටස
+974|මොකටද
+976|state එක තියාගන්නවා
+978|start values set කරනවා
+980|check කරලා value එකක් වෙනස් කරනවා
+982|value එකක් කියවනවා
+983|ABoat class එක
+984|Fields `private`, ඒ නිසා ඒවා වෙනස් කරන්න පුළුවන් class එකට විතරයි. Constructors දෙකක් තියෙනවා. පළවෙනි එකෙන් values ඔක්කොම 0 කරනවා. දෙවෙනි එකෙන් values set කරන්නේ තුනම 0 ට වඩා ලොකු නම් විතරයි. නැත්නම් ඔක්කොම 0 කරනවා.
+985|Setters සහ getters
+986|`set` methods වලින් අලුත් value එක store කරන්න කලින් check කරනවා. `get` methods වලින් values return කරනවා. (අලුතෙන් දාපු සටහනක්) එළියේ code එක private fields වලට යන්නේ මේ public methods හරහා.
+987|Immutable version එක
+988|**Immutable** class එකක setters නෑ. Object එකක් හැදුවට පස්සේ ඒක වෙනස් කරන්න බෑ. මෙතන fields declare කරද්දිම 0 න් පටන් ගන්නවා, no-argument constructor එකේ body එක හිස්.
+989|(PDF එකේ එක method එකක නම simple `w` එකකින් `getwidth` කියලා තියෙනවා. පළවෙනි version එකට ගැළපෙන්න මෙතන `getWidth` කියලා ලියලා තියෙන්නේ.)
+991|Field එකක value එක return කරන method එකක්
+993|Field එකක value එක වෙනස් කරන method එකක්, ගොඩක් වෙලාවට check එකකට පස්සේ
+995|Objects හැදුවට පස්සේ වෙනස් කරන්න බැරි class එකක්
+996q|`ABoat` එකේ fields private වෙන්නේ ඇයි?
+997q|Class එකෙන් එළියේ code එකට ඒවා කෙලින්ම වෙනස් කරන්න බැරි වෙන්න
+998q|ඒවා වේගෙන් run වෙන්න
+999q|Boats ඔක්කොම ඒවා share කරන්න
+1000q|ඒවට type එකක් නැති වෙන්න
+1001q|Private members පාවිච්චි කරන්න පුළුවන් class එකේ code එකට විතරයි. එළියේ code එකට public methods පාවිච්චි කරන්න වෙනවා.
+1002q|පළවෙනි version එකේ `new ABoat(10, -2, 3)` එකෙන් එන්නේ මොකක්ද?
+1003q|Length 10, width -2, draft 3
+1004q|Length, width, draft ඔක්කොම 0
+1005q|Length 10 විතරයි
+1006q|Constructor එක values store කරන්නේ තුනම 0 ට වඩා ලොකු නම් විතරයි. නැත්නම් ඔක්කොම 0 කරනවා.
+1007q|`setLength(-5)` එකෙන් මොකද වෙන්නේ?
+1008q|Length එක -5 කරනවා
+1009q|මොකුත් වෙන්නේ නෑ, මොකද `l > 0` false
+1010q|Length එක 0 කරනවා
+1011q|Error එකක් throw කරනවා
+1012q|Method එකේ තියෙන්නේ `if (l > 0) length = l;`, ඒ නිසා 0 ට වඩා ලොකු නැති value එකක් ගණන් ගන්නේ නෑ.
+1013q|`ABoat` එකේ දෙවෙනි version එක immutable වෙන්නේ ඇයි?
+1014q|ඒකේ constructors දෙකක් තියෙනවා
+1015q|Fields `public`
+1016q|ඒකේ `set` methods නෑ
+1017q|ඒකේ fields නෑ
+1018q|Setters නැති නිසා, constructor එක run වුණාට පස්සේ values වෙනස් කරන්න කිසිම විදිහක් නෑ.
+1019|මේ lab එකෙන් practise කරන්නේ <a href="27-class-header-and-body.html">L27</a>, <a href="28-access-modifiers.html">L28</a>, <a href="29-fields-and-constructors.html">L29</a>, <a href="30-example-class-aboat.html">L30</a>.
+1020|`ABoat` එකේ විදිහටම real-world object එකක් class එකකින් model කරන්න. ඊට පස්සේ `main` එකේ ඒකෙන් objects හදන්න. (`Rectangle` class එක අලුතෙන් දාපු example එකක්.)
+1021|පළවෙනි rectangle එකේ area එක `20.0` කියලා print වෙනවා. දෙවෙනි එකේ `0.0` print වෙනවා.
+1022q|`width`, `height` කියලා private `double` fields දෙකක් දාන්න.
+1023q|දෙකම 0 කරන no-argument constructor එකකුයි, දෙකම 0 ට වඩා ලොකු නම් විතරක් values store කරන `Rectangle(double w, double h)` constructor එකකුයි ලියන්න (නැත්නම් දෙකම 0).
+1024q|`getWidth()`, `getHeight()`, ඒ වගේම 0 ට වඩා ලොකු නැති values ගණන් ගන්නේ නැති `setWidth(double w)` ලියන්න.
+1025q|`width * height` return කරන `getArea()` ලියන්න.
+1026q|`main` එකේ `new Rectangle(3, 4)` හදලා, width එක 5 කරලා, area එක print කරන්න. ඊට පස්සේ `new Rectangle(-1, 2)` හදලා ඒකේ area එකත් print කරන්න.
+1027q|`ABoat` එකේ හැඩේම ගන්න: private fields, constructors දෙකක්, getters, setters.
+1028q|Constructor එකක නම class එකේ නමම, return type එකක් නෑ.
+1029q|වැරදි rectangle එකට, constructor එකෙන් values දෙකම 0 කරලා තියන්න ඕන.
+1030q|Fields private නිසා, එළියේ code එක public getters එක්ක setter එක පාවිච්චි කරනවා. `ABoat` එකේ වගේම constructor එකයි setter එකයි values check කරනවා. `r1` එකේ width 5, height 4, ඒ නිසා area එක 20.0. `r2` එක check එකෙන් fail වෙනවා, ඒ නිසා values දෙකම 0, area එක 0.0.
+1031|Method එකක් ඇතුළේ array එකක් වෙනස් වෙනවා ඔයා දැක්කා. Objects ත් ඒ විදිහටමයි. ඒ ඇයි කියලා මේ page එකෙන් පැහැදිලි කරනවා.
+1032|Method එකකට reference variable එකක් pass කරද්දි, copy වෙන්නේ object එකේ address එක. Object එක copy වෙන්නේ නෑ. ඒ නිසා method එක වැඩ කරන්නේ caller ගේ object එකත් එක්කම තමයි.
+1033|සමහර වෙලාවට මේකට වැරදියට "passed by reference" කියනවා. ඇත්තටම වෙන්නේ reference එක value එකක් විදිහට pass වෙන එක. ඒ කියන්නේ reference එක copy වෙනවා.
+1034|Output: `33`, ඊට පස්සේ `44`.
+1035|<span class="tok"><b>b</b><small>main එකේ</small></span> <span class="tok"><b>cb</b><small>ChangeBean එකේ</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>Bean</b><small>එක object එකයි</small></span>
+1036|References දෙකේම තියෙන්නේ එකම Bean object එකේ address එක.
+1038|Method එකට දෙන්නේ argument එකේ copy එකක්
+1040|Address එක copy වෙනවා; variables දෙකම point කරන්නේ එකම object එකට
+1041q|Method එකකට object එකක් pass කරද්දි copy වෙන්නේ මොකක්ද?
+1042q|මුළු object එකම
+1043q|Object එකේ address එක
+1044q|ඒකේ fields විතරයි
+1045q|Copy වෙන්නේ instance object එකේ address එක, object එක නෙවෙයි.
+1046q|Example එකෙන් print වෙන්නේ මොනවද?
+1047q|`33` සහ `33`
+1048q|`44` සහ `44`
+1049q|`33` සහ `44`
+1050q|`44` සහ `33`
+1051q|`b` පටන් ගන්නේ 33 න්. `ChangeBean` එකෙන් ඒ object එකම 44 කරනවා.
+1052q|`ChangeBean(b)` එකට පස්සේ `b.getI()` වෙනස් වෙන්නේ ඇයි?
+1053q|`b` යි `cb` යි දෙකම එකම object එකට refer කරනවා
+1054q|`b` එක static
+1055q|`ChangeBean` කියන්නේ constructor එකක්
+1056q|Method එක අලුත් object එකක් return කරනවා
+1057q|References දෙකේම තියෙන්නේ එකම `Bean` object එකේ address එක.
+1058q|Java වල objects arguments විදිහට pass වෙන එක හරියටම කියන්නේ කොහොමද?
+1059q|Reference එකෙන් pass වෙනවා (passed by reference)
+1060q|Object එක clone වෙනවා
+1061q|Reference එක value එකක් විදිහට pass වෙනවා
+1062q|Object එක move වෙනවා
+1063q|Slide එකේ කියන්නේ "passed by reference" කියන එක වැරදියි කියලා. Reference එක pass වෙන්නේ value එකක් විදිහට, ඒ කියන්නේ copy වෙලා.
+1064|නමක් පාවිච්චි කරන්න පුළුවන් කොහෙද කියලා scope එකෙන් කියනවා. නම් දෙකක් clash වුණාම, හරි එක ගන්න `this` උදව් වෙනවා.
+1065|Scope rules
+1066|Scope කියන්නේ variable එකක් access කරන්න පුළුවන් code range එක.
+1067|Block එකක declare කරපු identifiers පේන්නේ ඒ block එකෙයි ඒක ඇතුළේ තියෙන blocks වලයි.
+1068|Class එකක member එකක් මුළු class එක පුරාම පේනවා.
+1069|Method එකක declare කරපු identifier එකක් ඒ method එකට local. ඒක පේන්නේ ඒ ඇතුළේ විතරයි.
+1070|Class level එකේ `private` identifier එකක් පේන්නේ class එක ඇතුළේ විතරයි.
+1071|Class level එකේ package-access identifier එකක් class එකේ මුළු package එක පුරාම පේනවා.
+1072|`public` identifier එකක් හැමතැනටම පේනවා.
+1073|Instance objects වලට identifiers නෑ, addresses විතරයි තියෙන්නේ, ඒ නිසා ඒවට scope එකක් නෑ.
+1074|Declare කරපු තැන
+1075|පේන තැන
+1076|block එකක් ඇතුළේ
+1077|ඒ block එකෙයි ඒක ඇතුළේ blocks වලයි
+1078|method එකක් ඇතුළේ
+1079|ඒ method එකේ විතරයි
+1081|class එක
+1083|package එක
+1085|හැමතැනම
+1086|Chapter එකේ කියන scope වර්ග: **method body scope** (local variables, parameters) සහ **class definition scope** (instance variables).
+1088|**Namespaces** කියන්නේ variables වල scope එක සීමා කරන්න පාවිච්චි කරන, නමක් තියෙන program regions. දැනට තියෙන definitions එක්ක clash වෙන එක ඒවගෙන් නවත්තනවා. Java වල namespaces කියන්නේ classes එක්ක packages.
+1089|this keyword එක
+1090|`this` keyword එකෙන් current object එකට reference කරනවා.
+1091|Hide වෙච්ච variable identifier එකක් ඒකෙන් ආයෙ ගන්න පුළුවන්.
+1092|Constructor එකක් ඇතුළේ, ඒ class එකේම වෙන constructor එකක් call කරන්න පුළුවන්.
+1093|`Bean(int i)` එකේ `i` parameter එකෙන් `i` field එක hide වෙනවා. `this.i` කියලා ලිව්වම field එකට යනවා. `Bean()` එකේ `this(1);` එකෙන් අනිත් constructor එක 1 කියන value එක්ක call කරනවා.
+1095|Local variables එක්ක parameters; පේන්නේ method එකේ විතරයි
+1097|Instance variables; මුළු class එකේම පේනවා
+1099|Scope එක සීමා කරන නමක් තියෙන region එකක්; Java වල classes එක්ක packages
+1100|Current object එකට refer කරනවා
+1101q|Method එකක local variable එකක් පේන්නේ කොහෙද?
+1102q|මුළු package එකේම
+1103q|ඒ method එක ඇතුළේ විතරයි
+1104q|හැමතැනම
+1105q|හැම class එකකම
+1106q|Method එකක declare කරපු identifier එකක් පේන්නේ ඒ method එක ඇතුළේ විතරයි.
+1107q|හැමතැනටම පේන identifiers මොනවද?
+1108q|`private` ඒවා
+1109q|Package-access ඒවා
+1110q|Local ඒවා
+1111q|`public` ඒවා
+1112q|Public access එක්ක declare කරපු identifiers හැමතැනටම පේනවා.
+1113q|`Bean(int i)` එකේ `this.i` කියන්නේ මොකක්ද?
+1114q|`i` parameter එක
+1115q|Current object එකේ `i` field එක
+1116q|අලුත් variable එකක්
+1117q|`Bean` class එක
+1118q|`this` එකෙන් current object එකට reference කරනවා, ඒ නිසා parameter එකෙන් hide වෙච්ච field එක `this.i` එකෙන් ගන්න පුළුවන්.
+1119q|Constructor එකක් ඇතුළේ `this(1);` එකෙන් කරන්නේ මොකක්ද?
+1120q|Object එක delete කරනවා
+1121q|1 print කරනවා
+1122q|ඒ class එකේම වෙන constructor එකක් 1 කියන value එක්ක call කරනවා
+1123q|1 return කරනවා
+1124q|Slide එකේ කියන්නේ constructor එකක් ඇතුළේ, ඒ class එකේම වෙන constructor එකක් call කරන්න `this` පාවිච්චි කරන්න පුළුවන් කියලා.
+1125|වැරදි වර්ගේ object එකක method එකක් call කරන එක type error එකක්. Languages මේකට කරන්නේ ක්‍රම දෙකෙන් එකක්: program එක run වෙන්න කලින් check කරනවා, නැත්නම් run වෙද්දි check කරනවා.
+1127|Run-time **type violation** එකක් වෙන්නේ `x.f(arg)` වගේ call එකකදී. මෙතන `x`, `OBJ` කියන object එකට attach වෙලා තියෙනවා. මේ දෙකෙන් එකක් වුණොත් violation එකක්:
+1128|**V1.** `OBJ` එකට apply වෙන, `f` එකට අදාළ feature එකක් නෑ.
+1129|**V2.** එහෙම feature එකක් තියෙනවා, ඒත් `arg` ඒකට ගන්න පුළුවන් argument එකක් නෙවෙයි.
+1130|මේ වගේ දේවල් නොවෙන්න බලාගන්න එක තමයි **typing problem** එක. Object-oriented typing problem එකෙන් අහන්නේ මේක: object-oriented system එකක් run වෙද්දි type violation එකක් වෙන්න පුළුවන්ද කියලා අපි දැනගන්නේ කවද්ද?
+1132|Compile time එකේදී හැම expression එකකටම static type එකක් දෙනවා. Compilers වලට check කරන්න පුළුවන් consistency rules තියෙන object-oriented language එකකට **statically typed** කියනවා. Program එකක් ඒ rules පිළිපදිනවා නම්, ඒක run වෙද්දි type violation එකක් වෙන්න බෑ. Java statically typed.
+1133|Program එක run වෙද්දිත් Java සමහර arguments check කරනවා. ඒත් වැඩි හරියක් check කරන්නේ program එක run වෙන්න කලින්, compiler එක statically.
+1134|Java compiler එක program text එකට static typing කියන syntactic discipline එක බලෙන්ම පනවනවා.
+1135|Program එක well-typed ද කියලා compiler එක තීරණය කරන්නේ type-checking rules වලින්. Well-typed නැති programs, කැඩුණු rules මොනවද කියලා පැහැදිලි කරලා reject කරනවා.
+1136|Example rules:
+1137|හැම program constant එකකටම language definition එකෙන් දීපු type එකක් තියෙනවා.
+1138|හැම program variable එකකටම (field, parameter, local variable) program එකේ declare කරපු type එක තියෙනවා.
+1140|**Dynamically typed** language එකක expression එකක type එක තීරණය වෙන්නේ run time එකේදී. ඒකට "untyped" language එකක් කියලත් කියනවා. Type declarations නෑ. Program එක දාන ඕනම value එකක් එක්ක entities සම්බන්ධ වෙනවා. Static type checking කරන්න බෑ. Examples: LISP, Prolog, Python.
+1141|වාසි
+1144|වඩා විශ්වාසයි
+1145|Language එක වඩා flexible වෙනවා
+1146|කියවන්න වඩා ලේසියි
+1147|Heterogeneous data structures දාන්න පුළුවන්
+1148|වඩා efficient
+1149|Prototypes හදන්න ලේසියි
+1150|Weak සහ strong typing
+1151|`concatenate("8", 6)`, `add(8, "6")` වගේ types කලවම් වුණාම languages මොකද කරන්නේ කියලා slide එකක compare කරනවා.
+1152|**Weakly typed**: error එකක් නෑ. Compiler එක types implicitly convert කරනවා. Slide එකේ Perl, C# දාලා තියෙනවා.
+1153|**Strongly typed**: error එකක් throw කරනවා. ඔයාම explicitly convert කරන්න ඕන, `concatenate("8", str(6))`, `add(8, int("6"))` වගේ. Slide එකේ Java, Python දාලා තියෙනවා.
+1156|කලවම් types
+1157|error එකක් නෑ, implicit conversion
+1158|error එකක් එනවා, explicit conversion ඕන
+1161|නැති feature එකකට call එකක්, නැත්නම් ගන්න බැරි argument එකක් එක්ක call එකක්
+1163|Types run වෙන්න කලින් compiler එක check කරනවා; Java
+1165|Types තීරණය වෙන්නේ run time එකේදී; Python
+1167|Compiler එකේ type rules පිළිපදින program එකක්
+1168q|Java compiler එක types වැඩි හරියක් check කරන්නේ කවද්ද?
+1169q|Run time එකේදී
+1170q|Program එක run වෙන්න කලින්
+1171q|Java වල argument checking වැඩි හරියක් program එක run වෙන්න කලින් compiler එක statically කරනවා.
+1172q|Well-typed නැති program එකකට මොකද වෙන්නේ?
+1173q|Warnings එක්ක run වෙනවා
+1174q|කැඩුණු rules පැහැදිලි කරලා reject කරනවා
+1175q|Python වලට convert වෙනවා
+1176q|හෙමින් run වෙනවා
+1177q|Compiler එක එහෙම programs reject කරලා, කැඩුණු rules මොනවද කියලා පැහැදිලි කරනවා.
+1178q|Slide එකේ තියෙන dynamic typing වල වාසියක් මොකක්ද?
+1179q|Reliable, readable, efficient කියන්නේ static typing වල වාසි. Dynamic typing එක්ක prototypes හදන්න ලේසියි.
+1180q|V1 type violation එකක් කියන්නේ මොකක්ද?
+1181q|Object එකට apply වෙන `f` කියලා feature එකක් නෑ
+1182q|Argument එකේ digits වැඩියි
+1183q|Program එක දිග වැඩියි
+1184q|Object එකට නමක් නෑ
+1185q|V1 කියන්නේ object එකට apply වෙන, `f` එකට අදාළ feature එකක් නෑ කියන එක.
+1186|Memory management වල steps තුනක් තියෙනවා: objects හදන එක, ඒවා memory එකේ store කරන එක, objects ඕන නැති වුණාම memory එක නිදහස් කරන එක.
+1187|Object එකක් හදන එක
+1188|Object එකක් හදද්දි දේවල් තුනක් වෙනවා:
+1189|අලුත් object එකක් හදනවා
+1190|ඒක `x` reference එකට attach කරනවා
+1191|ඒකේ fields initialize කරනවා
+1192|1. Static mode එක
+1193|Software එක run වෙන මුළු කාලෙටම entity එකක් උපරිම එක run-time object එකකට විතරයි attach වෙන්නේ.
+1194|Memory allocate වෙන්නේ එක පාරයි.
+1195|Program එක run වෙනකන්ම object එක තියෙනවා.
+1196|Entity එක access කරන හැම පාරම පාවිච්චි වෙන්නේ එකම object එක.
+1197|ආයෙ ආයෙ හැදිලා destroy වෙන්නේ නෑ.
+1198|2. Stack-based mode එක
+1199|Entity එකක් එකකට පස්සේ එකක් විදිහට objects කීපයකට attach වෙන්න පුළුවන්. Run-time system එක ඒවා allocate, deallocate කරන්නේ last-in, first-out order එකට.
+1200|Function එකක් හරි method එකක් හරි call කරද්දි objects හැදෙනවා.
+1201|Function එකකට ඇතුළු වෙද්දි memory එක ඉබේම allocate වෙනවා.
+1202|Function එක return වෙද්දි memory එක ඉබේම නිදහස් වෙනවා.
+1203|අන්තිමට හදපු object එක තමයි මුලින්ම අයින් වෙන්නේ.
+1204|3. Free (heap-based) mode එක
+1205|මේක සම්පූර්ණයෙන්ම dynamic mode එකක්. Objects හැදෙන්නේ explicit requests වලින් dynamically. Entity එකක් එකකට පස්සේ එකක් විදිහට ඕනම objects ගානකට attach වෙන්න පුළුවන්. Objects හැදෙන රටාව compile time එකේදී සාමාන්‍යයෙන් කලින් කියන්න බෑ. Objects වලට වෙන objects වලට references තියාගන්නත් පුළුවන්.
+1207|හැදෙන්නේ කවද්ද
+1208|නිදහස් වෙන්නේ කවද්ද
+1210|එක පාරයි
+1211|program එක ඉවර වෙද්දි
+1213|method call එකකදී
+1214|method එක return වෙද්දි (last in, first out)
+1216|explicit request එකකදී
+1217|reference එකක්වත් නැති වුණාම (garbage collection)
+1218|`Student` objects දෙකම හැදෙන්නේ `new` එකෙන් ඉල්ලුවම. `s1 = null;` එකට පස්සේ "John" object එකට refer කරන variable එකක්වත් නෑ.
+1220|මුළු run එකටම එක object එකයි; memory allocate වෙන්නේ එක පාරයි
+1222|Call එකේදී allocate, return එකේදී release, last in first out
+1224|ඉල්ලුවම හැදෙනවා; compile time එකේදී කලින් කියන්න බෑ
+1225|Object එකකටවත් refer නොකරන reference එකක්
+1226q|Last-in, first-out order එකට objects නිදහස් වෙන්නේ මොන mode එකේද?
+1230q|ඔක්කොම
+1231q|Stack-based mode එකේ අන්තිමට හදපු object එක මුලින්ම අයින් වෙනවා.
+1232q|`new` එකෙන් explicit request එකක් දීලා හදන objects ගැළපෙන්නේ මොන mode එකටද?
+1234q|Free (heap-based) mode එකේ explicit requests වලින් objects dynamically හැදෙනවා.
+1235q|Stack-based mode එකේ memory allocate වෙන්නේ කවද්ද?
+1236q|Program එක ඉවර වෙද්දි
+1237q|Function එකකට ඇතුළු වෙද්දි
+1238q|පටන් ගනිද්දි එක පාරක් විතරයි
+1239q|Function එකකට ඇතුළු වෙද්දි memory ඉබේම allocate වෙලා, ඒක return වෙද්දි නිදහස් වෙනවා.
+1240q|Example එකේ `s1 = null;` එකට පස්සේ ඇත්ත මොකක්ද?
+1241q|`s2` delete වෙලා
+1242q|"Kumar" object එකට reference එකක් නෑ
+1243q|`s1` refer කරන්නේ "John" object එකට
+1244q|"John" object එකට refer කරන variable එකක්වත් නෑ
+1245q|ඒ object එකට තිබුණු එකම reference එක `s1`. ඒක `null` කළාම ඒ link එක නැති වෙනවා.
+1246|Java වල objects ඉන්නේ heap එකේ. Stack එක වගේ heap එක ඉබේම clean වෙන්නේ නෑ, ඒ නිසා Java එක garbage collector කෙනෙක් පාවිච්චි කරනවා.
+1248|Runtime එකේදී Java objects වලටයි JRE classes වලටයි dynamic memory allocate කරන්නේ heap space එකෙන්. අලුත් objects හැමතිස්සෙම හැදෙන්නේ heap space එකේ. ඒ objects වල references store වෙන්නේ stack memory එකේ. Heap objects වලට global access තියෙනවා, ඒ නිසා application එකේ ඕනම තැනක ඉඳන් ගන්න පුළුවන්.
+1249|Heap space එක පිරුණොත් Java එක `java.lang.OutOfMemoryError` throw කරනවා. Stack එක වගේ නෙවෙයි, heap memory ඉබේම deallocate වෙන්නේ නෑ. පාවිච්චි නොවෙන objects අයින් කරලා memory එක හොඳට පාවිච්චි කරන්න **garbage collector** ඕන.
+1251|**Young Generation**: අලුත් objects ඔක්කොම allocate වෙලා වයසට යන තැන.
+1252|**Old (Tenured) Generation**: ගොඩක් කල් ඉන්න objects store වෙන තැන. Object එකක වයසට threshold එකක් තියෙනවා. ඒකට ආවම object එක old generation එකට යනවා.
+1253|**Permanent Generation**: runtime classes වලටයි application methods වලටයි තියෙන JVM metadata.
+1254|(Diagram එකේ Young Generation එක `eden`, `S0`, `S1` කියලා බෙදලා පෙන්නනවා. S0, S1 කියන්නේ survivor space එක.)
+1257|හොඳ object-oriented environment එකක automatic memory management තියෙන්න ඕන. ඒකෙන් ළඟා වෙන්න බැරි objects හොයාගෙන ආපහු ගන්නවා, ඒ නිසා developers ලට application එක හදන එකට අවධානය දෙන්න පුළුවන්. ප්‍රධාන ක්‍රම දෙකක් තියෙනවා: reference counting සහ garbage collection.
+1258|**Reference counting**: හැම object එකක්ම ඒකට තියෙන references ගාන තියාගන්නවා. ගාන zero වුණාම (slide එකේ කියන්නේ "becomes null" කියලා) object එක recycle කරන්න පුළුවන්.
+1260|**Garbage collection** කියන්නේ පාවිච්චි නොවෙන objects destroy කරලා, runtime එකේදී පාවිච්චි නොවෙන memory ආපහු ගන්න process එක. C, C++ වල objects හදන එකයි destroy කරන එකයි දෙකම programmer කරන්න ඕන. Java වල objects හැදෙන්නේ heap එකේ, ඒ කියන්නේ program එකට වෙන් කරපු memory කොටසක. Heap එකේ objects වර්ග දෙකක් තියෙනවා:
+1261|**Live**: පාවිච්චි වෙනවා, වෙන තැනක ඉඳන් reference වෙනවා.
+1262|**Dead**: තව දුරටත් පාවිච්චි වෙන්නේ නෑ, කොහෙන්වත් reference වෙන්නේ නෑ.
+1263|මූලික process එක:
+1264|**Marking**: පාවිච්චි වෙන memory කොටස් මොනවද, නොවෙන ඒවා මොනවද කියලා collector හොයනවා.
+1265|**Normal deletion**: reference නොවෙන objects අයින් කරනවා. Reference වෙන objects එක්ක හිස් ඉඩට pointers ඉතුරු වෙනවා.
+1266|**Deletion with compacting** (normal deletion වෙනුවට): ඉතුරු reference වෙන objects එක ළඟටත් ගන්නවා. එතකොට අලුතෙන් allocate කරන එක ලේසියි, වේගවත්.
+1270|Runtime එකේදී හැදෙන, Java objects වලට තියෙන memory එක
+1272|වයසයි කාර්යයයි අනුව heap එකේ regions
+1274|තව දුරටත් පාවිච්චි නොවෙන objects අයින් කරනවා
+1276|තාමත් reference වෙන object එකක්
+1278|තව දුරටත් reference නොවෙන object එකක්
+1280|අලුතෙන් allocate කරන්න ලේසි වෙන්න live objects එක ළඟට ගන්න එක
+1281q|Java අලුත් objects හදන්නේ කොහෙද?
+1282q|Heap space එකේ
+1283q|Stack එකේ විතරයි
+1284q|Permanent generation එකේ විතරයි
+1285q|Compiler එකේ
+1286q|අලුත් objects හැමතිස්සෙම හැදෙන්නේ heap space එකේ. ඒවයේ references store වෙන්නේ stack memory එකේ.
+1287q|Heap එක පිරුණම Java throw කරන්නේ මොකක්ද?
+1288q|Slide එකේ කියන්නේ heap space එක පිරුණොත් Java `java.lang.OutOfMemoryError` throw කරනවා කියලා.
+1289q|Dead object එකක් කියන්නේ මොකක්ද?
+1290q|Fields නැති object එකක්
+1291q|Young generation එකේ ඉන්න object එකක්
+1292q|දැන්ම හදපු object එකක්
+1293q|තව දුරටත් පාවිච්චි නොවෙන, කොහෙන්වත් reference නොවෙන object එකක්
+1294q|Garbage collector ට ආපහු ගන්න පුළුවන් ඒවා තමයි dead objects.
+1295q|Garbage collection වල පළවෙනි step එක මොකක්ද?
+1299q|Marking වලදී collector හොයන්නේ පාවිච්චි වෙන memory මොකක්ද, නොවෙන එක මොකක්ද කියලා. ඊට පස්සේ තමයි deletion එක.
+1300|Program එකක් නිදහස් කරන්න ඕන memory විතරක් නෙවෙයි. Files, connections ත් close කරන්න ඕන. පරණ ක්‍රමයයි අලුත් ක්‍රමයයි දෙකම මේ page එකේ තියෙනවා.
+1301|System.gc සහ finalize
+1302|`System.gc();` එකෙන් garbage collection එකක් ඉල්ලන්න පුළුවන්. ඒත් garbage collector ඒක කරයි කියලා සහතිකයක් නෑ.
+1303|`Object` class එකේ `finalize()` method එකක් තියෙනවා. Slide එකේ කියන්නේ garbage collector object එකක් delete කරන්න කලින් ඒක එක පාරක්, හරියටම එක පාරක් විතරක් run වෙනවා කියලා.
+1304|කරන්න කියන ක්‍රමය
+1305|ඉස්සර object එකක් garbage collect වෙන්න කලින් cleanup කරන්න `finalize()` පාවිච්චි කළා. ඒත් ඒක run වෙයි කියලා JVM එකෙන් සහතිකයක් නෑ. Java 9 ඉඳන් finalization **deprecated**, අලුත් Java applications වලට පාවිච්චි කරන්න කියන්නේ නෑ.
+1306|(Slides දෙක එකිනෙකට වෙනස් දේවල් කියනවා. එකක කියන්නේ `finalize()` එක පාරක් run වෙන එක සහතිකයි කියලා. ඊළඟ එකේ කියන්නේ ඒක run වෙයි කියලා සහතිකයක් නෑ කියලා. පස්සේ තියෙන, පරිස්සමට කියපු එක පිළිගන්න: ඒක විශ්වාස කරන්න එපා.)
+1307|ඒ වෙනුවට, resources හරියට manage කරන්න Java එකෙන් `AutoCloseable` සහ **try-with-resources** දෙනවා.
+1308|(අලුතෙන් දාපු සටහනක්) මේකෙන් `Using resource`, ඊට පස්සේ `Resource closed` print වෙනවා. `try` block එක ඉවර වෙද්දි Java ඉබේම `close()` call කරනවා.
+1309|`try (...)` එකේ resource එක open කරනවා
+1310|block එක run කරනවා
+1311|`close()` ඉබේම call වෙනවා
+1312|Garbage collection එකක් ඉල්ලනවා; සහතිකයක් නෑ
+1313|පරණ cleanup ක්‍රමයක්; Java 9 ඉඳන් deprecated
+1315|තාම තියෙනවා, ඒත් පාවිච්චි කරන්න කියන්නේ නෑ
+1316|Close කරන්න පුළුවන් resources වලට තියෙන interface එකක්
+1318|Resource එක ඉබේම close කරන `try (...)` block එකක්
+1319q|`System.gc();` එකෙන් garbage collection බලෙන් කරවනවද?
+1320q|ඔව්, හැමතිස්සෙම
+1321q|නෑ, ඉල්ලනවා විතරයි
+1322q|ඔව්, ඒත් arrays වලට විතරයි
+1323q|ඒක හැම object එකක්ම delete කරනවා
+1324q|Slide එකේ කියන්නේ `System.gc()` එකෙන් ඉල්ලන garbage collection එක වෙයි කියලා සහතිකයක් නෑ කියලා.
+1325q|`finalize()` පාවිච්චි කරන්න එපා කියන්නේ ඇයි?
+1326q|ඒක වේගවත් වැඩියි
+1327q|ඒකට print කරන්න බෑ
+1328q|ඒක run වෙයි කියලා සහතිකයක් නෑ, Java 9 ඉඳන් deprecated
+1329q|ඒක keyword එකක්
+1330q|ඒක run වෙයි කියලා JVM එකෙන් සහතිකයක් නෑ, Java 9 ඉඳන් finalization deprecated.
+1331q|Resources හරියට manage කරන්න Java වල පාවිච්චි කරන්න කියන්නේ මොනවද?
+1332q|`AutoCloseable` සහ try-with-resources
+1333q|Slide එකේ කියන්නේ `AutoCloseable` සහ try-with-resources.
+1334q|Try-with-resources example එකේ, block එක ඉවර වෙද්දි Java call කරන method එක මොකක්ද?
+1335q|`MyResource` එක `AutoCloseable` implement කරනවා, `try` block එක ඉවර වෙද්දි Java ඒකේ `close()` method එක ඉබේම call කරනවා.
+1336|මේ lab එකෙන් practise කරන්නේ <a href="35-memory-modes.html">L35</a>, <a href="36-heap-and-garbage-collection.html">L36</a>, <a href="37-clean-up-resources.html">L37</a>.
+1337|Code එක කියවලා හැම object එකක්ම, reference එකක්ම බලාගෙන යන්න. Object එකක් garbage collection වලට සුදුසු වෙන්නේ කවද්ද කියලා මේකෙන් පේනවා. (Code එක `Student` slide එකෙන් හදාගත්ත, අලුතෙන් දාපු example එකක්.)
+1338|ප්‍රශ්න පහටම පැහැදිලි උත්තර, එකකට එක line එකක හේතුවක් ගානේ.
+1339q|Line 3 එකට පස්සේ `Student` objects කීයක් තියෙනවද, එකින් එකට refer කරන variables මොනවද?
+1340q|Line 4 එකට පස්සේ "Bimal" object එක live ද dead ද?
+1341q|Line 5 එකට පස්සේ dead වෙන object එක මොකක්ද?
+1342q|`a`, `b`, `c` කියන variables තුනයි objects දෙකයි ඉන්නේ කොහෙද කියන්න: stack ද heap ද.
+1343q|`Student` objects හදන object management mode එක (static, stack-based, heap-based) මොකක්ද කියන්න.
+1344q|`c = b;` වගේ shallow copy එකකින් variables දෙකක් එකම object එකට refer කරනවා.
+1345q|Object එකක් dead වෙන්නේ ඒකට variable එකක්වත් refer නොකරනවා නම් විතරයි.
+1346q|Objects හැදෙන්නේ `new` එකෙන්.
+1347q|`c = b;` එකෙන් address එක copy වෙනවා, ඒ නිසා "Bimal" object එකට references දෙකක් තියෙනවා. `b` එක `null` කළාම එකක් නැති වෙනවා, ඒත් `c` නිසා ඒක live. `a` එක `null` කළාම "Amal" වලට තිබුණු එකම reference එක නැති වෙනවා, ඒ නිසා ඒක dead, garbage collector ට ආපහු ගන්න පුළුවන්.
+1350|මේ chapter එකෙන් EC5080 Software Construction වලට Java language එක හඳුන්වලා දෙනවා. මුලින්ම මූලික දේවල් (statements, classes, types, operators, input, output), ඊට පස්සේ control flow, methods, arrays, classes. අන්තිමට advanced features: static සහ dynamic typing, Java memory manage කරන විදිහ. මේක ඉවර වුණාම ඔයාට පොඩි Java programs කියවන්න, ලියන්න, simple class එකක් හදන්න, Java objects හදලා නිදහස් කරන විදිහ පැහැදිලි කරන්න පුළුවන්.
+1351|Source එක slides 120 ක lecture deck එකක් (University of Jaffna එකේ Dr. (Mrs.) J. Jananie ගේ slides වලින් හදාගත්ත), ඒ නිසා මේ chapter එකේ pages 38 ක් තියෙනවා. හැම page එකකින්ම එක අදහසක් උගන්නනවා.

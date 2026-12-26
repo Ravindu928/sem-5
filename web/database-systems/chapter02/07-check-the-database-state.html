@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L7 Check the Database State · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="07-check-the-database-state">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L5, L6.</p>
+<h2>Brief</h2>
+<p>You will look at changes to the university database. For each one, say what changes and whether the result is still valid.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>COURSE has: CS1310, CS3320, MATH2410, CS3380
+SECTION has sections: 85, 92, 102, 112, 119, 135
+
+Constraints (added example):
+  C1. A SECTION must use a Course_number that exists in COURSE.
+  C2. A Grade must be A, B, C, D or F.
+
+Changes:
+  1. Insert into SECTION: (140, CS3320, Spring, 06, Knuth)
+  2. Insert into SECTION: (141, CS9999, Spring, 06, Stone)
+  3. Add a new column Email to STUDENT
+  4. Insert into GRADE_REPORT: (17, 135, Z)
+  5. Change the grade of student 17 in section 119 from C to B</code></pre>
+<h2>Expected result</h2>
+<p>One change affects the schema. Four try to change the state, and two of those would make an invalid state.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["For each change, say if it changes the schema or the state.","For each state change, say if the new state is valid.","For each invalid state, name the constraint it breaks."],
+"hints":["New rows and new values change the state. A new column changes the description.","Check change 2 against C1 and change 4 against C2."],
+"solution":{"code":"1. State, valid\n2. State, invalid (breaks C1: CS9999 is not in COURSE)\n3. Schema\n4. State, invalid (breaks C2: Z is not an allowed grade)\n5. State, valid","note":"Data changes make new states. Changing the description changes the schema. Since constraints must be enforced at all times, the system should not accept changes 2 and 4."}
+}</script>
+</body>
+</html>

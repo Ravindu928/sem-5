@@ -1,0 +1,340 @@
+1|Radio signal එකක ඔයාගේ message එක යන්නේ **carrier** කියන වේගවත් wave එකක් උඩ. Receiver එකේදී ඔයාට message එක ආපහු ඕන. ඒ වැඩේට **demodulation** කියනවා.
+2|Demodulation වලින් කරන දේ
+3|**Demodulation** කියන්නේ modulate කරපු signal එකකින් මුල් message එක ආපහු ගන්න එක. **Modulated signal** එකක් කියන්නේ message එකෙන් වෙනස් කරපු carrier එකක්.
+4|**AM** (amplitude modulation) වලදී message එකෙන් වෙනස් කරන්නේ carrier එකේ උස (amplitude එක).
+5|Message එක හැංගිලා තියෙන්නේ envelope එකේ
+6|Conventional AM signal එකක් මේ වගේ:
+7|<span class="tok hl"><b>A<sub>c</sub> [1 + k<sub>a</sub> m(t)]</b><small>envelope</small></span> <span class="tok"><b>cos(2π f<sub>c</sub> t)</b><small>carrier cosine</small></span>
+8|`m(t)` කියන්නේ message එක.
+9|`A_c` කියන්නේ carrier amplitude එක.
+10|`f_c` කියන්නේ carrier frequency එක.
+11|Message එකෙන් amplitude එක කොච්චර වෙනස් වෙනවද කියලා `k_a` වලින් තීරණය වෙනවා. (අලුතෙන් දාපු සටහනක්)
+12|`A_c [1 + k_a m(t)]` කොටස තමයි **envelope** එක. ඒක carrier එකේ peaks වල වදින outline එක. Carrier එකත් එක්ක බලද්දි ඒක වෙනස් වෙන්නේ හෙමින්. Message එක තියෙන්නේ ඒක ඇතුළේ.
+13|Outline එක දිගේ යමු
+14|**Envelope detector** එකක් කියන්නේ මේ outline එක දිගේ යන circuit එකක්. ඒකේ output එක:
+15|`≈` ලකුණේ තේරුම "ආසන්න වශයෙන් සමානයි". Output එක envelope එකට ගොඩක් ළඟින් යනවා, ඒ නිසා ඒකේ හැඩේ ඔයාගේ message එකේ හැඩේමයි.
+16|Detector එක outline එක තියාගෙන වේගවත් carrier එක අයින් කරනවා.
+18|Modulate කරපු signal එකකින් message එක ආපහු ගන්න එක
+20|Message එක අරගෙන යන, වැඩි frequency wave එක
+22|AM signal එකේ හෙමින් වෙනස් වෙන outline එක
+24|Envelope එක දිගේ යන circuit එකක්
+25q|Demodulation වලින් කරන්නේ මොකක්ද?
+26q|Message එකට carrier එකක් එකතු කරනවා
+27q|Modulate කරපු signal එකකින් මුල් message එක ආපහු ගන්නවා
+28q|Carrier frequency එක වැඩි කරනවා
+29q|Message එක අයින් කරලා carrier එක තියාගන්නවා
+30q|Demodulation වලින් modulate කරපු signal එකෙන් මුල් message එක ආපහු ගන්නවා.
+31q|Conventional AM වල message එක තියෙන්නේ කොහෙද?
+32q|Carrier frequency එකේ
+33q|Carrier එකේ phase එකේ
+34q|හෙමින් වෙනස් වෙන envelope එකේ
+35q|`A_c` value එකේ විතරක්
+36q|Message එකෙන් amplitude එක වෙනස් වෙනවා, ඒ නිසා ඒක පේන්නේ `A_c[1 + k_a m(t)]` envelope එකේ.
+37q|`s(t) = A_c[1 + k_a m(t)] cos(2π f_c t)` වල envelope එක මොන කොටසද?
+38q|Envelope එක කියන්නේ carrier cosine එක ගුණ කරන amplitude කොටස.
+39q|Envelope detector එකක output එක ආසන්න වශයෙන් මොකක්ද?
+40q|Detector එක AM signal එකේ outline එක දිගේ යනවා, ඒ කියන්නේ envelope එක දිගේ.
+41|Envelope detector එකක් සරලයි, ඒත් හැම AM signal එකකටම ඒක වැඩ කරන්නේ නෑ. දේවල් දෙකක් හරි වෙන්න ඕන.
+42|ගොඩක් වේගවත් carrier එකක්
+43|Carrier frequency එක message bandwidth එකට වඩා ගොඩක් වැඩි වෙන්න ඕන:
+44|`W` කියන්නේ message එකේ වැඩිම frequency එක. `≫` වල තේරුම "ගොඩක් ලොකුයි".
+45|Carrier එක ගොඩක් වේගවත් වෙද්දි ඒකේ peaks එකිනෙකට ළං වෙනවා. එතකොට outline එක දිගේ යන්න ලේසියි. (අලුතෙන් දාපු සටහනක්)
+46|Overmodulation නැති වෙන්න ඕන
+47|AM signal එක **overmodulate** වෙලා තියෙන්න බෑ. Sinusoidal message එකකට (තනි sine හරි cosine හරි wave එකක්) ඒකේ තේරුම මේකයි:
+48|`μ` කියන්නේ **modulation index** එක. Modulation එක කොච්චර ගැඹුරුද කියලා ඒකෙන් කියනවා. (අලුතෙන් දාපු සටහනක්)
+49|Signal එක overmodulate වෙලා නම්, ඒකේ outline එකට තවදුරටත් message එකේ හැඩේ නෑ. එතකොට outline එක දිගේ යන detector එකකින් එන්නේ වැරදි හැඩයක්. (අලුතෙන් දාපු සටහනක්)
+51|ලියන විදිහ
+52|වචන වලින්
+53|වේගවත් carrier එකක්
+54|Message එකේ වැඩිම frequency එකට වඩා carrier එක ගොඩක් වැඩියි
+56|Envelope එක message එකේ හැඩේ තියාගන්නවා
+57|Message එකේ වැඩිම frequency එක (message bandwidth එක)
+59|Envelope එක message එකට තවදුරටත් ගැළපෙන්නේ නැති තරම් ගැඹුරු modulation එකක්
+61q|මෙතන `W` කියන්නේ මොකක්ද?
+62q|Carrier frequency එක
+63q|Message එකේ වැඩිම frequency එක
+64q|Output power එක
+65q|Load resistance එක
+66q|`W` කියන්නේ message එකේ වැඩිම frequency එක.
+67q|Carrier frequency එකට හරි වෙන්න ඕන condition එක මොකක්ද?
+68q|Carrier එකේ frequency එක message bandwidth එකට වඩා ගොඩක් වැඩි වෙන්න ඕන.
+69q|Sinusoidal AM වලදී envelope detector එකකට හරියන modulation index එක මොකක්ද?
+70q|ඕනම `μ` value එකක්
+71q|හරියට වැඩ කරන්න `μ < 1` වෙන්න ඕන, එතකොට overmodulation වෙන්නේ නෑ.
+72q|Sinusoidal AM signal එකක `μ = 1.3`. ප්‍රශ්නේ මොකක්ද?
+73q|Carrier එක හෙමින් වැඩියි
+74q|Message frequency එක අඩු වැඩියි
+75q|Load resistor එක නෑ
+76q|Signal එක overmodulate වෙලා
+77q|`μ` එක 1 ට වඩා ලොකුයි, ඒ නිසා signal එක overmodulate වෙලා, detector එකට message එක හරියට ආපහු ගන්න බෑ.
+78|Envelope detector එකට ඕන වෙන්නේ parts ටිකයි. ප්‍රධාන තුන තමයි diode එකක්, capacitor එකක්, resistor එකක්.
+79|Parts ටික
+80|Detector එකේ **series diode** එකක් තියෙනවා, ඊට පස්සේ **parallel capacitor** එකකුයි **load resistor** එකකුයි.
+81|Part එකක් හරි ඒකේ නම හරි highlight කරන්න ඒක උඩට mouse එක ගේන්න, නැත්නම් tap කරන්න.
+82|`R_s` කියන්නේ AM source එකත් එක්ක series තියෙන resistance එක. (අලුතෙන් දාපු සටහනක්)
+83|Diode එකෙන් current එකට යන්න දෙන්නේ එක පැත්තකට විතරයි. (අලුතෙන් දාපු සටහනක්)
+84|`C` කියන්නේ capacitor එක. ඒකේ charge එක ගබඩා වෙනවා.
+85|`R_L` කියන්නේ load resistor එක.
+86|"Series" කියන්නේ එකම තනි පාරේ. "Parallel" කියන්නේ එකම points දෙක හරහා, ළඟින් ළඟ. (අලුතෙන් දාපු සටහනක්)
+87|Output එක තියෙන තැන
+88|Output එක මනින්නේ parallel තියෙන capacitor එකයි load resistor එකයි හරහා. ඒ නිසා output එක කියන්නේ capacitor voltage එකමයි:
+89|ඒ නිසා detector එක තේරුම් ගන්න, capacitor voltage එකට වෙන දේ බලන්න.
+91|එක පැත්තකට විතරක් conduct කරන part එකක්
+93|Charge එක ගබඩා කරගෙන voltage එකක් තියාගන්න part එකක්
+95|Output එක හරහා තියෙන resistor එක
+96|Input එකත් එක්ක series තියෙන source resistance එක
+97q|Diode එක connect කරලා තියෙන්නේ කොහොමද?
+98q|Input එකත් එක්ක series
+99q|Load resistor එකත් එක්ක parallel
+100q|AM source එක හරහා
+101q|Capacitor එකත් එක්ක parallel
+102q|Detector එකේ series diode එකක් තියෙනවා, ඊට පස්සේ parallel තියෙන capacitor එකකුයි resistor එකකුයි.
+103q|`C` එකයි `R_L` එකයි එකිනෙකට connect කරලා තියෙන්නේ කොහොමද?
+104q|Series විදිහට
+105q|දෙවෙනි diode එකක් හරහා
+106q|Parallel විදිහට
+107q|ඒවා connect කරලා නෑ
+108q|Capacitor එකයි load resistor එකයි output එක හරහා ළඟින් ළඟ තියෙනවා.
+109q|Output එක මනින්නේ කොහෙන්ද?
+110q|Diode එක හරහා
+111q|Parallel තියෙන capacitor එකයි load resistor එකයි හරහා
+112q|`R_s` හරහා
+113q|Output එක ගන්නේ `C` එකයි `R_L` එකයි හරහා.
+114q|මේ circuit එකට හරි equation එක මොකක්ද?
+115q|Output එක කියන්නේ capacitor voltage එක.
+116|Detector එක වැඩ කරන්නේ හැම carrier peak එකකදීම capacitor එක පුරවලා, ඊට පස්සේ ඒක හෙමින් හිස් වෙන්න දීලා. මේක ආයෙ ආයෙ වෙනවා.
+117|පියවර හතර
+118|Input එක capacitor voltage එකට උඩින් යනවා. Diode එක **conduct** කරනවා (ON වෙනවා). Capacitor එක positive carrier peak එක දිහාට වේගෙන් charge වෙනවා.
+119|Input එක capacitor voltage එකට පහළට යනවා. Diode එක **OFF** වෙනවා. ඒකෙන් capacitor එක source එකෙන් වෙන් කරනවා.
+120|Charge වෙන වෙලාවල් අතරේ, capacitor එක `R_L` හරහා ටිකෙන් ටික **discharge** වෙනවා.
+121|පස්සේ එන carrier peak එකක් capacitor voltage එකට උඩින් යනවා. Diode එක ආයෙ conduct කරලා charge එක පුරවනවා.
+122|Discharge equation එක
+123|Diode එක OFF වෙලා තියෙද්දි, capacitor voltage එක exponential curve එකක් දිගේ අඩු වෙනවා:
+124|`t_0` කියන්නේ diode එක OFF වෙන මොහොත.
+125|`v_C(t_0)` කියන්නේ ඒ මොහොතේ capacitor voltage එක.
+126|Voltage එක කොච්චර වේගෙන් අඩු වෙනවද කියලා `R_L C` වලින් තීරණය වෙනවා. `R_L C` ලොකු නම් අඩු වෙන්නේ හෙමින්.
+127|Envelope එක දිගේ යන හැටි
+128|ආයෙ ආයෙ charge, discharge වෙන නිසා output එක envelope එක දිගේ යනවා.
+129|Graph එක බලන්න. හැම carrier peak එකකදීම output එක උඩට පැනලා, ඊට පස්සේ ටිකක් පහළට ලිස්සනවා. මේ පොඩි දත් ටික ඇත්ත envelope එකට ළඟින්ම තියෙනවා.
+130|Diode ON, charge වෙනවා
+132|`R_L` හරහා discharge වෙනවා
+133|Diode එක ආයෙ ON
+135|Diode එක ON, current එකට යන්න දෙනවා
+137|Capacitor එකේ charge එක අඩු වෙලා ඒකේ voltage එක බහිනවා
+138|Diode එක OFF වෙන මොහොත
+139q|Diode එක conduct කරන්නේ කවද්ද?
+140q|Input එක capacitor voltage එකට පහළට යද්දි
+141q|Input එක negative වෙද්දි විතරයි
+142q|Input එක capacitor voltage එකට උඩින් යද්දි
+143q|හැමවෙලේම
+144q|Input එක capacitor voltage එකට වඩා වැඩි වෙද්දි diode එක ON වෙනවා.
+145q|Diode එක OFF වුණාම මොකද වෙන්නේ?
+146q|Capacitor එක source එකෙන් වෙන් වෙලා `R_L` හරහා discharge වෙනවා
+147q|Capacitor එක source එකෙන් charge වෙනවා
+148q|Capacitor voltage එක එක පාරටම zero වෙනවා
+149q|Load resistor එක disconnect වෙනවා
+150q|Diode එක OFF නම්, discharge වෙන්න තියෙන එකම පාර load resistor එක.
+151q|Discharge වෙද්දි voltage එක විස්තර කරන expression එක මොකක්ද?
+152q|Capacitor voltage එක `R_L C` time constant එකත් එක්ක exponential විදිහට අඩු වෙනවා.
+153q|Output එක envelope එක දිගේ යන්නේ ඇයි?
+154q|Diode එක හැමවෙලේම ON වෙලා තියෙන නිසා
+155q|Capacitor එක ආයෙ ආයෙ charge, discharge වෙන නිසා
+156q|Resistor එකෙන් අලුත් carrier එකක් හදන නිසා
+157q|Capacitor එක පළවෙනි peak එක හැමදාටම තියාගන්න නිසා
+158q|හැම peak එකකින්ම capacitor එක පිරෙනවා, peaks පොඩි වෙද්දි හෙමින් වෙන discharge එකෙන් voltage එකට පහළට එන්න පුළුවන් වෙනවා.
+159|මේ lab එකෙන් practise කරන්නේ L4.
+160|ඔයා numbers එක්ක detector එකේ එක cycle එකක් දිගේ යනවා. Peaks දෙකක් අතර output එක කොච්චර බහිනවද, diode එක ආයෙ ON වෙන්නේ කවද්ද කියලා මේකෙන් පේනවා.
+161|`R_L C` එක 100 µs, `v_C` එක 0.91 V විතරට බහිනවා, ඒ නිසා diode එක ආයෙ conduct කරනවා. 100 kΩ එක්ක `v_C` බහින්නේ 1.43 V විතරට විතරයි, ඒ නිසා බැස්ම ගොඩක් පොඩියි.
+162q|Time constant `R_L C` හොයන්න.
+163q|Diode එක OFF වෙලාම තියෙනවා නම්, `t_0` ට 50 µs කට පස්සේ `v_C` හොයන්න.
+164q|ඊළඟ carrier peak එකේදී diode එක conduct කරනවද, ඇයි කියලා කියන්න.
+165q|`R_L` එක 100 kΩ කරන්න. 50 µs කට පස්සේ `v_C` ආයෙ හොයන්න.
+166q|Results දෙක compare කරන්න. බැස්ම පොඩි මොකේද?
+167q|Seconds ගන්න ohms, farads වලින් ගුණ කරන්න.
+168q|`t − t_0 = 50 µs` දාලා `v_C(t) = v_C(t_0) · e^(−(t − t_0)/(R_L C))` පාවිච්චි කරන්න.
+169q|Input එක capacitor voltage එකට වඩා වැඩි වෙද්දි diode එක conduct කරනවා.
+170q|`R_L C` ලොකු වෙද්දි peaks අතර voltage එක හොඳට තියාගන්නවා. ඒත් step 4 එකේ ඊළඟ peak එක (1.45 V) තියෙන්නේ 1.43 V ට යාන්තම් උඩින්. Peaks මේකට වඩා වේගෙන් බැස්සොත්, capacitor එකට ඒ එක්ක යන්න බෑ. මේ ප්‍රශ්නේ ඔයාට L8 වලදී හම්බවෙනවා.
+171|Capacitor එකට වෙනස් පාරවල් දෙකක් තියෙනවා: එකක් charge වෙන්න, එකක් discharge වෙන්න. හැම පාරකටම තමන්ගේම **time constant** එකක් තියෙනවා.
+172|Time constant එකක් කියන්නේ මොකක්ද
+173|**Time constant** `τ` කියන්නේ resistance එක capacitance එකෙන් ගුණ කරාම එන එක. Capacitor එකක් කොච්චර වේගෙන් charge, discharge වෙනවද කියලා ඒකෙන් කියනවා. `τ` පොඩි නම් වේගවත්. `τ` ලොකු නම් හෙමින්. (අලුතෙන් දාපු සටහනක්)
+174|Charge වෙන පාර
+175|Diode එක conduct කරද්දි, capacitor එක `R_s` එකයි diode එකයි හරහා charge වෙනවා. `r_f` කියන්නේ diode එකේ forward resistance එක, ඒ කියන්නේ ඒක conduct කරද්දි තියෙන resistance එක. (අලුතෙන් දාපු සටහනක්)
+176|`R_L ≫ R_s + r_f` වෙද්දි:
+177|සටහන: slide එකේ මෙතන `R_L ≪ R_s + r_f` කියලා print වෙලා තියෙනවා වගේ. ඒක typo එකක් වෙන්න ඇති. මේ approximation එක හරි වෙන්නේ `R_L` එක `R_s + r_f` ට වඩා ගොඩක් ලොකු වෙද්දි.
+178|Peaks අල්ලගන්න
+179|Carrier peaks අල්ලගන්න තරම් වේගෙන් capacitor එක charge වෙන්න ඕන. එක carrier cycle එකක් `{1//f_c}` ක් යනවා. ඒ නිසා ඔයාට ඕන:
+180|`≪` වල තේරුම "ගොඩක් පොඩියි".
+181|පාරවල් දෙකයි, time constants දෙකයි.
+183|Resistance එක capacitance එකෙන් ගුණ කරපු එක; වේගය තීරණය කරනවා
+184|Diode එකේ forward resistance එක
+186|`{1//f_c}`, එක carrier cycle එකකට යන වෙලාව
+187q|Charge වෙන time constant එක ආසන්න වශයෙන් මොකක්ද?
+188q|Capacitor එක charge වෙන්නේ source resistance එකයි diode resistance එකයි හරහා.
+189q|වේගෙන් charge වෙන්න ඕන condition එක මොකක්ද?
+190q|Charge වෙන time constant එක carrier period එකට වඩා ගොඩක් පොඩි වෙන්න ඕන.
+191q|Capacitor එක වේගෙන් charge වෙන්න ඕන ඇයි?
+192q|Carrier peaks අල්ලගන්න
+193q|Circuit එකෙන් diode එක අයින් කරන්න
+194q|Message frequency එක වැඩි කරන්න
+195q|Capacitor එක කවදාවත් discharge වෙන්නේ නැති වෙන්න
+196q|හැම carrier peak එකක්ම කෙටියි, ඒ නිසා capacitor එකට ඒකට යන්න තියෙන්නේ පොඩි වෙලාවයි.
+197q|`τ_(charge) ≈ (R_s + r_f) C` හොඳ approximation එකක් වෙන්නේ කවද්ද?
+198q|`C = 0` වෙද්දි
+199q|`R_L = 0` වෙද්දි
+200q|`R_L ≫ R_s + r_f` වෙද්දි
+201q|`f_c ≪ W` වෙද්දි
+202q|ගොඩක් ලොකු `R_L` එකක් charge වෙද්දි current එකක් ගන්නේ නැති තරම්, ඒ නිසා charge වෙන වෙලාවට ලොකු බලපෑමක් නෑ.
+203|Charge වෙන එක වේගවත් වෙන්න ඕන. Discharge වෙන එක වෙනස්. ඒක වේග වැඩි වෙන්නත් බෑ, හෙමින් වැඩි වෙන්නත් බෑ.
+204|Discharge time constant එක
+205|Diode එක OFF වෙලා තියෙද්දි, capacitor එක load resistor එක හරහා discharge වෙනවා:
+206|එකපාර වැඩ දෙකක්
+207|Capacitor එක කරන්න ඕන:
+208|Carrier peaks අතරේ ඒකේ voltage එක **තියාගන්න** ඕන, ඒ වගේම
+209|message envelope එක බහිද්දි ඒක **දිගේ යන්නත්** ඕන.
+210|ඒ නිසා `R_L C` වලට පහළ සීමාවකුයි උඩ සීමාවකුයි තියෙනවා:
+211|පැති දෙක කියවමු
+212|වම් පැත්ත, `{1//f_c} ≪ R_L C`: discharge වෙන්නේ එක carrier cycle එකකට වඩා ගොඩක් හෙමින්. Peaks අතරේ voltage එක වැඩිය බහින්නේ නෑ.
+213|දකුණු පැත්ත, `R_L C ≪ {1//W}`: discharge වෙන්නේ message එකේ වේගවත්ම වෙනස්වීමට වඩා ගොඩක් වේගෙන්. Output එකට envelope එක දිගේ පහළට යන්න පුළුවන්.
+214|`{1//W}` කියන්නේ message එකේ වැඩිම frequency එකේ period එක.
+215|`R_L C`, capacitor එක කොච්චර වේගෙන් හිස් වෙනවද කියලා තීරණය කරනවා
+216|Message එකේ වැඩිම frequency එකේ period එක
+217q|Discharge time constant එක මොකක්ද?
+218q|Diode එක OFF නම්, capacitor එක discharge වෙන්නේ `R_L` හරහා විතරයි.
+219q|හරි condition එක මොකක්ද?
+220q|`R_L C` තියෙන්න ඕන carrier period එකයි message එකේ කෙටිම period එකයි අතර.
+221q|`R_L C` එක `{1//f_c}` ට වඩා ගොඩක් ලොකු වෙන්න ඕන ඇයි?
+222q|Capacitor එක තව වේගෙන් charge වෙන්න
+223q|Capacitor එකට carrier peaks අතරේ ඒකේ voltage එක තියාගන්න පුළුවන් වෙන්න
+224q|Message එක overmodulate වෙන්න
+225q|Diode එක කවදාවත් conduct කරන්නේ නැති වෙන්න
+226q|හෙමින් discharge වෙනවා නම්, ඊළඟ peak එක එන්න කලින් වෙන්නේ පොඩි බැස්මක් විතරයි.
+227q|`R_L C` එක `{1//W}` ට වඩා ගොඩක් පොඩි වෙන්න ඕන ඇයි?
+228q|Carrier frequency එක වැඩි වෙන්න
+229q|Capacitor එකේ charge එක කවදාවත් අඩු වෙන්නේ නැති වෙන්න
+230q|`R_s` ගණන් නොගෙන ඉන්න පුළුවන් වෙන්න
+231q|බහින envelope එකක් දිගේ output එකට යන්න පුළුවන් වෙන්න
+232q|Envelope එකත් එක්ක යන්න තරම් වේගෙන් capacitor එක discharge වෙන්න ඕන.
+233|`R_L C` වැරදියට තෝරගත්තොත් වරදින්නේ මොකක්ද? වෙනස් වැරදි දෙකක් තියෙනවා, හැම පැත්තකටම එකක්.
+234|පොඩි වැඩි නම් ripple එනවා
+235|`R_L C` පොඩි වැඩි නම්, capacitor එක carrier peaks අතරේ ඕනවට වඩා discharge වෙනවා. Output එකේ ලොකු **carrier ripple** එකක් තියෙනවා.
+236|**Ripple** කියන්නේ ආයෙ ආයෙ discharge වෙලා charge වෙන නිසා එන වේගවත් ගැස්සීම.
+237|ලොකු වැඩි නම් diagonal clipping එනවා
+238|`R_L C` ලොකු වැඩි නම්, envelope එක බහිද්දි capacitor එකට ඒ තරම් වේගෙන් discharge වෙන්න බෑ. එතකොට එන්නේ **diagonal clipping**.
+239|**Diagonal clipping** කියන්නේ බහින envelope එක දිගේ output එකට යන්න බැරි වෙන නිසා එන distortion එක. Envelope එක යටින් පහළට යද්දි, output එක ඇල line එකක් දිගේ පහළට ලිස්සනවා. (අලුතෙන් දාපු සටහනක්)
+240|Trade-off එක
+241|හරියන `R_L C` එකක් peaks අතරේ charge එක තියාගෙන, envelope එකේ වෙනස්කම් දිගෙත් යනවා. එතකොට output එක ආසන්න වශයෙන් message envelope එකමයි.
+242|`R_L C` වැඩි කරාම ripple එක අඩු වෙනවා, ඒත් envelope එක පහළට යද්දි ඒක දිගේ යන්න අමාරු වෙනවා.
+243|`R_L C` වල සීමාවල් කියන්නේ ආසන්න මාර්ගෝපදේශ විතරයි. Detector එක envelope එක දිගේ කොච්චර හොඳට යනවද කියන එකට modulation depth එකත් බලපානවා.
+244|තෝරගත්ත `R_L C`
+245|Capacitor එක හැසිරෙන විදිහ
+247|පොඩි වැඩියි
+248|Carrier peaks අතරේ ඕනවට වඩා discharge වෙනවා
+249|ලොකු carrier ripple එකක්
+250|හරියට තෝරගත්ත එකක්
+251|Peaks අතරේ charge එක තියාගෙන envelope එකේ වෙනස්කම් දිගේ යනවා
+252|ආසන්න වශයෙන් message envelope එක
+253|ලොකු වැඩියි
+254|Envelope එක බහිද්දි ඒ තරම් වේගෙන් discharge වෙන්න බෑ
+256|Output එක (නොකැඩුණු ඉර) සහ ඇත්ත envelope එක (කඩ ඉරි). Clipping එක slide 8 එකට වඩා ටිකක් පැහැදිලිව ඇඳලා තියෙනවා.
+257|`R_L C` ඔයාම වෙනස් කරන්න slider එක move කරන්න.
+259|ආයෙ ආයෙ discharge වෙලා charge වෙන නිසා එන වේගවත් ගැස්සීම
+260|බහින envelope එක දිගේ output එකට යන්න බැරි වෙද්දි එන distortion එක
+262|Message එකෙන් carrier amplitude එක කොච්චර වෙනස් වෙනවද කියන එක
+263q|`R_L C` පොඩි වැඩියි. Output එකේ ඔයාට පේන්නේ මොකක්ද?
+264q|සම්පූර්ණයෙන්ම smooth envelope එකක්
+265q|වැඩි message frequency එකක්
+266q|Capacitor එක peaks අතරේ ඕනවට වඩා හිස් වෙනවා, ඒ නිසා output එක උඩ පහළ පනිනවා.
+267q|Diagonal clipping එන්නේ මොකක් නිසාද?
+268q|Capacitor එක වේග වැඩියෙන් charge වෙන නිසා
+269q|Carrier frequency එක වැඩි නිසා
+270q|බහින envelope එක දිගේ යන්න බැරි තරම් හෙමින් capacitor එක discharge වෙන නිසා
+271q|Capacitor එක peaks අතරේ වේග වැඩියෙන් discharge වෙන නිසා
+272q|Discharge එක හෙමින් වැඩි නම්, output එක බහින envelope එකට උඩින් ඉතුරු වෙනවා.
+273q|`R_L C` වැඩි කරාම මොකද වෙන්නේ?
+274q|Ripple එකයි envelope එක දිගේ යන එකයි දෙකම හොඳ වෙනවා
+275q|Ripple එක ලොකු වෙනවා, envelope එක දිගේ යන්න ලේසි වෙනවා
+276q|මොකුත් වෙනස් වෙන්නේ නෑ
+277q|Ripple එක පොඩි වෙනවා, ඒත් envelope එක දිගේ පහළට යන්න අමාරු වෙනවා
+278q|හෙමින් discharge වෙන එක peaks අතරේදී හොඳයි, ඒත් envelope එක බහිද්දි නරකයි.
+279q|Time constant inequalities ගැන හරි වාක්‍යය මොකක්ද?
+280q|ඒවා ආසන්න මාර්ගෝපදේශ, modulation depth එකත් වැදගත්
+281q|ඒවා හැම signal එකකටම හරියටම හරි සීමාවල්
+282q|ඒවායින් විස්තර වෙන්නේ charge වෙන පාර විතරයි
+283q|ඒවා අදාළ වෙන්නේ `μ > 1` වෙද්දි විතරයි
+284q|Slides වල ඒවාට කියන්නේ ආසන්න මාර්ගෝපදේශ කියලා, මොකද modulation depth එකත් envelope එක දිගේ යන එකට බලපානවා.
+285|මේ lab එකෙන් practise කරන්නේ L7 එකයි L8 එකයි (L2 එකත් එක්ක).
+286|ඔයාට designs හතරක් දීලා තියෙනවා. හැම output එකක්ම පේන්නේ කොහොමද කියලා predict කරන්න `R_L C` වල සීමාවලුයි detection conditions යි පාවිච්චි කරන්න.
+287|P එකේ ලොකු ripple එකක් තියෙනවා. Q එකේ diagonal clipping තියෙනවා. R එක හරියනවා. S එක overmodulate වෙලා, ඒ නිසා `R_L C` හරි වුණත් detector එක වැඩ කරන්නේ නෑ.
+288q|`{1//f_c}` එකයි `{1//W}` එකයි හදන්න.
+289q|හැම design එකකටම `R_L C` හදන්න.
+290q|හැම design එකකටම label එකක් දාන්න: ලොකු ripple, diagonal clipping, හරියනවා, නැත්නම් overmodulated.
+291q|P එකටයි Q එකටයි `R_L` වැඩි කරන්න ඕනද අඩු කරන්න ඕනද කියලා කියන්න.
+292q|`{1//20000} s` කියන්නේ 50 µs. දැන් `W` වලටත් ඒකම කරන්න.
+293q|`R_L C` තියෙන්න ඕන ඒ වෙලාවල් දෙක අතර. `μ` එකත් check කරන්න.
+294q|Time constant එක කියන්නේ බලන්න ඕන දේවල් වලින් එකක් විතරයි. AM signal එකටත් `μ < 1` හරි වෙන්න ඕන. R එක carrier period එක වගේ 4 ගුණයක්, `{1//W}` ට වඩා 5 ගුණයක් පොඩියි, ඒ නිසා ඕනම ඇත්ත detector එකක වගේ පොඩි ripple එකක් බලාපොරොත්තු වෙන්න.
+295|දැන් ඔයා ඇත්ත design එකක් test කරනවා. මේ page එකෙන් check කරන්නේ charge වෙන පාර. ඊළඟ page එකෙන් discharge වෙන පාර check කරනවා.
+296|Design එක
+297|සම්පූර්ණ ප්‍රශ්නේ අහන්නේ:
+298|(a) charge වෙන time constant එක,
+299|(b) carrier period එක,
+300|(c) charge වෙන එක ඇති තරම් වේගවත්ද,
+301|(d) discharge වෙන time constant එක,
+302|(e) message එකේ කෙටිම period එක,
+303|(f) discharge time constant එක detector එකට ඕන condition එකට හරියනවද.
+304|මේ page එකෙන් (a) ඉඳන් (c) වෙනකන් කරනවා.
+305|Charge වෙන time constant එක
+306|මෙතන approximation එක හරි, මොකද `R_L = 10 kΩ` එක `R_s + r_f = 100 Ω` ට වඩා ගොඩක් ලොකුයි. (අලුතෙන් දාපු සටහනක්)
+307|Carrier period එකයි තීරණයයි
+308|`1 µs ≪ 50 µs` නිසා, carrier period එකත් එක්ක බලද්දි capacitor එක වේගෙන් charge වෙනවා.
+309|Charge වෙන්න යන්නේ carrier cycle එකකින් 1/50 ක්.
+311|Microsecond, තත්පරයකින් මිලියනයෙන් එකක්
+312|Microfarad, farad එකකින් මිලියනයෙන් එකක්
+313q|මෙතන charge වෙන වෙලාව තීරණය කරන්නේ මොන resistances ද?
+314q|`R_L` විතරයි
+315q|`r_f` විතරයි
+316q|Capacitor එක charge වෙන්නේ source resistance එකයි diode එකයි හරහා.
+317q|`R_s = 75 Ω`, `r_f = 25 Ω`, `C = 10^-8 F` වෙද්දි `τ_(charge)` කීයද?
+318q|`(75 + 25) × 10^-8 = 10^-6 s`, ඒ කියන්නේ 1 µs.
+319q|20 kHz carrier එකක period එක කීයද?
+320q|`{1//20000} = 0.00005 s`, ඒ කියන්නේ 50 µs.
+321q|මේ design එකේ charge වෙන එක ඇති තරම් වේගවත් ඇයි?
+322q|1 µs එක 50 µs ට වඩා ගොඩක් ලොකුයි
+323q|`R_L` එක `R_s` ට වඩා පොඩියි
+324q|1 µs එක 50 µs ට වඩා ගොඩක් පොඩියි
+325q|`W` එක `f_c` ට වඩා ලොකුයි
+326q|Charge වෙන time constant එක එක carrier period එකකට වඩා ගොඩක් කෙටියි.
+327|ඔයා එකම capacitor එක පාවිච්චි කරලා (d) ඉඳන් (f) වෙනකන් කොටස් check කරනවා.
+328|Discharge time constant එක
+329|`R_L = 10 kΩ`, `C = 10^-8 F` එක්ක:
+330|Message එකේ වේගවත්ම වෙනස්වීමට යන වෙලාව
+331|`W = 1 kHz` එක්ක:
+332|වෙලාවල් තුන compare කරමු
+333|Values තියෙන්නේ ඕන පිළිවෙලටමයි.
+334|පිළිවෙල හරි වුණාට මදි
+335|Condition එකේ තියෙන්නේ `≪`, ඒකේ තේරුම "ගොඩක් පොඩියි". මෙතන discharge වෙලාව carrier period එක වගේ දෙගුණයක් විතරයි. ඒක ලොකු පරතරයක් නෙවෙයි. ඒ නිසා **residual ripple** (ඉතුරු වෙන ripple) ටිකක් බලාපොරොත්තු වෙන්න.
+337|Output එකේ ඉතුරු වෙන ripple එක
+339|Value එකක් ඒකේ සීමාවට කොච්චර දුරද කියන එක (අලුතෙන් දාපු සටහනක්)
+340q|`R_L = 10 kΩ`, `C = 0.01 µF` වෙද්දි `τ_(discharge)` කීයද?
+341q|`10000 × 10^-8 = 10^-4 s`, ඒ කියන්නේ 100 µs.
+342q|`W = 1 kHz` වෙද්දි `{1//W}` කීයද?
+343q|මේ design එකෙන් එන පිළිවෙල මොකක්ද?
+344q|එහෙමත් ripple ටිකක් බලාපොරොත්තු වෙන්නේ ඇයි?
+345q|`R_L C` එක `{1//W}` ට වඩා ලොකුයි
+346q|Charge වෙන එක හෙමින් වැඩියි
+347q|Carrier period එක `R_L C` ට වඩා දිගයි
+348q|`R_L C` එක carrier period එක වගේ දෙගුණයක් විතරයි
+349q|දෙගුණයක් කියන්නේ "ගොඩක් ලොකුයි" නෙවෙයි, ඒ නිසා peaks අතරේ voltage එක තාමත් පේන තරමට බහිනවා.
+350|මේ lab එකෙන් practise කරන්නේ L10 එකයි L11 එකයි.
+351|ඔයාට අලුත් values ටිකක් හම්බවෙනවා. කලින් හදපු example එකේ ප්‍රශ්න හයටම උත්තර දීලා, design එක ගැන ඔයාගේ තීරණය කියන්න.
+352|Charge වෙන එක ඇති තරම් වේගවත්. Discharge time constant එක හරි පිළිවෙලේ තියෙනවා. Margin එක පොඩි message පැත්තේ. 100 kΩ එක්ක design එක වැඩ කරන්නේ නෑ, diagonal clipping බලාපොරොත්තු වෙන්න.
+353q|Charge වෙන time constant එක හොයන්න.
+354q|Carrier period එක හොයන්න.
+355q|Charge වෙන එක ඇති තරම් වේගවත්ද කියලා තීරණය කරන්න.
+356q|Discharge වෙන time constant එක හොයන්න.
+357q|`{1//W}` හොයන්න.
+358q|`{1//f_c} ≪ R_L C ≪ {1//W}` check කරලා, margin එක පොඩි මොන පැත්තෙද කියලා කියන්න.
+359q|`R_L` එක 100 kΩ කරොත් මොකද වෙන්නේ?
+360q|Tasks 1 ඉඳන් 3 ට L10 බලන්න, tasks 4 ඉඳන් 6 ට L11 බලන්න.
+361q|හැම margin එකකටම, ලොකු වෙලාව පොඩි වෙලාවෙන් බෙදන්න.
+362q|20 kΩ තියෙන design එකෙන් ripple එක අඩුවෙන් තියාගන්නවා. ඒකේ දුර්වල පැත්ත envelope එක දිගේ යන එක: 2.5 ගුණයක් කියන්නේ ලොකු පරතරයක් නෙවෙයි, ඒ නිසා modulation එක ගැඹුරු නම් output එකට බහින envelope එක දිගේ යන්න අමාරු වෙන්න පුළුවන්. `R_L = 20 kΩ` එක `R_s + r_f = 80 Ω` ට වඩා ගොඩක් ලොකුයි, ඒ නිසා charge වෙන එකේ approximation එකත් හරි.
+365|මේ chapter එකෙන් receiver එකක් AM signal එකකින් මුල් message එක ආපහු ගන්නේ කොහොමද කියලා පෙන්නනවා. Diode එකක්, capacitor එකක්, resistor එකක් එකතු වෙලා envelope detector එකක් හැදෙන්නේ කොහොමද, ඒවයේ time constants තෝරන්නේ කොහොමද කියලා ඔයා ඉගෙනගන්නවා. මේක ඉවර වුණාම ඔයාට detector design එකක් numbers වලින් check කරන්න, ripple, diagonal clipping අඳුරගන්න පුළුවන්.

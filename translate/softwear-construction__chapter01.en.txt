@@ -1,0 +1,1390 @@
+# 01-what-is-java
+1|This course uses Java as its selected language. Before you write code, you need to know what the word "Java" covers.
+2|A cross-platform system
+3|Java is a cross platform development system. That means you can use it across networks and the Internet. Many IDEs support it, such as NetBeans and Eclipse. An IDE is a program that helps you write and run code.
+4|Everything is called Java
+5|In Java, one word names many things:
+6|the **syntax specification**: the rules for how code is written
+7|the **Java API** (Applications Programming Interface): the ready-made classes you can use
+8|the **Java Development Kit (JDK)**: the tools to build programs
+9|the **Java Virtual Machine (JVM)**, also known as the **Java Runtime Environment (JRE)**: the part that runs programs
+10|<span class="tok"><b>Syntax</b><small>rules of the language</small></span> <span class="tok"><b>API</b><small>ready-made classes</small></span> <span class="tok"><b>JDK</b><small>development tools</small></span> <span class="tok hl"><b>JVM / JRE</b><small>runs the program</small></span>
+11|IDE
+12|A tool for writing and running code, such as NetBeans or Eclipse
+13|Java API
+14|Applications Programming Interface: the library of ready-made classes
+15|JDK
+16|Java Development Kit
+17|JVM / JRE
+18|Java Virtual Machine, also called the Java Runtime Environment
+19q|What does "cross platform" mean for Java?
+20q|It only runs on one operating system
+21q|It can be used across networks and the Internet
+22q|It can only run inside an IDE
+23q|It has no syntax rules
+24q|The slide describes Java as a cross platform development system that can be used across networks and the Internet.
+25q|Which part of Java runs your program?
+26q|The JDK
+27q|The Java API
+28q|The syntax specification
+29q|The JVM, also called the JRE
+30q|The JVM, also known as the Java Runtime Environment, is the part that runs Java programs.
+31q|What does API stand for?
+32q|Applications Programming Interface
+33q|Automatic Program Installer
+34q|Applied Package Index
+35q|Advanced Programming Input
+36q|The slide spells it out as Applications Programming Interface.
+37q|Which one is an IDE named in the slide?
+38q|JVM
+39q|Eclipse
+40q|JRE
+41q|NetBeans and Eclipse are the IDE examples. JVM, JDK and JRE are parts of Java itself.
+# 02-statements-and-identifiers
+42|Every Java program is built from statements. Each statement uses names for things. This page covers both, and the words you cannot use as names.
+43|Statement
+44|A **statement** is a complete unit of execution. It is one complete programming instruction, placed in a class or in a method of a class. A statement ends with a semicolon `;`.
+45|Identifier
+46|An **identifier** is a local name for a thing.
+47|It may start with a letter, an underscore or a dollar sign.
+48|It may contain letters, underscores, dollar signs and digits.
+49|Identifiers have a property called **scope**. Scope is a set of rules that govern where an identifier exists. You will study scope again later in this chapter.
+50|Rule
+51|Starts with a letter
+52|Starts with underscore
+53|Starts with dollar sign
+54|May contain digits after the first character
+55|Keywords
+56|**Keywords** are reserved words. You cannot use them as identifiers. Examples you have seen so far: `package`, `public`, `class`, `static`, `void`.
+57|Your editor (IDE) shows keywords in a different colour from other text. This is called **syntax highlighting**.
+58|A complete instruction that ends with `;`
+59|A local name for a thing
+60|Scope
+61|The rules that say where an identifier exists
+62|Keyword
+63|A reserved word that cannot be used as an identifier
+64|Syntax highlighting
+65|The IDE shows keywords in a different colour
+66q|What does every Java statement end with?
+67q|A colon
+68q|A period
+69q|A semicolon
+70q|A closing brace only
+71q|The slide says a statement ends with a semicolon (`;`).
+72q|Which is a valid identifier?
+73q|An identifier may start with a letter, underscore or dollar sign. `2total` starts with a digit, `class` is a keyword and `-` is not allowed.
+74q|What is scope?
+75q|The data type of a variable
+76q|A set of rules that govern where an identifier exists
+77q|A kind of comment
+78q|The file name of a class
+79q|The slide defines scope as the set of rules that govern where an identifier exists.
+80q|Why can you not name a variable `static`?
+81q|It is too short
+82q|It starts with a letter
+83q|It is a reserved keyword
+84q|It is a data type
+85q|Keywords are reserved words that cannot be used as identifiers.
+# 03-classes-and-packages
+86|Java code lives inside classes. Classes are grouped into packages. Where something sits in this structure matters, so Java names things by their location.
+87|Package and relative location
+88|A **package** groups related Java classes and interfaces. It is like organizing files into folders on a computer.
+89|Java names a thing by a path. The path goes from left to right, from the largest entity to the smallest. The parts are separated by the **member access operator**, the dot `.`.
+90|Syntax (`[]` means optional or repeat as needed):
+91|Examples: `java.util.Scanner` (packages `java` and `util`, then class `Scanner`) and `Math.pow(double, double)` (class `Math`, member method `pow`).
+92|Class
+93|A **class** is the smallest unit that contains Java code. It can serve as a data type, a library or even a complete program. Every Java program begins with a class definition. The file that holds the class must be named `class-name.java`.
+94|Class in a package
+95|To put a class in a package, start the file with `package package-name;`. The package name is the folder that holds the class file.
+96|The method `main` holds the code that runs at the start of a program. (The words `public static void` are explained later in this chapter.)
+97|<span class="tok"><b>package example;</b><small>folder that contains the class file</small></span> <span class="tok"><b>public class Example</b><small>class identifier</small></span> <span class="tok hl"><b>main</b><small>code that runs at the start</small></span> <span class="tok"><b>Example.java</b><small>file that holds the class</small></span>
+98|Package
+99|A group of related classes and interfaces, like a folder
+100|Member access operator
+101|The dot `.` that separates parts of a path
+102|The smallest unit that contains Java code
+103|The method whose code runs when the program starts
+104q|A class is named `WaterMain`. What must its file be called?
+105q|The file that contains a class definition must be named `class-name.java`.
+106q|In `java.util.Scanner`, what is `Scanner`?
+107q|A package
+108q|A method
+109q|A class
+110q|A keyword
+111q|`java` and `util` are packages. `Scanner` is the class.
+112q|What does the line `package example;` tell you?
+113q|The folder that contains the class file
+114q|The name of the main method
+115q|The data type of the class
+116q|A comment for the compiler
+117q|In the slide, `package example;` points to the folder that contains the class file.
+118q|Where does the code of a program start running?
+119q|At the first line of the file
+120q|In the method `main`
+121q|In the package statement
+122q|In the last method
+123q|Method `main` contains the code executed at the start of a program.
+# 04-blocks-and-comments
+124|Braces group code. Comments explain it. Both are everywhere in Java.
+125|Block of code
+126|A **block of code** is a container for code. It starts with an open brace `{` and ends with a closing brace `}`. It is also called a **compound statement**.
+127|A block is the basic unit of scope of identifiers. Scope is where an identifier exists.
+128|A block serves the same purpose as indentation in Python. In Java, indentation is only "pretty-printing". Indents have no effect on the logic of a Java program.
+129|Comments
+130|The compiler ignores comments. Java has three kinds:
+131|Anything to the right of `//` on a line is a comment.
+132|Anything between `/*` and `*/` is a comment, even over many lines.
+133|Anything between <code>/**</code> and <code>*/</code> is also ignored by the compiler, even over many lines. But the Java documentation utility uses it.
+134|Start
+135|End
+136|Note
+137|end of line
+138|one line
+139|many lines
+140|many lines, used by the documentation utility
+141|Block
+142|Code between `{` and `}`; the basic unit of scope
+143|Compound statement
+144|Another name for a block
+145|Comment
+146|Text the compiler ignores
+147|Documentation comment
+148|A <code>/** ... */</code> comment used by the Java documentation utility
+149q|What marks the start and end of a block in Java?
+150q|Indentation
+151q|Parentheses `( )`
+152q|Braces `{ }`
+153q|Square brackets `[ ]`
+154q|A block starts with `{` and ends with `}`. Indentation is only pretty-printing in Java.
+155q|Does indentation change how a Java program works?
+156q|Yes, like in Python
+157q|Yes, but only inside methods
+158q|Only inside classes
+159q|No, it has no effect on the logic
+160q|The slide says indents have no effect on Java programming logic.
+161q|Which comment is also used by the Java documentation utility?
+162q|Comments between `/**` and `*/` are used by the documentation utility.
+163q|What does the compiler do with a `//` comment?
+164q|Ignores it
+165q|Runs it
+166q|Prints it
+167q|Reports an error
+168q|Anything to the right of `//` on a line is ignored by the compiler.
+# 05-data-types-and-constants
+169|Every variable in Java has a data type. This page covers the built-in types, text values, and values that never change.
+170|Data types
+171|A **data type** is a set of rules that say which values are possible and which operations you can do on them. In math you know integer, real, Boolean and imaginary.
+172|Java has built-in (**primitive**) data types:
+173|All Java variables have a data type.
+174|Type
+175|Holds
+176|true or false
+177|single characters
+178|integers
+179|real numbers
+180|real numbers, high precision
+181|String literal
+182|A **string literal** is a set of characters inside double quotes, such as `"The Year is 2015!"`.
+183|The concatenation operator `+` joins strings. It also converts other types into strings.
+184|Literal and named constants
+185|A **literal constant** is a literal value in an expression, for example `3`.
+186|A **named constant** is an identifier that stands for a permanent literal value. Declare it with `final`:
+187|(The PDF writes `final float PI = 3.14;`. A plain `3.14` is a `double` in Java, so the `f` suffix is added here. This is a fix of a likely slip.)
+188|Data type
+189|Rules for the possible values and operations
+190|Primitive type
+191|A built-in type: `boolean`, `char`, `int`, `float`, `double`
+192|Characters in double quotes
+193|Concatenation
+194|Joining strings with `+`
+195|Named constant
+196|An identifier for a permanent value, declared with `final`
+197q|Which type holds `true` or `false`?
+198q|`boolean` is the primitive type for true or false.
+199q|What does `"five times three is " + (5 * 3)` give?
+200q|An error
+201q|The `+` operator joins the string with the result of the expression, so you get `"five times three is 15"`.
+202q|Which keyword makes a named constant?
+203q|The slide declares a named constant with `final type identifier = value;`.
+204q|Which type is for real numbers with high precision?
+205q|The slide describes `double` as real numbers, high precision. `float` is plain real numbers.
+# 06-operators-and-precedence
+206|Expressions combine values and operators. Java follows a fixed order when it evaluates them.
+207|Arithmetic operators
+208|`()` parentheses
+209|`* / %` multiplication, division, remainder
+210|`+ -` addition, subtraction
+211|If both sides are integers, `/` does integer division. If one side is a real number, the result is a real number.
+212|Augmented assignment
+213|These operators change a variable using its own value.
+214|Operator
+215|Equivalent to
+216|Increment and decrement
+217|The unary operators `++` and `--` add one to, or subtract one from, the operand. You can use them as a statement or inside an expression.
+218|`variable++` : the value changes after the variable is evaluated in the expression.
+219|`++variable` : the value changes before the variable is evaluated in the expression.
+220|`variable--` and `--variable` work the same way for subtraction.
+221|Operator precedence
+222|Java evaluates operators in this order, first to last:
+223|parentheses
+224|postfix / prefix `++ --`
+225|cast and `!`
+226|comparisons
+227|assignment
+228|Integer division
+229|`/` on two integers; the fractional part is dropped
+230|Remainder operator
+231|A shortcut such as `a += 3;`
+232|Postfix `++`
+233|Value changes after it is used in the expression
+234|Prefix `++`
+235|Value changes before it is used in the expression
+236|Precedence
+237|The order in which operators are evaluated
+238q|What is `7 / 2` in Java when both numbers are integers?
+239q|Integer division drops the fraction, so the result is 3.
+240q|What is `7 % 2`?
+241q|`%` gives the remainder. 7 divided by 2 leaves 1.
+242q|`a += 3;` is the same as which statement?
+243q|The table shows `+=` is equivalent to `a = a + 3;`.
+244q|What does `2 + 3 * 4` evaluate to?
+245q|`*` has higher precedence than `+`, so 3 * 4 = 12 first, then 2 + 12 = 14.
+# 07-evaluate-expressions
+246|This lab practises <a href="06-operators-and-precedence.html">L6</a>.
+247|Evaluate each expression by hand, as Java would. Use the precedence rules. This builds the habit of reading expressions in the right order. (The expressions are added examples.)
+248|Six values worked out by hand: `c`, `d`, `e`, `a`, `b` and `f`.
+249q|Find the value of `c` and `d`.
+250q|Find the value of `e`.
+251q|After all lines have run, find `a` and `b`.
+252q|Find `f`. Remember that `b++` has already run.
+253q|`a` and `b` are `int`, so `a / b` is integer division.
+254q|`a / 4.0` has a real number on one side.
+255q|`f` uses the new value of `b`.
+256q|`c` drops the fraction. `d` is the remainder. `e` is a real number because `4.0` is a `double`. `a` and `b` change in place, and `f` uses `b = 5`.
+# 08-casting
+257|Sometimes you need a value of one type to behave as another type. Java calls this casting.
+258|What casting is
+259|**Casting** is the temporary conversion of a value from one type to another type.
+260|Implicit casting
+261|**Implicit casting** is automatic. Java converts a simple primitive type to a more complex primitive type on its own. For example, an integer value can become a floating point value by assignment.
+262|(The PDF omits the final semicolon on the second line. It is added here.)
+263|Explicit casting
+264|**Explicit casting** is a conversion you ask for. Syntax:
+265|Casting `1.234` to `int` drops the fraction.
+266|implicit
+267|explicit `(int)`
+268|Casting
+269|Temporary conversion of a value to another type
+270|Automatic conversion, such as `int` to `double`
+271|A conversion you write as `(new-type) value`
+272q|Which line uses implicit casting?
+273q|`double d = a;` where `a` is an `int`
+274q|Java converts the `int` to a `double` automatically on assignment.
+275q|What is `(int) 1.234`?
+276q|The slide says `(int) 1.234` results in a value of 1.
+277q|What is the syntax of an explicit cast?
+278q|The slide gives `(new-type) value` and `(new-type) (expression)`.
+279q|In `(double) 1/2`, what is the result?
+280q|The `1` is cast to `1.0`, so the division gives `.5`.
+# 09-print-to-the-console
+281|A program needs to show results. In Java you write to the console with the class `System`.
+282|print and println
+283|The class `System` has a member `out`. It is a reference to an object that writes to the console. To reach it, type `System.out`. The object `out` has its own members:
+284|`print(parameter-expression)` prints the result of the expression.
+285|`println(parameter-expression)` prints the result and then changes lines.
+286|You call them as `System.out.print()` and `System.out.println()`.
+287|(The slide says `out` is a `PrintWriter`. Another slide in the chapter says `System.out` is an instance of class `PrintStream`. In Java it is a `PrintStream`, so this page uses that name.)
+288|Call
+289|What it does
+290|prints x
+291|prints x and starts a new line
+292|prints using format specifiers
+293|Formatted output with printf
+294|Syntax of the call:
+295|The format string contains **format specifiers**. Each specifier points to one item.
+296|Format specifier
+297|References an item of
+298|Decimal/integer
+299|Floating-point
+300|String
+301|A full example
+302|The file `Circle.java` builds a message with `+`:
+303|It outputs: `A circle with a radius of 1.2 has a diameter of 2.4, a circumference of 7.5398223686155035 and an area of 4.523893421169302`
+304|The object that writes to the console
+305|Prints and then changes lines
+306|Prints using a format string
+307|`%d`, `%f` or `%s`, which marks where an item goes
+308q|What is the difference between `print` and `println`?
+309q|`println` changes lines after printing
+310q|`print` changes lines after printing
+311q|`println` prints only numbers
+312q|There is no difference
+313q|`println` prints the result and changes lines. `print` does not.
+314q|Which format specifier is for an integer?
+315q|The table gives `%d` for decimal/integer, `%f` for floating-point and `%s` for string.
+316q|How do you reach the console output object?
+317q|The member `out` of class `System` is accessed with `System.out`.
+318q|In the Circle example, what does `Math.PI * Math.pow(radius, 2)` compute?
+319q|The diameter
+320q|The circumference
+321q|The area
+322q|The radius
+323q|Pi times radius squared is the area of a circle. The program prints it as "an area of".
+# 10-read-from-the-keyboard
+324|Programs also need input. `System.in` gives you the keyboard, but only in a raw form. `Scanner` makes it easy.
+325|System.in is not enough
+326|`System.in` references an `InputStream` object that connects to the standard input stream. It accepts characters from the keyboard, but only as byte values. That is hard to use directly.
+327|Scanner
+328|Use the class `java.util.Scanner` as a data type. Make a reference variable and an object connected to the keyboard by passing `System.in`:
+329|Then call the members of `Scanner`:
+330|keyboard
+331|`System.in` (bytes)
+332|your variables
+333|The import statement
+334|An **import** statement brings the name of a class (or classes) into a program for direct use. It is just a typing shortcut. In the syntax, `|` means one or the other:
+335|A full program
+336|The standard input stream; gives keyboard input as bytes
+337|A class in `java.util` that reads typed values
+338|`Scanner` methods that read an int, a double and a line
+339|A typing shortcut that brings class names into a program
+340q|Why do we use `Scanner` instead of `System.in` alone?
+341q|`System.in` only works on Windows
+342q|`System.in` gives only byte values
+343q|`System.in` cannot read the keyboard
+344q|`Scanner` is a keyword
+345q|`System.in` accepts keyboard characters only as byte values. `Scanner` reads whole values.
+346q|What do you pass to `new Scanner(...)` to read the keyboard?
+347q|The slide connects a `Scanner` to the keyboard by passing it `System.in`.
+348q|Which method reads an `int`?
+349q|The slides use `input.nextInt()` to read an integer.
+350q|What does `import java.util.Scanner;` do?
+351q|It runs the scanner
+352q|It lets you use `Scanner` without typing the full path
+353q|It deletes the class
+354q|It creates a package
+355q|An import is just a typing shortcut that brings the class name into the program.
+# 11-circle-calculator
+356|This lab practises <a href="08-casting.html">L8</a>, <a href="09-print-to-the-console.html">L9</a> and <a href="10-read-from-the-keyboard.html">L10</a>.
+357|Combine input, expressions and output. Read a radius from the keyboard, then print the diameter, circumference and area. (The task is an added example based on the `Circle.java` program.)
+358|For input `1.2`, the program prints a diameter of 2.40, a circumference of 7.54 and an area of 4.52.
+359q|Create a `Scanner` connected to `System.in`.
+360q|Print a prompt with `print` and read a `double` radius with `nextDouble()`.
+361q|Calculate the diameter, the circumference (`Math.PI * diameter`) and the area (`Math.PI * Math.pow(radius, 2)`).
+362q|Print the three values with `printf`, using `%.2f`.
+363q|The import line is `import java.util.Scanner;`.
+364q|`%.2f` prints a real number with two digits after the point.
+365q|Use `%n` at the end of the format string to change lines.
+366q|The `Scanner` reads the radius. The three formulas match the `Circle.java` example. `printf` with `%.2f` rounds each value to two decimals. (The `%.2f` and `%n` forms are added; the slide shows `%6.2f` in another example.)
+# 12-logic-and-decisions
+367|A program must choose between actions. Java uses true or false conditions. You build conditions with logical operators.
+368|Logical operators
+369|Name
+370|Result
+371|Not
+372|True / False
+373|And
+374|False / True
+375|Exclusive or
+376|All four combinations of two Boolean values (added example):
+377|Control constructs
+378|The body of a method is a block with a sequence of statements: declarations, expression statements, return statements and block statements. All of them run once per call, in the order given.
+379|Statements that support repetition and conditional execution are called control statements, also called control structures. (The slide text omits the word "control" in the first name.)
+380|if, else if, else
+381|There are three shapes:
+382|Ifs can be nested:
+383|Conditional expression
+384|A **conditional expression** (also called a **ternary expression**) uses a boolean expression to choose which of two expressions gives the value.
+385|Logical not
+386|Logical and; true only if both sides are true
+387|Logical or; true if at least one side is true
+388|Exclusive or; true if exactly one side is true
+389|Conditional (ternary) expression
+390q|What is `5 > 4 && 3 < 5`?
+391q|False
+392q|True
+393q|Both `5 > 4` and `3 < 5` are true, so `&&` gives true.
+394q|What is `3 > 4 ^ 3 < 5`?
+395q|`3 > 4` is false and `3 < 5` is true. Exclusive or is true when exactly one side is true.
+396q|What does `e = (a > b) ? d * 3 : d * 4;` do when `a > b` is true?
+397q|`e` gets `d * 4`
+398q|`e` gets `d * 3`
+399q|`e` gets `true`
+400q|Nothing happens
+401q|When the boolean expression is true, the first expression after `?` gives the value.
+402q|In a conditional expression, what comes before the `?`
+403q|A statement
+404q|A comment
+405q|A boolean expression
+406q|A data type
+407q|The syntax is `boolean-expression ? expression_1 : expression_2`.
+# 13-strings-are-objects
+408|`String` looks like a simple type, but it is a class. That changes how you compare strings.
+409|Reference variable and object
+410|A class can be used as a data type. A class used this way creates two variables that work together:
+411|A **reference variable** is a named variable that can hold the address of an object of the class type.
+412|An **object** is an unnamed variable of the class type. It has only an address.
+413|This is an example of layers of abstraction. Some classes do not need `new`: the compiler calls `new` for you for `String`, `Integer` and `Double`.
+414|Class String
+415|`String` is a Java class with many methods. It is used very often as a data type.
+416|Comparing strings
+417|`String` is a class, not a primitive type. Objects cannot be compared with boolean operators. They would only compare the addresses of two objects. Objects are compared with method calls.
+418|To compare two `String` objects, call these `String` methods: `compareTo`, `compareToIgnoreCase`, `equals` or `equalsIgnoreCase`.
+419|(added note) The three lines print `true`, `false` and `true`. `a == c` is false because `c` was made with `new`, so it is a different object at a different address. `equals` compares the text.
+420|<span class="tok"><b>a</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>"Java"</b><small>object</small></span> <span class="tok"><b>c</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>"Java"</b><small>another object</small></span>
+421|`==` compares addresses. `equals` compares content.
+422|Reference variable
+423|A named variable holding the address of an object
+424|Object
+425|An unnamed variable of a class type, known by its address
+426|`String` method that compares the text
+427|`String` method that compares two strings
+428q|Why is `String` not a primitive type?
+429q|It is a class
+430q|It has no methods
+431q|It cannot hold text
+432q|It must end with a semicolon
+433q|The slide says `String` is a class, not a primitive type.
+434q|What would `==` compare for two `String` objects?
+435q|Their length
+436q|Their text
+437q|Their addresses
+438q|Their data types
+439q|Boolean operators would just compare the addresses of the two objects.
+440q|Which method compares two strings ignoring the case of letters?
+441q|`equalsIgnoreCase` is one of the listed `String` comparison methods and ignores case. `equals` does not.
+442q|What does `s.length()` print when `s` is `"Once"`?
+443q|Once
+444q|The slide shows the length of `"Once"` is 4.
+# 14-switch-and-break
+445|When one value can match many cases, `switch` is cleaner than a long chain of `if` statements.
+446|break
+447|The `break` statement makes execution pass out of the enclosing control statement. The program continues with the code after it. Syntax: `break;`
+448|(added note) This prints 1, 2, 3 and 4, then leaves the loop when `i` is 5.
+449|switch syntax
+450|`[]` means optional. It is not part of the syntax.
+451|switch example
+452|`case 3:` has no statements, so it falls through to `case 1:`. That is how 1 and 3 share code.
+453|value of `a`
+454|matches a `case`
+455|run statements
+456|`break` leaves the switch
+457|No match: `default` runs.
+458|Chooses code by matching one value against cases
+459|One constant to match
+460|Leaves the enclosing control statement
+461|Runs when no case matches
+462q|What does `break;` do inside a `switch`?
+463q|Starts the next case
+464q|Ends the switch and continues after it
+465q|Restarts the switch
+466q|Deletes the variable
+467q|`break` passes execution out of the enclosing control statement to the code that follows.
+468q|In the example, which values of `a` run `b = c;`?
+469q|Only 1
+470q|Only 3
+471q|1 and 3
+472q|`case 3:` has no statements and falls through to `case 1:`, so both 1 and 3 run `b = c;`.
+473q|When does `default:` run?
+474q|Always first
+475q|When no case matches
+476q|Only after `break`
+477q|The slide says default executes when `a` is neither 3, 1, nor 17.
+478q|What kinds of expression can a `switch` use, according to the syntax slide?
+479q|Atomic or string expressions
+480q|Only boolean expressions
+481q|Only arrays
+482q|Any object
+483q|The syntax is `switch (atomic-or-string-expression)`.
+# 15-loops
+484|A loop repeats code. Java has three loop forms. They differ in when they test the condition.
+485|while
+486|Output: `10 9 8 7 6 5 4 3 2 1`
+487|The `while` loop tests the condition first. If it is false at the start, the body never runs.
+488|do-while
+489|Output: `25`
+490|The `do-while` loop runs the body first and tests the condition after. (added note) So the body runs at least once.
+491|for
+492|The `for` loop repeats the loop body until the Boolean expression is false or a `break` occurs.
+493|Operation: the initial action runs once, then the Boolean expression is evaluated. If true, the statement runs, then the after-action runs, then the Boolean expression is evaluated again.
+494|Output: `45`
+495|initial-action
+496|evaluate Boolean expression
+497|(true) statement
+498|after-action
+499|back to evaluate
+500|When the Boolean expression is false, the loop exits.
+501|Loop
+502|Code that repeats
+503|Tests the condition before each pass
+504|Runs the body, then tests the condition
+505|Has an initial action, a Boolean expression and an after-action
+506q|What does the `while` example print?
+507q|`i` starts at 10 and goes down by one while `i > 0`.
+508q|What is the output of the `do-while` example?
+509q|`i` is 1, 3, 5, 7, 9, so `sum` is 1 + 3 + 5 + 7 + 9 = 25. Then `i` is 11 and the loop stops.
+510q|In `for (int i=0; i<10; i++)`, what is `i++`?
+511q|The initial action
+512q|The Boolean expression
+513q|The loop body
+514q|The after-action
+515q|The three parts are initial-action, Boolean-expression and after-action. `i++` is the last one.
+516q|What does the `for` example print?
+517q|`i` runs 0 to 9 and `sum` adds them up: 0 + 1 + ... + 9 = 45.
+# 16-break-and-continue
+518|Sometimes you need to stop a loop early or skip one pass. Two statements do this.
+519|Effect
+520|leaves the loop
+521|skips to the next pass
+522|break in a loop
+523|`break` can be used to exit a loop.
+524|The example run enters 15, 12, -9 and then -1. The program prints `18`.
+525|(The sample run in the PDF shows the prompt text "(0 quits)", but the code quits on -1. The prompt in the code is used here.)
+526|continue in a loop
+527|`continue` short-circuits a loop. It skips the rest of the current pass and goes to the next one.
+528|The example run enters 5, 222222, 7 and then 0. Even numbers are skipped, so the sum is 5 + 7 = `12`.
+529|Exits the loop
+530|Skips the rest of this pass and starts the next
+531|A loop that only stops with `break`
+532q|What does `break` do inside a loop?
+533q|Skips one pass
+534q|Restarts the program
+535q|Prints a message
+536q|The slide says `break` can be used to exit a loop.
+537q|What does `continue` do?
+538q|Ends the program
+539q|Short-circuits the current pass and goes on
+540q|Declares a variable
+541q|The slide says `continue` can be used to short circuit a loop.
+542q|In the `continue` example, why is 222222 not added to the sum?
+543q|It is too large
+544q|It is even, so `continue` skips it
+545q|It is negative
+546q|It is zero
+547q|`value % 2 == 0` is true for even numbers, so `continue` skips `sum += value;`.
+548q|What does the `break` example print for inputs 15, 12, -9, -1?
+549q|15 + 12 - 9 = 18. The value -1 ends the loop and is not added.
+# 17-trace-the-control-flow
+550|This lab practises <a href="12-logic-and-decisions.html">L12</a>, <a href="14-switch-and-break.html">L14</a>, <a href="15-loops.html">L15</a> and <a href="16-break-and-continue.html">L16</a>.
+551|Read each piece of code and write its output without running it. Tracing code by hand is how you find mistakes before you run them. (The code is an added example that uses only features from the lessons.)
+552|Block A prints one line, block B prints two lines, block C prints one number.
+553q|Write the output of block A.
+554q|Write the output of block B. Watch for the missing `break`.
+555q|Write the output of block C. List `i` and `total` for each pass.
+556q|In B, `case 2:` has no `break`, so the next case also runs.
+557q|In C, `break` stops the loop when `i` is 5.
+558q|In C, even values of `i` are skipped by `continue`.
+559q|A: 7 % 2 is 1, so the condition is false and `r` is `"odd"`. B: `day` is 2, so it prints `Tue`, falls through to `case 3`, prints `Wed` and then hits `break`. C: pass i=1 adds 1 (total 1); i=2 is skipped; i=3 adds 3 (total 4); i=4 is skipped; i=5 breaks. The total is 4.
+# 18-define-and-call-methods
+560|A method is a named block of code you can run again and again. In Java, every function is a method.
+561|What a method is
+562|A **method** is a function that is a member of a class. It is often called a "method function". In Java, all functions are methods. Examples:
+563|`println()` is a method of the instance object `System.out`, which is an instance object of class `PrintStream`.
+564|`length()` is a method of the class `String`.
+565|`nextInt()` is a method of the class `Scanner`.
+566|Define a static method
+567|Syntax:
+568|Names in the parameter list and names defined in the body are **local** in scope. They exist only inside the block where they were created. A local identifier hides a non-local identifier.
+569|<span class="tok"><b>public static</b><small>modifiers</small></span> <span class="tok"><b>int</b><small>return type</small></span> <span class="tok"><b>sum</b><small>method name</small></span> <span class="tok hl"><b>(int a, int b)</b><small>formal parameters</small></span> <span class="tok"><b>{ ... }</b><small>method body</small></span> <span class="tok"><b>return c;</b><small>returns a copy of a value</small></span>
+570|The parts: `public static` are the modifiers, `int` is the return value type, `sum` is the method identifier, `a` and `b` are the formal parameters, `c` is a local variable, and `return c;` returns a copy of a value.
+571|(The slide labels this example `showSum`, and the next slide calls it `sum`. This page uses `sum` throughout.)
+572|Call a static method
+573|Calling is also known as **invoking**. In the same class, use:
+574|The values you pass are the **actual parameters**.
+575|A call to a `void` method must be a single statement.
+576|A call to a method with a return type other than `void` is an expression, or an operand inside an expression.
+577|A complete program:
+578|Output: `7` then `1`.
+579|Method
+580|A function that is a member of a class
+581|Formal parameter
+582|A variable in the method definition that receives a value
+583|Actual parameter
+584|The value you pass when you call the method
+585|Sends a copy of a value back to the caller
+586|The method returns no value
+587|Local identifier
+588|A name that exists only in its own block
+589q|In Java, what are all functions called?
+590q|Procedures
+591q|Methods
+592q|Macros
+593q|Packages
+594q|The slide says that in Java, all functions are methods.
+595q|How must you call a `void` method?
+596q|As a single statement
+597q|Inside an `if` condition
+598q|On the right side of `=`
+599q|You cannot call it
+600q|Calls to `void` methods must be made as a single statement.
+601q|What does `System.out.println(sum(59, -58));` print?
+602q|What does "a local identifier hides a non-local identifier" mean?
+603q|The local name is deleted
+604q|The non-local name is deleted
+605q|Inside the block, the local name is used instead of the outer one
+606q|Both names become public
+607q|A name declared inside a method takes priority over a non-local name that is the same.
+# 19-static-methods-in-other-classes
+608|Static methods exist from the moment a program starts. That lets a class act as a library of code.
+609|class-name.method-name
+610|Static methods exist at the program's start, so a class can be a library of code. To call a static method of another class, use:
+611|The class `Math` has static methods and fields:
+612|Random numbers
+613|`Math.random()` returns a pseudo-random `double` between 0.0 and 1.0, excluding 1.0. That is the range `[0,1)`.
+614|To simulate the roll of a 6-sided die:
+615|(added note) `Math.random() * 6` is in `[0,6)`. The cast to `int` drops the fraction to give 0 to 5. Adding 1 gives 1 to 6.
+616|Library class
+617|A class whose static methods you reuse, such as `Math`
+618|A static field in class `Math`
+619|A static method; x raised to the power y
+620|Returns a pseudo-random double in `[0,1)`
+621q|How do you call a static method of another class?
+622q|The slide gives `class-name.static-method-name(parameter-list)`.
+623q|What range does `Math.random()` return?
+624q|0.0 up to and including 1.0
+625q|0.0 up to but excluding 1.0
+626q|It returns a pseudo-random double in `[0,1)`, which excludes 1.0.
+627q|Which expression simulates a 6-sided die?
+628q|The slide uses `(int) (Math.random() * 6) + 1`, which gives 1 to 6.
+629q|Why can you call `Math.pow` without creating a `Math` object?
+630q|`pow` is a keyword
+631q|Static methods exist at the program's start
+632q|`Math` is a primitive type
+633q|`pow` is a comment
+634q|Static methods belong to the class and exist at the start of the program, so no object is needed.
+# 20-overloading-methods
+635|You can give several methods the same name if their parameter lists differ.
+636|Method signature
+637|The **method signature** is the identifier and the parameter list of a method. You can make unique methods with the same identifier by changing the parameter list. This is called **overloading**.
+638|Ambiguous calls
+639|If Java cannot decide which overloaded method fits a call, you get a compile error.
+640|`sum(1, .25)` matches `(int, double)`. `sum(1.3, 2)` matches `(double, int)`. `sum(5, 6)` has two ints. (added note) Each int could be converted to a double, so both methods fit and Java cannot choose. That is an ambiguous call.
+641|Matches
+642|both, so compile-time error
+643|The identifier and parameter list of a method
+644|Overloading
+645|Methods with the same name but different parameter lists
+646|Ambiguous call
+647|A call that fits more than one method equally well; a compile error
+648q|What is a method signature?
+649q|The return type only
+650q|The identifier and the parameter list
+651q|The method body
+652q|The class name
+653q|The slide defines the signature as the identifier and parameter list of a method.
+654q|What is overloading?
+655q|Calling a method too many times
+656q|Using a method before defining it
+657q|Two classes with one name
+658q|Methods with the same name and different parameter lists
+659q|Unique methods with identical identifiers can be created by changing the parameter list.
+660q|Which call causes a compile-time error in the example?
+661q|With two int arguments, both `sum` methods fit, so the call is ambiguous.
+662q|When is an ambiguous call reported?
+663q|At compile time
+664q|While the program runs
+665q|After the program ends
+666q|The slide marks it as a compile time error.
+# 21-write-your-own-methods
+667|This lab practises <a href="18-define-and-call-methods.html">L18</a>, <a href="19-static-methods-in-other-classes.html">L19</a> and <a href="20-overloading-methods.html">L20</a>.
+668|Write small static methods and call them from `main`. You will define a method with a return value, a `void` method, and an overloaded pair. (The task is an added example.)
+669|The program prints `Area: 12` and then `3.0`.
+670q|Write `public static int rectArea(int w, int h)` that returns `w * h`.
+671q|Write an overloaded `public static double rectArea(double w, double h)`.
+672q|Write `public static void printArea(int area)` that prints `Area: ` and the area.
+673q|In `main`, call `printArea(rectArea(3, 4));` and print `rectArea(1.5, 2.0)`.
+674q|A method with a return type must use `return`.
+675q|The two `rectArea` methods differ in their parameter types, so they are overloaded.
+676q|A `void` method is called as a statement. A method with a return value can be used inside an expression.
+677q|`rectArea(3, 4)` uses the `int` version and returns 12. `printArea` is a `void` method, so it is called as a statement. `rectArea(1.5, 2.0)` uses the `double` version and returns 3.0.
+# 22-array-basics
+678|An array holds many values of the same type under one name. In Java an array is an object, so it has a reference variable too.
+679|Reference variable and array object
+680|This line makes a reference variable `myArray`. It also makes an array object with 4 elements, numbered 0 to 3. The reference variable holds the address of the array object.
+681|<span class="tok"><b>myArray</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok"><b>[0]</b><small>index 0</small></span> <span class="tok"><b>[1]</b><small>index 1</small></span> <span class="tok hl"><b>3.7</b><small>index 2</small></span> <span class="tok"><b>[3]</b><small>index 3</small></span>
+682|The reference points to the array object. The element at index 2 holds `3.7`.
+683|Accessing elements
+684|Give the array variable an integer subscript (index). Java multiplies the subscript by the size of an element type and adds the result to the address of the first element. This gives the address of the element you want.
+685|This stores `3.7` in the element at index 2, the third box.
+686|The length property
+687|Array objects have a read-only property `length`. It holds the number of elements.
+688|Array initializers
+689|An **array initializer** declares the reference variable, creates the array object and sets the elements, all in one statement. Syntax:
+690|(The PDF syntax line leaves out the `=`. It is added here, as the example has it.)
+691|Array
+692|A group of elements of one type, numbered from 0
+693|Index (subscript)
+694|The integer that picks one element
+695|Read-only property: number of elements
+696|Array initializer
+697|`{ v0, v1, ... }` that creates and fills an array
+698q|What is the index of the first element of an array?
+699q|In the diagram, the elements of a 4-element array are numbered 0 to 3.
+700q|What does `double[] myArray = new double[4];` create?
+701q|Only a reference variable
+702q|Only an array object
+703q|Four reference variables
+704q|A reference variable and an array object with 4 elements
+705q|It makes the reference variable `myArray` and the array object it points to.
+706q|Which loop header visits every element of `myArray`?
+707q|Indexes run from 0 to `length - 1`, so the condition is `i < myArray.length`.
+708q|What does `int[] myNumbers = {100, 200, 50, 75};` do?
+709q|Creates an array with 4 elements and fills them
+710q|Creates an array with 75 elements
+711q|Creates four arrays
+712q|Causes an error
+713q|An array initializer creates the reference variable and the array object and sets the values.
+# 23-enhanced-for-and-copies
+714|Two things surprise new Java programmers. The loop variable is only a copy. And copying an array variable does not copy the array.
+715|Enhanced for loop
+716|In an enhanced `for` loop (the slide calls it "augmented for"), each array element is copied into the loop variable, one at a time. The loop variable holds a copy of the element's value. Changing the loop variable does not change the element stored in the array.
+717|Output: `1.2 3.4 4.5 6.7`
+718|Shallow copy
+719|Copying an array variable is a **shallow copy**. You get two array variables that reference the same array object.
+720|Output: `99` and `99`
+721|<span class="tok"><b>array1</b><small>reference</small></span> <span class="tok"><b>array2</b><small>reference</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>10, 99, 30</b><small>one array object</small></span>
+722|Both variables point to the same array object.
+723|Enhanced `for`
+724|`for (type v : array)`; copies each element into `v`
+725|Copying only the reference; both variables share one object
+726q|In `for (double d : myArray) d = 3;`, what happens to the array?
+727q|Every element becomes 3
+728q|The first element becomes 3
+729q|The array is deleted
+730q|Nothing changes
+731q|`d` is just a copy of the element, so changing it does not change the array.
+732q|After `int[] array2 = array1;`, how many array objects exist?
+733q|Two
+734q|One
+735q|Three
+736q|Zero
+737q|A shallow copy gives two variables that reference the same array object.
+738q|What do the two `println` lines print after `array2[1] = 99;`?
+739q|`20` and `99`
+740q|`99` and `20`
+741q|`20` and `20`
+742q|`99` and `99`
+743q|Both variables point to the same array, so both show 99.
+744q|What does the loop `for (double e : myArray) System.out.print(e + " ");` do?
+745q|Prints each element in turn
+746q|Changes each element
+747q|Prints only the first element
+748q|Sorts the array
+749q|Each element is copied into `e` and printed.
+# 24-arrays-and-methods
+750|Arrays and methods work together. Because an array variable holds an address, the method can change the original array.
+751|Passing an array to a method
+752|Output:
+753|The method received the address of the array, so it changed the same array.
+754|Returning an array
+755|Returning an array variable returns a copy of the address of the array. The array itself is not copied.
+756|Output: `1.20 3.40 4.50 6.70`
+757|Class java.util.Arrays
+758|This class has many methods for working with arrays:
+759|searches a sorted array for a value with the binary search algorithm
+760|creates a new copy of an array with the specified length
+761|copies a specific range of elements from an array
+762|assigns the same value to every element
+763|sorts the elements into ascending order
+764|(The slide writes "binary search" and "Sort". The Java method names are `binarySearch` and `sort`.)
+765|Pass an array
+766|The method gets a copy of the address, so it sees the same array
+767|Return an array
+768|A copy of the address comes back; the array is not copied
+769|A class of ready-made array methods
+770q|After `changeArray(myArray);`, what is the first element printed?
+771q|The method added 1 to each element of the same array, so 1.2 becomes 2.2.
+772q|When a method returns an array variable, what is returned?
+773q|A full copy of the array
+774q|A copy of the address of the array
+775q|The array length
+776q|The slide says the address is copied and the array is not.
+777q|Which `Arrays` method sorts an array into ascending order?
+778q|`sort` sorts the elements of an array into ascending order.
+779q|Which `Arrays` method gives every element the same value?
+780q|`fill` assigns the same value to every element of an array.
+# 25-work-with-arrays
+781|This lab practises <a href="22-array-basics.html">L22</a>, <a href="23-enhanced-for-and-copies.html">L23</a> and <a href="24-arrays-and-methods.html">L24</a>.
+782|Write code that builds an array, changes it through a method, and proves that copying a variable shares the array. (The task is an added example.)
+783|The loop prints `8 16 30 32`. After the copy change, `nums[0]` prints `0`. The length prints `4`.
+784q|Write `public static void doubleAll(int[] a)` that doubles every element.
+785q|In `main`, call `doubleAll(nums)` and print the elements with an enhanced `for`.
+786q|Make `int[] other = nums;`, set `other[0] = 0;`, and print `nums[0]`.
+787q|Use `nums.length` to print how many elements the array has.
+788q|Use an index loop in `doubleAll`, because you need to change the elements.
+789q|The enhanced `for` is fine for printing, since you only read the values.
+790q|`other = nums` copies the address, not the array.
+791q|`doubleAll` gets the address of `nums`, so it changes the real array. `other` is a shallow copy, so changing `other[0]` also changes `nums[0]`. `length` is 4.
+# 26-classes-as-models
+792|So far your classes were whole programs. A class can also model a real-world thing. This is the start of object-oriented programming.
+793|What a Java class can be
+794|A Java class can be:
+795|A whole program made only of static methods. Every Java program so far is one.
+796|A library, which groups static methods. Example: class `Math`.
+797|A model of a real-world object. A real-world object is a concrete thing or an abstract concept. Such a class is a data type used to create reference variables and objects.
+798|The object-oriented programming process
+799|Understand the problem.
+800|Identify all real-world objects needed for the solution.
+801|Model each real-world object in a class.
+802|Create instance object variables of the class types and use them to write the solution code.
+803|Dynamic variables
+804|**Dynamic variables** are created as needed and disposed of when no longer needed. All objects in Java are dynamic variables, often called **instance objects**. Dynamic variables in Java have only addresses. So they need a named variable: a **reference variable** is a named variable that holds the address of an unnamed dynamic variable.
+805|Create an object with new
+806|To make a variable from a class, you almost always need the operator `new`. Typical syntax:
+807|`class` is the name of the class that is the data type.
+808|`reference-variable` is the reference variable that references the new dynamic variable.
+809|`parameter-list` is the list of parameters passed to the chosen constructor of the class.
+810|<span class="tok hl"><b>class reference-variable</b><small>the reference variable</small></span> <span class="tok"><b>=</b></span> <span class="tok hl"><b>new class(parameter-list)</b><small>the object</small></span>
+811|The reference variable stores the address of the object.
+812|The line does two things. It makes a reference variable, and it makes an object. Then it stores the object's address in the reference variable. Variables of class types are called instance object variables, or more often just objects, instance objects or instance variables.
+813|Some classes do not need `new`. The Java compiler calls `new` for them automatically. Java treats them specially. Examples: `String`, `Integer` and `Double`.
+814|Instance object
+815|An object made from a class; a dynamic variable
+816|Dynamic variable
+817|A variable created as needed and disposed of when not needed
+818|A named variable that holds the address of an object
+819|The operator that creates an object
+820q|Which is the first step of the object-oriented programming process?
+821q|Create instance objects
+822q|Model each object in a class
+823q|Understand the problem
+824q|Write the main method
+825q|The process starts with understanding the problem, then identifying and modelling the real-world objects.
+826q|What does a reference variable hold?
+827q|The address of an object
+828q|The object itself
+829q|A copy of the class
+830q|A reference variable is a named variable containing the address of an unnamed dynamic variable.
+831q|Which operator creates an object of a class?
+832q|The syntax is `class reference-variable = new class(parameter-list);`.
+833q|Which of these classes does the compiler create objects for without `new`?
+834q|The slide lists `String`, `Integer` and `Double` as classes that Java treats specially.
+# 27-class-header-and-body
+835|A class has a header and a body. The header says who can use the class. The body holds its members.
+836|Class header
+837|Some modifiers for a class:
+838|`public`: the class can be referenced outside of its package.
+839|(nothing): package access. Classes whose files are in the same package can reference it. Classes outside the package cannot.
+840|`private`: the class is private to the class it is created in.
+841|Class body
+842|The body is a pair of braces around the class members:
+843|Class members are:
+844|**fields**: data variables or reference identifiers. They hold the state of an instance of the class. They are accessible throughout the class.
+845|**methods**: functions. They hold the executable code of the class.
+846|**constructors**: they have the same name as the class. They create instances of the class and initialize data members. They are method-like, but not callable in the usual way.
+847|Member
+848|field
+849|state (data)
+850|method
+851|executable code
+852|constructor
+853|start-up code; same name as the class
+854|The static modifier
+855|On a variable: it is created only once. A static variable is shared between all instance objects of its class type.
+856|On a method: it belongs to the class, not to an instance object. You can call it without first creating an object.
+857|Modifiers, `class`, the class name and optional inheritance information
+858|Field
+859|A variable at class level that holds object state
+860|Constructor
+861|Method-like member with the class name; creates and initializes objects
+862|Static variable
+863|One copy shared by all instance objects
+864|Static method
+865|Belongs to the class; callable without an object
+866q|Which class modifier lets the class be used outside its package?
+867q|(nothing)
+868q|A `public` class can be referenced outside of its package.
+869q|What are the three kinds of class members?
+870q|Fields, methods and constructors
+871q|Packages, classes and imports
+872q|Comments, blocks and statements
+873q|Variables, loops and arrays
+874q|The slide lists fields, methods and constructors.
+875q|What does a static variable do?
+876q|It is created for each object
+877q|It cannot be changed
+878q|It is created only once and shared by all objects of the class
+879q|It is private
+880q|A static variable is created once and shared between all instance objects of its class type.
+881q|Which statement about a static method is correct?
+882q|It needs an object before it can be called
+883q|It can be called without first creating an object
+884q|It cannot take parameters
+885q|It must be private
+886q|A static method belongs to the class and can be called without creating an instance object first.
+# 28-access-modifiers
+887|Access modifiers control who may use a member. This is how a class hides its inside details.
+888|The three levels
+889|**`public`**: public members can be accessed from inside and outside of an instance object. Code in the class can use it. Code outside of the class can use it through an instance object.
+890|**(nothing), package access**: members can be accessed from inside the class and from classes in the same package.
+891|**`private`**: private members are **encapsulated**. Code in the class can use them. Code outside of the class cannot.
+892|The summary table
+893|Member modifier
+894|Accessible in class
+895|Accessible in package
+896|Accessible out of package
+897|Public
+898|(Package)
+899|Private
+900|Accessible everywhere
+901|Package access
+902|No modifier; accessible in the class and its package
+903|Accessible only inside the class
+904|Encapsulated
+905|Hidden from code outside the class
+906q|Who can use a `private` member?
+907q|Only code inside the class
+908q|Code in the same package
+909q|Everyone
+910q|Nobody
+911q|Code in the class may use a private member. Code outside the class cannot.
+912q|A member has no modifier. Which code can use it?
+913q|Any code anywhere
+914q|Only code in the class
+915q|Code in the class and in the same package
+916q|Only subclasses in other packages
+917q|Package access means the class and the classes in the same package can use it.
+918q|According to the table, is a `public` member accessible out of its package?
+919q|Only in main
+920q|Only if static
+921q|The table shows Yes in all three columns for `public`.
+922q|What does "encapsulated" describe?
+923q|A member that is hidden from code outside the class
+924q|A member shared by all objects
+925q|A member that cannot change
+926q|A member in a package
+927q|Private members are encapsulated and cannot be accessed outside of an instance object.
+# 29-fields-and-constructors
+928|Fields hold the state of an object. Constructors set that state up when the object is created.
+929|Field declaration
+930|A field is a variable declared at class level. Syntax:
+931|A constructor:
+932|looks like a method, but has no return type
+933|uses the same identifier as the class
+934|is called by `new` when an object of the class is created
+935|holds "start up code" that initializes the data members of the new object
+936|can be written more than once in a class. Each one must have a different set of parameters (overloading).
+937|Method and constructor syntax
+938|Both have a header and a block of code.
+939|Item
+940|Return type
+941|none
+942|any identifier
+943|same as the class
+944|Called by
+945|a method call
+946|Fields come first
+947|Fields are created, and initialized if the code is present, before the code in a constructor runs.
+948|A variable declared at class level
+949|Start-up code that runs when `new` creates an object
+950|Overloaded constructors
+951|Several constructors with different parameter lists
+952q|What is different about a constructor header compared with a method header?
+953q|It has no return type and uses the class name
+954q|It must be `static`
+955q|It must be `private`
+956q|It has no parameter list
+957q|A constructor has no return type and uses the same identifier as the class.
+958q|What calls a constructor?
+959q|A constructor is called by `new` when an instance object of the class is created.
+960q|How can a class have several constructors?
+961q|Each has a different class name
+962q|Each has a different return type
+963q|Each is in a different file
+964q|Each has a different set of parameters
+965q|Multiple constructors must have different parameter sets. This is overloading.
+966q|What happens first when an object is created?
+967q|The constructor code runs
+968q|Fields are created and initialized
+969q|The program ends
+970q|The object is deleted
+971q|Fields are created and initialized before the constructor code is executed.
+# 30-example-class-aboat
+972|This page puts the class parts together in one example: a boat with a length, a width and a draft.
+973|Part
+974|Purpose
+975|private fields
+976|hold the state
+977|constructors
+978|set start values
+979|setters
+980|change a value after checking it
+981|getters
+982|read a value
+983|Class ABoat
+984|The fields are `private`, so only the class can change them. There are two constructors. The first sets all values to 0. The second sets the values only if all three are greater than 0. Otherwise it sets all of them to 0.
+985|Setters and getters
+986|The `set` methods check the new value before storing it. The `get` methods return the values. (added note) Outside code uses these public methods to reach the private fields.
+987|Immutable version
+988|An **immutable** class has no setters. Once an object is made, it cannot change. Here the fields start at 0 in their declaration, and the no-argument constructor has an empty body.
+989|(The PDF names one method `getwidth` with a lowercase `w`. It is written `getWidth` here to match the first version.)
+990|Getter
+991|A method that returns a field's value
+992|Setter
+993|A method that changes a field's value, often after a check
+994|Immutable class
+995|A class whose objects cannot change after they are created
+996q|Why are the fields of `ABoat` private?
+997q|So code outside the class cannot change them directly
+998q|So they run faster
+999q|So they are shared by all boats
+1000q|So they have no type
+1001q|Private members can only be used by code in the class. Outside code must use the public methods.
+1002q|What does `new ABoat(10, -2, 3)` give in the first version?
+1003q|Length 10, width -2, draft 3
+1004q|Length, width and draft all 0
+1005q|Length 10 only
+1006q|The constructor only stores the values if all three are greater than 0. Otherwise it sets all of them to 0.
+1007q|What does `setLength(-5)` do?
+1008q|Sets the length to -5
+1009q|Does nothing, because `l > 0` is false
+1010q|Sets the length to 0
+1011q|Throws an error
+1012q|The method has `if (l > 0) length = l;`, so a non-positive value is ignored.
+1013q|What makes the second version of `ABoat` immutable?
+1014q|It has two constructors
+1015q|The fields are `public`
+1016q|It has no `set` methods
+1017q|It has no fields
+1018q|Without setters, nothing can change the values after the constructor has run.
+# 31-build-a-class
+1019|This lab practises <a href="27-class-header-and-body.html">L27</a>, <a href="28-access-modifiers.html">L28</a>, <a href="29-fields-and-constructors.html">L29</a> and <a href="30-example-class-aboat.html">L30</a>.
+1020|Model a real-world object as a class, the way `ABoat` does. Then create objects from it in `main`. (The `Rectangle` class is an added example.)
+1021|The first rectangle prints an area of `20.0`. The second prints `0.0`.
+1022q|Add private `double` fields `width` and `height`.
+1023q|Write a no-argument constructor that sets both to 0, and a constructor `Rectangle(double w, double h)` that stores the values only if both are greater than 0 (otherwise both are 0).
+1024q|Write `getWidth()`, `getHeight()` and `setWidth(double w)` that ignores values that are not greater than 0.
+1025q|Write `getArea()` that returns `width * height`.
+1026q|In `main`, create `new Rectangle(3, 4)`, change its width to 5, and print the area. Then create `new Rectangle(-1, 2)` and print its area.
+1027q|Copy the shape of `ABoat`: private fields, two constructors, getters and setters.
+1028q|A constructor has the class name and no return type.
+1029q|For the invalid rectangle, the constructor must leave both values at 0.
+1030q|The fields are private, so code outside uses the public getters and the setter. The constructor and setter check values, as in `ABoat`. `r1` has width 5 and height 4, so the area is 20.0. `r2` fails the check, so both values are 0 and the area is 0.0.
+# 32-passing-references
+1031|You saw an array change inside a method. Objects behave the same way. This page explains why.
+1032|When you pass a reference variable to a method, the address of the object is copied. The object is not copied. So the method works on the same object as the caller.
+1033|This is sometimes wrongly called "passed by reference". It is the reference being passed by value. That means the reference is copied.
+1034|Output: `33` then `44`.
+1035|<span class="tok"><b>b</b><small>in main</small></span> <span class="tok"><b>cb</b><small>in ChangeBean</small></span> <span class="tok"><b>&rarr;</b></span> <span class="tok hl"><b>Bean</b><small>one object</small></span>
+1036|Both references hold the address of the same Bean object.
+1037|Pass by value
+1038|A copy of the argument is given to the method
+1039|Reference passed by value
+1040|The address is copied; both variables point to the same object
+1041q|What is copied when you pass an object to a method?
+1042q|The whole object
+1043q|The address of the object
+1044q|Only its fields
+1045q|The address of the instance object is copied, not the object.
+1046q|What does the example print?
+1047q|`33` and `33`
+1048q|`44` and `44`
+1049q|`33` and `44`
+1050q|`44` and `33`
+1051q|`b` starts with 33. `ChangeBean` changes the same object to 44.
+1052q|Why does `b.getI()` change after `ChangeBean(b)`?
+1053q|`b` and `cb` refer to the same object
+1054q|`b` is static
+1055q|`ChangeBean` is a constructor
+1056q|The method returns a new object
+1057q|Both references hold the address of the one `Bean` object.
+1058q|What is the precise way to describe Java's argument passing for objects?
+1059q|Passed by reference
+1060q|The object is cloned
+1061q|The reference is passed by value
+1062q|The object is moved
+1063q|The slide says "passed by reference" is erroneous. The reference is passed by value, i.e. copied.
+# 33-scope-and-this
+1064|Scope tells you where a name can be used. When two names clash, `this` helps you pick the right one.
+1065|Scope rules
+1066|Scope is the range of code where you can access a variable.
+1067|Identifiers declared in a block are visible in that block and in blocks inside it.
+1068|A member of a class is visible throughout the class.
+1069|An identifier declared in a method is local to that method. It is visible only within it.
+1070|A `private` identifier at class level is visible only in the class.
+1071|A package-access identifier at class level is visible throughout the class's package.
+1072|A `public` identifier is visible everywhere.
+1073|Instance objects have no identifiers, only addresses, so they have no scope.
+1074|Where declared
+1075|Visible in
+1076|inside a block
+1077|that block and blocks inside it
+1078|inside a method
+1079|that method only
+1080|class level, private
+1081|the class
+1082|class level, package
+1083|the package
+1084|class level, public
+1085|everywhere
+1086|Kinds of scope named in the chapter: **method body scope** (local variables and parameters) and **class definition scope** (instance variables).
+1087|Namespaces
+1088|**Namespaces** are named program regions used to limit the scope of variables. They help to avoid conflict with existing definitions. In Java, namespaces are classes and packages.
+1089|The this keyword
+1090|The keyword `this` references the current object.
+1091|It can uncover a hidden variable identifier.
+1092|Inside a constructor, it can call another constructor of the same class.
+1093|In `Bean(int i)`, the parameter `i` hides the field `i`. Writing `this.i` reaches the field. In `Bean()`, `this(1);` calls the other constructor with the value 1.
+1094|Method body scope
+1095|Local variables and parameters; visible in the method only
+1096|Class definition scope
+1097|Instance variables; visible in the whole class
+1098|Namespace
+1099|A named region that limits scope; classes and packages in Java
+1100|Refers to the current object
+1101q|Where is a local variable of a method visible?
+1102q|In the whole package
+1103q|Only inside that method
+1104q|Everywhere
+1105q|In every class
+1106q|An identifier declared in a method is visible only within that method.
+1107q|Which identifiers are visible everywhere?
+1108q|`private` ones
+1109q|Package-access ones
+1110q|Local ones
+1111q|`public` ones
+1112q|Identifiers declared with public access are visible everywhere.
+1113q|In `Bean(int i)`, what does `this.i` mean?
+1114q|The parameter `i`
+1115q|The field `i` of the current object
+1116q|A new variable
+1117q|The class `Bean`
+1118q|`this` references the current object, so `this.i` uncovers the field hidden by the parameter.
+1119q|What does `this(1);` do inside a constructor?
+1120q|Deletes the object
+1121q|Prints 1
+1122q|Calls another constructor of the same class with the value 1
+1123q|Returns 1
+1124q|The slide says `this` can be used inside a constructor to call another constructor of the same class.
+# 34-static-and-dynamic-typing
+1125|Calling a method on the wrong kind of object is a type error. Languages deal with this in two ways: check before the program runs, or check while it runs.
+1126|Type violation
+1127|A run-time **type violation** happens in a call `x.f(arg)`, where `x` is attached to an object `OBJ`, if either:
+1128|**V1.** There is no feature corresponding to `f` that applies to `OBJ`.
+1129|**V2.** There is such a feature, but `arg` is not an acceptable argument for it.
+1130|The **typing problem** is the need to avoid such events. The object-oriented typing problem asks: when do we know whether the execution of an object-oriented system may produce a type violation?
+1131|Static typing (Java)
+1132|A static type is assigned to every expression at compile time. An object-oriented language is **statically typed** if it has a set of consistency rules, enforceable by compilers. If a program follows them, no execution of it can cause a type violation. Java is statically typed.
+1133|Java also checks some arguments while the program runs. But most checking is done statically by the compiler before the program runs.
+1134|A Java compiler enforces a syntactic discipline on program text called static typing.
+1135|The compiler uses type-checking rules to decide whether a program is well-typed. Programs that are not well-typed are rejected with an explanation of which rules were broken.
+1136|Example rules:
+1137|Every program constant has a type specified by the language definition.
+1138|Every program variable (field, parameter or local variable) has the type declared in the program.
+1139|Dynamic typing
+1140|In a **dynamically typed** language the type of an expression is decided at run time. It is also called an "untyped" language. There are no type declarations. Entities simply become associated with whatever values the program attaches to them. No static type checking is possible. Examples: LISP, Prolog, Python.
+1141|Benefits
+1142|Static type
+1143|Dynamic type
+1144|More reliable
+1145|Results in a more flexible language
+1146|More readable
+1147|Allows for heterogeneous data structures
+1148|More efficient
+1149|Easier to build prototypes
+1150|Weak and strong typing
+1151|A slide compares how languages treat a mix of types, such as `concatenate("8", 6)` and `add(8, "6")`.
+1152|**Weakly typed**: no error. The compiler converts types implicitly. The slide lists Perl and C#.
+1153|**Strongly typed**: throws an error. You must convert explicitly, such as `concatenate("8", str(6))` and `add(8, int("6"))`. The slide lists Java and Python.
+1154|Weakly typed
+1155|Strongly typed
+1156|Mixed types
+1157|no error, implicit conversion
+1158|error, explicit conversion needed
+1159|Perl, C#
+1160|Java, Python
+1161|A call to a missing feature, or with an unacceptable argument
+1162|Statically typed
+1163|Types are checked by the compiler before running; Java
+1164|Dynamically typed
+1165|Types are decided at run time; Python
+1166|Well-typed program
+1167|A program that follows the compiler's type rules
+1168q|When does a Java compiler check most types?
+1169q|At run time
+1170q|Before the program runs
+1171q|Most argument checking in Java is done statically by the compiler before the program executes.
+1172q|What happens to a program that is not well-typed?
+1173q|It runs with warnings
+1174q|It is rejected with an explanation of the rules it broke
+1175q|It is converted to Python
+1176q|It runs slowly
+1177q|The compiler rejects such programs and explains which rules were broken.
+1178q|Which is a benefit of dynamic typing listed in the slide?
+1179q|Reliable, readable and efficient are the benefits of static typing. Prototypes come easier with dynamic typing.
+1180q|What is a V1 type violation?
+1181q|There is no feature `f` that applies to the object
+1182q|The argument has too many digits
+1183q|The program is too long
+1184q|The object has no name
+1185q|V1 means there is no feature corresponding to `f` and applicable to the object.
+# 35-memory-modes
+1186|Memory management covers three steps: creating objects, storing them in memory, and releasing memory when objects are no longer needed.
+1187|Creating an object
+1188|Creating an object is threefold:
+1189|create a new object
+1190|attach it to the reference `x`
+1191|initialize its fields
+1192|1. The static mode
+1193|An entity may become attached to at most one run-time object during the entire run of the software.
+1194|Memory is allocated once.
+1195|The object stays available throughout the program run.
+1196|The same object is used whenever the entity is accessed.
+1197|It is not repeatedly created and destroyed.
+1198|2. The stack-based mode
+1199|An entity may become attached to several objects in succession. The run-time system allocates and deallocates them in last-in, first-out order.
+1200|Objects are created when a function or method is called.
+1201|Memory is allocated automatically when entering a function.
+1202|Memory is released automatically when the function returns.
+1203|The most recently created object is removed first.
+1204|3. The free (heap-based) mode
+1205|This is the fully dynamic mode. Objects are created dynamically through explicit requests. An entity may be attached to any number of objects in turn. The pattern of creations is usually not predictable at compile time. Objects may also hold references to other objects.
+1206|Mode
+1207|When created
+1208|When released
+1209|static
+1210|once
+1211|at the end of the program
+1212|stack-based
+1213|on method call
+1214|when the method returns (last in, first out)
+1215|heap-based
+1216|on explicit request
+1217|when no longer referenced (garbage collection)
+1218|Both `Student` objects are created on request with `new`. After `s1 = null;`, no variable refers to the "John" object.
+1219|Static mode
+1220|One object for the whole run; memory allocated once
+1221|Stack-based mode
+1222|Allocated on call, released on return, last in first out
+1223|Heap-based mode
+1224|Created on request; not predictable at compile time
+1225|A reference that refers to no object
+1226q|In which mode are objects released in last-in, first-out order?
+1227q|Static
+1228q|Stack-based
+1229q|Heap-based
+1230q|All of them
+1231q|In the stack-based mode, the most recently created object is removed first.
+1232q|Which mode matches objects created with `new` on explicit request?
+1233q|Free (heap-based) mode
+1234q|The free (heap-based) mode creates objects dynamically through explicit requests.
+1235q|When is memory allocated in the stack-based mode?
+1236q|When the program ends
+1237q|When entering a function
+1238q|Only once at the start
+1239q|Memory is automatically allocated when entering a function and released when it returns.
+1240q|After `s1 = null;` in the example, what is true?
+1241q|`s2` is deleted
+1242q|The "Kumar" object has no reference
+1243q|`s1` refers to the "John" object
+1244q|No variable refers to the "John" object
+1245q|`s1` was the only reference to that object. Setting it to `null` removes the link.
+# 36-heap-and-garbage-collection
+1246|In Java, objects live on the heap. The heap does not clean itself up the way the stack does, so Java uses a garbage collector.
+1247|Heap space
+1248|Heap space is used for dynamic memory allocation of Java objects and JRE classes at runtime. New objects are always created in heap space. The references to these objects are stored in stack memory. Heap objects have global access, so you can reach them from anywhere in the application.
+1249|If heap space is full, Java throws `java.lang.OutOfMemoryError`. Heap memory, unlike the stack, is not deallocated automatically. It needs the **garbage collector** to free unused objects and keep memory use efficient.
+1250|Generations
+1251|**Young Generation**: where all new objects are allocated and aged.
+1252|**Old (Tenured) Generation**: where long-surviving objects are stored. A threshold for an object's age is set. When it is reached, the object moves to the old generation.
+1253|**Permanent Generation**: JVM metadata for the runtime classes and application methods.
+1254|(The diagram shows the Young Generation split into `eden`, `S0` and `S1`, the survivor space.)
+1255|Heap generations: Young (eden, S0, S1) | Old (tenured) | Permanent
+1256|Automatic memory management
+1257|A good object-oriented environment should offer automatic memory management. It detects and reclaims unreachable objects, so developers can focus on application development. Two major approaches exist: reference counting and garbage collection.
+1258|**Reference counting**: every object keeps a count of references to it. When the count reaches zero (the slide says "becomes null"), the object may be recycled.
+1259|Garbage collection
+1260|**Garbage collection** is the process of reclaiming unused memory at runtime by destroying unused objects. In C and C++ the programmer must both create and destroy objects. In Java, objects are created on the heap, a portion of memory dedicated to the program. The heap holds two kinds of objects:
+1261|**Live**: used and referenced from somewhere else.
+1262|**Dead**: no longer used or referenced from anywhere.
+1263|The basic process:
+1264|**Marking**: the collector finds which pieces of memory are in use and which are not.
+1265|**Normal deletion**: removes unreferenced objects, leaving referenced objects and pointers to free space.
+1266|**Deletion with compacting** (instead of normal deletion): also moves the remaining referenced objects together. This makes new allocation easier and faster.
+1267|mark
+1268|delete (or delete + compact)
+1269|Heap
+1270|Memory for Java objects, created at runtime
+1271|Young / Old / Permanent generation
+1272|Heap regions by age and purpose
+1273|Garbage collector
+1274|Frees objects that are no longer used
+1275|Live object
+1276|An object that is still referenced
+1277|Dead object
+1278|An object that is no longer referenced
+1279|Compacting
+1280|Moving live objects together to make new allocation easier
+1281q|Where does Java create new objects?
+1282q|In the heap space
+1283q|In the stack only
+1284q|In the permanent generation only
+1285q|In the compiler
+1286q|New objects are always created in heap space. Their references are stored in stack memory.
+1287q|What does Java throw when the heap is full?
+1288q|The slide says that if heap space is full, Java throws `java.lang.OutOfMemoryError`.
+1289q|What is a dead object?
+1290q|An object with no fields
+1291q|An object in the young generation
+1292q|An object that was just created
+1293q|An object no longer used or referenced from anywhere
+1294q|Dead objects are the ones the garbage collector can reclaim.
+1295q|What is the first step of garbage collection?
+1296q|Marking
+1297q|Deleting
+1298q|Printing
+1299q|In marking, the collector identifies which memory is in use and which is not. Deletion follows.
+# 37-clean-up-resources
+1300|Memory is not the only thing a program must release. Files and connections also need closing. This page shows the old way and the modern way.
+1301|System.gc and finalize
+1302|You can request garbage collection with `System.gc();`. But the request is not guaranteed to be carried out by the garbage collector.
+1303|The class `Object` has a `finalize()` method. The slide says it runs once and only once before the garbage collector deletes an object.
+1304|Recommended approach
+1305|`finalize()` was traditionally used for cleanup before an object was garbage collected. But the JVM does not guarantee that it runs. Since Java 9, finalization is **deprecated** and is not recommended for modern Java applications.
+1306|(The two slides disagree. One says `finalize()` is guaranteed to run once. The next says its execution is not guaranteed. Follow the later and more careful statement: do not rely on it.)
+1307|Instead, Java provides `AutoCloseable` and **try-with-resources** for reliable resource management.
+1308|(added note) This prints `Using resource` and then `Resource closed`. Java calls `close()` automatically when the `try` block ends.
+1309|open resource in `try (...)`
+1310|run the block
+1311|`close()` is called automatically
+1312|Requests garbage collection; not guaranteed
+1313|Old cleanup hook; deprecated since Java 9
+1314|Deprecated
+1315|Still exists, but not recommended
+1316|An interface for resources that can be closed
+1317|try-with-resources
+1318|A `try (...)` block that closes the resource automatically
+1319q|Does `System.gc();` force garbage collection?
+1320q|Yes, always
+1321q|No, it only requests it
+1322q|Yes, but only for arrays
+1323q|It deletes every object
+1324q|The slide says garbage collection requested by `System.gc()` is not guaranteed to be executed.
+1325q|Why is `finalize()` not recommended?
+1326q|It is too fast
+1327q|It cannot print
+1328q|Its execution is not guaranteed and it is deprecated since Java 9
+1329q|It is a keyword
+1330q|The JVM does not guarantee it will run, and finalization has been deprecated since Java 9.
+1331q|What does Java recommend for reliable resource management?
+1332q|`AutoCloseable` and try-with-resources
+1333q|The slide names `AutoCloseable` and try-with-resources.
+1334q|In the try-with-resources example, which method does Java call when the block ends?
+1335q|`MyResource` implements `AutoCloseable`, and Java calls its `close()` method automatically at the end of the `try` block.
+# 38-trace-the-memory
+1336|This lab practises <a href="35-memory-modes.html">L35</a>, <a href="36-heap-and-garbage-collection.html">L36</a> and <a href="37-clean-up-resources.html">L37</a>.
+1337|Read the code and track every object and reference. This shows when an object becomes a candidate for garbage collection. (The code is an added example, based on the `Student` slide.)
+1338|Clear answers for all five questions, with a one-line reason each.
+1339q|After line 3, how many `Student` objects exist and which variables refer to each?
+1340q|After line 4, is the "Bimal" object live or dead?
+1341q|After line 5, which object is dead?
+1342q|Say where the three variables `a`, `b`, `c` and the two objects live: stack or heap.
+1343q|Say which mode of object management (static, stack-based, heap-based) creates the `Student` objects.
+1344q|A shallow copy such as `c = b;` makes two variables refer to one object.
+1345q|An object is dead only when no variable refers to it.
+1346q|Objects are created with `new`.
+1347q|`c = b;` copies the address, so the "Bimal" object has two references. Setting `b` to `null` removes one, but `c` keeps it live. Setting `a` to `null` removes the only reference to "Amal", so it is dead and the garbage collector can reclaim it.
+# index
+1348|Ch1 · Softwear Construction
+1349|Introduction of Features of a Selected Language
+1350|This chapter introduces the Java language for EC5080 Software Construction. It starts with the building blocks (statements, classes, types, operators, input and output), then control flow, methods, arrays and classes. It ends with advanced features: static and dynamic typing, and how Java manages memory. After it, you can read and write small Java programs, build a simple class, and explain how Java creates and frees objects.
+1351|The source is a lecture slide deck of 120 slides (adapted from slides by Dr. (Mrs.) J. Jananie, University of Jaffna), so this chapter has 38 pages. Each page teaches one idea.

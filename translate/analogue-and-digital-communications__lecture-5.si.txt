@@ -1,0 +1,335 @@
+1|`DSB-SC` (double-sideband suppressed-carrier) වලින් carrier power එක ඉතුරු වෙනවා. ඒත් තාම `sidebands` දෙකක් යවනවා, දෙකේම තියෙන්නේ එකම message information එක. එකම දේ දෙපාරක් යැව්වම bandwidth එක වැඩිපුර යනවා.
+2|එකක් විතරක් යවමු
+3|`Single-sideband modulation` (`SSB`) වලින් යවන්නේ එක sideband එකක් විතරයි.
+4|`Upper SSB` (`USB`) වලින් upper sideband එක යවනවා, ඒ කියන්නේ carrier frequency එකට උඩින් තියෙන එක.
+5|`Lower SSB` (`LSB`) වලින් lower sideband එක යවනවා, ඒ කියන්නේ carrier frequency එකට පහළින් තියෙන එක.
+6|වෙනම තියෙන carrier component එක suppress කරනවා. ඒ කියන්නේ ඒක යවන්නේ නෑ.
+7|දෙපාරක් යන sideband එක අයින් කරපු නිසා, SSB වලට අඩු bandwidth එකක් ඇති.
+8|Bandwidth එක
+9|`low-pass message` එකක් ගමු: ඒකේ frequencies `0` ඉඳන් `W` වෙනකන් යනවා.
+10|`Conventional AM`, `DSB-SC` දෙකටම `2W` ඕන. SSB වලට ඒකෙන් බාගයයි ඕන.
+11|උදාහරණයක් විදිහට, `W = 5 kHz` නම්, DSB-SC වලට `10 kHz` ත් SSB වලට `5 kHz` ත් ඕන (අලුතෙන් දාපු example එකක්).
+13|යවන sidebands
+14|Carrier එක යවනවද
+19|එක sideband එකක මුළු message එකම තියෙනවා.
+21|Message එක තියෙන, carrier එකේ එක පැත්තක frequencies band එකක්
+22|Double-sideband suppressed-carrier: sidebands දෙකයි, වෙනම carrier එකක් නෑ
+23|Single-sideband modulation: යවන්නේ එක sideband එකක් විතරයි
+28|Low-pass message එකක ලොකුම frequency එක
+29q|Sidebands දෙකම යවන එක නාස්තියක් වෙන්නේ ඇයි?
+30q|Receiver එකේදී sidebands දෙක එකිනෙක කැපිලා යනවා
+31q|Sidebands දෙකේම එකම message information එක තියෙනවා
+32q|එක sideband එකක තියෙන්නේ carrier power එක විතරයි
+33q|Sidebands දෙක හැමවෙලේම එකිනෙක උඩට එනවා
+34q|දෙවෙනි sideband එකේ පළවෙනි එකේ information එකම ආයෙ තියෙනවා, ඒත් අමතර bandwidth ගන්නවා.
+35q|`LSB` වලින් යවන්නේ මොකක්ද?
+36q|Carrier එකයි lower sideband එකයි
+37q|අඩු power එකකින් sidebands දෙකම
+38q|Upper sideband එක විතරයි
+39q|Lower sideband එක විතරයි
+40q|Lower SSB වලින් lower sideband එක යවනවා, carrier එක suppress කරනවා.
+41q|Low-pass message එකක් `0` ඉඳන් `4 kHz` වෙනකන් යනවා (අලුතෙන් දාපු example එකක්). SSB bandwidth එක කීයද?
+46q|`B_SSB = W`, මෙතන `W = 4 kHz`.
+47q|`2W` bandwidth එකක් ඕන වෙන schemes දෙක මොනවද?
+48q|SSB සහ DSB-SC
+49q|SSB සහ conventional AM
+50q|Conventional AM සහ DSB-SC
+51q|Upper SSB සහ lower SSB
+52q|දෙකෙන්ම sidebands දෙකක් යවනවා, ඒ නිසා දෙකටම `2W` ඕන.
+53|එක sideband එකක් විතරක් ගන්නේ කොහොමද? සරලම අදහස තමයි දෙකම හදලා එකක් අයින් කරන එක. මේකට `frequency discrimination method` කියනවා, `filter method` කියලත් කියනවා.
+54|Stages දෙකක්
+58|DSB-SC හදන්න message එක carrier එකෙන් ගුණ කරනවා
+60|ඔයාට ඕන sideband එක යන්න දීලා අනික අයින් කරනවා
+61|`product modulator` එකකින් signals දෙකක් ගුණ කරනවා. Lecture එකේ diagram එකේ මේ block එකට කියන්නේ `balanced modulator` කියලා. Carrier `c(t)` එක දෙන්නේ `carrier oscillator` එකකින්.
+62|`band-pass filter` (`BPF`) එකකින් එක frequency පරාසයක් යන්න දීලා ඉතුරු ටික block කරනවා.
+63|මැද තියෙන signal එක
+64|පළවෙනි stage එකට පස්සේ ඔයාට DSB-SC signal එකක් තියෙනවා.
+65|`Ac` කියන්නේ carrier amplitude එක.
+66|`m(t)` කියන්නේ message signal එක.
+67|`fc` කියන්නේ carrier frequency එක.
+68|පැත්තක් තෝරමු
+69|ලැබෙන්නේ මොන SSB වර්ගයද කියලා තීරණය කරන්නේ filter එකෙන්.
+70|`USB` වලට, `fc` ට උඩ frequencies තෝරනවා.
+71|`LSB` වලට, `fc` ට පහළ frequencies තෝරනවා.
+72|Output එක තමයි bandwidth `W` තියෙන SSB.
+73|Design එකේ ප්‍රධාන අමාරුකම filter එකමයි. ඕන sideband එක එහෙමම තියාගෙන, අනවශ්‍ය එක හොඳටම අයින් කරන්න ඕන.
+75|DSB-SC හදලා එක sideband එකක් filter කරලා අයින් කරලා SSB හදන එක
+76|Message එක carrier එකෙන් ගුණ කරන block එකක්
+77|එක frequency පරාසයක් යන්න දීලා අනිත් ඒවා අයින් කරන filter එකක්
+78q|Filter method එකේ product modulator එකෙන් එළියට එන්නේ මොකක්ද?
+79q|DSB-SC signal එකක්
+80q|ඉවර කරපු SSB signal එකක්
+81q|අඩු frequencies අයින් කරපු message එක
+82q|ලොකු carrier එකක් තියෙන conventional AM signal එකක්
+83q|Message එක carrier එකෙන් ගුණ කරාම DSB-SC එනවා. Filter එක එන්නේ ඊට පස්සේ.
+84q|ඔයාට `USB` ඕන. Filter එකෙන් යන්න දෙන්න ඕන මොන frequencies ද?
+85q|`fc` ට පහළ ඒවා
+86q|`2fc` වටේ ඒවා
+87q|`fc` ට උඩ ඒවා
+88q|`0` ඉඳන් `W` වෙනකන් ඒවා
+89q|Upper sideband එක තියෙන්නේ carrier frequency එකට උඩින්.
+90q|Filter method එකේ design කරද්දි ප්‍රධාන අමාරුකම මොකක්ද?
+91q|ලොකු amplitude එකක් තියෙන carrier එකක් හදන එක
+92q|Filter කරාට පස්සේ carrier එක ආපහු එකතු කරන එක
+93q|Sidebands දෙක සමාන ගාණකට තියාගන්න එක
+94q|ඕන එක තියාගෙන අනවශ්‍ය sideband එක හොඳට අයින් කරන එක
+95q|Sidebands දෙක ළඟ ළඟ තියෙන්න පුළුවන්, ඒ නිසා filter එකෙන් ඒවා තියුණුවට වෙන් කරන්න ඕන.
+96q|Filter method එකට කියන අනිත් නම මොකක්ද?
+101q|Lecture එකේ ඒකට කියන්නේ frequency discrimination method, නැත්නම් filter method කියලා.
+102|ඇත්ත messages ගොඩක් වෙලාවට `0 Hz` වලින් පටන් ගන්නේ නෑ. මෙන්න හදලා පෙන්නන example එකක්. Message එක `300 Hz` ඉඳන් `3400 Hz` වෙනකන්, carrier එක `100 kHz`.
+103|Upper සහ lower sidebands
+104|Upper sideband එකට, message frequencies carrier එකට එකතු කරනවා.
+105|Lower sideband එකට, ඒවා අඩු කරනවා.
+106|Lower sideband එකේ පිළිවෙළ බලන්න. ලොකුම message frequency එකෙන් තමයි පොඩිම sideband frequency එක එන්නේ.
+107|එක sideband එකක පළල
+108|SSB වලින් යවන්නේ මේ bands දෙකෙන් එකක් විතරයි. කොයි එකේත් පළල එකමයි.
+109|මේ තමයි occupied width එක. ඒක ලොකුම message frequency එකෙන් පොඩිම එක අඩු කරපු එක. Message එක `0` වලින් පටන් ගන්නවා නම් මේකෙන් `W` එනවා.
+110|මැද තියෙන හිස් තැන
+111|DSB-SC වල sidebands දෙකම තියෙනවා. ඒ දෙක අතර, carrier එක වටේ හිස් තැනක් තියෙනවා.
+112|හිස් තැන පොඩිම message frequency එක වගේ දෙගුණයක්. Lecture එකේ ඒක ලියලා තියෙන්නේ `2fa = 600 Hz` කියලා. `fa` කියන්නේ පොඩිම message frequency එක, `300 Hz`. SSB filter එකට pass කරන එකේ ඉඳන් reject කරන එකට මාරු වෙන්න තියෙන ඉඩ මේක.
+114|Band එකක ලොකුම frequency එකෙන් පොඩිම එක අඩු කරපු එක
+115|පොඩිම message frequency එක
+117|LSB එකයි USB එකයි අතර හිස් තැන, 2fa ට සමානයි
+118q|Message එකක් `300 Hz` ඉඳන් `3400 Hz` වෙනකන්, `fc = 100 kHz`. USB එක මොකක්ද?
+119q|96.6 kHz ඉඳන් 99.7 kHz
+120q|100 kHz ඉඳන් 103.4 kHz
+121q|100.3 kHz ඉඳන් 103.4 kHz
+122q|99.7 kHz ඉඳන් 100.3 kHz
+123q|Message සීමා දෙකම carrier එකට එකතු කරන්න: `100.3 kHz` ඉඳන් `103.4 kHz`.
+124q|ඒ example එකේම, `96.6 kHz` වලට එන්නේ මොන message frequency එකද?
+125q|`100 kHz − 3.4 kHz = 96.6 kHz`. Lower sideband එකේ පිළිවෙළ පෙරළෙනවා.
+126q|Message එකක් `100 Hz` ඉඳන් `5000 Hz` වෙනකන් (අලුතෙන් දාපු example එකක්). එක sideband එකක පළල කීයද?
+127q|Occupied width එක `5000 − 100 = 4900 Hz`.
+128q|ඒ message එකටම, DSB-SC sidebands දෙක අතර හිස් තැනේ පළල කීයද?
+129q|හිස් තැන පොඩිම message frequency එක වගේ දෙගුණයක්: `2 × 100 = 200 Hz`.
+130|මේ lab එකෙන් practise කරන්නේ L1, L2, L3.
+131|Message එකක් carrier එකකට modulate කරනවා. හැම sideband එකක්ම තියෙන්නේ කොහෙද කියලා ඔයා හොයනවා, එතකොට SSB filter එකෙන් යන්න දෙන්න ඕන මොකක්ද කියලා දැනගන්න පුළුවන්. මේ numbers අලුත් (අලුතෙන් දාපු example එකක්).
+132|kHz වලින් frequency පරාස දෙකක්, එක පළලක්, එක හිස් තැනක්, pass කරන පරාසයයි reject කරන පරාසයයි පැහැදිලිව.
+133q|USB එකේ frequency පරාසය හොයන්න.
+134q|LSB එකේ frequency පරාසය හොයන්න.
+135q|එක sideband එකක occupied width එක හොයන්න.
+136q|DSB-SC වල sidebands දෙක අතර හිස් තැන හොයන්න.
+137q|ඔයාට LSB යවන්න ඕන. Band-pass filter එකෙන් pass කරන්න ඕන පරාසය මොකක්ද, reject කරන්න ඕන මොකක්ද?
+138q|මුලින්ම `200 Hz`, `4000 Hz` දෙක `0.2 kHz`, `4 kHz` වලට හරවන්න.
+139q|USB වලට `fc` ට එකතු කරන්න. LSB වලට `fc` වලින් අඩු කරලා, පොඩි number එක මුලින් ලියන්න.
+140q|Sidebands දෙකේම පළල `3.8 kHz`. Pass කරන එකේ ඉඳන් reject කරන එකට මාරු වෙන්න filter එකට තියෙන්නේ `49.8 kHz` ඉඳන් `50.2 kHz` වෙනකන් `400 Hz` හිස් තැන විතරයි.
+141|Receiver එකට එන්නේ එක sideband එකයි, carrier එකක් නෑ. Message එක ආපහු ගන්න ඒක තමන්ගේම carrier copy එකක් හදන්න ඕන. මේකට `coherent detection` කියනවා.
+142|Blocks ටික
+143|Suppressed-carrier SSB ආපහු ගන්නේ `product detector` එකකිනුයි ඊට පස්සේ `low-pass filter` එකකිනුයි.
+144|Product detector එකක් කියන්නේ receiver එකේ පාවිච්චි කරන product modulator එකක්. `local oscillator` එකකින් local carrier එක හදනවා. Low-pass filter එකකින් අඩු frequencies තියාගෙන වැඩි ඒවා අයින් කරනවා.
+145|Local carrier එක
+146|Local carrier එක transmitter එකේ පාවිච්චි කරපු carrier එකත් එක්ක `synchronized` වෙන්නම ඕන.
+147|Lecture diagram එකේ ඒක ලියලා තියෙන්නේ `A'c cos(2π fc t + φ)` කියලා, `φ` කියන්නේ phase angle එකක්. උඩ formula එකේ synchronized carrier එකේ phase offset එකක් නෑ, ඒ නිසා `φ = 0`.
+148|Receiver එක කරන දේ
+149|Receive වුණු SSB signal එක local carrier එකෙන් ගුණ කරනවා. Result එක `v(t)`.
+150|`2fc` වටේ තියෙන components filter කරලා අයින් කරනවා. ඉතුරු වෙන්නේ demodulate කරපු signal `vo(t)`.
+151|හරියට තේරෙන්න එක tone එකක් ගමු (අලුතෙන් දාපු example එකක්). `fc = 100 kHz` ගෙන `1 kHz` tone එකක් USB විදිහට යවමු, එතකොට signal එක `101 kHz` වල. `100 kHz` local carrier එකෙන් ගුණ කරාම frequencies දෙකක් එනවා: `101 − 100 = 1 kHz` සහ `101 + 100 = 201 kHz`. Low-pass filter එකෙන් `201 kHz` අයින් කරලා ඔයාගේ `1 kHz` tone එක තියාගන්නවා.
+152|Transmitter carrier එකත් එක්ක synchronize කරපු local carrier එකකින් demodulate කරන එක
+154|Receive වුණු signal එක local carrier එකෙන් ගුණ කරන block එකක්
+156|Local carrier එක හදන, receiver එකේ circuit එක
+158|අඩු frequencies තියාගෙන වැඩි ඒවා අයින් කරන filter එකක්
+159q|Suppressed-carrier SSB ආපහු ගන්න blocks දෙක මොනවද?
+160q|Band-pass filter එකක්, ඊට පස්සේ amplifier එකක්
+161q|Low-pass filter එකක්, ඊට පස්සේ product modulator එකක්
+162q|Band-pass filter එකක්, ඊට පස්සේ mixer එකක්
+163q|Product detector එකක්, ඊට පස්සේ low-pass filter එකක්
+164q|මුලින්ම local carrier එකෙන් ගුණ කරලා, ඊට පස්සේ low-pass filter කරනවා.
+165q|Receiver එකට local oscillator එකක් ඕන ඇයි?
+166q|Carrier එක suppress කරපු නිසා, synchronized copy එකක් ඕන
+167q|නැති sideband එක ආපහු transmitter එකට යවන්න ඕන නිසා
+168q|Low-pass filter එකට power supply signal එකක් ඕන නිසා
+169q|Message bandwidth එක දෙගුණ කරන්න ඕන නිසා
+170q|Signal එකත් එක්ක carrier එකක් එන්නේ නෑ, ඒ නිසා receiver එක එකක් හදනවා.
+171q|ගුණ කරාට පස්සේ filter එකෙන් අයින් කරන්නේ මොන components ද?
+172q|Message එකේ ඒවා
+173q|පොඩිම message frequency එකට පහළ ඒවා විතරයි
+174q|`0 Hz` ට උඩ components ඔක්කොම
+175q|ගුණ කරාම `2fc` ළඟ copy එකක් හැදෙනවා. Low-pass filter එකෙන් ඒක අයින් කරනවා.
+176q|`fc = 100 kHz` වෙද්දි, USB tone එකක් `103 kHz` වලට එනවා (අලුතෙන් දාපු example එකක්). Low-pass filter එකෙන් එළියට එන්නේ මොකක්ද?
+181q|Products තියෙන්නේ `3 kHz`, `203 kHz` වල. යන්නේ `3 kHz` විතරයි.
+182|මේ lab එකෙන් practise කරන්නේ L5.
+183|ඔයා තමයි receiver එක. හැම frequency එකක්ම product detector එකයි low-pass filter එකයි හරහා යන විදිහ බලලා, මුල් message tones හොයන්න. Numbers අලුත් (අලුතෙන් දාපු example එකක්).
+184|Formula එක, frequencies හතරක්, ආපහු ගත්ත tones දෙක, LSB අවස්ථාවට එක tone එකක්.
+185q|මේ receiver එකේ local carrier formula එක ලියන්න.
+186q|Product detector එකට පස්සේ තියෙන frequencies හතර ලියන්න.
+187q|ඒවගෙන් low-pass filter එක තියාගන්නේ මොනවද කියන්න.
+188q|දැන් signal එක `197 kHz` වල එක component එකක් තියෙන LSB එකක් කියලා හිතන්න. එළියට එන message tone එක මොකක්ද?
+189q|Receive වෙන හැම component එකකින්ම එක difference frequency එකකුයි එක sum frequency එකකුයි එනවා.
+190q|අයින් කරන්න ඕන `2fc = 400 kHz` ළඟ තියෙන frequencies.
+191q|Difference frequencies තමයි message tones. Sum frequencies තියෙන්නේ `2fc` වටේ, ඒ නිසා filter එකෙන් ඒවා අයින් වෙනවා.
+192|සමහර වෙලාවට signal එකක් දැනටමත් modulate වෙලා, ඒත් තියෙන්නේ වැරදි carrier frequency එකක. `Frequency translation` වලින් ඒක `f1` carrier එකේ ඉඳන් `f2` carrier එකට ගෙනියනවා.
+193|වෙනස් නොවී තියෙන දේ
+194|Move කරාම message එකයි bandwidth එකයි එහෙමම තියෙනවා. වෙනස් වෙන්නේ frequency axis එකේ signal එක තියෙන තැන විතරයි.
+195|Mixer එක
+196|මේ වැඩේ කරන්නේ `mixer` එකකින්. ඒක හැදිලා තියෙන්නේ product modulator එකකිනුයි band-pass filter එකකිනුයි. මුලින්ම signal එක local oscillator wave එකකින් ගුණ කරනවා.
+197|`s1(t)` කියන්නේ ඇතුළට එන signal එක, carrier එක `f1`.
+198|`A_LO` කියන්නේ local oscillator එකේ amplitude එක.
+199|`fl` කියන්නේ `local frequency` එක.
+200|ඊට පස්සේ band-pass filter එකෙන් ඔයාට ඕන output එක තෝරනවා.
+201|Product modulator, fl වල local oscillator එකෙන් feed වෙනවා
+202|උඩට ද පහළට ද
+204|තෝරන output carrier එක
+205|ඕන local frequency එක
+208|එකම message එක, එකම bandwidth එක, අලුත් carrier එකක්.
+209|`Upconversion` වලින් signal එක වැඩි carrier එකකට ගෙනියනවා. `Downconversion` වලින් අඩු එකකට ගෙනියනවා.
+210|උදාහරණයක් විදිහට, signal එකක් `600 kHz` ඉඳන් `800 kHz` ට ගෙනියන්න `fl = 200 kHz` ඕන (අලුතෙන් දාපු example එකක්). ගුණ කරාම `800 kHz`, `400 kHz` එනවා, filter එකෙන් `800 kHz` තියාගන්නවා.
+211|Modulate කරපු signal එකක් එක carrier frequency එකක ඉඳන් තව එකකට ගෙනියන එක
+213|Product modulator එකක්, ඊට පස්සේ band-pass filter එකක්
+214|Mixer එක පාවිච්චි කරන local frequency එක
+215|වැඩි carrier එකකට ගෙනියන එක
+216|අඩු carrier එකකට ගෙනියන එක
+217q|Frequency translation වලින් වෙනස් වෙන්නේ මොකක්ද?
+218q|Message එක
+219q|Carrier frequency එක
+220q|Message එකයි bandwidth එකයි
+221q|Signal එක `f1` ඉඳන් `f2` ට යනවා, message එකයි bandwidth එකයි එහෙමම තියෙනවා.
+222q|Mixer එකක් හැදෙන blocks දෙක මොනවද?
+223q|Product modulator එකකුයි band-pass filter එකකුයි
+224q|Low-pass filter එකකුයි oscillator එකකුයි විතරයි
+225q|Band-pass filters දෙකක්
+226q|Adder එකකුයි low-pass filter එකකුයි
+227q|Modulator එකෙන් ගුණ කරනවා, band-pass filter එකෙන් ඕන output එක තෝරනවා.
+228q|ඔයා signal එකක් `f1 = 500 kHz` ඉඳන් `f2 = 1200 kHz` ට ගෙනියනවා (අලුතෙන් දාපු example එකක්). `fl` කීයද?
+233q|මේක upconversion, ඒ නිසා `fl = f2 − f1 = 700 kHz`.
+234q|Downconversion වලට local frequency එක දෙන formula එක මොකක්ද?
+235q|Downconversion වලදී `f2 = f1 − fl`, ඒ නිසා `fl = f1 − f2`.
+236|මේ lab එකෙන් practise කරන්නේ L7.
+237|ඔයා mixers කීපයකට local oscillator frequency එක තෝරලා, band-pass filter එකෙන් තියාගන්න ඕන output එක මොකක්ද කියලා කියනවා. Numbers අලුත් (අලුතෙන් දාපු example එකක්).
+238|Conversion වර්ගය එක්ක local frequencies දෙකක්, Job C ට output carriers දෙකක්, output bandwidth එක.
+239q|Job A ට, ඒක upconversion ද downconversion ද කියලා කියලා, `fl` හොයන්න.
+240q|Job B ටත් ඒකම කරන්න.
+241q|Job C ට, ගුණ කරාම එන carrier frequencies දෙකම ලියන්න.
+242q|Job C ට, upconversion වලට filter එක තියාගන්නේ මොකක්ද, downconversion වලට මොකක්ද කියලා කියන්න.
+243q|Mix කරාට පස්සේ signal එකේ bandwidth එක කියන්න.
+244q|මුලින්ම `f2` එක `f1` එක්ක compare කරන්න. වැඩි නම් up, අඩු නම් down.
+245q|ගුණ කරාම `f1 + fl`, `f1 − fl` වල carriers එනවා.
+246q|Mixer එකෙන් වෙනස් වෙන්නේ signal එක තියෙන තැන. Bandwidth එකවත් message එකවත් වෙනස් වෙන්නේ නෑ.
+247|SSB වලින් bandwidth ඉතුරු වෙනවා, ඒත් හැම message එකකටම ඒක ගැළපෙන්නේ නෑ. සමහර `wideband` messages වල (ලොකු frequency පරාසයක් තියෙන messages) `0 Hz` ළඟම වැදගත් දේවල් තියෙනවා. Video signals, සමහර data waveforms ඒකට examples.
+248|SSB වල ප්‍රශ්නේ
+249|Message එකක් zero ළඟටම එනවා නම්, carrier එක වටේ තියෙන energy gap එක හරිම පොඩියි. Sidebands දෙක එකිනෙක වදින තරම් ළඟයි. Filter එකකින් ඒවා වෙන් කරන එක අමාරු වෙනවා.
+250|DSB-SC වල ප්‍රශ්නේ
+251|DSB-SC වලට ඒ filter එක ඕන නෑ, ඒත් `2W` bandwidth එකක් ඕන. Wideband message එකකට ඒක වැඩි වෙන්න පුළුවන්.
+252|මැද විසඳුම
+253|`Vestigial-sideband modulation` (`VSB`) bandwidth එකෙන් තියෙන්නේ ඒ දෙක අතර.
+254|ඒකෙන් practical filter transition එකක් ගන්න පුළුවන්, ඒ කියන්නේ filter එකට pass කරන එකේ ඉඳන් reject කරන එකට හෙමින් හෙමින් මාරු වෙන්න පුළුවන්. Message එකේ වැදගත් low-frequency information එකත් ඉතුරු වෙනවා.
+255|Wideband messages වලට තියෙන ප්‍රශ්නේ
+256|Carrier එක ළඟ sidebands වෙන් කරන්න අමාරුයි
+257|Bandwidth එක වැඩි වෙන්න පුළුවන්
+259|`W` ත් `2W` ත් අතර
+260|මැද විසඳුමක්
+261|VSB: පොඩි අමතර bandwidth එකක් දීලා, ලේසි filter එකක් ගන්නවා.
+263|ලොකු frequency පරාසයක් තියෙන message එකක්
+264|Vestigial-sideband modulation, SSB එකයි DSB-SC එකයි අතර මැද විසඳුමක්
+266|Filter එකක් pass කරන එකේ ඉඳන් reject කරන එකට මාරු වෙන පරාසය
+267q|Video signal එකකට SSB පාවිච්චි කරන එක අමාරු ඇයි?
+268q|Video signals වලට sidebands නෑ
+269q|Video signals වලට carrier එක දෙපාරක් අයින් කරන්න ඕන
+270q|Carrier එක වටේ energy gap එක පොඩියි, ඒ නිසා sidebands වෙන් කරන්න අමාරුයි
+271q|SSB වලට `2W` bandwidth එකක් ඕන
+272q|`0 Hz` ළඟ වැදගත් දේවල් තියෙන නිසා sidebands දෙක එකිනෙකට ගොඩක් ළඟයි.
+273q|Wideband message එකකට DSB-SC වල අවාසිය මොකක්ද?
+274q|`2W` bandwidth එකක් ඕන, ඒක වැඩි වෙන්න පුළුවන්
+275q|අඩු frequencies ඔක්කොම නැති වෙනවා
+276q|Sidebands වෙන් කරන්න හරිම තියුණු filter එකක් ඕන
+277q|Message එකෙන් යවන්නේ vestige එකක් විතරයි
+278q|සම්පූර්ණ sidebands දෙකම යවනවා.
+279q|Zero ළඟ වැදගත් frequencies තියෙන message එකක් විදිහට දීලා තියෙන්නේ මොකක්ද?
+280q|100 kHz වල single tone එකක්
+281q|Video signal එකක්
+282q|Local carrier එකක්
+283q|300 Hz ඉඳන් 3400 Hz වෙනකන් band එකක්
+284q|දීලා තියෙන examples තමයි video signals, සමහර data waveforms.
+285q|VSB වලින් පුළුවන් වෙන්නේ මොකක්ද?
+286q|`W` ට වඩා අඩු bandwidth එකක්
+287q|Filter එකක්ම නැතුව transmit කරන එක
+288q|Message එකේ අඩු frequencies අයින් කරන එක
+289q|Low-frequency information තියාගෙන practical filter එකක් පාවිච්චි කරන එක
+290q|VSB තියෙන්නේ ඒකට තමයි.
+291|`vestige` එකක් කියන්නේ ඉතුරු වෙන පොඩි කෑල්ලක්. VSB වලට නම ආවේ ඒකෙන්.
+292|VSB වලින් යවන දේ
+293|VSB වලින් යවන්නේ:
+294|එක sideband එකකින් ඔක්කොම වගේ.
+295|අනිත් sideband එකෙන් පොඩි කෑල්ලක්, නැත්නම් `vestige` එකක්.
+296|`B_T` කියන්නේ transmission bandwidth එක.
+297|`W` කියන්නේ ලොකුම message frequency එක.
+298|`fv` කියන්නේ තියාගත්ත vestige එකේ පළල.
+299|Lecture එකේ spectrum figure එකේ message bandwidth එක `W` වෙනුවට `B` කියලා ලියලා තියෙනවා, ඒ නිසා ඒකේ තියෙන්නේ `B + fv`. දෙකේම තේරුම එකයි.
+300|උදාහරණයක් විදිහට `W = 5 MHz`, `fv = 1 MHz` නම්, VSB bandwidth එක `6 MHz` (අලුතෙන් දාපු example එකක්). SSB වලට `5 MHz`, DSB-SC වලට `10 MHz` ඕන වෙනවා.
+301|ඒක තියෙන තැන
+302|තියාගන්නේ upper sideband එක නම්, spectrum එකේ positive-frequency කොටස `fc − fv` ඉඳන් `fc + W` වෙනකන්.
+304|දෙවෙනි sideband එකෙන් තියාගත්ත පොඩි කොටස
+305|Vestige එකේ පළල
+307q|VSB වලින් යවන්නේ මොනවද?
+308q|Sidebands දෙකම සම්පූර්ණයෙන්
+309q|එක sideband එකකින් ඔක්කොම වගේ, අනිකෙන් vestige එකක්
+310q|එක sideband එකකුයි සම්පූර්ණ carrier එකයි
+311q|හැම sideband එකකින්ම vestige එකක්
+312q|එක sideband එකක් සම්පූර්ණයි වගේ, අනිකෙන් තියාගන්නේ පොඩි කොටසක් විතරයි.
+313q|`W = 4 MHz`, `fv = 0.5 MHz` (අලුතෙන් දාපු example එකක්). `B_T` කීයද?
+318q|`B_T = W + fv` වල `fv` කියන්නේ මොකක්ද?
+319q|තියාගත්ත vestige එකේ පළල
+320q|ලොකුම message frequency එක
+321q|Local oscillator frequency එක
+322q|දෙවෙනි sideband එකෙන් කොච්චර තියාගන්නවද කියලා `fv` වලින් කියනවා.
+323q|තියාගන්නේ upper sideband එක. Positive-frequency VSB spectrum එක පටන් ගන්නේ කොහෙන්ද?
+324q|Vestige එක carrier එකට `fv` ක් පහළට යනවා.
+325|VSB හදන්නේ SSB වගේමයි. මුලින්ම DSB-SC හදනවා. වෙනස තියෙන්නේ filter එකේ.
+326|Product modulator එකක්, ඊට පස්සේ `sideband-shaping filter` එකක්. Local oscillator එකකින් carrier `c(t) = Ac cos(2π fc t)` එක දෙනවා.
+327|මුලින්ම DSB-SC හදන්න.
+328|ඊට පස්සේ ඒක response `H(f)` තියෙන band-pass filter එකක් හරහා යවන්න. හැම frequency එකකින්ම කොච්චරක් filter එකෙන් යන්න දෙනවද කියලා `response` එකෙන් කියනවා.
+329|Spectrum එක
+330|`spectrum` එකකින් signal එකක තියෙන frequencies මොනවද කියලා පෙන්නනවා. `M(f)` කියන්නේ message `m(t)` එකේ spectrum එක.
+331|`M(f − fc)` කියන්නේ `+fc` වලට උඩට ගෙනිච්ච message spectrum එක.
+332|`M(f + fc)` කියන්නේ `−fc` වලට පහළට ගෙනිච්ච message spectrum එක.
+333|ඊට පස්සේ `H(f)` වලින් result එක හැඩගස්සනවා.
+334|Filter එකේ වැඩේ
+335|Filter එකෙන්:
+336|තෝරපු sideband එකෙන් වැඩි හරියක් තියාගන්නවා.
+337|අනිත් පැත්තේ sideband එකෙන් vestige එකක් යන්න දෙනවා.
+338|`amplitude distortion` (සමහර message frequencies තියෙන්න ඕන ගාණට වඩා වැඩියෙන් හරි අඩුවෙන් හරි එළියට එන එක) නැතුව message එක ආපහු ගන්න පුළුවන් වෙන විදිහට කොටස් දෙක හැඩගස්සනවා.
+339|Spectra ටික compare කරමු
+340|Spectra හතර එකක් යට එකක් තියෙනවා කියලා හිතන්න.
+341|Message: `−B` ඉඳන් `B` වෙනකන්, මැද `0` වෙන එක hump එකක්.
+342|DSB: මැද `−fc`, `+fc` වෙන සම්පූර්ණ humps දෙකක්.
+343|SSB: හැම hump එකකම එළියේ බාගය විතරයි, `−fc`, `+fc` වලින් තියුණුවට කපලා.
+344|VSB: එළියේ බාගයයි, carrier එකේ ඇතුළු පැත්තෙන් පොඩි vestige එකකුයි.
+346|DSB-SC එක VSB බවට හරවන filter එක
+347|Filter එකේ frequency response එක
+348|Message එකේ spectrum එක
+350|Message frequencies වල ශක්තිය අසමානව වෙනස් වෙන එක
+351q|මේ විදිහට VSB හදද්දි මුලින්ම එන්නේ මොකක්ද?
+352q|DSB-SC signal එකක් හදන එක
+353q|Carrier එක low-pass filter කරන එක
+354q|අඩු message frequencies අයින් කරන එක
+355q|Message එකට ලොකු carrier එකක් එකතු කරන එක
+356q|Product modulator එකෙන් DSB-SC හදනවා, ඊට පස්සේ filter එකෙන් ඒක හැඩගස්සනවා.
+357q|`S_VSB(f)` වල `H(f)` කියන්නේ මොකක්ද?
+358q|Message spectrum එක
+359q|Carrier amplitude එක
+360q|Filter එකේ frequency response එක
+361q|Vestige එකේ පළල
+362q|හැම frequency එකකටම filter එකෙන් කරන්නේ මොකක්ද කියලා `H(f)` වලින් විස්තර කරනවා.
+363q|`M(f − fc)` term එකෙන් විස්තර කරන්නේ මොකක්ද?
+364q|`−fc` වලට ගෙනිච්ච message spectrum එක
+365q|`+fc` වලට ගෙනිච්ච message spectrum එක
+366q|`fc` වලට ගෙනිච්ච filter එක
+367q|Frequency එක අයින් කරපු carrier එක
+368q|`M(f − fc)` වලින් message spectrum එකේ මැද `+fc` වලට ගේනවා.
+369q|VSB filter එක ideal SSB cut එකකින් වෙනස් වෙන්නේ කොහොමද?
+370q|Sidebands දෙකම අයින් කරනවා
+371q|Sidebands දෙකම සම්පූර්ණයෙන් යන්න දෙනවා
+372q|Modulate කරන්න කලින් message එකට වැඩ කරනවා
+373q|අනිත් පැත්තේ sideband එකෙන් vestige එකක් යන්න දෙනවා
+374q|VSB වලින් දෙවෙනි sideband එකෙන් පොඩි කොටසක් තියාගෙන, distortion නැතුව ආපහු ගන්න පුළුවන් විදිහට හැඩගස්සනවා.
+375|මේ lab එකෙන් practise කරන්නේ L9, L10, L11.
+376|ඔයාට `0 Hz` ළඟම content තියෙන, video වගේ message එකක් තියෙනවා. Schemes තුන compare කරලා, VSB signal එක තියෙන්නේ කොහෙද කියලා හොයන්න. Numbers අලුත් (අලුතෙන් දාපු example එකක්).
+377|Bandwidths තුනක්, ඉතුරු වෙන ගාණකුයි අමතර ගාණකුයි, එක frequency පරාසයක්, කෙටි හේතුවක්, එක vestige පළලක්.
+378q|DSB-SC, SSB, VSB වලට bandwidth එක හොයන්න.
+379q|DSB-SC එක්ක බලද්දි VSB වලින් ඉතුරු වෙන bandwidth එකයි, SSB එක්ක බලද්දි අමතරව ගන්න එකයි හොයන්න.
+380q|VSB signal එකේ positive-frequency පරාසය හොයන්න.
+381q|මෙතන SSB තෝරන්නේ නැත්තේ ඇයි කියලා එක වාක්‍යයකින් කියන්න.
+382q|තව system එකක `W = 5 MHz`, VSB bandwidth එක `6.25 MHz`. `fv` හොයන්න.
+383q|DSB-SC වලට `2W`, SSB වලට `W`, VSB වලට `W + fv` පාවිච්චි කරන්න.
+384q|Upper sideband එක තියාගන්නවා නම්, පරාසය `fc − fv` ඉඳන් `fc + W`.
+385q|Message එක `0 Hz` ළඟටම එන නිසා SSB හොඳ නෑ, sidebands වෙන් කරන්න filter එකට තියෙන හිස් තැන පොඩියි. VSB වලින් අමතර bandwidth `0.75 MHz` ක් විතරක් අරගෙන filter එකට ඉඩ දෙනවා.
+388|මේ chapter එකෙන් අඩු bandwidth එකක් පාවිච්චි කරන ක්‍රම දෙකක් පෙන්නනවා: single-sideband (SSB) සහ vestigial-sideband (VSB) modulation. මේක ඉවර වුණාම ඔයාට මේ signals හදලා detect කරන්න, ඒවයේ frequency පරාස, bandwidths හොයන්න, signal එකක් අලුත් carrier එකකට ගෙනියන්න ඕන local frequency එක තෝරන්න පුළුවන්.

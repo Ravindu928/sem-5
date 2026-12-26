@@ -1,0 +1,559 @@
+# 01-from-sample-to-population
+1|Engineers often cannot test everything. You test a few items and then say something about all of them. This idea is called inferential statistics.
+2|Inferential statistics
+3|**Inferential statistics** means drawing conclusions about a population based on information from a sample of the population.
+4|The **population** is the whole group you care about. A **sample** is the part of it you actually look at.
+5|It involves two steps:
+6|Gather data on a sample of a population.
+7|Analyze this data to make **inferences** (conclusions) about the entire population.
+8|Why probability matters
+9|When you make inferences about unknown population values from sample data, you need to understand **likelihood**, or **probability**. Engineers use it everywhere:
+10|Reliability engineering: probability of component failure.
+11|Structural design: probability of failure under load.
+12|Signal processing: probability of detection vs. false alarm.
+13|Manufacturing: probability of defect-free production.
+14|Traffic engineering: probability of congestion at intersections.
+15|Two examples
+16|**Concrete cube testing.** A civil engineer tests 500 concrete cubes from a batch of 10,000 cubes. 15 fail to meet the required compressive strength of 30 MPa.
+17|**Steel rebar demand.** A project manager looks at the steel rebar used in the last five weeks.
+18|Both use sample data to infer population behavior. This is statistical reasoning.
+19|Two directions of reasoning
+20|**Probabilistic reasoning:** you know the population, and you predict the sample. Example: the defect rate of resistors from a plant is known to be 2%. What is the probability that the first resistor tested is defective?
+21|**Statistical reasoning:** you observe a sample, and you estimate the population. Example: the defect rate is unknown. You sample 200 resistors and use the observed defect rate to estimate the population defect rate.
+22|Population
+23|The whole group you want to learn about
+24|Sample
+25|The part of the population you observe
+26|Inference
+27|A conclusion about the population drawn from a sample
+28|Probabilistic reasoning
+29|Know the population, predict the sample
+30|Statistical reasoning
+31|Observe the sample, estimate the population
+32q|What does inferential statistics do?
+33q|Tests every item in a population
+34q|Draws conclusions about a population from a sample
+35q|Removes defective items from a batch
+36q|Lists all the items in a sample
+37q|It uses information from a sample to conclude something about the whole population.
+38q|In the concrete cube example, what is the sample?
+39q|The 500 cubes tested
+40q|The 10,000 cubes in the batch
+41q|The 15 cubes that failed
+42q|The required strength of 30 MPa
+43q|The sample is the part actually tested, which is 500 cubes.
+44q|A plant's defect rate is known to be 2%. You ask how likely the first tested resistor is defective. This is:
+45q|Demand forecasting
+46q|Gathering a population
+47q|The population is known and you predict what a sample will show.
+48q|The average of `120, 135, 128, 142, 138` tonnes is:
+49q|The sum is 663 and 663 / 5 = 132.6.
+# 02-experiments-and-sample-spaces
+50|Probability starts with an experiment. Before you can ask how likely something is, you must know everything that could happen.
+51|What is an experiment?
+52|An **experiment** is an activity that generates data. It can be just gathering information, or performing a test.
+53|Testing the tensile strength of a steel specimen.
+54|Measuring the voltage output of a sensor under varying temperatures.
+55|Counting the number of defective items in a production batch.
+56|Recording the time to failure of an electronic component.
+57|**Coin tossing.** Toss a fair coin three times and watch the sequence of heads (`H`) and tails (`T`). Each toss is a **trial**. The sequence is the **outcome**. This models binary outcomes in digital systems, such as bit errors in a communication channel.
+58|**Concrete strength.** Record the compressive strengths of a randomly selected group of 50 concrete cylinders from a batch used in a building project.
+59|Sample space
+60|The **sample space** (also called **outcome space**) is the set of all possible outcomes of an experiment. It is written `S` or `Ω`.
+61|For three coin tosses:
+62|`|S|` means the number of outcomes in `S`.
+63|Continuous sample spaces
+64|Some sample spaces cannot be listed one by one, because the result is a measurement. You describe them with a rule.
+65|Read `{x ∈ ℝ : 0 ≤ x ≤ 80}` as "all real numbers x from 0 to 80".
+66|Experiment
+67|An activity that generates data
+68|Trial
+69|One repetition inside an experiment, such as one toss
+70|Outcome
+71|One result of the experiment
+72|Sample space `S`
+73|The set of all possible outcomes
+74q|What is a sample space?
+75q|The set of items you picked to test
+76q|The most likely outcome
+77q|The set of all possible outcomes of an experiment
+78q|The number of trials
+79q|The sample space lists every outcome that can happen.
+80q|How many outcomes are there when a coin is tossed three times?
+81q|Each toss has 2 results, so there are 2^3 = 8 sequences.
+82q|Which sample space fits the time to failure of an LED bulb?
+83q|Time is a real number that cannot be negative and has no stated upper limit.
+84q|In three coin tosses, what is one single toss called?
+85q|A sample space
+86q|An outcome space
+87q|A population
+88q|A trial
+89q|Each toss is a trial and the whole sequence is the outcome.
+# 03-events-and-probability-rules
+90|You usually do not care about the whole sample space. You care about some outcomes in it. Those are called events.
+91|Events
+92|**Event:** any subset (part) of a sample space. Written `A ⊆ S`.
+93|**Simple event:** each individual element of a sample space.
+94|**Compound event:** any event that includes two or more simple events.
+95|Think of one die roll. It is a system with 6 states.
+96|Probability and its axioms
+97|**Probability** is a notion of chance or likelihood. `P(A)` means "the probability of event A".
+98|**Axioms** are basic rules that are always true:
+99|`∅` is the empty event: nothing in it, so it cannot happen.
+100|In reliability work, `P(failure) = 0` means perfect reliability. `P(failure) = 1` means certain failure.
+101|Event
+102|Any subset of the sample space
+103|Simple event
+104|A single outcome
+105|Compound event
+106|Two or more simple events together
+107|Probability
+108|A measure of chance or likelihood, from 0 to 1
+109|The impossible (empty) event
+110q|Which is a compound event for one die roll?
+111q|Rolling a 1
+112q|Rolling a 4
+113q|Rolling a 6
+114q|Rolling an even number
+115q|"Even" contains three simple events: 2, 4 and 6.
+116q|Which value can never be a probability?
+117q|A probability must be between 0 and 1.
+118q|What is `P(S)`?
+119q|The number of outcomes
+120q|Some outcome in the sample space must happen, so it is certain.
+121q|A component has `P(failure) = 0`. This means:
+122q|Perfect reliability
+123q|Certain failure
+124q|It fails half of the time
+125q|Nothing is known about it
+126q|A probability of zero means the failure is impossible.
+# 04-judgment-or-data
+127|There are three ways to get a probability:
+128|**Subjective:** personal judgment.
+129|**Relative frequency:** data from experiments.
+130|**Classical:** equally likely outcomes.
+131|This page covers the first two. The next page covers the third.
+132|Subjective probability
+133|The probability of event `A` is estimated using one person's **judgment** of the relevant circumstances.
+134|Example: a senior project engineer estimates a 70% chance that a newly designed bridge will pass its load test on the first attempt. The estimate comes from experience with similar designs and materials.
+135|It is useful when repeatable experiments are impossible. It is common in expert elicitation (asking experts), risk assessment and design reviews.
+136|Relative frequency
+137|Do (or observe) a procedure `n` times. Let `s` be the number of times event `A` actually happens. Then:
+138|Engineering uses:
+139|Reliability testing: failures out of `n` tests.
+140|Quality control: defects out of `n` items inspected.
+141|Traffic engineering: vehicle arrivals in a time interval.
+142|As `n` gets very large, the relative frequency gets closer to the true probability. This is the **Law of Large Numbers**.
+143|Worked examples
+144|**Component failure rate.** 2,500 electronic components were tested under accelerated stress. 75 failed within 1,000 hours.
+145|So about 3% of components are expected to fail within 1,000 hours.
+146|**Vehicle accidents, 2009.**
+147|<span class="label">Subjective</span>personal judgment
+148|<span class="label">Relative Frequency</span>empirical data
+149|<span class="label">Classical</span>equal likelihood
+150|An estimate from personal judgment
+151|`s / n`, how often the event happened in `n` tries
+152|Law of Large Numbers
+153|As `n` grows, `s / n` approaches the true probability
+154q|An engineer says a new bridge design has a 70% chance of passing, based on experience. Which approach is this?
+155q|Classical
+156q|Subjective
+157q|Counting
+158q|The value comes from personal judgment, not from repeated trials.
+159q|75 of 2,500 components fail. What is the estimated failure probability?
+160q|In `P(A) ≈ s / n`, what is `s`?
+161q|The number of times `A` happened
+162q|The size of the sample space
+163q|The number of times the procedure was done
+164q|The number of times `A` did not happen
+165q|`s` counts the occurrences of `A` and `n` counts all the tries.
+166q|What happens to `s / n` as `n` becomes very large?
+167q|It becomes 1
+168q|It becomes 0
+169q|It approaches the true probability
+170q|It becomes a subjective estimate
+171q|This is the Law of Large Numbers.
+# 05-classical-probability
+172|Sometimes you do not need any data. If every outcome has the same chance, you only need to count.
+173|The classical approach
+174|Suppose a procedure has `n` different simple events, each with an **equal chance** of happening. If event `A` can happen in `s` of these `n` ways, then:
+175|Notice the `=` sign. Relative frequency gives an estimate (`≈`). The classical approach gives an exact value, but only when the outcomes are equally likely.
+176|Die roll
+177|A fair die is rolled (a 6-state system).
+178|Choosing at random
+179|In Spring 2011, Minnesota State University, Mankato had 719 international students out of about 15,000 students. The probability that a randomly chosen student is international is:
+180|The same method works in manufacturing. In a lot of 10,000 components with 480 defective:
+181|3 of 6 equally likely faces, so P = 1/2
+182|Classical probability
+183|`s / n` when all `n` outcomes are equally likely
+184|Fair
+185|Every outcome has the same chance
+186q|When can you use `P(A) = s / n` in the classical way?
+187q|When an expert gives an opinion
+188q|When `n` is small
+189q|When all simple events are equally likely
+190q|When the event is impossible
+191q|The classical approach assumes an equal chance for every simple event.
+192q|For a fair die, what is `P({2, 4, 6})`?
+193q|3 of the 6 faces are even.
+194q|A lot has 10,000 components and 480 are defective. One is picked at random. `P(defective)` is:
+195q|For a fair die, what is `P(4)`?
+196q|Only one of the six equally likely faces is a 4.
+# 06-calculate-basic-probabilities
+197|This lab practises L2, L3, L4 and L5.
+198|Solve these problems from Exercises 1 and 2 of the lecture. For each one, decide first which approach fits: subjective, relative frequency or classical.
+199|Exact fractions or decimals between 0 and 1 for each probability, an expected number of failures, and a short justified example for task 6.
+200q|For (a), write the sample space and find the probability of at least one head.
+201q|For (b), find the probability that the resistor is (i) defective and (ii) non-defective.
+202q|For (c), find how many failures you expect on average, and say which probability approach you used.
+203q|For (d), find P(odd number), P(number > 4) and P(number is 7).
+204q|For (e), estimate the probability that a randomly chosen sensor is faulty.
+205q|Give an example from your own engineering field where a subjective estimate is needed. Explain why the frequency and classical methods cannot be used.
+206q|"At least one head" means one head or two heads.
+207q|For (c), turn `P(A) ≈ s / n` around: `s ≈ n × P(A)`. For P(number is 7), ask whether 7 is in the sample space.
+208q|Tasks 1, 2 and 4 use the classical approach. Tasks 3 and 5 use relative frequency. Task 6 is open: any example works if repeated trials are impossible and the outcomes are not equally likely.
+# 07-subsets-and-complements
+209|Events are sets of outcomes. So you can relate them like sets. Start with two ideas: "inside" and "not".
+210|Subset (sub-event)
+211|`A` is a **subset** of `B`, written `A ⊆ B`, if every member of `A` is also a member of `B`. If `A` happens, then `B` happens too.
+212|Three coin tosses:
+213|Complement
+214|The **complement** of `A`, written `Ā`, contains all outcomes in `S` that are not in `A`.
+215|Three coin tosses with `A = {TTH, THT, HTT}`:
+216|shaded: Ā
+217|Subset `A ⊆ B`
+218|Every outcome of `A` is also in `B`
+219|Complement `Ā`
+220|All outcomes in `S` that are not in `A`
+221q|If `A ⊆ B` and `A` happens, then:
+222q|`B` cannot happen
+223q|`B` also happens
+224q|`B` happens half of the time
+225q|`A` is the complement of `B`
+226q|Every outcome of `A` is also an outcome of `B`.
+227q|If `P(A) = 3/8`, then `P(Ā)` is:
+228q|In three coin tosses, what is the complement of "at least one head"?
+229q|The empty event
+230q|The only outcome without any head is `TTT`.
+231q|What is `P(A) + P(Ā)`?
+232q|It depends on `A`
+233q|`P(Ā) = 1 − P(A)`, so the two always add to 1.
+# 08-union-and-intersection
+234|Often you care about two events together. You may want either of them, or both.
+235|Union
+236|The **union** `A ∪ B` contains all elements that are in `A`, in `B`, or in both. Read it as "A or B".
+237|`TTH` is in both events, but you list it only once.
+238|Intersection
+239|The **intersection** `A ∩ B` contains all elements common to both `A` and `B`. Read it as "A and B".
+240|For the two events above (added example):
+241|Mutually exclusive events
+242|Two events are **mutually exclusive** (also called **disjoint**) if they cannot happen together:
+243|For one die roll, "roll a 1" and "roll a 2" are mutually exclusive (added example).
+244|overlap: A ∩ B
+245|mutually exclusive
+246|Union `A ∪ B`
+247|In `A`, in `B`, or in both
+248|Intersection `A ∩ B`
+249|In both `A` and `B`
+250|Mutually exclusive
+251|`A ∩ B = ∅`, they cannot both happen
+252q|Which symbol means "A and B"?
+253q|The intersection holds the outcomes common to both.
+254q|`A = {1, 2, 3}` and `B = {3, 4}`. What is `A ∪ B`?
+255q|The union holds everything in either set, listed once.
+256q|When are `A` and `B` mutually exclusive?
+257q|When `P(A) = P(B)`
+258q|When `A ∪ B = ∅`
+259q|When `A` is inside `B`
+260q|When `A ∩ B = ∅`
+261q|Mutually exclusive events share no outcomes.
+262q|For three coin tosses, `A` = one head and `B` = head in third toss. What is `A ∩ B`?
+263q|`TTH` is the only outcome with exactly one head that is in the third toss.
+# 09-the-addition-rule
+264|You want `P(A ∪ B)`. Adding `P(A)` and `P(B)` is a good start, but you must be careful not to count anything twice.
+265|General addition rule
+266|The outcomes in `A ∩ B` are counted once in `P(A)` and again in `P(B)`. So you subtract them once.
+267|Check it with the coin tosses, where `A` = one head and `B` = head in third toss (added example):
+268|If `A ∩ B = ∅`, there is nothing to subtract:
+269|P(A) circle + P(B) circle
+270|overlap counted twice
+271|subtract overlap once
+272|Addition rule
+273q|Why do you subtract `P(A ∩ B)`?
+274q|Because it is impossible
+275q|Because it was counted twice
+276q|Because `A` and `B` are always disjoint
+277q|Because it is the complement
+278q|The overlap is included in both `P(A)` and `P(B)`.
+279q|`P(A) = 0.3`, `P(B) = 0.6`, `P(A ∩ B) = 0.1`. What is `P(A ∪ B)`?
+280q|0.3 + 0.6 − 0.1 = 0.8 (added example).
+281q|For mutually exclusive events, `P(A ∪ B)` equals:
+282q|Their intersection is empty, so nothing is subtracted.
+283q|`P(A) = 3/8`, `P(B) = 4/8`, `P(A ∩ B) = 1/8`. What is `P(A ∪ B)`?
+# 10-combine-events
+284|This lab practises L7, L8 and L9.
+285|These are the problems from Exercise 3. Use the rules for complements and unions.
+286|Four decimal numbers between 0 and 1.
+287q|Find `P(A ∪ B)`.
+288q|Find `P(Ā)`.
+289q|Find `P(A ∪ B)` if `A` and `B` were mutually exclusive.
+290q|For the system, find the probability that at least one component fails.
+291q|"At least one fails" means component 1 fails or component 2 fails.
+292q|That is a union, so use `P(A ∪ B) = P(A) + P(B) − P(A ∩ B)`.
+293q|The overlap is subtracted once in tasks 1 and 4. In task 3 there is no overlap.
+# 11-conditional-probability
+294|Sometimes you already know something happened. That changes what is still possible.
+295|A smaller sample space
+296|A "conditional" reduces or changes the sample space. You compute probabilities using the reduced sample space.
+297|`P(B | A)` means "the probability of B given A".
+298|Coin toss example
+299|Exactly one head occurred, so `A = {TTH, THT, HTT}`. What is the probability that the third toss is a head?
+300|Only these three outcomes remain possible. Only `TTH` has a head in the third toss.
+301|Component failure example
+302|In a batch:
+303|A component has failed due to heat. What is the probability it also failed due to vibration?
+304|Compare: without the information, `P(V) = 0.03`. Knowing about the heat failure raises it to 0.25.
+305|Conditional probability `P(B | A)`
+306|Probability of `B` when you know `A` happened
+307|Reduced sample space
+308|Only the outcomes still possible after `A`
+309q|What does `P(B | A)` mean?
+310q|Probability of `A` and `B`
+311q|Probability of `A` given `B`
+312q|Probability of `B` given that `A` happened
+313q|Probability of `A` or `B`
+314q|The event after the bar is the one you know happened.
+315q|Which formula is correct?
+316q|You divide the overlap by the probability of the known event.
+317q|`P(H) = 0.02` and `P(H ∩ V) = 0.005`. What is `P(V | H)`?
+318q|In three tosses with exactly one head, what is the probability that the third toss is the head?
+319q|The reduced sample space has 3 outcomes and only `TTH` qualifies.
+# 12-shrink-the-sample-space
+320|This lab practises L11.
+321|Find probabilities when you already know something happened. Use `P(B | A) = P(A ∩ B) / P(A)`.
+322|Fractions between 0 and 1. Tasks 2 and 3 give different answers.
+323q|Write `P(cracks)` and `P(cracks ∩ corrosion)`.
+324q|A beam has cracks. Find the probability that it also has corrosion.
+325q|A beam has corrosion. Find the probability that it also has cracks. (added example)
+326q|Three coins are tossed and you know at least one head occurred. Find the probability of three heads. (added example)
+327q|"Given" tells you which group becomes your new sample space.
+328q|In task 2, look only at the 30 cracked beams. How many of them are corroded?
+329q|The order matters: `P(B | A)` and `P(A | B)` divide by different numbers.
+# 13-multiplication-and-factorials
+330|Classical probability needs counting. Listing every outcome is slow. These tools count for you.
+331|The multiplication rule
+332|The **fundamental counting principle**: suppose one operation can be done in `n1` ways, a second in `n2` ways, and so on up to a `k`-th in `nk` ways. Then the number of ways to do the whole sequence is:
+333|Example: a digital system uses a 4-bit binary code. How many different codes are possible?
+334|Factorial notation
+335|For a positive integer `n`, `n!` (read "n factorial") is:
+336|Multiplication rule
+337|Multiply the number of ways for each step
+338|Factorial `n!`
+339|Product of all whole numbers from `n` down to 1
+340q|How many different 4-bit codes are there?
+341q|Each bit has 2 choices, so 2^4 = 16.
+342q|What is `4!`?
+343q|What is `0!`?
+344q|Undefined
+345q|By convention, `0! = 1`.
+346q|A machine has 3 settings for speed and 5 for heat. How many setting pairs are there? (added example)
+347q|By the multiplication rule, 3 × 5 = 15.
+# 14-permutations
+348|When order matters, "A then B" is different from "B then A".
+349|Permutations
+350|A **permutation** is an ordered arrangement of objects. The number of permutations of `n` distinct objects taken `r` at a time is:
+351|Example: a production line has 5 stations. In how many ways can 3 different tasks be assigned to 3 of the stations?
+352|Permutations with repetition
+353|Sometimes some objects look the same. Suppose there are `n` objects where `n1` are alike, `n2` are alike, and so on up to `nk`. The number of distinct permutations is:
+354|Example (signal encoding): how many distinct 6-bit sequences contain exactly 2 ones and 4 zeros?
+355|one station per task (added example of the same result)
+356|Permutation
+357|An ordered arrangement
+358|Number of ordered arrangements of `r` objects from `n`
+359q|In a permutation:
+360q|Order does not matter
+361q|Order matters
+362q|Objects are always identical
+363q|You must use all `n` objects
+364q|A permutation is an ordered arrangement.
+365q|What is `5P3`?
+366q|How many distinct 6-bit sequences have exactly 2 ones and 4 zeros?
+367q|Why do you divide by `n1!`, `n2!`, …?
+368q|To make the answer a probability
+369q|Because order never matters
+370q|To count only the first object
+371q|Because swapping identical objects gives nothing new
+372q|Arrangements that differ only by swapping alike objects are the same.
+# 15-combinations
+373|Sometimes you only care who is chosen, not in which order. That is a combination.
+374|Combinations
+375|A **combination** is a selection of objects where order does not matter. The number of combinations of `n` objects taken `r` at a time is:
+376|Example: from 10 concrete cubes, 3 are selected for testing. How many different groups can be formed?
+377|Permutation or combination?
+378|Order
+379|matters
+380|does not matter
+381|arranging tasks on an assembly line, assigning passwords to devices
+382|selecting samples for testing, choosing team members
+383|Formula
+384|Probability by counting
+385|When outcomes are equally likely:
+386|Example: a lot has 8 good and 4 defective components. Three are selected at random. What is the probability that exactly 1 is defective?
+387|Choose 1 of the 4 defective, and 2 of the 8 good. Divide by all ways to choose 3 of 12.
+388|Combination
+389|A selection where order does not matter
+390|Number of ways to choose `r` objects from `n`
+391q|Which task is a combination problem?
+392q|Arranging tasks on an assembly line
+393q|Assigning passwords to devices
+394q|Selecting samples for testing
+395q|Ranking runners in a race
+396q|For a test sample, only which items are chosen matters.
+397q|What is `10C3`?
+398q|From 8 good and 4 defective parts you pick 3. Which counts the ways to get exactly 1 defective?
+399q|You need 1 defective and 2 good, so you multiply the two counts.
+400q|How is `nCr` related to `nPr`?
+401q|They are always equal
+402q|The formula for `nCr` has an extra `r!` in the denominator, which removes the ordering.
+# 16-count-the-arrangements
+403|This lab practises L13, L14 and L15.
+404|These are the problems from Exercise 5. For each one, ask: does order matter, and are any items alike?
+405|Four whole numbers, each with the method you used.
+406q|How many distinct 5-bit codes are possible?
+407q|In how many ways can the team be selected?
+408q|In how many ways can the tasks be arranged?
+409q|How many distinct 8-bit strings contain exactly 3 ones?
+410q|The tools are: multiplication rule, `nCr`, factorial, and permutations with repetition.
+411q|A team has no order. An 8-bit string with 3 ones has 3 alike ones and 5 alike zeros.
+412q|Task 4 also equals `8C3`: you choose which 3 positions hold the ones.
+# 17-independent-events
+413|Sometimes knowing that one event happened tells you nothing about another. Such events are independent.
+414|Definition
+415|Events `A` and `B` are **independent** if the occurrence of one does not affect the probability of the other:
+416|This is the same as saying:
+417|Example: two components operate independently. Component 1 fails with probability 0.01 and component 2 with probability 0.02.
+418|Independent or dependent?
+419|Independent
+420|Dependent
+421|Coin tosses
+422|Drawing cards without replacement
+423|Independent component failures
+424|Cascading system failures
+425|Sampling with replacement
+426|Sampling without replacement
+427|**With replacement** means you put the item back before the next draw. **Cascading** means one failure causes the next.
+428|Do not mix this up with mutually exclusive events. Mutually exclusive means both cannot happen, so `P(A ∩ B) = 0`.
+429|Independent events
+430|One does not change the probability of the other
+431|Dependent events
+432|One changes the probability of the other
+433q|Which condition shows that `A` and `B` are independent?
+434q|This is the definition of independence.
+435q|Which is a dependent case?
+436q|Tossing a coin twice
+437q|Two components that fail independently
+438q|Removing a card changes what can be drawn next.
+439q|Two independent components fail with probabilities 0.01 and 0.02. `P(both fail)` is:
+440q|If `A` and `B` are independent, then `P(A | B)` equals:
+441q|Knowing `B` does not change the probability of `A`.
+# 18-test-for-independence
+442|This lab practises L17 (also L9 and L11).
+443|These are the problems from Exercise 6. They mix the addition rule, conditional probability and independence.
+444|Decimal numbers, plus a yes or no with a reason for task 2.
+445q|Find `P(A ∪ B)`, `P(A | B)` and `P(B | A)`.
+446q|Are `A` and `B` independent? Why?
+447q|For the two components, find the probability that both fail.
+448q|Find the probability that at least one fails.
+449q|Find the probability that neither fails.
+450q|To test independence, compare `P(A) × P(B)` with `P(A ∩ B)`.
+451q|"Neither fails" is the complement of "at least one fails".
+452q|In task 1, `P(A | B) = P(A)` and `P(B | A) = P(B)`, which also shows independence.
+# 19-total-probability
+453|A factory has several machines. Each has its own defect rate. What is the defect rate of the whole factory?
+454|Partition of the sample space
+455|Let `B1, B2, …, Bn` be events that are **mutually exclusive** (no two happen together) and **exhaustive** (together they cover all of `S`). This is called a **partition** of `S`.
+456|Then for any event `A`:
+457|`Σ` means "add up". In engineering, `Bi` can mean "machine i produced the item" and `A` can mean "the item is defective".
+458|Two production lines
+459|Line 1 makes 60% of items with a 2% defect rate. Line 2 makes 40% with a 5% defect rate. `D` means "defective".
+460|So 3.2% of all items are defective.
+461|Exhaustive
+462|The events together cover the whole sample space
+463|Partition
+464|Mutually exclusive and exhaustive events
+465|Law of total probability
+466|Add `P(A | Bi) P(Bi)` over the partition
+467q|A partition of `S` consists of events that are:
+468q|Independent and equally likely
+469q|Mutually exclusive and exhaustive
+470q|Subsets of each other
+471q|Impossible
+472q|They do not overlap and together they cover all of `S`.
+473q|Line 1: 60% of items, 2% defective. Line 2: 40%, 5% defective. The overall defect rate is:
+474q|0.012 + 0.020 = 0.032. You must weight each rate by the line's share.
+475q|In the law of total probability, each defect rate is multiplied by:
+476q|The probability of that source
+477q|The number of defects
+478q|The other line's defect rate
+479q|Each term is `P(A | Bi) × P(Bi)`.
+480q|In the example, what does `P(D | L2)` equal?
+481q|It is the defect rate of Line 2.
+# 20-bayes-theorem
+482|You found a defective item. Which line did it come from? Bayes' theorem works backwards from the result to the cause.
+483|The theorem
+484|For a partition `B1, …, Bn` and an event `A` with `P(A) > 0`:
+485|The bottom part is the total probability `P(A)`.
+486|**Prior** `P(Bj)`: your initial belief.
+487|**Likelihood** `P(A | Bj)`: how likely the evidence is if `Bj` is true.
+488|**Posterior** `P(Bj | A)`: your updated belief.
+489|Where did the defect come from?
+490|Line 1 makes 60% of items (2% defective). Line 2 makes 40% (5% defective). From before, `P(D) = 0.032`. A defective item is found.
+491|Line 1 makes more items (60%). But a defective item more likely came from Line 2 (62.5%), because Line 2 has a higher defect rate.
+492|Is there really a crack?
+493|A structural health monitoring sensor detects cracks:
+494|The sensor alarms. What is the probability that a crack is really there?
+495|Only about 32%, even with a good sensor. Cracks are rare, so many alarms are false.
+496|Prior 0.01
+497|Evidence: alarm
+498|Posterior 0.324
+499|all alarms
+500|Prior
+501|Probability before seeing the evidence
+502|Likelihood
+503|Probability of the evidence given a cause
+504|Posterior
+505|Probability after seeing the evidence
+506q|What is the prior?
+507q|The probability after the evidence
+508q|The false alarm rate
+509q|The initial belief `P(Bj)`
+510q|The total probability `P(A)`
+511q|The prior is what you believe before you see any evidence.
+512q|A defective item is found in the two-line example. `P(L2 | D)` is:
+513q|What goes in the denominator of Bayes' theorem?
+514q|The prior only
+515q|The total probability of the evidence
+516q|The number of causes
+517q|The posterior
+518q|It is `Σ P(A | Bi) P(Bi)`, which equals `P(A)`.
+519q|Why is `P(crack | alarm)` only about 0.324?
+520q|The sensor misses most cracks
+521q|The sensor never alarms
+522q|The false alarm rate is 95%
+523q|Cracks are rare, so false alarms are a large share of all alarms
+524q|False alarms (0.0198) are about twice as frequent as true alarms (0.0095).
+# 21-trace-faults-with-bayes
+525|This lab practises L19 and L20.
+526|These are the problems from Exercise 7, plus the machine problem from Exercise 4. First find the total probability, then use Bayes' theorem.
+527|An overall rate, three posterior probabilities that add to 1, and two more posterior probabilities.
+528q|For problem 1, find the overall defect rate.
+529q|A component is defective. Find the probability that it came from each supplier.
+530q|For problem 2, find the probability that a fault is present given a positive test.
+531q|For problem 3, a randomly selected item is defective. Find the probability it was made by Machine A.
+532q|Multiply each share by its rate, then add.
+533q|Each posterior is one of those products divided by the total. In problem 2, "no fault" has probability 0.98.
+534q|Supplier 3 delivers the fewest components but is the most likely source of a defective one. In problem 2, a positive test still means the fault is present only about 27% of the time.
+# index
+535|Ch1 · Probability
+536|Basic Concepts of Probability
+537|This chapter teaches the basic ideas of probability, using engineering examples. You will describe experiments and events, combine events, and use conditional probability, counting, independence, total probability and Bayes' theorem. After it, you can solve the lecture's exercises on your own.

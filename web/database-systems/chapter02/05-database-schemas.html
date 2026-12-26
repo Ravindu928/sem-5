@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L5 Database Schemas · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="05-database-schemas">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A database has a description and it has data. This page is about the description.</p>
+
+<h2>Schema</h2>
+<p>A <strong>database schema</strong> is the description of a database. It includes descriptions of the structure, the data types and the constraints.</p>
+
+<h2>Schema diagram and schema construct</h2>
+<p>A <strong>schema diagram</strong> is a drawing that shows most aspects of a schema. "Most" matters: a diagram does not show everything.</p>
+<p>A <strong>schema construct</strong> is one component of the schema, or an object within it. <code>STUDENT</code> and <code>COURSE</code> are schema constructs.</p>
+
+<h2>A university schema</h2>
+<p>This is the schema diagram from the slides (Figure 2.1).</p>
+<figure class="schema" aria-label="Figure 2.1 schema diagram of the university database">
+<div class="rel"><b>STUDENT</b><ul><li>Name</li><li>Student_number</li><li>Class</li><li>Major</li></ul></div>
+<div class="rel"><b>COURSE</b><ul><li>Course_name</li><li>Course_number</li><li>Credit_hours</li><li>Department</li></ul></div>
+<div class="rel"><b>PREREQUISITE</b><ul><li>Course_number</li><li>Prerequisite_number</li></ul></div>
+<div class="rel"><b>SECTION</b><ul><li>Section_identifier</li><li>Course_number</li><li>Semester</li><li>Year</li><li>Instructor</li></ul></div>
+<div class="rel"><b>GRADE_REPORT</b><ul><li>Student_number</li><li>Section_identifier</li><li>Grade</li></ul></div>
+</figure>
+<p class="caption">A schema diagram: names and structure, no data.</p>
+<p>The diagram shows names only. It has no data in it.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Database schema</td><td>The description of a database</td></tr>
+<tr><td>Schema diagram</td><td>A drawing of most aspects of a schema</td></tr>
+<tr><td>Schema construct</td><td>A component of the schema, such as <code>STUDENT</code></td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What is a database schema?","options":["The data stored right now","A program that reads the database","The description of a database","A copy of the database"],"answer":2,"why":"The schema describes structure, data types and constraints."},
+{"q":"Which is a schema construct?","options":["`COURSE`","`CS1310`","`Anderson`","The grade `A`"],"answer":0,"why":"`COURSE` is a component of the schema. The others are data values."},
+{"q":"What does a schema diagram show?","options":["Every row of every table","Most aspects of a database schema","The disk layout only","The list of users"],"answer":1,"why":"It is an illustrative display of most aspects of a schema, not the data."},
+{"q":"In Figure 2.1, which construct has `Prerequisite_number`?","options":["`COURSE`","`SECTION`","`GRADE_REPORT`","`PREREQUISITE`"],"answer":3,"why":"`PREREQUISITE` holds `Course_number` and `Prerequisite_number`."}
+]</script>
+</body>
+</html>

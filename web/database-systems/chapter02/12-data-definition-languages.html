@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Data Definition Languages · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="12-data-definition-languages">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>A DBMS has languages for two main jobs. A <strong>Data Definition Language (DDL)</strong> describes the database. A <strong>Data Manipulation Language (DML)</strong> works with the data. This page covers definition.</p>
+
+<h2>DDL</h2>
+<p>The DBA (database administrator) and database designers use the DDL to specify the <strong>conceptual schema</strong>. In many DBMSs, the DDL also defines the internal and external schemas (views).</p>
+<pre data-lang="sql"><code>CREATE TABLE PREREQUISITE (
+  Course_number        CHAR(8),
+  Prerequisite_number  CHAR(8)
+);</code></pre>
+<p>This SQL command defines a structure. It adds no data. (added example)</p>
+
+<h2>SDL and VDL</h2>
+<p>Some DBMSs have separate languages:</p>
+<ul>
+<li><strong>Storage Definition Language (SDL)</strong> defines the internal schema.</li>
+<li><strong>View Definition Language (VDL)</strong> defines the external schemas.</li>
+</ul>
+<p>SDL is typically provided as DBMS commands for the DBA and database designers.</p>
+
+<table class="tbl">
+<thead><tr><th>Language</th><th>Defines</th></tr></thead>
+<tbody>
+<tr><td>DDL</td><td>conceptual schema (often internal and external too)</td></tr>
+<tr><td>SDL</td><td>internal schema</td></tr>
+<tr><td>VDL</td><td>external schemas (views)</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>DDL</td><td>Data Definition Language</td></tr>
+<tr><td>SDL</td><td>Storage Definition Language, for the internal schema</td></tr>
+<tr><td>VDL</td><td>View Definition Language, for external schemas</td></tr>
+<tr><td>DBA</td><td>Database administrator</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"What does the DDL mainly specify?","options":["The conceptual schema","The rows to delete","The layout of Web pages","The user's password"],"answer":0,"why":"The DBA and designers use it to specify the conceptual schema."},
+{"q":"Which language defines the internal schema in some DBMSs?","options":["VDL","DML","SDL","PHP"],"answer":2,"why":"SDL is the storage definition language."},
+{"q":"Which language defines user views in some DBMSs?","options":["SDL","VDL","DML","COBOL"],"answer":1,"why":"VDL is the view definition language."},
+{"q":"Who typically uses the DDL?","options":["Only end users","Only mobile app users","Only the computer operator","The DBA and database designers"],"answer":3,"why":"They are the people who define the database."}
+]</script>
+</body>
+</html>

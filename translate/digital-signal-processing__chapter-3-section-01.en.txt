@@ -1,0 +1,693 @@
+# 01-what-a-system-does
+1|You already know discrete-time signals: sequences of numbers such as `x[n]`. Now you look at the things that change one sequence into another.
+2|A **discrete-time system** is a device or algorithm that works on a discrete-time signal by following a well defined rule.
+3|The signal that goes in is the **input**, also called the **excitation**.
+4|The signal that comes out is the **output**, also called the **response**.
+5|The notation
+6|We say the system **transforms** the input `x[n]` into the output `y[n]`:
+7|`H` stands for the transformation, or processing, that the system does.
+8|(added example) If the rule is "double every sample", the input `{1, 2, 3}` gives the output `{2, 4, 6}`.
+9|<b>y[n]</b><small>output (response)</small>
+10|<b>H{ }</b><small>what the system does</small>
+11|<b>x[n]</b><small>input (excitation)</small>
+12|Discrete-time system
+13|A device or algorithm that turns one discrete-time signal into another by a defined rule.
+14|Input (excitation)
+15|The signal given to the system.
+16|Output (response)
+17|The signal the system produces.
+18|The transformation the system performs.
+19q|What does `H` stand for in `y[n] = H{x[n]}`?
+20q|The sampling period
+21q|The processing the system does on `x[n]`
+22q|The length of the signal
+23q|The output signal
+24q|`H` denotes the transformation performed on `x[n]` to produce `y[n]`.
+25q|What is another name for the input of a system?
+26q|Response
+27q|Coefficient
+28q|Delay
+29q|Excitation
+30q|The input is also called the excitation, and the output the response.
+31q|What can a discrete-time system be?
+32q|A device or an algorithm
+33q|Only an electric circuit
+34q|Only a computer program that adds
+35q|A sequence of numbers
+36q|The definition covers both devices and algorithms.
+37q|In `y[n] = H{x[n]}`, what is `y[n]`?
+38q|The input
+39q|The response
+40q|The excitation
+41q|`y[n]` is what comes out, the output or response.
+# 02-three-building-blocks
+42|Complex systems are built by connecting a few basic blocks. There are three: the adder, the constant multiplier and the unit delay.
+43|Adder · memoryless
+44|Multiplier · memoryless
+45|Unit delay · needs memory
+46|The adder
+47|An **adder** adds two sequences to form a new one, sample by sample.
+48|You do not need to store either sequence to add them. So the adder is **memoryless**.
+49|The constant multiplier
+50|A **constant multiplier** scales every input sample by the same number `a`. It is also memoryless.
+51|The unit delay
+52|A **unit delay** delays the signal by one sample: `y[n] = x[n-1]`. The sample `x[n-1]` is stored in memory at time `n-1` and read back at time `n`. So this block **needs memory**.
+53|It is written as a box labelled `T` (the sampling period) or `z^-1`.
+54|For example, `y[0] = x[-1] = 0` and `y[1] = x[0] = 1`.
+55|A combination of adders, multipliers and unit delays usually forms a more complex discrete-time system.
+56|Adder
+57|Adds two sequences sample by sample.
+58|Constant multiplier
+59|Scales each sample by a fixed number.
+60|Unit delay
+61|Delays a signal by one sample. Written `T` or `z^-1`.
+62|Memoryless
+63|Needs no stored samples.
+64q|Which basic block needs memory?
+65q|It must store `x[n-1]` and recall it at time `n`.
+66q|`x1[n] = {4, 5, -3}` and `x2[n] = {-2, 4, 3}`. What is the adder output?
+67q|Add sample by sample: `4-2`, `5+4`, `-3+3`.
+68q|`x[n] = {2, -5, 6, 8}` goes through a multiplier with `a = 0.1`. What is `y[1]`?
+69q|What does `z^-1` mean in a block diagram?
+70q|Multiply by `-1`
+71q|Delay by one sample
+72q|Advance by one sample
+73q|Divide by `n`
+74q|`T` and `z^-1` both denote a unit delay.
+# 03-draw-difference-equations
+75|A system made of adders, multipliers and unit delays can always be described by a set of **difference equations**. Without delays they would be ordinary algebraic equations.
+76|A pure delay
+77|Two unit delays in a row give a delay of two samples.
+78|A weighted sum of inputs
+79|Using a past output
+80|Here the output is delayed, scaled and fed back into the adder. This is called **feedback**.
+81|The summation sign
+82|The symbol `Σ` (sum) is a short way to write many terms.
+83|(added explanation) Its diagram is a chain of four unit delays, with all five taps going into one adder.
+84|Delays taken from the input look forward. Delays taken from the output feed back.
+85|Difference equation
+86|An equation that links current and past samples.
+87|Feedback
+88|Using a past output to form the current output.
+89|Sum of terms over a range of `k`.
+90q|How many unit delays does `y[n] = x[n-2]` need in a chain?
+91q|Each unit delay gives one sample of delay.
+92q|Which equation uses feedback?
+93q|It uses the past output `y[n-1]`.
+94q|In `y[n] = 0.5x[n] + 0.25x[n-1] + 0.25x[n-2]`, what multiplies `x[n-2]`?
+95q|The coefficient of `x[n-2]` is `1/4`.
+96q|How many terms are in the sum `Σ x[n-k]` for `k = 0` to `4`?
+97q|`k` takes the values 0, 1, 2, 3 and 4.
+# 04-three-structure-forms
+98|The same difference equation can be built in more than one way. Some ways need less memory. Take this equation:
+99|Direct Form I
+100|Split the equation into two systems. System 1 is the **feedforward part** (it uses inputs). System 2 is the **feedback part** (it uses past outputs).
+101|Direct Form I (Figure 3.5): 2 delays.
+102|Swap the order: Direct Form II
+103|When two systems are connected one after the other (a **cascade**), you can swap their order and the final output stays the same. So put the feedback part first. The signal between them is now `p[n]`.
+104|Swapping the systems (Figure 3.6).
+105|Direct Form II (Figure 3.7): 2 delays.
+106|Share the delay: canonic form
+107|Direct Form II has two delays, and both store the same thing, `p[n-1]`. Combine them into one. This is the **canonic form**. Delays are built with computer memory, so it needs less memory.
+108|Canonic form (Figure 3.8): 1 delay. Same equation, same output, fewer delays.
+109|Proof that nothing changed
+110|Write (3.2.b) at time `n-1` and multiply it by `b1`:
+111|Add this to (3.2.b):
+112|The brackets equal `x[n]` and `x[n-1]` because of (3.2.a). Move `b1 y[n-1]` to the right and you get equation (3.2) again.
+113|Note: the notes label both the Direct Form II figure and the canonic form figure "Figure 3.8", and say Figure 3.8 needs less memory than Figure 3.8. The first one should be Figure 3.7. The canonic form is the one that needs less memory.
+114|Feedforward part
+115|The part that uses current and past inputs.
+116|Feedback part
+117|The part that uses past outputs.
+118|Cascade
+119|Systems connected one after the other.
+120|Feedforward part first, then feedback part.
+121|Direct Form II
+122|Feedback part first, then feedforward part.
+123|Canonic form
+124|Direct Form II with the two delays combined into one.
+125q|What comes first in Direct Form II?
+126q|The feedforward part
+127q|A multiplier by `a1`
+128q|The output adder
+129q|The feedback part
+130q|The order of the two systems is reversed compared with Direct Form I.
+131q|Why can the canonic form use one delay?
+132q|Both delays in Direct Form II hold the same signal, `p[n-1]`
+133q|The coefficient `a1` is zero
+134q|The output never depends on the past
+135q|Delays do not use memory
+136q|Identical stored values only need to be stored once.
+137q|What happens to the final output if you swap the two systems in this cascade?
+138q|It is delayed by one sample
+139q|It changes sign
+140q|It does not change
+141q|It doubles
+142q|The order can be reversed without changing the input-output relationship.
+143q|Which equation gives `p[n]` in the canonic form?
+144q|This is equation (3.2.a), the feedback part.
+# 05-diagrams-and-equations
+145|This lab practises L2, L3 and L4.
+146|You will go both ways: diagram to equation, and equation to diagram. Task 1 is the exercise from the notes. Draw on paper before you open the solution.
+147|**System A** (from the notes)
+148|**Equation B** (added example)
+149|One equation for System A, a one-delay diagram for Equation B, and the same three numbers from both methods.
+150q|For System A, name the signal going into the middle adder from below and from the right.
+151q|Write the difference equation of System A.
+152q|For Equation B, write `a0`, `a1` and `b1` by comparing it with (3.2).
+153q|Draw Equation B in canonic form, and write the equations for `p[n]` and `y[n]`.
+154q|Let `x[n] = δ[n]` (1 at `n = 0`, else 0) with all earlier values 0. Find `y[0]`, `y[1]`, `y[2]` from Equation B and again from your `p[n]` equations.
+155q|Each `[T]` a signal passes through adds one delay. The branch through `a2` passes through two.
+156q|The `y[n]` branch through `b1` passes through only one delay on its way to the output adder. In (3.2) the feedback term is `- b1 y[n-1]`, so for Equation B, `b1 = 0.5`.
+157q|The answer to task 2 is worked out here, since the notes give none. In System A the `b1` multiplier has no minus sign, so its term is added. Both methods in task 5 agree, as the proof in the earlier lesson says they must.
+# 06-static-or-dynamic
+158|To analyse and design systems, it helps to sort them by their properties. This chapter uses five: static, time-invariant, linear, causal and stable.
+159|A property must always hold
+160|A system has a property only if the property holds for **every** possible input signal. If it holds for some inputs but not for others, the system does not have it.
+161|Note: the notes print "holds for some input signals but for others". The word "not" is missing.
+162|Static systems
+163|A system is **static**, or **memoryless**, if its output at time `n` depends at most on the input sample at that same time. It does not use past or future samples.
+164|The second one has an `n` in it and a cube, but it still only uses `x[n]`.
+165|Dynamic systems
+166|A system that is not static is **dynamic**. It is a system **with memory**.
+167|System
+168|Samples used
+169|Kind
+170|static
+171|dynamic
+172|`x[n]` back to `x[n-N]`
+173|Only today's sample: static.
+174|Static (memoryless)
+175|Output uses only the input at the same time.
+176|Dynamic
+177|Output uses past or future samples. It has memory.
+178q|Which system is static?
+179q|It only uses `x[n]`, even though it multiplies by `n` and cubes.
+180q|What is another word for a static system?
+181q|Causal
+182q|Recursive
+183q|Bounded
+184q|Static and memoryless mean the same here.
+185q|A property holds for some inputs but not for others. What can you say?
+186q|The system does not have the property
+187q|The system has the property
+188q|The system has half the property
+189q|The system is static
+190q|A property must hold for every possible input.
+191q|Why is `y[n] = x[n] + 3x[n-1]` dynamic?
+192q|It has a coefficient of 3
+193q|It adds two numbers
+194q|It needs a past input sample
+195q|It is nonlinear
+196q|`x[n-1]` must be remembered from the previous time.
+# 07-time-invariance
+197|If you feed a system the same input a little later, does it give the same output a little later? If yes, it is **time-invariant**.
+198|With `y[n] = H{x[n]}`:
+199|A system is time-invariant if a time shift in the input gives an identical time shift in the output. Otherwise it is **time variant**.
+200|A two-step test
+201|Find `w[n]`, the response to the delayed input `x[n-k]`.
+202|Find `y[n-k]`: take the output formula and replace every `n` with `n-k`.
+203|If `w[n] = y[n-k]` for every input and every `k`, the system is time-invariant.
+204|Shift then process, or process then shift. Same answer means time-invariant.
+205|Worked example
+206|Is `y[n] = n x[n]` time variant or time-invariant? (3.3)
+207|The rule multiplies by the time `n` itself, so it behaves differently at different times.
+208|Time-invariant
+209|A shift of the input gives the same shift of the output.
+210|Time variant
+211|Not time-invariant.
+212|The response to the delayed input.
+213q|What makes a system time-invariant?
+214q|Its output never changes
+215q|A shift in the input gives an identical shift in the output
+216q|It has no delays
+217q|Its output is bounded
+218q|That is the definition.
+219q|For `y[n] = n x[n]`, what is the response `w[n]` to `x[n-k]`?
+220q|Only the input is delayed. The multiplier `n` is part of the system.
+221q|For the same system, what is `y[n-k]`?
+222q|Every `n` in the output formula becomes `n-k`.
+223q|(added example) Which system is time variant?
+224q|Its multiplier changes with `n`.
+# 08-linear-systems
+225|A **linear** system treats a mix of inputs the same way it treats each input alone, and then mixes the results.
+226|`a1` and `a2` are any constants. `y1[n]` is the response to `x1[n]`, and `y2[n]` is the response to `x2[n]`.
+227|The test: put `a x1[n] + b x2[n]` into the system. Check if you get `a y1[n] + b y2[n]`.
+228|If the two results are always equal, the system is linear.
+229|Example 1, linear
+230|The three sample averager:
+231|So it is linear.
+232|Example 2, nonlinear
+233|This is not equal to `a x1^2[n] + b x2^2[n]`. So the system is **nonlinear**.
+234|Example 3, linear but time variant
+235|It is linear. You showed before that it is time variant. The two properties are separate.
+236|Linear?
+237|Three sample averager
+238|Linear
+239|A weighted sum of inputs gives the same weighted sum of outputs.
+240|Nonlinear
+241|Not linear.
+242|A system that outputs the mean of three neighbouring samples.
+243q|Which system is nonlinear?
+244q|Squaring a sum creates the extra term `2ab x1[n] x2[n]`.
+245q|In a linear system, what is the response to `a x1[n] + b x2[n]`?
+246q|The constants stay with their own outputs.
+247q|What is `y[n] = n x[n]`?
+248q|Nonlinear and time-invariant
+249q|Nonlinear and time variant
+250q|Linear and time-invariant
+251q|Linear and time variant
+252q|It passes the linearity test but its gain changes with time.
+253q|In the three sample averager, which samples are used for `y[n]`?
+254q|Only `x[n]`
+255q|It averages the next, current and previous samples.
+# 09-causal-systems
+256|A real-time system cannot use a sample that has not arrived yet. The word for this property is **causal**.
+257|A system is **causal** if its output at any time `n` depends only on present and past inputs. It does not depend on future inputs. If it does use future inputs, it is **noncausal**.
+258|The sneaky case
+259|`y[n] = x[-n]` has no plus sign, so check a negative time. Let `n = -1`. Then `y[-1] = x[1]`. The output at `n = -1` depends on the input at `n = 1`, which is in the future.
+260|(added explanation) The three sample averager from the previous lesson uses `x[n+1]`, so it is noncausal.
+261|Causal sequences
+262|The word also describes signals. A discrete-time **sequence** is causal if it is zero for `n < 0`.
+263|This sequence is causal. It also stays bounded (the next lesson explains that word).
+264|Figure 3.9: `y[n] = (2/3)^n u[n]`.
+265|Causal system
+266|Uses only present and past inputs.
+267|Noncausal system
+268|Uses at least one future input.
+269|Causal sequence
+270|A sequence that is zero for `n < 0`.
+271q|Which system is noncausal?
+272q|`x[n+4]` is four samples in the future.
+273q|Why is `y[n] = x[-n]` noncausal?
+274q|It has a minus sign, which is never allowed
+275q|At `n = -1` the output needs `x[1]`, a future input
+276q|It is zero for `n < 0`
+277q|For negative `n`, the needed input lies ahead in time.
+278q|When is a sequence causal?
+279q|When it is zero for `n > 0`
+280q|When it is zero for `n < 0`
+281q|When it is always positive
+282q|When it repeats
+283q|A causal sequence has zero values before time zero.
+284q|(added example) Which sequence is causal?
+285q|`x[n] = 1` for all `n`
+286q|`u[n]` makes it zero for all negative `n`.
+# 10-bounded-input-bounded-output
+287|A stable system does not blow up. If the input stays within limits, so does the output.
+288|Bounded signals
+289|A signal `x[n]` is **bounded** if there is a finite number `M` such that `|x[n]| < M` for all `n`. Here `|x[n]|` is the size of the sample without its sign.
+290|BIBO stability
+291|A system is **Bounded Input, Bounded Output (BIBO) stable** if **every** bounded input produces a bounded output.
+292|An unstable system
+293|Check this system. It is **at rest**, meaning `y[-1] = 0`.
+294|Choose a bounded input, `x[n] = u[n]`, so `|x[n]| ≤ 1`.
+295|The output keeps increasing without limit. One bounded input gave an unbounded output, so the system is **unstable**.
+296|Note: the notes print `n > 0` here but start the working at `n = 0`. It should be `n ≥ 0`.
+297|Bounded in, unbounded out: unstable. (The value `y[3] = 16 = 3·5 + 1` is added here.)
+298|Bounded signal
+299|Its size never goes above some finite number.
+300|BIBO stable
+301|Every bounded input gives a bounded output.
+302|At rest
+303|The system starts with zero stored output, `y[-1] = 0`.
+304q|When is a system BIBO stable?
+305q|When one bounded input gives a bounded output
+306q|When every bounded input gives a bounded output
+307q|When its input is always zero
+308q|When it has no multipliers
+309q|The condition must hold for every bounded input.
+310q|When is `x[n]` bounded?
+311q|When `|x[n]| < M` for all `n`, with `M` finite
+312q|When `x[n]` is positive
+313q|When `x[n] = 0` for `n < 0`
+314q|When `x[n]` has a period
+315q|A finite limit on its size is all that is needed.
+316q|For `y[n] = n y[n-1] + x[n]` at rest with `x[n] = u[n]`, what is `y[2]`?
+317q|How do you show that a system is unstable?
+318q|Show that one input gives a bounded output
+319q|Show that the input is bounded
+320q|Show that the system has memory
+321q|Find one bounded input that gives an unbounded output
+322q|A single counterexample breaks "every bounded input".
+# 11-classify-systems
+323|This lab practises L6, L7, L8, L9 and L10.
+324|This is the exercise from the notes. For each system, decide: static or dynamic, linear or nonlinear, time-invariant or time variant, causal or noncausal, stable or unstable. Give one line of reason for each.
+325|Note: the notes write (b) with round brackets, `y(n)`. It is a discrete-time system, so square brackets are used here.
+326|A table with five answers for each system.
+327q|Check which input samples each system needs. Answer "static?" and "causal?".
+328q|Test linearity with `a1 x1[n] + a2 x2[n]`.
+329q|Test time invariance by comparing `w[n]` with `y[n-k]`.
+330q|Test stability with a bounded input.
+331q|For (a), try the input of all zeros. A linear system must then give zero.
+332q|For (b), try `x[n] = u[n]` and watch what happens as `n` grows.
+333q|The notes give no answers, so these are worked out here.
+# 12-signals-as-impulses
+334|Now you focus on **linear time-invariant discrete (LTD)** systems, also called **LTI** systems. The first step is to break any input into very simple pieces: unit impulses.
+335|Shifting, in short
+336|`x[n-k]` is `x[n]` delayed by `k` samples. `x[n+k]` is `x[n]` advanced by `k` samples, where `k > 0` is an integer.
+337|The unit impulse `δ[n]` is 1 at `n = 0` and 0 elsewhere. So `δ[n-k]` is 1 only at `n = k`.
+338|Picking out one sample
+339|Multiply any signal by a shifted impulse. Everything becomes zero except the sample at `n = k`.
+340|Figure 3.10. The product's single sample has height `x[k]`. (The figure in the notes draws it with height 1, which is only right if `x[k] = 1`.)
+341|Adding the pieces back
+342|So a sequence is a sum of scaled and delayed impulses.
+343|Move the slider to add one impulse at a time. The heights show the shape only.
+344|Here `a(-3)` is the value of the sample at `n = -3`, and so on. In general:
+345|Shorter sums
+346|A real-time signal starts at time zero, so the sum runs from `k = 0` to `∞`.
+347|With a finite number of samples `N`, it runs from `k = 0` to `N-1`: equation (3.7).
+348|If `x[n]` is nonzero only for `-N2 ≤ n ≤ N1`, it runs from `k = -N2` to `N1`.
+349|(added example) `x[n] = {4, 1, 3}` is `4δ[n] + δ[n-1] + 3δ[n-2]`.
+350|Note: in Figure 3.11 the sample at `n = -3` is labelled `a3`. It should be `a(-3)`, as in the equation. In Figure 3.12 the left limit labelled `N2` is at `n = -N2`.
+351|LTD / LTI system
+352|A system that is both linear and time-invariant.
+353|A unit impulse located at `n = k`.
+354|Weighted sum
+355|A sum where each term has its own multiplier.
+356q|What is `x[n] · δ[n-k]`?
+357q|`x[k]` for every `n`
+358q|Only the sample at `n = k` survives, and it has the value `x[k]`.
+359q|Which sum equals `x[n]`?
+360q|This is equation (3.6).
+361q|Where is `δ[n+3]` equal to 1?
+362q|every `n ≥ -3`
+363q|It is 1 when `n + 3 = 0`.
+364q|(added example) Which expression is the sequence `{2, 0, 5}`?
+365q|The values 2 and 5 sit at `n = 0` and `n = 2`. The middle one is zero.
+# 13-the-impulse-response
+366|Feed a system a single unit impulse and watch what comes out. That output is called the **impulse response**, `h[n]`.
+367|A system to test
+368|Apply an impulse
+369|Let `x[n] = δ[n]`. The system starts empty: `v[n] = 0` for `n < 0`, so `y[n] = 0` for `n ≤ 0`.
+370|δ[n] in, h[n] out.
+371|Note: the notes say `v[n] = 0` for `n ≤ 0`, but `v[0] = a`. It should be `n < 0`. They also write `u(n-2)` and `u(n-1)`, shown here with square brackets.
+372|Why h[n] matters
+373|If `x[n] = δ[n]`, then `y[n] = h[n]`. An impulse hits the system with all input frequencies, so the output shows how the system behaves. `h[n]` **completely characterizes** the system.
+374|Impulse response `h[n]`
+375|The output when the input is `δ[n]`.
+376|The input applied to the system.
+377q|What is the impulse response?
+378q|The output when the input is a unit step
+379q|The input that gives a zero output
+380q|The output when the input is `δ[n]`
+381q|The largest output value
+382q|In the system above, what is `y[1]` for an impulse input?
+383q|What is `y[0]` for an impulse input here?
+384q|The output goes through a delay, so nothing has arrived at `n = 0`.
+385q|What does `h[n]` tell you about an LTI system?
+386q|Only its first output
+387q|Only whether it is static
+388q|It completely characterizes the system
+389q|Knowing `h[n]` is enough to describe how the system behaves.
+# 14-output-by-convolution
+390|Once you know `h[n]`, you can find the output for **any** input. The tool is called **convolution**.
+391|What convolution is
+392|The **convolution** of two sequences `x[n]` and `y[n]` is written with `*` and defined as:
+393|The `*` is not ordinary multiplication. Convolution is **commutative**: `x[n] * y[n] = y[n] * x[n]`.
+394|Build the output in three moves
+395|shift
+396|scale
+397|add
+398|Add them all up
+399|Every input is a weighted sum of shifted impulses (3.6). Because the system is linear, the output is the same weighted sum of shifted impulse responses.
+400|The response to any input is the convolution of that input with the impulse response of the system.
+401|Convolution `*`
+402|The sum `Σ x[k] h[n-k]`.
+403|Commutative
+404|The order of the two sequences does not matter.
+405q|Which formula gives the output of an LTI system?
+406q|This is the convolution of input and impulse response.
+407q|Which property lets you say `δ[n-k]` gives `h[n-k]`?
+408q|Time invariance
+409q|Linearity
+410q|Causality
+411q|Stability
+412q|A shifted input gives an equally shifted output.
+413q|Which property lets you add the responses to all the scaled impulses?
+414q|A linear system maps a weighted sum of inputs to the same weighted sum of outputs.
+415q|What is `h[n] * x[n]` equal to?
+416q|Convolution is commutative.
+# 15-finite-impulse-response
+417|Some impulse responses stop after a few samples. These systems are called **FIR**.
+418|If the impulse response of an LTI system has **finite duration**, the system is a **Finite Impulse Response (FIR)** system.
+419|A small example
+420|This system is **non-recursive**: it never uses a past output.
+421|Figure 3.14: `δ[n]` in, `h[n]` out. Note: the notes label the right plot `x[n] = δ[n]`. It is `y[n] = h[n]`.
+422|A fourth order system
+423|Note: the notes print the first term as `a0[n]`. The `x` is missing.
+424|Put `x[n] = δ[n]`. At each step only one `δ` is 1:
+425|From `n = 5` the impulse has moved out of the system's memory. `a0 … a4` are called **coefficients** (constants, positive or negative). In an FIR system like this, `h[n]` has the same values as the coefficients.
+426|Read it from the diagram
+427|FIR
+428|Finite Impulse Response: `h[n]` has finite duration.
+429|Non-recursive
+430|Uses only inputs, never past outputs.
+431|A constant that multiplies a sample.
+432q|What makes a system FIR?
+433q|Its input is finite
+434q|Its impulse response has finite duration
+435q|It uses past outputs forever
+436q|FIR describes the length of `h[n]`.
+437q|For `y[n] = 2x[n] - 0.5x[n-1]`, what is `h[1]`?
+438q|At `n = 1` only the term `-0.5 x[0]` is nonzero.
+439q|For `y[n] = x[n] - x[n-2]`, what is `h[n]`?
+440q|In the fourth order non-recursive system, when is `h[n]` zero for all later `n`?
+441q|From `n = 3`
+442q|From `n = 4`
+443q|From `n = 5`
+444q|The last nonzero value is `h[4] = a4`.
+# 16-infinite-impulse-response
+445|A system that feeds its output back can keep responding to a single impulse for ever.
+446|If the impulse response of an LTI system has **infinite duration**, the system is an **Infinite Impulse Response (IIR)** system. A **recursive** system uses past outputs.
+447|A first-order recursive system
+448|Let `x[n] = δ[n]` with zero initial condition, `y[-1] = 0`.
+449|For `n < 0`, `h[n] = 0`. So for all `n`:
+450|Decay or growth
+451|If `0 < a < 1`, `h[n]` starts at 1 and shrinks.
+452|If `a > 1`, `h[n]` starts at 1 and grows.
+453|Values added: `a = 0.6` gives 1, 0.6, 0.36, 0.22, 0.13 and `a = 1.3` gives 1, 1.3, 1.69, 2.2, 2.86.
+454|Move the slider to change `a`.
+455|Either way it never ends. The same system can be drawn two ways:
+456|is the same as
+457|IIR
+458|Infinite Impulse Response: `h[n]` never ends.
+459|Recursive system
+460|Uses past outputs to make the current output.
+461|First-order
+462|Uses one past output, `y[n-1]`.
+463q|What is `h[n]` for `y[n] = a y[n-1] + x[n]` at rest?
+464q|Each step multiplies the previous value by `a`, starting from 1.
+465q|What is `h[0]` for this system?
+466q|What makes a system IIR?
+467q|An infinitely large input
+468q|An impulse response of infinite duration
+469q|Having no multipliers
+470q|Using only the current input
+471q|IIR describes the length of `h[n]`.
+472q|What does `h[n]` do when `a > 1`?
+473q|It decays
+474q|It stays at 1
+475q|It becomes zero after `n = 1`
+476q|It grows
+477q|Each sample is larger than the one before.
+# 17-find-impulse-responses
+478|This lab practises L13, L15 and L16.
+479|Both problems come from the notes. For each, find `h[n]` and say whether the system is FIR or IIR.
+480|**System 1**
+481|**System 2**
+482|A short table for System 1, a formula, eight numbers for System 2 and two labels.
+483q|For System 1, let `x[n] = δ[n]` and fill in `v[n]` and `y[n]` for `n = 0, 1, 2, 3`. Assume `v[n] = 0` for `n < 0`.
+484q|Write `h[n]` for System 1 using `u`.
+485q|For System 2, list `h[0]` to `h[7]`.
+486q|Label each system FIR or IIR.
+487q|`y[n]` is the previous `v`, so `y[0] = v[-1] = 0`.
+488q|In System 2 a missing term such as `x[n-1]` means its coefficient is 0.
+489q|System 1 keeps circulating the impulse, so the response never ends. System 2 is non-recursive, so `h[n]` is just its coefficients. The notes give no answers, so these are worked out here.
+# 18-convolve-short-sequences
+490|When both sequences are short, you can do convolution by hand in a few lines. The result is also finite.
+491|The problem
+492|Find `y[n] = x[n] * h[n]`, where both sequences start at `n = 0`.
+493|Flip, then slide
+494|Flip `h`: `h[-i] = [4, 0, 5, 2]`. Put it under `x` so that they just begin to overlap. For each shift, multiply the values that line up and add the products.
+495|Check the length
+496|Flipped sequence
+497|The sequence written backwards, `h[-i]`.
+498|Shift
+499|Moving the flipped sequence one place to the right.
+500|Finite-length sequence
+501|A sequence with a limited number of samples.
+502q|What is `h[-i]` for `h = [2, 5, 0, 4]`?
+503q|Flipping reverses the order. It does not change signs.
+504q|In this example, what is `y[1]`?
+505q|`x` has 3 samples and `h` has 4. How long is `x * h`?
+506q|(added example) What is `[1, 2] * [1, 1]`?
+# 19-convolution-in-pictures
+507|The same calculation can be done with plots. Here the sum index is called `i`.
+508|The five steps
+509|One value in detail
+510|(added example, small numbers) Let `h = {1, 0.5, 0.25}` and `x = {1, 1, 1}`, both from 0. Find `y[2]`.
+511|Move `n` to see steps 2 to 5: the shifted sequence, the product, and the output built so far.
+512|The whole output
+513|(added example) Repeating for each `n` gives:
+514|Fold
+515|Mirror a sequence in time: `h[i]` becomes `h[-i]`.
+516|The folded sequence shifted by `n`.
+517q|What is the first step of graphical convolution?
+518q|Sum the products
+519q|Fold `h[i]` to get `h[-i]`
+520q|Multiply `x` by `h` directly
+521q|Vary `n`
+522q|Folding comes before shifting and multiplying.
+523q|How do you get `h[n-i]` from `h[-i]`?
+524q|Fold it again
+525q|Multiply it by `n`
+526q|Sum it
+527q|Shift it by `n`
+528q|Step 2 moves the folded sequence a distance `n`.
+529q|What does one sum of products give?
+530q|One value `y[n]`
+531q|The impulse response
+532q|Each shift produces a single output sample.
+533q|In the product step for `y[2]`, which two sequences are multiplied?
+534q|`x[i]` and `h[i]`
+535q|`x[2]` and `h[i]`
+536q|`x[i]` and `h[2-i]`
+537q|`x[-i]` and `h[-i]`
+538q|Only one sequence is folded and shifted.
+# 20-compute-convolutions
+539|This lab practises L18 and L19.
+540|This is the exercise from the notes. Predict the length first, then flip, slide, multiply and add.
+541|A list of numbers with many zeros in the middle.
+542q|Write `x2[n]` as a list and predict the length of `y`.
+543q|Choose the shorter sequence to flip. Write it flipped.
+544q|Compute each `y[n]`.
+545q|The length is `3 + 6 - 1`.
+546q|Flipping `[1, -2, 1]` gives the same list. When it sits fully inside the ones, the sum is `1 - 2 + 1`.
+547q|The output is nonzero only at the two edges of the block, where the overlap is partial. The notes give no answer, so this is worked out here.
+# 21-laws-of-convolution
+548|Convolution follows three laws. Each one tells you something about how to connect systems.
+549|Commutative law
+550|Associative law
+551|Two systems in series (**cascade**) act like one system with `h[n] = h1[n] * h2[n]`. You can also swap their order.
+552|Distributive law
+553|Two systems side by side (**parallel**), with outputs added, act like one system with `h[n] = h1[n] + h2[n]`.
+554|Series: convolve. Parallel: add.
+555|Cascade (series)
+556|The output of one system feeds the next.
+557|Parallel
+558|The same input feeds two systems, and their outputs are added.
+559q|What is the overall `h[n]` of two systems in cascade?
+560q|The associative law groups the two impulse responses by convolution.
+561q|What is the overall `h[n]` of two systems in parallel?
+562q|The distributive law says the responses add.
+563q|What happens if you swap two LTI systems in series?
+564q|The output is delayed
+565q|The overall response does not change
+566q|The output changes sign
+567q|The system becomes parallel
+568q|Convolution is commutative and associative.
+569q|Which law is `x * h = h * x`?
+570q|Associative
+571q|Distributive
+572q|It states that order can be swapped.
+# 22-cascade-two-systems
+573|Here you put the associative law to work on two IIR systems in series.
+574|Since `y = (x * h1) * h2 = x * (h1 * h2)`, you need `h[n] = h1[n] * h2[n]`.
+575|write the sum
+576|use `u` to set limits
+577|pull out the `n` term
+578|geometric sum
+579|Set up the sum
+580|`u[k]` is zero for `k < 0`, and `u[n-k]` is zero for `k > n`. So the sum runs from `k = 0` to `n`:
+581|Finish
+582|This uses the geometric sum:
+583|The result, for `n ≥ 0` (and 0 for `n < 0`):
+584|(added check) `h[0] = 1`, `h[1] = 0.75`, `h[2] = 0.4375`.
+585|The other order gives the same
+586|Summation limits
+587|The first and last `k` where the terms are not zero.
+588|Geometric sum
+589|A sum where each term is the previous one times `r`.
+590q|Why does the sum start at `k = 0`?
+591q|`h2[n]` is zero at `n = 0`
+592q|`u[k]` is zero for `k < 0`
+593q|Convolution always starts at 0
+594q|`x[n]` is zero
+595q|The step inside `h1[k]` removes all negative `k`.
+596q|Why does the sum end at `k = n`?
+597q|`u[n-k]` is zero for `k > n`
+598q|`u[k]` is zero for `k > n`
+599q|The series diverges
+600q|`n` is the sampling period
+601q|`u[n-k]` needs `n - k ≥ 0`.
+602q|What is `h[1]`?
+603q|What is the geometric sum `1 + r + … + r^(n-1)`?
+604q|This is the formula given beside the example (for `r ≠ 1`).
+# 23-solve-a-system-response
+605|This lab practises L14 and L22.
+606|This is the exercise from the notes. The system is **relaxed** (it starts at rest, with nothing stored).
+607|A closed formula for `y[n]`, with no `Σ`.
+608q|Write the convolution sum for `y[n]`.
+609q|Use the two `u` terms to find the limits.
+610q|Simplify with the geometric sum.
+611q|Check `y[0]` and `y[1]`.
+612q|`y[n] = Σ x[k] h[n-k]`, from `k = 0` to `n`.
+613q|Pull out `(1/2)^n`. What is left is a geometric sum with `r = 4`.
+614q|The last line matches the answer printed in the notes. The check: `y[1] = x[0] h[1] + x[1] h[0] = 0.5 + 2 = 2.5`.
+# 24-stability-from-impulse-response
+615|For an LTI system you do not need to try every bounded input. You only need to look at `h[n]`.
+616|The stability factor
+617|An LTD system is stable if, and only if, the **stability factor** `S` is finite:
+618|In words: the impulse response is **absolutely summable**.
+619|Why a finite S is enough
+620|Let the input be bounded: `|x[n]| < M`.
+621|`M` and `S` are both finite, so the output is bounded. (The notes prove this direction only.)
+622|Check `y[n] = a y[n-1] + x[n]`. You know `h[n] = a^n u[n]`.
+623|If `|a| ≥ 1`, every term is at least 1, so `S` is unbounded. **Unstable.**
+624|If `|a| < 1`, the infinite geometric sum gives `S = 1 / (1 - |a|)`. **Stable.**
+625|Note: the notes write the limits as `k` from `-∞` while the term uses `n`, and print "for all formula" (meaning "for all n"). Because of `u[n]`, the sum starts at `n = 0`.
+626|Move the slider to see `|a|^n` and its running total.
+627|By the end of this chapter you should know:
+628|the definition of a discrete-time system, and its blocks: adder, multiplier, unit delay
+629|how to go from a difference equation to a block diagram and back
+630|Direct Form I, Direct Form II and canonic form, and why they are equivalent
+631|static, time-invariant, linear, causal and stable systems
+632|a signal as a weighted sum of delayed impulses
+633|convolution, by hand and with plots
+634|the impulse response of an LTI system, and how to find it
+635|FIR against IIR (FIR: `h[n]` equals the coefficients)
+636|the overall impulse response of two cascaded systems
+637|Stability factor `S`
+638|The sum of the absolute values of `h[n]`.
+639|Absolutely summable
+640|That sum is finite.
+641q|When is an LTI system stable?
+642q|When `h[0] = 1`
+643q|When `Σ |h[k]|` is finite
+644q|When `h[n]` is positive
+645q|When the system is causal
+646q|This is condition (3.13).
+647q|For which `a` is `y[n] = a y[n-1] + x[n]` stable?
+648q|Any `a > 0`
+649q|Only `a = 1`
+650q|Only then does the geometric series add up to a finite number.
+651q|(added example) What is `S` for `a = 0.5`?
+652q|Infinite
+653q|The input satisfies `|x[n]| < M`. What bounds the output?
+654q|The proof gives `|y[n]| ≤ M S`.
+# 25-check-for-stability
+655|This lab practises L24, L10, L7 and L8.
+656|Use the stability factor where you can. Task 3 is the exercise from the notes. Be careful: the `S` test is for LTI systems only.
+657|A value of `S` (or "infinite") with a decision for A to C, and three answers for D.
+658q|For A and B, write `h[n]`, find `S` and decide. (All systems start at rest.)
+659q|For C, write `h[n]`, find `S` and decide.
+660q|For D, check whether it is linear, time-invariant and BIBO stable.
+661q|For `h[n] = a^n u[n]`, `S = 1 / (1 - |a|)` only when `|a| < 1`. For an FIR system, add the sizes of the coefficients.
+662q|For D, compare the response to `δ[n]` with the response to `δ[n-1]`, and try `x[n] = u[n]`.
+663q|D is not a linear time-invariant system, because it is time variant. So you cannot use one `h[n]` and `S`; a bounded input with an unbounded output settles it. The notes give no answer to D, so this is worked out here.
+# index
+664|Ch3 · Digital Signal Processing
+665|Discrete-Time Systems
+666|This chapter is about systems that take a discrete-time signal in and give a discrete-time signal out. You draw them with adders, multipliers and delays, sort them by their properties, and describe them with the impulse response and convolution. After it, you can draw and read block diagrams, classify a system, compute a convolution and check whether a system is stable.
+667|Source: the lecture notes `Chapter 3_(Section-01).pdf`, prepared by Professor Eliathamby Ambikairajah (UNSW), modified and delivered by Dr. T. Thiruvaran. Page references on each page are PDF page numbers (1 to 34). The number printed at the foot of a page is the PDF page plus 47.
