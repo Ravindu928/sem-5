@@ -1,0 +1,789 @@
+1|මේ chapter එකේ ලොකු කොටස් තුනක් තියෙනවා: command-line arguments, files සහ streams, errors සහ exceptions. Program එකකට input දෙන ලේසිම ක්‍රමය, command line එකෙන් පටන් ගමු.
+2|Command-line argument එකක් කියන්නේ මොකක්ද
+3|Command-line argument එකක් කියන්නේ program එක run කරන වෙලාවේ ඒකට pass කරන value එකක්. Program එකට console එකෙන් ඒ values අරගෙන input විදිහට පාවිච්චි කරන්න පුළුවන්.
+4|Java වල arguments එන්නේ `main` එකේ `String[] args` parameter එකට. කීයක් තියෙනවද කියලා `args.length` එකෙන් දැනගන්න පුළුවන්.
+5|Arguments කියන්නේ Strings
+6|හැම argument එකක්ම store වෙන්නේ `String` එකක් විදිහට. Number එකක් ඕන නම් ඔයා convert කරන්න ඕන. ඒ conversion එකට parsing කියනවා.
+7|`Integer.parseInt` එකෙන් text එකක් `int` එකක් කරනවා. `Double.parseDouble` එකෙන් text එකක් `double` එකක් කරනවා.
+8|Example එක trace කරමු (අලුතෙන් දාපු example එකක්)
+9|ඔයා `java Main 25 5000.50` run කළොත්, `args.length` එක `2`, `args[0]` එක `"25"` කියන text එක, `args[1]` එක `"5000.50"` කියන text එක. Parse කළාට පස්සේ `age` එක `25` කියන number එක, `salary` එක `5000.5` කියන number එක.
+10|`args[0]` = "25", `args[1]` = "5000.50" (දෙකම String)
+12|Program එකක් run කරද්දි ඒකට pass කරන value එකක්.
+13|Arguments තියෙන, `main` එකේ `String[]` parameter එක.
+15|String එකක් number එකක් වගේ වෙන type එකකට convert කරන එක.
+16q|Java program එකකට command-line arguments එන්නේ කොහෙටද?
+17q|`input` කියන global variable එකකට
+18q|`main` එකේ `String[] args` parameter එකට
+19q|`main` එකේ return value එකට
+20q|`args.txt` කියන file එකකට
+21q|Run time එකේදී pass කරපු arguments, Strings array එකක් විදිහට `main` එකේ `args` parameter එකට එනවා.
+22q|හැම command-line argument එකකම type එක මොකක්ද?
+23q|Arguments හැමතිස්සෙම store වෙන්නේ `String` විදිහට. වෙන type එකක් ඕන නම් ඔයා convert කරනවා.
+24q|පළවෙනි argument එක `int` එකක් කරන line එක මොකක්ද?
+25q|`Integer.parseInt` එකෙන් String එකක් parse කරලා `int` එකක් කරනවා. String එකක් කෙලින්ම `int` එකකට assign කළොත් type error එකක්.
+26q|`args.length` එකෙන් ඔයාට ලැබෙන්නේ මොකක්ද?
+27q|පළවෙනි argument එකේ length එක
+28q|Arguments ඔක්කොමේ characters ගාන
+29q|Pass කරපු arguments ගාන
+30q|අන්තිම argument එකේ index එක
+31q|`args` කියන්නේ array එකක්, ඒ නිසා `args.length` කියන්නේ elements ගාන, ඒ කියන්නේ arguments ගාන.
+32|Programs arguments ගන්නේ හිතුමනාපෙට නෙවෙයි. Conventions කියලා පොදු පුරුදු ටිකක් තියෙනවා. ඔයා ඒවා පිළිපැද්දොත් අනිත් අයට ඔයාගේ program එක ලේසියෙන් පාවිච්චි කරන්න පුළුවන්.
+33|Conventions හතර
+34|Word argument එකක් කියන්නේ file නමක් වගේ, program එකට pass කරන simple value එකක්.
+35|Verbose mode එකෙන් program එක මොනවද කරන්නේ කියලා විස්තර ඇතුව පෙන්නනවා.
+36|Value එකක් එක්ක තියෙන argument එකක් කියන්නේ option එකකුයි ඊට පස්සේ අනිවාර්ය value එකකුයි.
+37|Flag එකක් කියන්නේ feature එකක් on හරි off හරි කරන switch එකක්. ඒකට value එකක් ඕන නෑ.
+38|Value එකක් තියෙනවද නැද්ද
+39|`--file data.txt` එකයි `--debug` එකයි compare කරන්න. පළවෙනි එකට value එකක් ඕන (`data.txt`). දෙවෙනි එක switch එකක් විතරයි. `-v` එකයි `--verbose` එකයි කියන්නේ එකම verbose option එක ලියන විදි දෙකක්.
+44|Program එකට pass කරන simple value එකක්
+46|Run වෙන විදිහ ගැන විස්තර පෙන්නනවා
+48|Option එකකුයි ඊට පස්සේ අනිවාර්ය value එකකුයි
+50|Feature එකක් enable/disable කරන switch එකක්; value එකක් ඕන නෑ
+52|File නමක් වගේ සාමාන්‍ය value එකක්.
+54|Run වෙන විදිහ ගැන විස්තර print කරන option එක (`--verbose` නැත්නම් `-v`).
+56|`-n 100` වගේ, option එකකුයි ඊට පස්සේ අනිවාර්ය value එකකුයි.
+57|Feature එකක් enable හරි disable හරි කරන, value එකක් ඕන නැති switch එකක්.
+58q|Value එකක් එක්ක තියෙන argument එකක් පාවිච්චි කරන command එක මොකක්ද?
+59q|`--file` එකට පස්සේ අනිවාර්ය value එක `data.txt` තියෙනවා. අනිත් ඒවා value නැති switches.
+60q|Flag එකක් කියන්නේ මොකක්ද?
+61q|Feature එකක් enable හරි disable හරි කරන, value එකක් ඕන නැති switch එකක්
+62q|අනිවාර්ය file නමක්
+63q|Parse කරන්නම ඕන number එකක්
+64q|Exception වර්ගයක්
+65q|`--debug` වගේ flag එකකින් මොකක් හරි on හරි off හරි කරනවා විතරයි.
+66q|Verbose mode එකෙන් කරන්නේ මොකක්ද?
+67q|Output ඔක්කොම හංගනවා
+68q|Temporary files delete කරනවා
+69q|Program එක ආයෙ compile කරනවා
+70q|Verbose mode එකෙන් (`--verbose` නැත්නම් `-v`) program එක මොනවද කරන්නේ කියලා විස්තර ඇතුව පෙන්නනවා.
+71q|`java Main input.txt output.txt` වල `input.txt`, `output.txt` කියන්නේ මොනවද?
+76q|ඒවා program එකට pass කරන simple values, PDF එකේ ඒවට කියන්නේ word arguments කියලා.
+77|මේ lab එකෙන් practise කරන්නේ <a href="01-command-line-arguments.html">L1</a> එකයි <a href="02-argument-conventions.html">L2</a> එකයි.
+78|Command-line arguments කියවන පොඩි program එකක් ඔයා ලියනවා. ලැබුණු arguments ගාන print කරන්න, age එක number එකකට parse කරන්න, `-v` flag එක දුන්නොත් විතරක් අමතර විස්තර print කරන්න ඕන.
+79|`java Greeter Nimal 21 -v` run කළාම print වෙන්නේ:
+80|`java Greeter Nimal 21` run කළාම print වෙන්නේ මුල් lines දෙක විතරයි.
+81q|`Number of arguments: ` කියලා print කරලා ඊට පස්සේ `args.length` print කරන්න.
+82q|`args[0]` නමක් විදිහටත් (word argument එකක්), `args[1]` age එකක් විදිහටත් ගන්න. Age එක `Integer.parseInt` එකෙන් convert කරන්න.
+83q|`Hello <name>, you are <age>` print කරන්න.
+84q|`args.length` එක 3 වෙලා, `args[2]` එක `-v` වලට සමාන නම්, `Verbose mode is on` කියලත් print කරන්න. (`args[2].equals("-v")` පාවිච්චි කරන්න.)
+85q|Arguments කියන්නේ Strings. Parse කරන්න ඕන age එක විතරයි.
+86q|`args[2]` කියවන්න කලින් `args.length` check කරන්න, නැත්නම් array index එක range එකෙන් එළියට යනවා.
+87q|`args[0]` එක සාමාන්‍ය String එකක් විදිහට පාවිච්චි වෙනවා. `args[1]` එක `int` එකකට parse වෙනවා. `-v` flag එක value නැති switch එකක්, ඒ නිසා ඒක තියෙනවද කියලා විතරක් බලනවා. (අලුතෙන් දාපු example එකක්: මුළු solution එකම slide අදහස් වලින් හදපු අලුත් එකක්.)
+88|Java වල files, streams පාවිච්චි කරන්නේ data ස්ථිරව store කරන්න, කියවන්න, ලියන්න, නැත්නම් programs එක්ක devices අතර data යවන්න.
+89|Files පාවිච්චි කරන්නේ මොකටද
+90|Java classes, programs, pictures, music, videos files වල store කරන්න පුළුවන්. Program එකක input එකයි output එකයි store කරන්නත් files පාවිච්චි කරන්න පුළුවන්.
+91|Stream එකක් කියන්නේ මොකක්ද
+92|Stream එකක් කියන්නේ input හරි output හරි data ගලාගෙන යන එකක්. Data එක characters, numbers නැත්නම් bytes වෙන්න පුළුවන්. Streams හැදිලා තියෙන්නේ special stream classes වල objects විදිහට. ඔයා දැනටමත් දන්න දෙකක් තමයි `Scanner` class එකයි `System.out` object එකයි.
+93|Input stream එකකින් data program එකට ගේනවා (keyboard එකකින් හරි disc එකකින් හරි). Output stream එකකින් data program එකෙන් එළියට ගෙනියනවා (monitor එකකට හරි hard disk එකකට හරි).
+94|I/O වලට files පාවිච්චි කරන්නේ ඇයි
+95|Keyboard input එකයි screen output එකයි temporary data. Program එක ඉවර වුණාම data එක නැති වෙනවා. File එකක තියෙන data program එක ඉවර වුණත් තියෙනවා. Program එක ඊළඟ පාර run වෙද්දි හරි වෙන program එකකට හරි ඒක පාවිච්චි කරන්න පුළුවන්.
+102|Input හරි output හරි data ගලාගෙන යන එක (characters, numbers නැත්නම් bytes).
+104|Program එකකට data ගේන stream එකක්.
+106|Program එකකින් data එළියට ගෙනියන stream එකක්.
+107|Input/Output: source එකකින් data කියවන එකයි, destination එකකට data ලියන එකයි.
+108q|Stream එකක් කියන්නේ මොකක්ද?
+109q|Input හරි output හරි data ගලාගෙන යන එකක්
+110q|Loops වලට තියෙන Java keyword එකක්
+111q|Compiler error වර්ගයක්
+112q|Edit කරන්න බැරි file එකක්
+113q|Stream එකක් කියන්නේ characters, numbers, bytes වගේ input හරි output හරි data ගලාගෙන යන එකක්.
+114q|Output එකට screen එක විතරක් නැතුව file එකක් පාවිච්චි කරන්නේ ඇයි?
+115q|Files, screen එකට වඩා වේගෙන් run වෙනවා
+116q|Screen output එකේ text තියෙන්න බෑ
+117q|Program එක ඉවර වුණත් file එකේ data එක ඉතුරු වෙනවා
+118q|Files කියවන්න program එකක් ඕන නෑ
+119q|Screen output එක temporary. File data ඉතුරු වෙලා ඊළඟ පාරට හරි වෙන program එකකට හරි පාවිච්චි කරන්න පුළුවන්.
+120q|Diagram එකේ output stream එකක් මොකක්ද?
+121q|Keyboard එකෙන් program එකට
+122q|Compact disc එකෙන් program එකට
+123q|Program එකෙන් monitor එකට
+124q|Program එකෙන් compiler එකට
+125q|Output streams වලින් data program එකෙන් එළියට ගෙනියනවා, උදාහරණයක් විදිහට monitor එකට හරි hard disk එකට හරි.
+126q|Slides වල තියෙන stream object එකකට example එකක් මේවගෙන් මොකක්ද?
+127q|Streams වලට examples විදිහට slides වල දෙන්නේ `Scanner` class එකයි `System.out` object එකයි.
+128|Files වල data ඔක්කොම store වෙන්නේ binary digits විදිහට, ඒ කියන්නේ zeros සහ ones වල දිග පෙළක්. ඒත් Java files බලන්නේ groups දෙකකට: text files සහ binary files.
+130|Characters පෙළක් විදිහට බලන files වලට text files කියනවා. Java program source code එක example එකක්. Text file එකක් text editor එකකින් බලන්නයි edit කරන්නයි පුළුවන්.
+132|අනිත් files ඔක්කොමට binary files කියනවා, උදාහරණයක් විදිහට movie, music files. ඒවා open කරන්න විශේෂ program එකක් ඕන.
+133|Slide එකේ picture එකේ, text file එකක `12345` කියන number එක store වෙන්නේ 1, 2, 3, 4, 5 කියන වෙන වෙනම characters විදිහට. Binary file එකක `12345` store වෙන්නේ එක number එකක් විදිහට.
+134|දෙක compare කරමු
+137|මිනිස්සුන්ට කියවන්න පුළුවන්
+138|මිනිස්සුන්ට කියවන්න බෑ
+139|Characters store කරනවා
+140|Raw bytes store කරනවා
+141|Notepad එකෙන් edit කරන්න පුළුවන්
+142|විශේෂ software ඕන
+146|Characters පෙළක් විදිහට බලන file එකක්; මිනිස්සුන්ට කියවන්න පුළුවන්.
+148|අනිත් ඕනම file එකක්; raw bytes store කරනවා, විශේෂ software ඕන.
+149q|Text file එකක් වෙන්නේ මොන file එකද?
+150q|`.java` source code එක characters පෙළක්. `.jpg`, `.mp3`, `.pdf` කියන්නේ binary files.
+151q|Binary file එකක store වෙන්නේ මොනවද?
+153q|අකුරු විතරයි
+154q|Comments විතරයි
+155q|File names විතරයි
+156q|Binary files වල store වෙන්නේ raw bytes, මිනිස්සුන්ට කියවන්න බෑ.
+157q|Text files ගැන ඇත්ත මොකක්ද?
+158q|ඒවා edit කරන්න බෑ
+159q|ඒවට විශේෂ software ඕන
+160q|ඒවායේ store වෙන්නේ pictures විතරයි
+161q|මිනිස්සුන්ට කියවන්න පුළුවන්, Notepad එකෙන් edit කරන්නත් පුළුවන්
+162q|Text files වල store වෙන්නේ characters, ඒ නිසා text editor එකකින් පෙන්නන්නයි edit කරන්නයි පුළුවන්.
+163q|පහළම level එකේදී files ඔක්කොමේ data store වෙන්නේ කොහොමද?
+164q|Binary digits විදිහට (zeros සහ ones)
+165q|Java objects විදිහට
+166q|Strings විදිහට විතරයි
+167q|Compiler messages විදිහට
+168q|Slides වල කියන්නේ files වල data ඔක්කොම binary digits විදිහට store වෙනවා කියලා.
+169|File එකක් කියවන්න කලින් ඒකේ නම කියන්න විදිහක් ඕන. Java ඒකට `File` class එක පාවිච්චි කරනවා.
+170|File class එක
+171|`File` class එකෙන් file නමක් පොදු විදිහකට represent කරනවා. `File` object එකකින් කියන්නේ file එකක path එකයි නමයි. ඒකෙන් කියවෙන්නේ නෑ ඇත්ත file එක open කළා හරි memory එකට load කළා හරි කියලා.
+172|`new File("treasure.txt")` කියන්නේ නිකන් String එකක් නෙවෙයි. ඒක file එකක නමක් කියන්න ඕන කියලා දන්න object එකක්. File නමයි තියෙන තැනයි ගැන තොරතුරු විතරයි ඒකේ store වෙන්නේ, files එක්ක වැඩ කරන්න methods ත් දෙනවා.
+173|File object එකකට කරන්න පුළුවන් දේවල්
+174|file එක තියෙනවද බලන්න: `exists()`
+175|file නම ගන්න: `getName()`
+176|file path එක ගන්න: `getPath()`
+177|අලුත් file එකක් හදන්න: `createNewFile()`
+178|file එකක් delete කරන්න: `delete()`
+180|Path එකක් relative හරි absolute හරි වෙන්න පුළුවන්. Absolute path එකක හැමතිස්සෙම root element එකයි file එක හොයන්න ඕන සම්පූර්ණ directory list එකයි තියෙනවා. Relative path එකක් file එකකට යන්න වෙන path එකක් එක්ක එකතු කරන්න ඕන.
+181|File object එකක් කියන්නේ name tag එකක් විතරයි, file එකම නෙවෙයි.
+182|File එකක path එකයි නමයි represent කරන class එකක්.
+184|Root element එකයි සම්පූර්ණ directory list එකයි තියෙන path එකක්.
+186|File එකක් හොයන්න වෙන path එකක් එක්ක එකතු කරන්නම ඕන path එකක්.
+187q|`new File("treasure.txt")` එකෙන් කරන්නේ මොකක්ද?
+188q|File එක open කරලා memory එකට load කරනවා
+189q|File නමයි තියෙන තැනයි represent කරන object එකක් හදනවා
+190q|File එක delete කරනවා
+191q|File එකේ පළවෙනි line එක කියවනවා
+192q|`File` object එකක store වෙන්නේ නමයි තියෙන තැනයි විතරයි. File එක open කරන්නේවත් load කරන්නේවත් නෑ.
+193q|File එකක් තියෙනවද කියලා බලන method එක මොකක්ද?
+194q|`exists()` එකෙන් file එක තියෙනවද කියලා return කරනවා. අනිත් ඒවා තොරතුරු ගන්නවා නැත්නම් delete කරනවා.
+195q|Absolute path එකක් කියන්නේ මොකක්ද?
+196q|හැමතිස්සෙම root element එකයි සම්පූර්ණ directory list එකයි තියෙන path එකක්
+197q|File නම විතරක් තියෙන path එකක්
+198q|වෙන path එකක් එක්ක එකතු කරන්නම ඕන path එකක්
+199q|Binary file එකකට විතරක් තියෙන path එකක්
+200q|File එක හොයන්න ඕන හැමදේම absolute path එකක තියෙනවා.
+201q|අලුත් file එකක් හදන method එක මොකක්ද?
+202q|`createNewFile()` එකෙන් අලුත් file එකක් හදනවා. `exists()`, `getName()` වලින් බලනවා විතරයි.
+203|Java වල streams වර්ග තුනක් තියෙනවා: byte streams, character streams, buffered streams. I/O කියන්නේ source එකකින් data කියවලා destination එකකට data ලියන එක. Input එකෙන් data program එකකට කියවනවා. Output එකෙන් data program එකෙන් එළියට යවනවා. Byte streams වලින් පටන් ගමු.
+204|Byte streams පාවිච්චි කරන්නේ කවද්ද
+205|Byte streams වලින් binary data (bytes විදිහට store කරපු data) handle කරනවා. Images (`.jpg`, `.png`), audio (`.mp3`), videos (`.mp4`), PDF files, executable files වලට ගැළපෙනවා.
+206|ප්‍රධාන classes
+207|Input: `InputStream` (abstract class එකක්) සහ `FileInputStream`
+208|Output: `OutputStream` (abstract class එකක්) සහ `FileOutputStream`
+209|File එකකින් bytes කියවන එක
+210|`read()` එකෙන් එක පාරකට එක byte එකක් `int` එකක් විදිහට return කරනවා. File එකේ අන්තිමට ආවම `-1` return කරනවා. ඉවර වුණාම stream එක close කරන්න.
+217|Binary data, bytes විදිහට handle කරන stream එකක්.
+218|File එකකින් bytes කියවනවා.
+219|File එකකට bytes ලියනවා.
+220|Stream එකේ අන්තිමට ආවම `read()` return කරන value එක.
+221q|Byte streams ගැළපෙන්නේ මොන files වලටද?
+222q|Images, audio, PDF files
+223q|`.txt` files විතරයි
+224q|Java source code විතරයි
+225q|`.csv` files විතරයි
+226q|Byte streams වලින් images, audio, video, PDFs, executables වගේ binary data handle කරනවා.
+227q|File එකේ අන්තිමට ආවම `read()` return කරන්නේ මොකක්ද?
+228q|`while ((data = input.read()) != -1)` loop එක නවතින්නේ `read()` එකෙන් `-1` return වුණාම.
+229q|File එකකට bytes ලියන class එක මොකක්ද?
+230q|Byte streams වල file output class එක `FileOutputStream`.
+231q|Stream එකක් එක්ක වැඩ ඉවර වුණාම කරන්න ඕන මොකක්ද?
+232q|`close()` call කරන්න
+233q|`main()` call කරන්න
+234q|`parseInt()` call කරන්න
+235q|මොකුත් නෑ; Java වලට ඒක කවදාවත් ඕන නෑ
+236q|Example එක ඉවර වෙන්නේ stream එක close කරන `input.close();` එකෙන්.
+237|Character streams තියෙන්නේ text වලට. `.txt`, `.java`, `.csv` වගේ text files කියවන්නයි ලියන්නයි හදපු ඒවා.
+238|Character streams ඇයි
+239|Java platform එක character values store කරන්නේ Unicode conventions අනුව. Character stream I/O එකෙන් මේ internal format එක local character set එකටයි, ඒකෙන් ආපහුයි ඉබේම translate කරනවා.
+240|Input: `Reader` සහ `FileReader`
+241|Output: `Writer` සහ `FileWriter`
+242|File එකකින් characters කියවන එක
+243|මේක byte example එක වගේම තමයි, ඒත් character එකක් විදිහට print කරන්න value එක `char` වලට cast කරනවා.
+245|Text data කියවන්නයි ලියන්නයි තියෙන stream එකක්.
+247|Character values store කරන්න Java පාවිච්චි කරන convention එක.
+248|Text file එකකින් characters කියවනවා.
+249|Text file එකකට characters ලියනවා.
+250q|Text files වලටම හදපු stream වර්ගය මොකක්ද?
+253q|Character streams වලින් `.txt`, `.java`, `.csv` වගේ text data handle කරනවා.
+254q|File එකකින් characters කියවන class එක මොකක්ද?
+255q|Character streams වල file input class එක `FileReader`.
+256q|Example එකේ `(char) character` කියලා ලියන්නේ ඇයි?
+257q|`read()` return කරන්නේ `int` එකක්, ඒ නිසා character එකක් විදිහට print කරන්න cast කරනවා
+258q|File එක close කරන්න
+259q|Binary number එකකට convert කරන්න
+260q|පළවෙනි character එක මඟ අරින්න
+261q|`read()` return කරන්නේ `int` එකක්. `char` වලට cast කළාම ඇත්ත character එක print වෙනවා.
+262q|Character stream I/O එකෙන් ඉබේම කරන්නේ මොකක්ද?
+263q|File එක compress කරනවා
+264q|හිස් lines delete කරනවා
+265q|Text එක encrypt කරනවා
+266q|Java වල internal Unicode format එකයි local character set එකයි අතර translate කරනවා
+267q|Slides වල කියන්නේ internal format එක local character set එකටයි ඒකෙන් ආපහුයි ඉබේම translate කරනවා කියලා.
+268|එක පාරකට එක byte එකක්, එක character එකක් ගානේ කියවන එක හෙමින්. Buffered streams වලින් ඒක හදාගන්නවා.
+269|Buffer එකක් කරන දේ
+270|Buffered streams, buffer කියන temporary memory area එකක් පාවිච්චි කරලා performance එක වැඩි කරනවා. එක byte එක, එක character එක ගානේ කියවනවා හරි ලියනවා හරි වෙනුවට, data block එකක් එක පාර කියවනවා හරි ලියනවා හරි.
+271|Buffered classes හතර
+272|Unbuffered streams වට කරලා (wrap කරලා) තමයි ඒවා වැඩ කරන්නේ:
+273|`BufferedInputStream`, `BufferedOutputStream` වලින් buffered byte streams හැදෙනවා.
+274|`BufferedReader`, `BufferedWriter` වලින් buffered character streams හැදෙනවා.
+275|Line එකක් කියවන එක
+276|`BufferedReader` එකක `readLine()` එකෙන් සම්පූර්ණ line එකක් එක පාර කියවනවා.
+277|`new BufferedReader(...)` එකෙන් wrap කරනවා
+278|`readLine()` එකෙන් මුළු line එකක් return කරනවා
+280|Data block එකක් කියවන්න හරි ලියන්න හරි පාවිච්චි කරන temporary memory area එකක්.
+282|වෙන stream එකක් wrap කරලා buffer එකක් පාවිච්චි කරන stream එකක්.
+283|සම්පූර්ණ line එකක් කියවන `BufferedReader` method එකක්.
+284q|Buffered stream එකක් පාවිච්චි කරන්නේ ඇයි?
+285q|Data blocks කියවලා හරි ලියලා හරි performance එක වැඩි කරනවා
+286q|Binary files මිනිස්සුන්ට කියවන්න පුළුවන් කරනවා
+287q|කියෙව්වට පස්සේ file එක delete කරනවා
+288q|Text, numbers වලට convert කරනවා
+289q|Buffer එකක් නිසා stream එකට එක byte එක, එක character එක ගානේ නැතුව data block එකක් එක්ක වැඩ කරන්න පුළුවන්.
+290q|Buffered character input stream එකක් හදන class එක මොකක්ද?
+291q|Buffered character streams දෙක `BufferedReader`, `BufferedWriter`.
+292q|සම්පූර්ණ line එකක් කියවන method එක මොකක්ද?
+293q|`readLine()` එකෙන් එක පාර මුළු line එකක් කියවනවා.
+294q|PDF එකේ buffered stream classes කීයක් තියෙනවද, ඒවගෙන් කරන්නේ මොකක්ද?
+295q|එකයි; lines කියවනවා
+296q|හතරයි; unbuffered streams wrap කරනවා
+297q|දෙකයි; `File` වෙනුවට පාවිච්චි වෙනවා
+298q|තුනයි; files හදනවා
+299q|හතරක් තියෙනවා: bytes වලට දෙකයි, characters වලට දෙකයි. ඔක්කොම පාවිච්චි වෙන්නේ unbuffered streams wrap කරන්න.
+300|මේ lab එකෙන් practise කරන්නේ <a href="07-byte-streams.html">L7</a>, <a href="08-character-streams.html">L8</a>, <a href="09-buffered-streams.html">L9</a>.
+301|පහළ තියෙන හැම job එකකටම මේ chapter එකෙන් stream class එකක් තෝරන්න. ඊට පස්සේ text file එකක් line එකෙන් line එක කියවන loop එකක් සම්පූර්ණ කරන්න.
+302|Job A එකට byte streams, Job B එකට character stream එකක්, Job C එකට buffered character stream එකක්. Loop එකෙන් file එකේ හැම line එකක්ම print වෙනවා.
+303q|Job A එකට input class එකයි output class එකයි කියන්න.
+304q|Job B එකට ඔයා පාවිච්චි කරන class එක කියන්න.
+305q|Job C එකට ඔයා පාවිච්චි කරන class එක කියන්න.
+306q|හැම line එකක්ම print වෙන්න loop එක සම්පූර්ණ කරන්න. File එකේ අන්තිමට ආවම `readLine()` එකෙන් `null` return වෙනවා කියලා මතක තියාගන්න (අලුතෙන් දාපු example එකක්: slides වල `readLine()` තියෙනවා, ඒත් මේ අන්තිම value එක නෑ).
+307q|`.jpg` එකක් binary file එකක්. `.txt` file එකක් text.
+308q|`BufferedReader` එකකින් `FileReader` එකක් wrap කරනවා.
+309q|Binary files වලට byte streams, text files වලට character streams, buffered stream එකකින් `readLine()` එකයි හොඳ performance එකකුයි ලැබෙනවා.
+310|Programs වැරදෙන්නේ වෙනස් විදි වලට. Error එකක type එක දන්නවා නම් හොයන්න ඕන කොහෙද කියලා ඔයා දන්නවා.
+312|Syntax errors එන්නේ language එකේ rules කැඩුවම. Statement එක ලියලා තියෙන්නේ වැරදි format එකකට. Compiler එකට මේවා ලේසියෙන්ම අහුවෙනවා.
+314|Semantic errors එන්නේ syntax එක හරි වුණත් statements වැරදි විදිහට පාවිච්චි කළාම. Program එක compile වෙන්න පුළුවන්, ඒත් statement එකේ තේරුම වැරදියි. සමහර ඒවා compiler එකට අහුවෙනවා, අනිත් ඒවා run වෙද්දි එනවා.
+316|Logical errors එන්නේ program එක ඕන logic එක හරි specification එක හරි විදිහට වැඩ නොකරන කොට. Program එක හොඳට run වෙනවා, ඒත් වැරදි results දෙනවා. ඒවා සාමාන්‍යයෙන් හොයාගන්නේ testing, debugging වලින්.
+317|මෙතන loop එක ඇතුළේ `s` කවදාවත් වෙනස් වෙන්නේ නෑ, ඒ නිසා loop එක කවදාවත් ඉවර වෙන්නේ නෑ.
+321|language එකේ rules කඩලා
+323|statements වැරදියට පාවිච්චි කරලා
+325|specification එක පිළිපැදලා නෑ
+326|කවදාවත් ඉවර නොවෙන loop එකක්
+328|Language එකේ syntax එක පිළිපැදලා නෑ.
+330|Syntax එක හරි, ඒත් statement එකක් වැරදි විදිහට පාවිච්චි කරලා.
+332|Program එක run වෙනවා, ඒත් specification එකට අනුව නෙවෙයි.
+333q|Syntax error එකක් මොන line එකද?
+334q|කවදාවත් ඉවර නොවෙන `while (s != null) { ... }`
+335q|Semicolon එක නෑ, ඒ නිසා language rules කැඩිලා. ඒක syntax error එකක්.
+336q|Program එකක් compile වෙලා run වෙනවා, ඒත් වැරදි total එකක් print කරනවා. මේක මොන වගේ error එකක්ද?
+339q|Specification එක පිළිපැදලා නෑ, program එක run වෙනවා. ඒක testing වලින් හොයාගන්න logical error එකක්.
+340q|Semantic error එකක් මොකක්ද?
+341q|Syntax එක හරි, ඒත් `int` එකක String එකක් store කරන්න බෑ. මේක type incompatibility එකක්.
+342q|`while (s!=null){System.out.println(s);}` loop එක logical error එකක් වෙන්නේ ඇයි?
+343q|ඒකේ semicolon එකක් අඩුයි
+344q|ඒක කවදාවත් `s` වෙනස් කරන්නේ නෑ, ඒ නිසා නවතින්නේ නෑ
+345q|ඒක වැරදි type එකක් පාවිච්චි කරනවා
+346q|ඒක compile කරන්න බෑ
+347q|මේක PDF එකේ "non termination" example එක. Code එක valid, ඒත් කරන්න ඕන දේ කරන්නේ නෑ.
+348|ඒ errors ම අහුවෙන්නේ කවද්ද කියන එක අනුවත් group කරන්න පුළුවන්.
+350|Compile-time errors, program එක run වෙන්න කලින් compiler එකට අහුවෙනවා. Syntax errors, static semantic errors ඒවට අයිතියි. Examples: නැති semicolon එකක්, වැරදි data type, declare නොකරපු variables.
+352|Run-time errors එන්නේ program එක run වෙද්දි. Dynamic semantic errors, logical errors ඒවට අයිතියි. Examples: zero එකෙන් බෙදන එක, වැරදි array index එකක්, වැරදි ගණනය කිරීම්, නැති file එකක්.
+353|මේ errors හැමතිස්සෙම compiler එකට අහුවෙන්නේ නෑ. Testing, debugging ඕන.
+354|කවද්ද
+355|අයිති දේවල්
+359|නැති semicolon එකක්, වැරදි type එකක්, declare නොකරපු variable එකක්
+362|zero එකෙන් බෙදන එක, වැරදි array index එකක්, වැරදි results, නැති file එකක්
+364|Program එක run වෙන්න කලින් compiler එකට අහුවෙන error එකක්.
+366|Program එක run වෙද්දි එන error එකක්.
+367q|Compile-time errors අහුවෙන්නේ කවද්ද?
+368q|Program එක run වෙද්දි
+369q|Program එක run වෙන්න කලින්
+370q|Testing කරද්දි විතරයි
+371q|Program එක ඉවර වුණාට පස්සේ
+372q|Program එක run වෙන්න කලින් compiler එකට ඒවා අහුවෙනවා.
+373q|Run-time error එකක් මොකක්ද?
+374q|නැති semicolon එකක්
+375q|Declare නොකරපු variable එකක්
+376q|නැති file එකක් open කරන එක
+377q|වැරදි data type එකක් පාවිච්චි කරන එක
+378q|File එකක් නෑ කියලා පේන්නේ program එක run වෙද්දි විතරයි. අනිත් ඒවා compiler එකට අහුවෙනවා.
+379q|Compiler එකට සාමාන්‍යයෙන් අහුවෙන errors මොනවද?
+380q|Syntax errors සහ static semantic errors
+381q|Zero එකෙන් බෙදන එක
+382q|වැරදි ගණනය කිරීම් results
+383q|Compile-time errors වලට syntax errors, static semantic errors අයිතියි.
+384q|Run-time errors සාමාන්‍යයෙන් හොයාගන්නේ කොහොමද?
+385q|Testing සහ debugging වලින්
+386q|Compiler එකෙන් විතරයි
+387q|Variables වල නම් වෙනස් කරලා
+388q|Program එක close කරලා
+389q|Compiler එකට හැමතිස්සෙම ඒවා අහුවෙන්නේ නෑ, ඒ නිසා testing, debugging ඕන.
+390|Run time එකේ එන error එකක් ඔයා handle කළේ නැත්නම් program එක නවතිනවා. Java එහෙම errors exceptions විදිහට පෙන්නනවා.
+391|Handle නොකළොත් මොකද වෙන්නේ
+392|මේ program එක `"OK"` කියන text එක number එකකට parse කරන්න හදනවා.
+393|ඒක error message එකක් දීලා නවතිනවා, `println` line එක කවදාවත් run වෙන්නේ නෑ:
+394|පළවෙනි line එකේ exception එකේ නමයි හේතුවයි තියෙනවා. අන්තිම line එකෙන් ඔයාගේ code එකේ කොහෙද වුණේ කියලා පෙන්නනවා (`TestException.java:3`).
+395|try-catch එකෙන් handle කරන්න
+396|Risk එකක් තියෙන code එක `try` block එකකට දාන්න. Handle කරන code එක ඒ exception type එකට අදාළ `catch` block එකකට දාන්න.
+397|Output: `Invalid number.`, ඊට පස්සේ `Program continues...`. Program එක නවතින්නේ නෑ.
+398|තව example එකක්
+399|Error එක ආපු ගමන් Java `catch` block එකට පනිනවා. `println(number)` line එක මඟ අරිනවා.
+400|කොටස් ටික
+401|try-block: ඊට පස්සේ එන catch clauses වල පාලනය යටතේ run වෙන statements.
+402|catch-block: try-block එකේ statement එකකින් ඒ catch clause එකේ type එකේ exception එකක් throw වුණොත් run වෙන statements.
+403|`try` run වෙනවා
+404|exception එකක් එනවා
+405|ගැළපෙන `catch` එකට පනිනවා
+406|program එක block එකට පස්සේ දිගටම යනවා
+408|Program එක run වෙද්දි එන error එකක්.
+410|Exception එකක් එන්න පුළුවන් code එක.
+412|දීපු type එකේ exception එකක් handle කරන code එක.
+413|String එකක් number එකකට parse කරන්න බැරි වුණාම throw වෙනවා.
+414|මෙතන throw වෙන්නේ zero එකෙන් බෙදපු නිසා.
+415q|`Integer.parseInt("ABC")` එකෙන් වෙන්නේ මොකක්ද?
+416q|Compile-time error එකක්
+417q|Run time එකේදී `NumberFormatException` එකක්
+418q|`0` කියන value එක
+419q|Text එක number එකක් නෙවෙයි, ඒ නිසා run වෙද්දි program එක `NumberFormatException` throw කරනවා.
+420q|`try { int n = 10 / 0; System.out.println(n); } catch (ArithmeticException e) {...}` එකේ `println` එකට මොකද වෙන්නේ?
+421q|`0` print වෙනවා
+422q|`10` print වෙනවා
+423q|Exception එක catch block එකට පනින නිසා ඒක මඟ අරිනවා
+424q|දෙපාරක් run වෙනවා
+425q|Exception එක ආවම Java try-block එකෙන් එළියට ගිහින් ගැළපෙන catch block එක run කරනවා.
+426q|Exception එකක් එන්න පුළුවන් code එක දාන්නේ කොහෙටද?
+427q|`catch` block එකට
+428q|`try` block එකට
+429q|Method නමට
+430q|Comment එකකට
+431q|Try-block එකේ risk එකක් තියෙන statements. Catch-block එකේ handle කරන code එක.
+432q|`"ABC"` example එකේ, catch block එක ඉවර වුණාට පස්සේ print වෙන්නේ මොකක්ද?
+433q|මොකුත් නෑ; program එක ඉවරයි
+434q|Stack trace එකක්
+435q|ආයෙ `Invalid number.`
+436q|Exception එක handle වුණා, ඒ නිසා try-catch එකට පස්සේ තියෙන statement එකත් run වෙනවා.
+437|Exceptions කියන්නේ classes, ඒවා family tree එකක් හදනවා. Tree එක දන්නවා නම් `catch` එකකට හරි type එක තෝරගන්න ලේසියි.
+438|Tree එක
+439|Exceptions ඔක්කොම එන්නේ `Throwable` එකෙන්. ඒකේ branches දෙකක් තියෙනවා:
+440|`Error` (උදාහරණයක් විදිහට `VirtualMachineError`, ඒකේ child එක `OutOfMemoryError`)
+441|`Exception`, ඒක `IOException` (child එක `FileNotFoundException`) සහ `RuntimeException` (`NullPointerException`, `ArrayIndexOutOfBoundsException`, `NumberFormatException` වගේ children) කියලා බෙදෙනවා
+442|නිතරම එන exceptions
+443|(Slide diagram එකේ එක නමක් `ArrayIndexOutOfBoundException` කියලා තියෙනවා. හරි class නම list slide එකේ තියෙන විදිහට `ArrayIndexOutOfBoundsException`.)
+445|Throw කරන්න පුළුවන් හැමදේකම උඩම class එක.
+446|`OutOfMemoryError` වගේ බරපතල ප්‍රශ්න වලට තියෙන branch එක.
+447|Program එකකට handle කරන්න පුළුවන් ප්‍රශ්න වලට තියෙන branch එක.
+448|Input/output ප්‍රශ්නයක්; `FileNotFoundException` එකේ parent.
+449|`NullPointerException`, `ArrayIndexOutOfBoundsException`, `NumberFormatException` වල parent.
+450q|Exception tree එකේ උඩම තියෙන class එක මොකක්ද?
+451q|Root එක `Throwable`. ඒකේ branches දෙක `Error`, `Exception`.
+452q|`IOException` එකේ child exception එක මොකක්ද?
+453q|Diagram එකේ `FileNotFoundException` තියෙන්නේ `IOException` යටතේ.
+454q|`NumberFormatException` අයිති වෙන්නේ මොන class එක යටතටද?
+455q|ඒක `NullPointerException`, `ArrayIndexOutOfBoundsException` එක්ක `RuntimeException` එකේ children ගෙන් එකක්.
+456q|`OutOfMemoryError` අයිති මොන branch එකටද?
+457q|ඒක එන්නේ `Error` යටතේ තියෙන `VirtualMachineError` එකෙන්.
+458|එක code කෑල්ලක් විදි කීපයකට fail වෙන්න පුළුවන්. `catch` blocks කීපයක් දාන්න පුළුවන්, හැමතිස්සෙම run වෙන්නම ඕන code එකට `finally` block එකකුත් දාන්න පුළුවන්.
+459|සම්පූර්ණ form එක
+460|එක එක block එක කරන දේ
+461|try-block: catch clauses වල පාලනය යටතේ run වෙන statements.
+462|catch-block: try-block එකෙන් ඒ clause එකේ type එකේ exception එකක් throw වුණොත් run වෙන statements.
+463|finally-block: හැමතිස්සෙම run වෙන statements. Try-block එක exceptions නැතුව ඉවර වුණත්, catch-block එකක් run වුණත් දෙවතාවෙම run වෙනවා.
+464|(Variable names වලට කලින් තියෙන space එක නැති වෙලා, slide එකේ `IOExceptione1`, `NumberFormatExceptione2` කියලා print වෙලා තියෙනවා. මෙතන ඒවා `IOException e1`, `NumberFormatException e2` කියලා හදලා තියෙන්නේ. `br` කියන්නේ throw slide එකේ වගේ `BufferedReader` එකක්.)
+465|`readLine()` එකට I/O ප්‍රශ්නයක් ආවොත් පළවෙනි catch එක run වෙනවා. Text එක number එකක් නෙවෙයි නම් දෙවෙනි catch එක run වෙනවා. මොනවා වුණත් අන්තිමට `Block executed.` print වෙනවා.
+467|(exception? ඔව්: ගැළපෙන catch / නෑ: skip)
+468|finally හැමතිස්සෙම run වෙනවා
+470|Catch blocks කීපයක්, එක exception type එකකට එක ගානේ.
+471|Exception එකක් ආවත් නාවත් හැමතිස්සෙම run වෙන block එකක්.
+472q|`finally` block එකක් run වෙන්නේ කවද්ද?
+473q|Exception එකක් ආවම විතරයි
+474q|Exception එකක් නාවම විතරයි
+475q|හැමතිස්සෙම
+476q|සාමාන්‍ය try-block එකකට පස්සෙත්, exception එකක් handle කරපු catch-block එකකට පස්සෙත් ඒක run වෙනවා.
+477q|Example එකේ, user `abc` type කළොත් run වෙන catch එක මොකක්ද?
+478q|`NumberFormatException` catch එක
+479q|`IOException` catch එක
+480q|Catches දෙකම
+481q|දෙකෙන් එකක්වත් නෑ
+482q|`abc` integer එකක් නෙවෙයි, ඒ නිසා `parseInt` එකෙන් `NumberFormatException` throw වෙනවා.
+483q|`catch` blocks දෙකක් ලියන්නේ ඇයි?
+484q|Code එක දෙපාරක් run කරන්න
+485q|වෙනස් exception types වෙනස් විදි වලට handle කරන්න
+486q|Try-block එක මඟ අරින්න
+487q|`finally` පාවිච්චි නොකර ඉන්න
+488q|එක catch clause එකකින් එක exception type එකක් handle කරනවා.
+489q|Example එකේ exception එකක් ආවේ නැත්නම් print වෙන්නේ මොකක්ද?
+490q|`An IO error occurred.` විතරයි
+491q|කියවපු number එක විතරයි
+492q|කියවපු number එක, ඊට පස්සේ `Block executed.`
+493q|Try-block එකෙන් number එක print වෙනවා, catches දෙකම මඟ අරිනවා, `finally` එක එහෙමත් run වෙනවා.
+494|Exception එකක් handle කරන්න ක්‍රම දෙකක් තියෙනවා. ඒක ආපු තැනම `try-catch` එකෙන් handle කරන්න පුළුවන්. නැත්නම් `throws` keyword එකෙන් වෙන method එකකට pass (propagate) කරන්න පුළුවන්.
+495|Method header එකේ declare කරන්න
+496|තමන් call කරන methods වලින් එන exceptions වලට, ඕනම Java method එකකට `throws` clause එක පාවිච්චි කරන්න පුළුවන්. `throws` clause එක දාන්නේ method definition එකේ header එකට.
+497|උඩට pass කරලා, පස්සේ catch කරන්න
+498|මෙතන `readFile` එක error එක catch කරන්නේ නෑ. ඒක `throws FileNotFoundException` declare කරනවා. ඒක handle කරන්නේ caller වෙන `main`.
+499|`data.txt` නැත්නම්, `readFile` එක exception එක `main` එකට pass කරනවා, `main` එකෙන් `File not found.` print කරනවා.
+500|`readFile()` fail වෙනවා
+501|`throws` එකෙන් exception එක උඩට යනවා
+502|`main` එකෙන් catch කරනවා
+503|Exceptions caller ට pass කරන, method header එකේ තියෙන clause එකක්.
+505|Exception එකක් මෙතන handle නොකර වෙන method එකකට pass කරන එක.
+506q|`throws` එකෙන් කරන්නේ මොකක්ද?
+507q|අලුත් exception එකක් හදනවා
+508q|Exception එකක් catch කරනවා
+509q|Exception එක, call කරපු method එකට pass කරනවා
+510q|File එකක් close කරනවා
+511q|`throws` එකෙන් exception එක මේ method එක call කරපු method එකට propagate වෙනවා.
+512q|`throws` clause එක ලියන්නේ කොහෙද?
+513q|Method definition එකේ header එකේ
+514q|Catch block එක ඇතුළේ
+515q|අන්තිම `}` එකට පස්සේ
+516q|Import line එකේ
+517q|Slide එකේ කියන්නේ ඒක method definition එකේ header එකට දානවා කියලා.
+518q|`readFile` example එකේ `FileNotFoundException` handle කරන්නේ කවුද?
+520q|`readFile` එකෙන් exception එක declare කරනවා විතරයි. `main` එකෙන් ඒක try-catch එකකින් catch කරනවා.
+521q|Exception එකක් handle කරන ක්‍රම දෙක මොනවද?
+522q|Compile කරනවා නැත්නම් run කරනවා
+523q|ගණන් නොගෙන ඉන්නවා නැත්නම් delete කරනවා
+524q|Parse කරනවා නැත්නම් buffer කරනවා
+525q|ආපු තැනම handle කරනවා, නැත්නම් `throws` එකෙන් propagate කරනවා
+526q|PDF එකේ දීලා තියෙන ක්‍රම දෙක මේවා තමයි.
+527|සමහර වෙලාවට code එක valid, ඒත් data එකෙන් ඔයාගේ program එකේ rule එකක් කැඩෙනවා, අඩු වැඩි age එකක් වගේ. `throw` එකෙන් ඔයාටම exception එකක් raise කරන්න පුළුවන්.
+528|throw statement එක
+529|`throw` එකෙන් තෝරපු තැනක exception එකක් raise කරනවා. මේ example එකේ, 10 ඉඳන් 30 ට එළියේ number එකකින් `MyException` එකක් raise වෙනවා. Method එකේ `throws` එකේ ඒක දාන්නම ඕන.
+530|(Slide එකේ `MyException` class එක පෙන්නන්නේ නෑ. ඊළඟ section එකේ class එක වගේ ඒක define කරන්න ඕන.)
+531|ඔයාගේම exception class එකක් හදන්න
+532|තමන්ගේම exception class එකක් `Exception` extend කරලා, message එක `super` එකට pass කරනවා.
+533|ඒක පාවිච්චි කරන්න
+534|Output: `Age is not enough for voting`, ඊට පස්සේ `Program continues...`. `e.getMessage()` එකෙන් ඔයා exception එකට දීපු text එක return වෙනවා.
+535|Exception object එකක් raise කරන statement එකක්.
+537|ඔයාගේම rule එකකට `Exception` extend කරන class එකක්.
+538|Exception එකේ store කරපු message එක return කරනවා.
+539q|`throw new AgeException("...")` එකෙන් කරන්නේ මොකක්ද?
+540q|Header එකේ exception එකක් declare කරනවා
+541q|ඒ තැනදී exception එකක් raise කරනවා
+542q|Exception class එක delete කරනවා
+543q|`throw` එකෙන් exception object එක හදලා raise කරනවා.
+544q|ඔයාගේම exception class එකක් හදන්නේ කොහොමද?
+545q|`Exception` extend කරලා `super(message)` call කරලා
+546q|`File` extend කරලා
+547q|`new Exception()` විතරක් පාවිච්චි කරලා
+548q|`main` ඇතුළේ ලියලා
+549q|`AgeException extends Exception`, `super(message)` එකෙන් message එක parent එකට pass කරනවා.
+550q|`age = 15` නම් `VoteCheck` එකෙන් මුලින්ම print වෙන්නේ මොකක්ද?
+551q|`15 < 18`, ඒ නිසා exception එක throw වෙලා catch block එකෙන් `e.getMessage()` print කරනවා.
+552q|`throw` එකයි `throws` එකයි අතර වෙනස මොකක්ද?
+553q|වෙනසක් නෑ; දෙකම එකයි
+554q|`throw` තියෙන්නේ method header එකේ; `throws` එකෙන් exception එකක් raise කරනවා
+555q|`throw` එකෙන් exception එකක් raise කරනවා; `throws` තියෙන්නේ method header එකේ
+556q|`throw` එකෙන් files close කරනවා; `throws` එකෙන් files open කරනවා
+557q|`throw` කියන්නේ exception එකක් raise කරන statement එකක්. `throws` කියන්නේ exceptions caller ට යන්න දෙන header clause එකක්.
+558|මේ lab එකෙන් practise කරන්නේ <a href="13-try-and-catch.html">L13</a>, <a href="15-many-catches-and-finally.html">L15</a>, <a href="17-throw-your-own-exception.html">L17</a>.
+559|ඔයා command line එකෙන් number එකක් කියවලා, number එකක් නොවෙන text handle කරලා, 1 ඉඳන් 100 ට එළියේ numbers ඔයාගේම exception එකකින් reject කරනවා.
+560|`java Check 50` එකෙන් `Valid`, ඊට පස්සේ `Done` print වෙනවා.
+561|`java Check abc` එකෙන් `Not a number`, ඊට පස්සේ `Done` print වෙනවා.
+562|`java Check 500` එකෙන් `Out of range`, ඊට පස්සේ `Done` print වෙනවා.
+563q|`RangeException` එක `Exception` extend කරලා message එක `super` එකට pass කරන විදිහට සම්පූර්ණ කරන්න.
+564q|Parse එකයි range check එකයි `try` block එකකට දාන්න. `value` එක 1 ට අඩු නම් හරි 100 ට වැඩි නම් හරි `new RangeException("Out of range")` throw කරන්න.
+565q|`Not a number` print කරන `NumberFormatException` වලට `catch` එකක් දාන්න.
+566q|`e.getMessage()` print කරන `RangeException` වලට `catch` එකක් දාන්න.
+567q|`Done` print කරන `finally` block එකක් දාන්න.
+568q|Parse line එක තියෙන්න ඕන `try` ඇතුළේ, මොකද `NumberFormatException` එන්නේ එතනින්.
+569q|Slide example එකේ වගේ `if (value < 1 || value > 100)` පාවිච්චි කරන්න.
+570q|`parseInt` එකෙන් `NumberFormatException` එකක් throw වෙන්න පුළුවන්. `if` එකෙන් අපේම `RangeException` එක throw වෙනවා. එකින් එකට වෙනම `catch` එකක් තියෙනවා, `finally` එකෙන් හැමතිස්සෙම `Done` print වෙනවා. (අලුතෙන් දාපු example එකක්: මේ solution එක slide අදහස් වලින් හදපු එකක්.)
+571|මේ chapter එකේ අන්තිම කොටස text ගැන. දිග string එකක් ඇතුළේ phone number එකක්, ID එකක්, වචනෙක හැඩයක් හොයාගන්නේ කොහොමද? ඔයා ඒක pattern එකකින් විස්තර කරනවා.
+573|Pattern matching කියන්නේ string එකක් ඇතුළේ නිශ්චිත text patterns හොයන process එක. Regular Expression (Regex) එකක් කියන්නේ search pattern එකක් විස්තර කරන special characters පෙළක්.
+574|Regex ආවේ කොහෙන්ද, පාවිච්චි වෙන්නේ කොහෙද
+575|Perl කියන්නේ text එක්ක වැඩ කරන්න ගොඩක් ප්‍රසිද්ධ server-side language එකක්, regular expressions ඒකේම තියෙනවා. Java 1.4 ඉඳන් `java.util.regex` package එකෙන් Java වලටත් regex support තියෙනවා. Java වල regex syntax එක Perl වල එකට ගොඩක් සමානයි.
+576|Regular expressions ගොඩක් පාවිච්චි වෙන්නේ automatic web page generation, input validation, text searching, data extraction වලට.
+577|Regex එක්ක ඉවසීමෙන් ඉන්න
+578|මුලදී regular expressions පාවිච්චි කරන එක ලේසි නෑ:
+579|ඒකේ තියෙන්නේ වචන නෙවෙයි, punctuation ගොඩක්.
+580|වෙන වෙනම කෑලි අමාරු නෑ, ඒත් ඒවා හරියට එකතු කරන්න practice ඕන.
+581|Regular expressions කියන්නේ Java වලට වඩා වෙනස්, අලුත් විදිහකට හිතන්න ඕන පොඩි programming language එකක්.
+582|Java වල regular expression එකක් කෙලින්ම පාවිච්චි කරන්න බෑ. මුලින්ම `Pattern` එකකුයි `Matcher` එකකුයි හදන්න ඕන.
+583|Regex = text විස්තර කරන පොඩි language එකක්. Java වල: මුලින් Pattern, ඊට පස්සේ Matcher.
+584|String එකක් ඇතුළේ නිශ්චිත text patterns හොයන එක.
+586|Search pattern එකක් විස්තර කරන special characters පෙළක්.
+587|Regex support දෙන Java package එක (Java 1.4 ඉඳන්).
+588q|Regular expression එකක් කියන්නේ මොකක්ද?
+589q|Search pattern එකක් විස්තර කරන characters පෙළක්
+590q|Files open කරන ක්‍රමයක්
+591q|Java loop එකක්
+592q|Regex එකක් කියන්නේ search pattern එකක් විස්තර කරන special characters පෙළක්.
+593q|Java වල regex support දෙන package එක මොකක්ද?
+594q|Java 1.4 ඉඳන් regex support තියෙන්නේ `java.util.regex` එකේ.
+595q|Regex නිතරම පාවිච්චි වෙන්නේ මොකටද?
+596q|Java code compile කරන්න
+597q|Input validation සහ data extraction වලට
+598q|Graphics අඳින්න
+599q|Files close කරන්න
+600q|Slides වල කියන්නේ input validation, text searching, data extraction, web page generation.
+601q|Java වල regex එකක් පාවිච්චි කරන්න කලින් හදන්නම ඕන මොනවද?
+602q|`File` එකකුයි `Scanner` එකකුයි
+603q|`Pattern` එකකුයි `Matcher` එකකුයි
+604q|`BufferedReader` එකක් විතරයි
+605q|Java වල regular expression එකක් කෙලින්ම පාවිච්චි කරන්න බෑ. මුලින්ම Patterns එක්ක Matchers හදනවා.
+606|Regex වැඩ වලට Java classes දෙකක් පාවිච්චි කරනවා: `Pattern`, `Matcher`. දෙකම තියෙන්නේ `java.util.regex` එකේ.
+607|Pattern එකක් හදලා, ඊට පස්සේ matcher එකක්
+608|මුලින්ම pattern එක compile කරන්න. ඊට පස්සේ pattern එකට message එකක් යවලා, නිශ්චිත text කෑල්ලකට matcher එකක් හදන්න.
+609|`Pattern` එකටවත් `Matcher` එකටවත් public constructor එකක් නෑ. ඒවා හදන්නේ `Pattern` class එකේ methods වලින්. Matcher එකේ pattern එකයි, ඒක apply කරන text එකයි දෙකම තියෙනවා.
+611|Pattern එක මුළු text string එකටම match වෙනවා නම් `m.matches()` true.
+612|Pattern එක text එකේ මුලටම match වෙනවා නම් `m.lookingAt()` true.
+613|Pattern එක text එකේ ඕනම කොටසකට match වෙනවා නම් `m.find()` true.
+614|Match එකක් හරි ගියාම, `m.start()` එකෙන් match වුණු පළවෙනි character එකේ index එක return වෙනවා.
+615|Match එකක් හරි ගියාම, `m.end()` එකෙන් match වුණු අන්තිම character එකේ index එකට එකක් එකතු කරලා return වෙනවා.
+616|Match එකක් try කළේ නැත්නම් හරි fail වුණා නම් හරි, `m.start()`, `m.end()` වලින් `IllegalStateException` එකක් throw වෙනවා.
+617|`[a-z]+` කියන්නේ lowercase letters එකක් හරි වැඩි ගානක් හරි. Loop එක යන හැම පාරම `find()` ආයෙ run වෙලා ඊළඟ match එක හොයනවා. Capital `N` එක match වෙන්නේ නෑ, ඒ නිසා output එක `ow*is*the*time*`.
+619|TRUE RETURN වෙන්නේ
+620|pattern එක මුළු text එකටම match නම්
+621|pattern එක මුලටම match නම්
+622|pattern එක ඕනම කොටසකට match නම්
+623|`Pattern.compile(...)` එකෙන් හදපු, compile කරපු regex එකක්.
+624|නිශ්චිත text එකකට pattern එකක් apply කරන object එකක්.
+625|Text එකේ ඕනම තැනක ඊළඟ match එක හොයනවා.
+626|මුළු text එකම match වුණොත් විතරයි true.
+627|Text එකේ මුල match වුණොත් true.
+628q|`Pattern` එකක් හදන්නේ කොහොමද?
+629q|`Pattern` එකට public constructor එකක් නෑ. `Pattern.compile` පාවිච්චි කරනවා.
+630q|Pattern එක text එකේ ඕනම කොටසකට match නම් true වෙන method එක මොකක්ද?
+631q|`find()` එකෙන් ඕනම තැනක match එකක් හොයනවා. `matches()` එකට මුළු text එකම ඕන, `lookingAt()` එකට මුල ඕන.
+632q|Match එකක් හරි ගියාම `m.end()` return කරන්නේ මොකක්ද?
+633q|Match වුණු පළවෙනි character එකේ index එක
+634q|Match වුණු අන්තිම character එකේ index එකට එකක් එකතු කරලා
+635q|Text එකේ length එක
+636q|Match වුණු String එක
+637q|`end()` කියන්නේ match වුණු අන්තිම character එකට එකක් එහා. `substring(m.start(), m.end())` එකෙන් match එක එන්නේ ඒ නිසා.
+638q|හරි ගිය match එකකට කලින් `m.start()` call කළොත් මොකද වෙන්නේ?
+639q|`0` return වෙනවා
+640q|`-1` return වෙනවා
+641q|`IllegalStateException` throw වෙනවා
+642q|`null` return වෙනවා
+643q|Match එකක් try කළේ නැත්නම් හරි fail වුණා නම් හරි, `start()`, `end()` වලින් `IllegalStateException` එකක් throw වෙනවා.
+644|Regex එකක් හැදෙන්නේ පොඩි කෑලි කීපයකින්. ඒ කෑලි ඉගෙනගත්තොත් patterns වැඩි හරියක් කියවන්න පුළුවන්.
+645|මූලික patterns
+646|(Slide එකේ අන්තිම row එකේ example එක `cat|dog` කියලා තියෙනවා. ඒක `|` "or" form එකට example එකක්.)
+648|නිතර පාවිච්චි වෙන character sets වලට තියෙන shortcuts මේවා.
+649|Java strings වල backslash එක
+650|Java String එකක් ඇතුළේ backslash එකක් දෙපාරක් ලියනවා. ඒ නිසා `\w` regex එක ලියන්නේ `"\\w"` කියලා.
+651|`m.group()` එකෙන් match වුණු text එක return වෙනවා. `\w` එක පාරකට එක word character එකකට match වෙනවා. හැම අකුරකටම, digit එකකටම, `_` එකටත් match වෙනවා, ඒත් space එකට හරි `@` එකට හරි නෑ. Output: `J a v a _ 1 7 2 0 2 6 `.
+654|හරියටම ඒ පෙළම
+655|a, b, c වලින් එකක්
+656|a, b, c හැර ඕනම එකක්
+657|ඕනම lowercase letter එකක්
+658|ඕනම letter එකක් හරි digit එකක් හරි
+659|Letters එකක් හරි වැඩි ගානක් හරි, ඊට පස්සේ එක digit එකක්
+660|abc නැත්නම් xyz
+661|Newline හැර ඕනම තනි character එකක්
+662|එක digit එකක්, `[0-9]` වගේම
+663|Digit නොවෙන එකක්, `[^0-9]` වගේම
+664|එක whitespace character එකක්
+665|Whitespace නොවෙන එක character එකක්
+666|එක word character එකක් (letter, digit, _)
+667|Word character නොවෙන එකක්
+669|`[a-z]` වගේ, `[]` ඇතුළේ තියෙන characters set එකක්.
+670|ලියලා තියෙන ඒවා හැර ඕනම character එකක්.
+671|Digit / whitespace / word character එකකට shortcut එක.
+672|Newline හැර ඕනම තනි character එකක්.
+673q|`[^abc]` match වෙන්නේ මොකටද?
+674q|a, b, c වලට විතරයි
+675q|`^abc` කියන text එකට
+676q|a, b, c හැර ඕනම character එකකට
+677q|ඕනම digit එකකට
+678q|`[]` ඇතුළේ මුලින්ම `^` තිබ්බොත් තේරුම "මේවා නෙවෙයි" කියන එක.
+679q|`\d` match වෙන්නේ මොකටද?
+680q|එක digit එකකට
+681q|එක letter එකකට
+682q|ඕනම character එකකට
+683q|`\d` කියන්නේ `[0-9]` වගේම තමයි.
+684q|Java String එකක `\w` regex එක ලියන්නේ කොහොමද?
+685q|Slide එකේ `Pattern.compile("\\w")` වල වගේ, Java string එකක backslash එක දෙපාරක් දාන්න ඕන.
+686q|`"Java_17 @2026"` වල `\w` match වෙන්නේ මොන characters වලටද?
+687q|Digits වලට විතරයි
+688q|Space එකයි `@` එකයි ඇතුළුව හැමදේටම
+689q|Letters, digits, `_` වලට, ඒත් space එකට හරි `@` එකට හරි නෑ
+690q|Word character එකක් කියන්නේ letter එකක්, digit එකක් නැත්නම් `_`.
+691|මෙතෙක් හැම කෑල්ලක්ම match වුණේ එක character එකකට. Pattern එකක් කී පාරක් එන්න ඕනද කියලා කියන්නේ quantifiers වලින්.
+692|Greedy quantifiers
+693|`X` කියන්නේ ඕනම regex pattern එකක් කියලා හිතමු.
+694|ඔක්කොම run කරලා බලමු
+695|මේ program එක හැම pattern එකක්ම එකම text එකට try කරනවා.
+696|උදාහරණයක් විදිහට `colou?r` එකෙන් `color`, `colour` දෙකම හොයාගන්නවා. `\d{4}` එකෙන් `1234` එකයි, `12345` ඇතුළේ තව `1234` එකකුයි හොයාගන්නවා. `a*` එකට characters එකක්වත් නැතුවත් match වෙන්න පුළුවන්, ඒ නිසා ඒකෙන් හිස් matches ත් එනවා. (අලුතෙන් දාපු example එකක්: output එක කියවන විදිහ)
+698|MATCH වෙන්නේ
+699|0 පාරක් හරි 1 පාරක් හරි
+701|0 හරි වැඩි ගානක් හරි
+703|1 හරි වැඩි ගානක් හරි
+705|හරියටම n පාරක්
+706|n පාරක් හරි වැඩි ගානක් හරි
+707|n ඉඳන් m පාරක් අතර
+709|Pattern එකක් කී පාරක් එන්න ඕනද කියලා කියන symbol එකක්.
+710|0 පාරක් හරි 1 පාරක් හරි.
+711|0 හරි වැඩි ගානක් හරි.
+712|1 හරි වැඩි ගානක් හරි.
+713|n ඉඳන් m පාරක් අතර.
+714q|`color`, `colour` දෙකටම match වෙන pattern එක මොකක්ද?
+715q|`colou*r` විතරයි
+716q|`u?` කියන්නේ `u` එකක් නැතුව හරි එකක් හරි.
+717q|`a*` එකයි `a+` එකයි අතර වෙනස මොකක්ද?
+718q|`a*` එකට අඩුම ගානේ `a` එකක්වත් ඕන; `a+` එකට එකක්වත් නැති වුණත් කමක් නෑ
+719q|වෙනසක් නෑ
+720q|`a*` එකට `a` එකක්වත් නැති වුණත් කමක් නෑ; `a+` එකට අඩුම ගානේ එකක්වත් ඕන
+721q|`a+` එක හරියටම දෙකකට match වෙනවා
+722q|`*` කියන්නේ 0 හරි වැඩි ගානක්. `+` කියන්නේ 1 හරි වැඩි ගානක්.
+723q|`\d{4}` match වෙන්නේ මොකටද?
+724q|හරියටම digits හතරකට
+725q|Digits හතරකට හරි වැඩි ගානකට හරි
+726q|Digits එකේ ඉඳන් හතරට
+727q|`d4` කියන text එකට
+728q|`{n}` කියන්නේ හරියටම n පාරක්.
+729q|`12`, `123`, `1234` තුනටම match වෙන pattern එක මොකක්ද?
+730q|`{2,4}` කියන්නේ 2 ඉඳන් 4 පාරක් අතර.
+731|මේ lab එකෙන් practise කරන්නේ <a href="20-pattern-and-matcher.html">L20</a>, <a href="21-regex-building-blocks.html">L21</a>, <a href="22-quantifiers.html">L22</a>.
+732|හැම job එකකටම regex එකක් ලියලා, `Pattern`, `Matcher` එක්ක Java program එකක test කරන්න.
+733|Pattern 1 එකෙන් `0771234567` හොයාගන්නවා.
+734|Pattern 2 එකෙන් `AB12` එකයි `xy7` එකයි හොයාගන්නවා.
+735|Pattern 3 එකෙන් `077`, `123`, `456` (දිග digit පෙළවල් කෑලි කරනවා), `011`, `234`, `99`, `12` වගේ ඒවා හොයාගන්නවා.
+736q|Pattern 1: හරියටම digits 10 ක පෙළකට match කරන්න.
+737q|Pattern 2: `AB12`, `xy7` වගේ, letters වලට පස්සේ digits එන ඒවට match කරන්න. `[A-Za-z]`, `[0-9]` පාවිච්චි කරන්න.
+738q|Pattern 3: digits 2 ඉඳන් 3 ක ඕනම පෙළකට match කරන්න.
+739q|Java වල, හැම `m.group()` එකක්ම print කරන `testPattern(String pattern, String text)` helper එකක් ලියන්න. හැම backslash එකක්ම දෙපාරක් දාන්න මතක තියාගන්න.
+740q|`{n}` කියන්නේ හරියටම n පාරක්. `{n,m}` කියන්නේ n ඉඳන් m අතර.
+741q|Pattern 2 එකට, හැම class එකකටම පස්සේ `+` දාන්න.
+742q|`\d{10}` කියන්නේ හරියටම digits දහයක්. `[A-Za-z]+[0-9]+` කියන්නේ letters, ඊට පස්සේ digits. `\d{2,3}` එක digits උපරිම තුන ගානේ ගන්නවා, ඒ නිසා දිග පෙළවල් matches කීපයකට කැඩෙනවා. (අලුතෙන් දාපු example එකක්: මේ lab එක slide අදහස් වලින් හදපු අලුත් එකක්.)
+743|ගොඩක් වෙලාවට ඔයාට මුළු match එකම ඕන නෑ. ඕන වෙන්නේ ඒකේ කෑලි, ID එකක් ඇතුළේ තියෙන letters එක්ක number එක වගේ. Capturing groups වලින් ඒක කරනවා.
+745|Match වුණු text එක ගන්න `Matcher` class එකේ `group()` methods තියෙනවා.
+746|`m.group()` එකෙන් මුළු pattern එකටම match වුණු String එක return වෙනවා. ඒක `m.group(0)` වගේම තමයි. හිස් string එකක් වෙන්නත් පුළුවන්.
+747|`m.group(n)` එකෙන් capturing group `n` එකට match වුණු String එක return වෙනවා. හිස් string එකක් වෙන්නත් පුළුවන්. මුළු pattern එක match වුණත් මේ group එක මොකටවත් match වුණේ නැත්නම් `null`.
+748|`m` match වුණේ නැත්නම් හරි try කළේ නැත්නම් හරි, මේ methods වලින් `IllegalStateException` එකක් throw වෙනවා.
+749|Output: `group(): Java2026` සහ `group(0): Java2026`.
+750|Parentheses වලින් groups හදන්න
+751|Group එකක් හදන්න pattern එකේ කොටසක් `( )` ඇතුළට දාන්න. Groups වලට අංක දෙන්නේ opening parenthesis එක අනුව වමේ ඉඳන් දකුණට, 1 න් පටන් අරගෙන.
+752|Slide එකේ output එකේ අන්තිම groups දෙක `CE`, `123` කියලා පෙන්නනවා. Group 3 එකේ greedy `\w+` එක සාමාන්‍යයෙන් පුළුවන් තරම් ගන්නවා, ඒ නිසා ඇත්ත Java output එක වෙනස් වෙන්න පුළුවන්. `\d` ගන්න දේවල් `\w` එකටත් match වෙන නිසා group 3 එක `CE12` ගන්නවා, group 4 එක `3` ගන්නවා. Slide output එක අදහස විදිහට ගන්න, ඔයාගේ output එක run කරලා බලන්න (අලුතෙන් දාපු සටහනක්).
+753|<span class="tok"><b>Student</b><small>group 1</small></span> <span class="tok"><b>ID</b><small>group 2</small></span> <span class="tok"><b>CE</b><small>group 3</small></span> <span class="tok"><b>123</b><small>group 4</small></span> <span class="tok hl"><b>Student ID: CE123</b><small>group 0 (මුළු match එකම)</small></span>
+754|Slide output එක පෙන්නලා තියෙන්නේ අදහස විදිහට. ඇත්ත groups බලන්න code එක run කරන්න.
+756|Match වුණු text එක ආපහු ගන්න පුළුවන්, `( )` ඇතුළේ තියෙන pattern එකේ කොටසක්.
+757|මුළු pattern එකටම match වුණු text එක.
+758|Group අංක n එකට match වුණු text එක.
+759q|`m.group()` return කරන්නේ මොකක්ද?
+760q|මුළු pattern එකටම match වුණු text එක
+761q|Match එකේ index එක
+762q|පළවෙනි group එක විතරයි
+763q|Pattern එක
+764q|`group()` කියන්නේ `group(0)` වගේම: මුළු match එකම.
+765q|`"Hello World"` එකට `(\\w+) (\\w+)` pattern එක දැම්මම `m.group(1)` මොකක්ද?
+766q|Group 1 කියන්නේ පළවෙනි parentheses ජෝඩුව, ඒක `Hello` වලට match වෙනවා.
+767q|Match එකකට කලින් `m.group()` call කළොත් මොකද වෙන්නේ?
+768q|හිස් string එකක් return වෙනවා
+769q|Matcher එක match වුණේ නැත්නම් හරි try කළේ නැත්නම් හරි, group methods වලින් `IllegalStateException` throw වෙනවා.
+770q|Capturing groups වලට අංක දෙන්නේ කොහොමද?
+771q|0 ඉඳන් අකාරාදී පිළිවෙලට
+772q|1 ඉඳන්, opening parenthesis එක අනුව වමේ ඉඳන් දකුණට (0 කියන්නේ මුළු match එක)
+773q|10 ඉඳන් පහළට
+774q|ඒවට අංක නෑ
+775q|Group 0 කියන්නේ මුළු match එකම. අංක දාපු groups පටන් ගන්නේ 1 න්.
+776|Patterns හොයන්න regex හොඳයි. ඒත් සමහර data වලට fixed format එකක් තියෙනවා, program එකක් ඒවා හරියට කියවන්න ඕන. ඒවට structured data කියනවා.
+777|Structured data සහ parsers
+778|Structured data තියෙන්නේ fixed format එකකට, ඒ නිසා computers වලට ලේසියෙන් කියවන්න, process කරන්න, හුවමාරු කරන්න පුළුවන්. Examples: XML, JSON, CSV, database records.
+779|Parser එකක් කියන්නේ structured data කියවලා, program එකකට තේරෙන form එකකට convert කරන program එකක්.
+781|XML (eXtensible Markup Language) කියන්නේ structured data store කරන්නයි යවන්නයි පාවිච්චි කරන markup language එකක්. මේ පොඩි XML document එකක්:
+782|`<?xml ... ?>` කියන්නේ XML declaration එක (version එකයි encoding එකයි).
+783|`<!DOCTYPE Student>` කියන්නේ document type declaration එක.
+784|`<Student id="101">` ... `</Student>` කියන්නේ element එකක්. `id="101"` කියන්නේ ඒ element එකේ attribute එකක්.
+785|ඒක ඇතුළේ `<Name>`, `<Age>`, `<Department>`, `<Email>` කියන්නේ text තියෙන child elements.
+786|XML parse කරන ක්‍රම දෙක
+787|SAX එක document එක මුල ඉඳන් අගට කියවගෙන ගිහින් events හදනවා.
+788|DOM එක මුළු document එකම tree එකක් විදිහට memory එකට load කරනවා.
+789|ඊළඟ pages දෙකෙන් එකින් එක පැහැදිලි කරනවා.
+791|Computers වලට ලේසියෙන් කියවලා හුවමාරු කරන්න පුළුවන්, fixed format එකක තියෙන data.
+793|Structured data කියවලා, program එකකට පාවිච්චි කරන්න convert කරන program එකක්.
+794|eXtensible Markup Language, structured data store කරන්නයි යවන්නයි පාවිච්චි කරනවා.
+796|Content එකක් තියෙන tag ජෝඩුවක්, `<Student>...</Student>` වගේ.
+798|Element එකක start tag එක ඇතුළේ තියෙන නමකුයි value එකකුයි, `id="101"` වගේ.
+799q|Parser එකක් කියන්නේ මොකක්ද?
+800q|Structured data කියවලා program එකකට තේරෙන form එකකට convert කරන program එකක්
+801q|File වර්ගයක්
+802q|Loop වර්ගයක්
+803q|Compiler error එකක්
+804q|මේක PDF එකේ දීලා තියෙන definition එක.
+805q|`<Student id="101">` වල `id="101"` කියන්නේ මොකක්ද?
+806q|Child element එකක්
+807q|DOCTYPE එක
+809q|Attribute එකක්
+810q|ඒක `Student` element එකේ start tag එක ඇතුළේ තියෙන නමකුයි value එකකුයි.
+811q|Structured data වලට example එකක් මොකක්ද?
+813q|පූසෙක්ගේ photo එකක්
+814q|අහඹු notes
+815q|Run වෙන program එකක්
+816q|දීලා තියෙන examples තමයි XML, JSON, CSV, database records.
+817q|XML parse කරන පොදු ක්‍රම දෙක මොනවද?
+818q|HTML සහ CSS
+819q|`try` සහ `catch`
+820q|SAX සහ DOM
+821q|`File` සහ `Scanner`
+822q|PDF එකේ කියන්නේ SAX සහ DOM.
+823|XML parse කරන පළවෙනි ක්‍රමය SAX. Document එකක් උඩ ඉඳන් පහළට කියවගෙන යන ගමන්, දකින දේවල් කෑගහලා කියනවා වගේ කියලා හිතන්න.
+824|SAX කියන්නේ මොකක්ද
+825|SAX කියන්නේ Simple API for XML. ඒක පටන් ගත්තේ Java API එකක් විදිහට, ඒත් දැන් වෙන languages වලටත් තියෙනවා. ඒක XML document එක මුල ඉඳන් අගට පිළිවෙලට කියවනවා. මොකක් හරි හම්බුණාම event එකක් හදනවා.
+826|වැඩියෙන්ම පාවිච්චි වෙන events
+827|Events දිගේ යමු
+828|Slide එකේ bibliography document එකක් කියවන්නේ මෙහෙමයි:
+829|හැම event එකකටම මොකද කරන්නේ කියලා ඔයා code ලියනවා, උදාහරණයක් විදිහට "`title` element එකක් පටන් ගත්තම, text එක save කරන්න ලෑස්ති වෙන්න".
+831|Simple API for XML; document එක පිළිවෙලට කියවලා events හදනවා.
+833|Parser එකට මොකක් හරි හම්බුණාම දෙන signal එකක්.
+834|Opening / closing tag එකකදී එනවා.
+835|Element එකක් ඇතුළේ තියෙන text එකට එනවා.
+836q|SAX එක XML document එකක් කියවන්නේ කොහොමද?
+837q|මුලින්ම හැමදේම tree එකකට load කරනවා
+838q|මුල ඉඳන් අගට පිළිවෙලට කියවලා events හදනවා
+839q|අන්තිම line එක විතරයි
+840q|අහඹු විදිහට
+841q|SAX එක පිළිවෙලට කියවලා, මොකක් හරි හම්බුණු හැම පාරම event එකක් හදනවා.
+842q|`<title>...</title>` ඇතුළේ තියෙන text එකට එන event එක මොකක්ද?
+843q|Tags අතර තියෙන text content එක `characters` විදිහට එනවා.
+844q|Parser එකට `</book>` හම්බුණාම එන event එක මොකක්ද?
+845q|Closing tag එකකින් `EndElement` එනවා. `EndDocument` එන්නේ මුළු file එකම ඉවර වුණාම විතරයි.
+846q|SAX කියන්නේ මොකක්ද?
+851q|Slide එකේ තියෙන්නේ "Simple API for XML".
+852|XML parse කරන දෙවෙනි ක්‍රමය DOM. Events වලට react කරනවා වෙනුවට, මුළු document එකම load කරලා ඒක වටේ ඇවිදිනවා.
+853|DOM කියන්නේ මොකක්ද
+854|DOM කියන්නේ Document Object Model. ඒක language එකකට සීමා නැති API එකක්, Java, C++, Python වගේ ඒවාට implementations තියෙනවා. DOM එක මුළු XML document එකම memory එකට load කරලා tree structure එකක් විදිහට පෙන්නනවා. Parser එකක් XML එක in-memory DOM tree එකකට convert කරනවා.
+855|DOM API එකෙන් කරන්න පුළුවන් දේවල්
+856|XML document එකකින් DOM tree එකක් හදන්න
+857|DOM tree එකක් දිගේ ගිහින් කියවන්න
+858|මුල ඉඳන්ම අලුත්, හිස් DOM tree එකක් හදන්න
+859|තියෙන DOM tree එකක් වෙනස් කරන්න
+860|එක DOM tree එකකින් තව එකකට subtrees copy කරන්න
+862|DOM tree එකක, XML document එකේ හැම කොටසක්ම `Node` object එකක්. වෙනස් කොටස් වලට වෙනස් node types.
+863|Tree එකේ picture එකක්
+864|Bibliography example එකේ tree එකේ උඩින්ම `Document` එක, ඊට පස්සේ `DocumentType` එකයි root `Element` එකයි (`bibliography`). ඒ යටින් හැම `book` එකකටම `Element` එකක්, `ISBN`, `price` වලට `Attr` nodes, `title`, `author` වලට `Element`s, එකින් එකේ වචන තියෙන `Text` node එකක්. Picture එකේ නිල් පාට `Text` nodes කියන්නේ tags අතර තියෙන white space.
+865|book යටතේ
+868|Document Object Model; මුළු XML document එකම memory එකේ tree එකක් විදිහට.
+870|XML document එකේ එක කොටසක් represent කරන object එකක්.
+872|`<Student>` වගේ tag එකක් represent කරනවා.
+874|`id="101"` වගේ attribute එකක් represent කරනවා.
+876|Element එකක් ඇතුළේ තියෙන text represent කරනවා.
+877q|DOM එක XML document එකක් තියාගන්නේ කොහොමද?
+878q|විසි කරලා දාන events stream එකක් විදිහට
+879q|එක දිග String එකක් විදිහට
+880q|Regex එකක් විදිහට
+881q|Memory එකේ tree එකක් විදිහට
+882q|DOM එක මුළු document එකම memory එකට load කරලා tree එකක් විදිහට පෙන්නනවා.
+883q|`id="101"` represent කරන node type එක මොකක්ද?
+884q|Element attributes represent කරන්නේ `Attr` nodes වලින්.
+885q|`<Name>John</Name>` ඇතුළේ `John` කියන text එක represent කරන node එක මොකක්ද?
+886q|Elements ඇතුළේ තියෙන text represent කරන්නේ `Text` nodes වලින්.
+887q|Slides අනුව, SAX events වලින් විතරක් කරන්න පුළුවන් කියලා නැති, DOM API එකට කරන්න පුළුවන් දේ මොකක්ද?
+888q|File එකක් උඩ ඉඳන් පහළට කියවන එක
+889q|`StartElement` raise කරන එක
+890q|තියෙන tree එකක් වෙනස් කරලා subtrees copy කරන එක
+891q|`characters` report කරන එක
+892q|DOM slide එකේ tree එකක් වෙනස් කරන එකයි subtrees copy කරන එකයි තියෙනවා. SAX ගැන කියන්නේ පිළිවෙලට කියවලා events හදනවා කියලා.
+893|මේ lab එකෙන් practise කරන්නේ <a href="25-structured-data-and-xml.html">L25</a>, <a href="26-sax-events.html">L26</a>, <a href="27-the-dom-tree.html">L27</a>.
+894|පහළ තියෙන පොඩි XML document එක ගන්න. මුලින්ම SAX events එන order එකටම ලියන්න. ඊට පස්සේ හැම කොටසකටම ඒකේ DOM node type එක දාන්න.
+895|හරි event list එකක් `startDocument` වලින් පටන් අරගෙන `endDocument` වලින් ඉවර වෙනවා. Node types, DOM page එකේ table එකට ගැළපෙනවා.
+896q|File එකේ මුල ඉඳන් අගට, SAX events පිළිවෙලට ලියන්න. Tags අතර white space ගණන් ගන්න එපා.
+897q|මේවයේ DOM node type එක කියන්න: මුළු file එක, `<Student>`, `id="101"`, `<Name>`, `John` කියන වචනෙ.
+898q|දැනටමත් memory එකට load කරපු student කෙනෙක්ගේ age එක වෙනස් කරන්න ඔයා තෝරන්නේ SAX ද DOM ද, ඒ ඇයි කියලා කියන්න.
+899q|හැම opening tag එකකින්ම `startElement` එකක් එනවා, හැම closing tag එකකින්ම `endElement` එකක් එනවා.
+900q|Tags අතර තියෙන text එකෙන් `characters` event එකක් එනවා.
+901q|SAX එක file එක පිළිවෙලට කියවලා events raise කරනවා විතරයි. DOM එක මුළු document එකම memory එකට tree එකක් විදිහට load කරනවා, ඒකේ API එකට ඒ tree එක දිගේ යන්නයි වෙනස් කරන්නයි පුළුවන්. (අලුතෙන් දාපු example එකක්: මේ lab එකේ තියෙන්නේ අලුත්, කෙටි XML sample එකක්.)
+904|මේ chapter එකෙන් පෙන්නන්නේ Java program එකක් data ඇතුළට ගන්නෙයි එළියට යවන්නෙයි කොහොමද කියලා: command-line arguments, files, streams වර්ග. ඊට පස්සේ program errors එක්ක Java exceptions (try, catch, finally, throws, throw), අන්තිමට text processing: `Pattern`, `Matcher` එක්ක regular expressions, SAX, DOM වලින් XML parse කරන එක. මේක ඉවර වුණාම ඔයාට command line එකෙනුයි files වලිනුයි input කියවන්න, failures safe විදිහට handle කරන්න, text වල patterns හොයන්න, XML parse වෙන විදිහ පැහැදිලි කරන්න පුළුවන්.
+905|සටහන: PDF එක EC5080 Software Construction වලට slides 63 ක lecture deck එකක් (University of Jaffna එකේ Dr. (Mrs.) J. Jananie ගේ slides වලින් හදාගත්ත). Slides ගොඩක් code screenshots. Deck එකේ වෙන වෙනම අදහස් ගොඩක් තියෙන නිසා, planner එකේ sub-lessons 28 ක් තියෙනවා, සාමාන්‍යයෙන් තියෙන 8 ඉඳන් 16 ට වඩා වැඩියි. හැම page එකකින්ම උගන්නන්නේ එක අදහසක් විතරයි. Code ඔක්කොම Java. Slide title එකේ HTML, JSON ගැනත් කියනවා, ඒත් slides වල උගන්නන්නේ XML විතරයි (SAX සහ DOM). Planner එක slides අනුව යනවා, HTML, JSON content එකතු කරන්නේ නෑ.
