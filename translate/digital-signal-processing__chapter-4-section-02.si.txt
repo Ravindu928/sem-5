@@ -1,0 +1,614 @@
+1|Discrete time වල signals විස්තර කරන්නේ කොහොමද කියලා ඔයා දැනටමත් දන්නවා. **Z-transform** එක කියන්නේ discrete-time signal එකක්, `z` කියන අලුත් variable එකක function එකකට හරවන tool එකක්. ඒකෙන් systems ගැන හොයන එක ගොඩක් ලේසි වෙනවා.
+2|සමාන්තර ලෝක දෙකක්
+3|Analogue (continuous-time) domain එකකුයි discrete-time domain එකකුයි තියෙනවා. `t = nT` වලින් sample කරාම පළවෙනි එකෙන් දෙවෙනි එකට යනවා. `T` කියන්නේ sampling period එක.
+4|Analogue ලෝකේ **Laplace transform** එකෙන් `x(t)` එක `X(s)` බවට හරවනවා. `s = jω` දැම්මම `X(ω)` එනවා. මෙතන `ω` කියන්නේ analogue frequency එක.
+5|Discrete ලෝකේ **z-transform** එකෙන් `x[n]` එක `X(z)` බවට හරවනවා. `z = e^(jθ)` දැම්මම `X(e^(jθ))` එනවා. මෙතන `θ` කියන්නේ digital frequency එක.
+10|`t = nT` sampling වලින් වම් column එකේ ඉඳන් දකුණු එකට යනවා.
+11|හැම analogue අදහසකටම discrete-time ජෝඩුවක් තියෙනවා.
+13|Digital frequency එකෙන් ලෝක දෙක සම්බන්ධ වෙනවා. `fa` කියන්නේ analogue frequency එක, `fs` කියන්නේ sampling frequency එක.
+14|හැම transform එකක්ම මොකටද
+15|Engineering වල **Laplace transform** එකේ ප්‍රධාන වැඩේ තමයි, differential equations වලින් විස්තර වෙන causal **LTI** (linear time-invariant) systems වල transient සහ stability analysis.
+16|**Z-transform** එකේ ප්‍රධාන වැඩ:
+17|system characteristics හොයන එක,
+18|computers වල discrete-time systems හදන්න computational structures හදාගන්න එක,
+19|difference equations විසඳන එක.
+20|සටහන: PDF එකේ "also used solve difference equations" කියලා තියෙනවා. ඒකේ අදහස "used to solve".
+22|Sequence `x[n]` එකක් function `X(z)` එකකට හරවන transform එකක්.
+24|Continuous-time ජෝඩුව: `x(t)` එක `X(s)` බවට හරවනවා.
+26|`θ = 2π·fa/fs`, `-π` ත් `π` ත් අතර.
+28|Linear time-invariant system එකක්.
+29q|Discrete-time signal `x[n]` එකකට පාවිච්චි කරන transform එක මොකක්ද?
+30q|`t` වලින් derivative එකක්
+31q|`s = jω` substitution එක
+32q|Z-transform එකෙන් `x[n]` එක `X(z)` බවට හරවනවා. Laplace transform එක `x(t)` වලට.
+33q|`X(z)` එක digital frequency domain එකට ගෙනියන substitution එක මොකක්ද?
+34q|`z = e^(jθ)` දැම්මම `X(e^(jθ))` එනවා.
+35q|Digital frequency එකයි analogue frequency එකයි අතර සම්බන්ධය මොකක්ද?
+36q|`T = 1/fs` නිසා `θ = ωa·T = 2π·fa/fs`.
+37q|Z-transform එකේ ප්‍රධාන වැඩක් මොකක්ද?
+38q|Analogue voltage එකක් sample කරන එක
+39q|`t` වල differential equations විසඳන එක
+40q|Circuit එකකින් sampling period එක අයින් කරන එක
+41q|Computers වල discrete-time systems implement කරන්න structures හදාගන්න එක
+42q|Z-transform එක පාවිච්චි කරන්නේ systems ගැන හොයන්න, computational structures හදාගන්න, difference equations විසඳන්න.
+43|Z-transform එක කියන්නේ sum එකක්. හැම sample `x[n]` එකක්ම `z^(-n)` වලින් ගුණ කරලා, ඊට පස්සේ ඔක්කොම එකතු කරනවා.
+44|Two-sided transform එක
+45|`z` කියන්නේ **complex variable** එකක්. ඒක `z = r·e^(jθ)` කියලා ලියන්න පුළුවන්, `r` කියන්නේ ඒකේ ගාණ, `θ` කියන්නේ digital frequency එක.
+46|මේ sum එක හැම `n` එකක් පුරාම යනවා, ඒ නිසා ඒකට **two-sided** transform එක කියනවා.
+47|One-sided transform එක
+48|**Causal** systems වල, `n < 0` වෙද්දි `x[n]` zero වෙන්න පුළුවන්. එතකොට sum එක zero වලින් පටන් ගන්න පුළුවන්. මේක තමයි **one-sided** transform එක.
+49|පොඩි example එකක්
+50|(අලුතෙන් දාපු example එකක්) `n = 0` වලින් පටන් ගන්න, අනිත් තැන් වල zero වෙන `x[n] = {2, 5, 3}` ගමු.
+51|ඔයා බලන්නේ මොන sample එකද කියලා `z^-1` වල බලයෙන් කියනවා.
+54|එක sample එකකට එක term එකයි. බලයෙන් time එක කියනවා.
+55|Sum එක ඉවරයක් නොවෙන්න පුළුවන්
+56|Z-transform එක terms අනන්ත ගාණක් තියෙන **power series** එකක්. ඒ නිසා `z` වල හැම value එකකටම ඒක converge (finite value එකකට එන එක) නොවෙන්න පුළුවන්. ඊළඟ page එකෙන් මේක බලනවා.
+58|ගාණකුයි angle එකකුයි තියෙන variable එකක්, `z = r·e^(jθ)`.
+60|`-∞` ඉඳන් `∞` වෙනකන් හැම `n` එකක් උඩම sum එක.
+62|`n = 0` ඉඳන් `∞` වෙනකන් sum එක.
+64|Variable එකක බල වලින් හැදුණු terms වල එකතුවක්.
+65q|Z-transform එකේ sample `x[n]` ගුණ වෙන්නේ මොකෙන්ද?
+66q|Definition එක `X(z) = Σ x[n] z^(-n)`.
+67q|One-sided transform එක පාවිච්චි කරන්න පුළුවන් කවද්ද?
+68q|`n < 0` ට `x[n]` zero වෙද්දි
+69q|`n > 0` ට `x[n]` zero වෙද්දි
+70q|`z` real number එකක් වෙද්දි
+71q|`x[n]` වල samples දෙකක් තියෙද්දි විතරයි
+72q|`n = 0` ට කලින් මුකුත් නැත්නම්, sum එක `n = 0` වලින් පටන් ගන්න පුළුවන්.
+73q|(අලුතෙන් දාපු example එකක්) `n = 0` වලින් පටන් ගන්න `x[n] = {4, 0, 7}` ට `X(z)` මොකක්ද?
+74q|4 තියෙන්නේ `n = 0` වල, 7 තියෙන්නේ `n = 2` වල.
+75q|`z` වල සමහර values වලට `X(z)` නොතිබෙන්න පුළුවන් ඇයි?
+76q|`z` integer එකක් විතරයි වෙන්න පුළුවන්
+77q|Infinite series එක converge නොවෙන්න පුළුවන්
+78q|`x[n]` කවදාවත් causal නෑ
+79q|One-sided sum එකේ terms නෑ
+80q|Infinite power series එකක් `z` වල හැම value එකකටම converge වෙන්නේ නෑ.
+81|**Region of convergence (ROC)** එක කියන්නේ z-transform එක converge වෙන `z` values set එක. මේ region එක ඇතුළේ `X(z)` finite.
+82|Step sequence එක
+83|ඒකේ transform එක:
+84|Series එක එකතු කරමු
+85|මේක **geometric series** එකක්: හැම term එකක්ම, කලින් එක එකම number එකකින් ගුණ කරපු එක, ඒකට **common ratio** කියනවා. මෙතන ratio එක `z^-1`. `|z^-1| < 1` නම් series එක converge වෙනවා, ඒ කියන්නේ `|z| > 1`.
+86|Values දෙකක් දාලා බලමු
+87|සටහන: PDF එකේ `z = 0.5` ට පෙන්නන අන්තිම බලය ආයෙත් `-1` කියලා print වෙලා. ඒක `-2` වෙන්න ඕන.
+88|Unit circle එකයි pole එකයි
+89|`|z| = 1` කියන්නේ origin එක මැද තියෙන, radius 1 circle එකක්. ඒකට **unit circle** එක කියනවා. Step එකේ transform එක වැඩ කරන්නේ ඒකෙන් **එළියේ** හැමතැනම.
+90|ROC එකේ මායිම `|z| = 1` circle එක. ඒ radius එක තමයි `X(z) = z/(z - 1)` වල **pole** එකේ radius එකත්. Pole එකක් කියන්නේ `X(z)` infinite වෙන `z` value එකක්.
+91|Step එකට, X(z) converge වෙන්නේ unit circle එකෙන් එළියේ විතරයි.
+93|`X(z)` converge වෙන `z` values.
+95|Terms අතර fixed ratio එකක් තියෙන series එකක්.
+97|`|z| = 1` circle එක.
+99|`X(z)` infinite වෙන `z` value එකක්.
+100q|Unit step එකේ z-transform එක මොකක්ද?
+101q|Geometric series එක `1/(1 - z^-1) = z/(z - 1)` ට එකතු වෙනවා.
+102q|ඒකේ ROC එක මොකක්ද?
+103q|හැම `z` එකක්ම
+104q|`|z| = 1` විතරයි
+105q|Series එක converge වෙන්නේ `|z^-1| < 1` නම් විතරයි.
+106q|Step එකට `z = 2` වලදී `X(z)` කීයද?
+107q|ඒක diverge වෙනවා
+108q|`z = 0.5` වලදී මොකද වෙන්නේ?
+109q|Sum එක 2 ට සමානයි
+110q|Sum එක 0.5 ට සමානයි
+111q|Sum එක සීමාවක් නැතුව වැඩි වෙනවා
+112q|Sum එක zero
+113q|Terms තමයි `1, 2, 4, ...`, ඒ නිසා series එක diverge වෙනවා. `z = 0.5` තියෙන්නේ ROC එකෙන් එළියේ.
+114|තව මූලික signals දෙකක් ආයෙ ආයෙ එනවා: delta sequence එකයි geometric sequence එකයි.
+115|Delta sequence එක
+116|`δ[n]` එක `n = 0` වල 1, අනිත් හැමතැනම 0. ඒ නිසා ඉතුරු වෙන්නේ එක term එකයි.
+117|`Z{ }` කියන්නේ "the z-transform of". Result එක හැම `z` එකකටම finite.
+118|Geometric sequence එක
+119|`n ≥ 0` ට `x[n] = a^n` ගමු.
+120|Common ratio එක `a/z`.
+121|Step එක විශේෂ අවස්ථාවක්
+122|`a = 1` වෙද්දි, `n ≥ 0` ට `x[n] = 1`. ඒ කියන්නේ `x[n] = u[n]`, unit step එක.
+123|මේක අන්තිම page එකේ result එකට ගැළපෙනවා.
+127|හැම `z` එකක්ම
+128|Step එක කියන්නේ a = 1 තියෙන geometric sequence එක.
+130|`n = 0` වල 1, අනිත් තැන් වල 0.
+132|`x[n] = a^n`, හැම sample එකක්ම කලින් එක වගේ `a` වාරයක්.
+134q|`Z{δ[n]}` කීයද?
+135q|Nonzero වෙන එකම term එක `n = 0` වල, ඒක 1 ට සමානයි.
+136q|`x[n] = a^n u[n]` වල transform එක මොකක්ද?
+137q|Series එක `1/(1 - a/z) = z/(z - a)` ට එකතු වෙනවා.
+138q|(අලුතෙන් දාපු example එකක්) `x[n] = (0.5)^n u[n]` වල ROC එක මොකක්ද?
+139q|ROC එක `|z| > |a|`.
+140q|`a^n u[n]` එක unit step එක වෙන්නේ `a` වල මොන value එකෙන්ද?
+141q|හැම `n ≥ 0` එකකටම `1^n = 1`.
+142|එක පාරින් transforms දෙකක් ගන්න පුළුවන්. Complex exponential එකක් transform කරලා, උත්තරය කොටස් දෙකට කඩන්න.
+144|Z-transform එක **linear**: sum එකක හැම කොටසක්ම වෙන වෙනම transform කරන්න පුළුවන්, constants එළියේ තියෙනවා.
+145|`⇄` වලින් signal එකකුයි ඒකේ z-transform එකයි සම්බන්ධ කරනවා.
+146|Complex exponential එක
+147|`x[n] = e^(jnθ)` කියන්නේ `a = e^(jθ)` තියෙන geometric sequence එකක්.
+148|යට කොටස real කරන්න, උඩයි යටයි `z - e^(-jθ)` වලින් ගුණ කරන්න.
+149|කොටස් දෙකට කඩමු
+150|Linearity නිසා, real කොටස cosine එකටත් `j` කොටස sine එකටත් ගළපන්න.
+151|`e^(jθn)` transform කරන්න
+152|යට කොටස real කරන්න
+153|real සහ `j` කොටස් වලට කඩන්න
+154|cosine, sine කියවගන්න
+155|එක exponential එකකින් cosine, sine දෙකම එනවා.
+156|`a·x[n] + b·y[n]` transform වෙන්නේ `a·X(z) + b·Y(z)` වලට.
+158q|`3x[n] + 2y[n]` ගැන linearity වලින් කියන්නේ මොකක්ද?
+159q|ඒක `3X(z) + 2Y(z)` ට transform වෙනවා
+160q|ඒක `6X(z)Y(z)` ට transform වෙනවා
+161q|ඒක `X(3z) + Y(2z)` ට transform වෙනවා
+162q|ඒක `X(z) + Y(z) + 5` ට transform වෙනවා
+163q|Constants එළියේ තියෙනවා, හැම කොටසක්ම වෙන වෙනම transform වෙනවා.
+164q|`n ≥ 0` ට `Z{e^(jθn)}` මොකක්ද?
+165q|ඒක `a = e^(jθ)` දාපු geometric sequence result එක.
+166q|`Z{cos nθ}`, `Z{sin nθ}` දෙකේම යට කොටස මොකක්ද?
+167q|දෙකම එන්නේ එකම fraction එකෙන්, ඒ නිසා දෙකේම `z² - 2z cos θ + 1` තියෙනවා.
+168q|`Z{sin nθ}` වල උඩ කොටස මොකක්ද?
+169q|Sine එක කියන්නේ `j` කොටස, ඒකේ උඩ `z sin θ` තියෙනවා.
+170|Z-transform එකේ ගොඩක් වැදගත් property එකක් තමයි **delay theorem** එක, shifting property කියලත් කියනවා. Signal එකක් delay කරාම වෙන්නේ ඒකේ transform එක `z^-1` වල බලයකින් ගුණ වෙන එක විතරයි.
+171|උදාහරණයක් විදිහට:
+172|Unit delay box එක
+173|එක sample එකකින් delay කරන block එකකට **unit delay** එකක් කියනවා. ඒකට `z^-1` (`X(z)` එක්ක වැඩ කරද්දි) හරි `T` (එක sample එකක delay එක, `x[n]` එක්ක වැඩ කරද්දි) හරි දාන්න පුළුවන්. දෙකේම තේරුම එකයි.
+174|Example: කෙටි pulse එකක්
+175|`x[n] = u[n] - u[n - 10]` නම් `X(z)` හොයන්න.
+176|Signal එක `n = 0` ඉඳන් `n = 9` වෙනකන් 1, අනිත් තැන් වල 0.
+177|(අලුතෙන් දාපු example එකක්) Delay theorem එකෙනුත් එන්නේ ඒ උත්තරයමයි: `1/(1 - z^-1) - z^-10/(1 - z^-1)`.
+178|Finite sum formula එක
+179|Pulse එකට මේ ප්‍රයෝජනවත් formula එක පාවිච්චි වෙනවා:
+181|`x[n - k]` transform වෙන්නේ `z^(-k) X(z)` වලට.
+183|Signal එකක් එක sample එකකින් delay කරන block එකක්.
+184q|`x[n - 3]` වල z-transform එක මොකක්ද?
+185q|`k` ක delay එකකින් transform එක `z^(-k)` වලින් ගුණ වෙනවා.
+186q|Diagram එකක `T` කියලා දාපු block එකක තේරුම:
+187q|`T` වලින් ගුණ කරන්න
+188q|එක sample එකක delay එකක්
+189q|Samples ඔක්කොම එකතු කරන්න
+190q|Time එක පෙරළන්න
+191q|`T` වලින් එක sample එකක delay එකක් පෙන්නනවා, `z^-1` වගේමයි.
+192q|`u[n] - u[n - 10]` වල nonzero samples කීයක් තියෙනවද?
+193q|අනන්ත ගාණක්
+194q|`n = 0` ඉඳන් `n = 9` වෙනකන් ඒක 1.
+195q|(අලුතෙන් දාපු example එකක්) `1 + z^-1 + z^-2 + z^-3` කීයද?
+196q|Terms `N = 4` ක් තියෙනවා, ඒ නිසා `(1 - z^-N)/(1 - z^-1)` පාවිච්චි කරන්න.
+197|සමහර signals time එකේ ආපස්සට යනවා. ඒවයේ transforms converge වෙන්නේ circle එකක් **ඇතුළේ**, එළියේ නෙවෙයි.
+199|Example: පෙරළපු step එක
+200|`x[n] = u[-n]` වල transform එක හොයන්න. Step එකෙන් පටන් ගන්න, `u[n] ⇄ z/(z - 1)`, ඊට පස්සේ `z` වෙනුවට `z^-1` දාන්න.
+201|Example: left-sided exponential එකක්
+202|`y[n] = -α^n u[-n - 1]` නම් `Y(z)` හොයන්න. Step එක `u[-n - 1]` 1 වෙන්නේ `n ≤ -1` වලට විතරයි.
+203|මැද step එකේ `k = -n` පාවිච්චි කරනවා. `|z/α| < 1` නම් sum එක converge වෙනවා, ඒ කියන්නේ `|z| < |α|`.
+204|එකම formula එක, වෙනස් region එකක්
+205|`α^n u[n]` වලිනුත් `z/(z - α)` එනවා, ඒත් ROC එක `|z| > |α|`. ඒ නිසා formula එකෙන් විතරක් signal එක අඳුරගන්න බෑ. ROC එකත් ඕන.
+206|Z-plane එකේ මේ `Y(z)` ට origin එකේ zero එකකුයි (0 වෙන තැන) `z = α` වල pole එකකුයි තියෙනවා. ROC එක තමයි pole එක හරහා යන circle එකේ ඇතුළ.
+207|Left-sided signal: ROC එක තියෙන්නේ pole එකට ඇතුළෙන්.
+208|`x[-n]` transform වෙන්නේ `X(z^-1)` වලට.
+210|Negative time පැත්තට යන signal එකක්.
+212|Transform එක 0 වෙන `z` value එකක්.
+213q|`x[-n]` වල z-transform එක මොකක්ද?
+214q|Time reversal වලින් `z` වෙනුවට `1/z` එනවා.
+215q|`u[-n]` වල ROC එක මොකක්ද?
+216q|Time එක පෙරළුවම "unit circle එකෙන් එළියේ" කියන එක "ඇතුළේ" වෙනවා.
+217q|`-α^n u[-n - 1]` වල ROC එක මොකක්ද?
+218q|ඕනම `α` එකකට `|z| < 1`
+219q|`|z/α| < 1` වෙද්දි `(z/α)^k` වල sum එක converge වෙනවා.
+220q|`α^n u[n]`, `-α^n u[-n - 1]` දෙකටම එකම formula එක `z/(z - α)`. ඒවා වෙන් කරගන්නේ මොකෙන්ද?
+221q|Pole එක තියෙන තැනින්
+222q|Zero එක තියෙන තැනින්
+223q|Linearity property එකෙන්
+224q|Region of convergence එකෙන්
+225q|එකක් `|α|` වලින් එළියේ converge වෙනවා, අනික ඇතුළේ.
+226|මේ lab එකෙන් practise කරන්නේ L2, L3, L4, L5, L6, L7.
+227|ඔයා දැනටමත් දන්න කෑලි වලින් transforms හදනවා. Solution එක open කරන්න කලින්, අහන තැන් වල `X(z)`, ROC ලියන්න.
+228|Transforms හයක්. B, C, D වලට ROC එක ගානේ තියෙනවා.
+229q|Definition එක පාවිච්චි කරලා A ට `X(z)` ලියන්න.
+230q|B, C, D ට `X(z)`, ROC ලියන්න.
+231q|E ට `X(z)` එක fraction එකක් විදිහට ලියලා, ඒකේ samples ලියන්න.
+232q|F ට `X(z)` ලියලා සරල කරන්න.
+233q|C වල linearity පාවිච්චි කරනවා. D වල delay theorem එක පාවිච්චි කරනවා.
+234q|F ට, `cos(π/2) = 0`, ඒ නිසා යට කොටසේ මැද term එක නැති වෙනවා.
+235q|C වල sum එක converge වෙන්නේ කොටස් දෙකම converge වෙන තැන් වල විතරයි. Delta කොටස හැමතැනම හරි, ඒ නිසා ROC එක තීරණය වෙන්නේ step එකෙන්. F වල samples `1, 0, -1, 0, ...`.
+236|Signal එකක් `a^n` වලින් හරි `n` වලින් හරි ගුණ කරොත් මොකද වෙන්නේ? දෙකටම තමන්ගේ shortcut එක ගානේ තියෙනවා.
+237|Exponential එකකින් ගුණ කරමු
+238|විශේෂ අවස්ථාවක් තමයි `e^(jnθ)` වලින් ගුණ කරන එක:
+239|n වලින් ගුණ කරමු
+240|මේකට **differentiation in the z-domain** කියනවා.
+241|Example: n වාරයක් a^n
+242|`n ≥ 0` ට `g[n] = n a^n`, `n < 0` ට `0` නම් `G(z)` හොයන්න, `a` කියන්නේ constant එකක්.
+243|`x[n] = a^n` ගමු, ඒ නිසා `X(z) = z/(z - a)`. එතකොට:
+244|Transform table එකේ තියෙන විදිහට ROC එක `|z| > |a|`.
+245|`x[n]` තෝරන්න
+246|`X(z)` ලියන්න
+247|differentiate කරන්න
+248|`-z` වලින් ගුණ කරන්න
+250|`a^n x[n]` transform වෙන්නේ `X(z/a)` වලට.
+252|`n x[n]` transform වෙන්නේ `-z dX(z)/dz` වලට.
+253q|`a^n x[n]` වල transform එක මොකක්ද?
+254q|`a^n` වලින් ගුණ කරාම `z` වෙනුවට `a^-1 z` එනවා.
+255q|`n x[n]` වල transform එක මොකක්ද?
+256q|මේක differentiation property එක. `-z` එක ඒකේ කොටසක්.
+257q|`n a^n u[n]` වල transform එක මොකක්ද?
+258q|`z/(z - a)` differentiate කරලා `-z` වලින් ගුණ කරාම මේ result එක එනවා.
+259q|`e^(jθn) x[n]` වල transform එක මොකක්ද?
+260q|ඒක `a = e^(jθ)` දාපු exponential rule එක, ඒ නිසා `a^-1 = e^(-jθ)`.
+261|`*` කියලා ලියන **convolution** එකෙන් input එකකුයි system එකකුයි එකතු කරලා output එක දෙනවා. Time එකේ ඒක දිග sum එකක්. Z-transform එකෙන් ඒක සරල ගුණ කිරීමක් වෙනවා.
+262|Causal signals වලට convolution එක:
+263|Time එකේ `y = x * h`, z වල `Y = X · H`.
+264|මේක වැඩ කරන්නේ ඇයි
+265|Signals දෙකම causal, ඒ නිසා steps එක්ක ලියන්න: `u[k]x[k]`, `u[n-k]h[n-k]`.
+266|Sums දෙක මාරු කරලා, ඊට පස්සේ `m = n - k` දාන්න:
+267|`x1[n] = [1, -2, 1]` එකයි, `0 ≤ n ≤ 5` ට `x2[n] = 1` (අනිත් තැන් වල 0) එකයි convolve කරන්න.
+268|අන්තිම step එක තමයි **inverse z-transform** එක: `z^-1` වල බලයෙන් හැම sample එකක්ම කියවනවා.
+269|සටහන: PDF එකේ `X2(z)` වල `z^-1` දෙපාරක් ලියලා. දෙවෙනි එක `z^-2` වෙන්න ඕන.
+271|Input එකෙනුයි `h[n]` එකෙනුයි system එකක output එක දෙන operation එක.
+273|System එක විස්තර කරන signal එක.
+275|Transform එකෙන් sequence එක ආපහු ගන්න එක.
+276q|`y[n] = x[n] * h[n]` නම් `Y(z)` මොකක්ද?
+277q|Time sum එකක් විදිහට හදපු `X(z) * H(z)`
+278q|Time එකේ convolution එක z-domain එකේ ගුණ කිරීමක්.
+279q|Example එකේ `y[1]` කීයද?
+280q|`Y(z)` වල `z^-1` term එකේ coefficient එක `-1`.
+281q|(අලුතෙන් දාපු example එකක්) `[1, 1] * [1, 1]` කීයද?
+282q|Proof එකේ පාවිච්චි කරන substitution එක මොකක්ද?
+283q|`m` negative විතරක් වෙන `k = n + m`
+284q|ඒකෙන් double sum එක එකිනෙකට සම්බන්ධ නැති sums දෙකකට වෙන් වෙනවා.
+285|System එකක **transfer function** එක (system function කියලත් කියනවා) කියන්නේ output transform එක input transform එකෙන් බෙදපු එක: `H(z) = Y(z)/X(z)`.
+286|Difference equation එකෙන් H(z) ට
+287|**Difference equation** එකකින් දැන් output එක, දැන් සහ කලින් samples වලින් දෙනවා.
+288|Linearity එකයි delay theorem එකයි පාවිච්චි කරලා දෙපැත්තෙම z-transform එක ගන්න:
+290|දෙපැත්තෙම z-transform ගන්න
+291|`Y`, `X` වෙන වෙනම එකතු කරන්න
+292|බෙදන්න
+293|H(z) ඉඳන් ආපහු difference equation එකට
+294|මේකට difference equation එක හොයන්න:
+295|මුලින්ම ඒක `z^-1` වල බල වලින් ලියන්න (උඩයි යටයි `z²` වලින් බෙදන්න), ඊට පස්සේ cross-multiply කරන්න.
+296|Inverse z-transform එක ගන්න:
+297|`z^-1` වල බල වලින් `H(z)`
+298|`Y`, `X` cross-multiply කරන්න
+299|දෙපැත්තෙම inverse z-transform ගන්න
+300|Signs ගැන බලාගන්න
+301|Feedback terms `H(z)` වල යටට යද්දි sign එක මාරු වෙනවා. ඉස්සරහ pages වල යට කොටස `1 + b1 z^-1 + b2 z^-2` කියලා ලියනවා. ඒක `b1`, `b2` වලට වෙනස් sign එකක් තෝරගත්ත එක විතරයි.
+303|`Y(z)/X(z)`, system function කියලත් කියනවා.
+305|දැන් සහ කලින් input, output samples සම්බන්ධ කරන equation එකක්.
+306q|`H(z)` කියන්නේ මොකක්ද?
+307q|Transfer function එක කියන්නේ output එක input එකෙන් බෙදපු එක.
+308q|(අලුතෙන් දාපු example එකක්) `y[n] = x[n] + 0.5 y[n-1]` වල `H(z)` මොකක්ද?
+309q|`H(z) = (5z + 2)/(z² + 3z + 2)` එක difference equation එකකට හරවන්න කලින් පළවෙනි step එක මොකක්ද?
+310q|`z = e^(jθ)` දාන එක
+311q|`z^-1` වල polynomials දෙකක ratio එකක් විදිහට ලියන එක
+312q|Differentiate කරන එක
+313q|`z = 0` දාන එක
+314q|`z^-1` වල බල කෙලින්ම delays වලට map වෙනවා.
+315q|(අලුතෙන් දාපු example එකක්) `H(z) = 1 + 4z^-2` ට difference equation එක මොකක්ද?
+316q|උඩ `z^-2` කියන්නේ input එකේ samples දෙකක delay එකක්.
+317|මේ lab එකෙන් practise කරන්නේ L10 එකයි L11 එකයි.
+318|Block diagram එකක `+` වලින් inputs එකතු කරනවා, triangle එකකින් ළඟ තියෙන number එකෙන් ගුණ කරනවා, `T` වලින් එක sample එකකින් delay කරනවා. ඔයා diagrams දෙකක් කියවලා එකින් එකට `H(z)` ලියනවා.
+320|Output එක T වලින් delay කරලා, a වලින් ගුණ කරලා, ආපහු adder එකට දෙනවා.
+322|b1, b2 branches වම් adder එකට feed back වෙනවා. −a1, a2 branches දකුණු adder එකට feed forward වෙනවා.
+323|Part A ට එක sequence එකක්, හැම diagram එකකටම එක transfer function එකක්.
+324q|Part A ට, `X1(z)`, `X2(z)` ගුණ කරලා `y[n] = x1[n] * x2[n]` හොයන්න.
+325q|Diagram (i) ට, difference equation එක ලියලා, ඊට පස්සේ `H(z)` ලියන්න.
+326q|Diagram (ii) ට, වම් adder එකට පස්සෙම තියෙන signal එකට `w[n]` කියන්න. `w[n]` ට එකක්, `y[n]` ට එකක් equations ලියන්න.
+327q|Equations දෙකම z-domain එකට හරවලා `H(z) = Y(z)/X(z)` හොයන්න.
+328q|එක `T` එකකට පස්සේ signal එක `w[n-1]`. දෙකකට පස්සේ `w[n-2]`.
+329q|`W(z)/X(z)`, `Y(z)/W(z)` හොයලා, ඊට පස්සේ ඒ දෙක ගුණ කරන්න.
+330q|Feed-forward gains `H(z)` වල උඩ එන්නේ ඒ sign එකෙන්මයි. Feedback gains යට එන්නේ sign එක මාරු වෙලා.
+331|හැම පාරම transform එකක් හදාගන්න ඕන නෑ. මේ tables දෙක ළඟින් තියාගන්න.
+332|මූලික z-transforms
+333|සටහන: PDF එකේ අන්තිම row එකේ උඩ කොටස `1 - z^-1 r sin θ` කියලා print වෙලා. ඒක typo එකක්. `sin(nθ)` row එකට ගැළපෙන්න ඒක `z^-1 r sin θ` වෙන්න ඕන.
+335|එකම උත්තරය ලියන විදි දෙකක්
+336|Tables වල `z^-1` වල බල පාවිච්චි කරනවා. කලින් pages වල ගොඩක් වෙලාවට `z` වල බල පාවිච්චි කළා. දෙකම සමානයි:
+339|Signal එකකුයි ඒකට ගැළපෙන z-transform එකයි.
+340q|`|z| > |α|` එක්ක transform එක `1 / (1 - α z^-1)` වෙන signal එක මොකක්ද?
+341q|මේක geometric sequence pair එක.
+342q|හැම `z` එකකටම transform එකක් තියෙන signal එක මොකක්ද?
+343q|`Z{δ[n]} = 1`, `z` වලට සීමාවක් නෑ.
+344q|`r^n cos(nθ) u[n]` වල ROC එක මොකක්ද?
+345q|හැමවෙලේම `|z| > 1`
+346q|`r^n` factor එකෙන් ROC එකේ මායිම radius `r` එකට යනවා.
+347q|`sin(nθ) u[n]` වල උඩ කොටස මොකක්ද?
+348q|Sine pair එකේ උඩ `z^-1 sin θ` තියෙනවා.
+349|**Inverse z-transform** එකෙන් transform එකකින් sequence එක ආපහු ගන්නවා.
+350|`Z^-1` කියන්නේ "inverse z-transform". `X(z)` කියන්නේ `x[n]` වල z-transform එක.
+351|ක්‍රම තුනක්
+352|**Partial fraction method**: table එකෙන් බලාගන්න පුළුවන් සරල fractions වලට `X(z)` කඩන එක.
+354|**Residue method**: contour integral එකක් හදන එක.
+355|Notes වල හදලා පෙන්නන්නේ partial fraction method එක විතරයි.
+356|හදලා පෙන්නන example එක, factor කරමු
+357|කඩලා table එකෙන් බලමු
+358|එක `z` එකක් එළියේ තියලා, ඉතුරු ටික කඩන්න.
+359|හැම කෑල්ලක්ම `a^n ⇄ z/(z - a)` pair එක. ඒ නිසා:
+360|මෙතන causal (right-sided) signal එකක් කියලා ගන්නවා. `n = 0` වලදී formula එකෙන් 0 එනවා.
+361|A, B හොයන විදිහ
+362|(අලුතෙන් දාපු example එකක්) `A` ගන්න, `(z - 0.75)` factor එක වහලා ඉතුරු ටිකට `z = 0.75` දාන්න: `1/(0.75 + 0.5) = 4/5`. `B` ට `z = -0.5` දාලා ඒකම කරන්න: `1/(-0.5 - 0.75) = -4/5`.
+363|`z` වල බල වලින් ලියන්න
+364|යට කොටස factor කරන්න
+365|`z` එළියේ තියන්න
+367|හැම term එකක්ම table එකෙන් බලන්න
+368|`X(z)` වලින් `x[n]` ආපහු ගන්න එක.
+370|එක fraction එකක් සරල ඒවා කීපයක එකතුවකට කඩන එක.
+371q|Inverse z-transform එකෙන් ලැබෙන්නේ මොකක්ද?
+372q|Sequence `x[n]` එක
+373q|`H(z)` වල poles
+374q|Frequency response එක
+375q|Sampling period එක
+376q|ඒකෙන් `X(z)` වලින් discrete-time sequence එක ආපහු ගන්නවා.
+377q|නම් කරපු ක්‍රම තුනෙන් එකක් නොවෙන්නේ මොකක්ද?
+380q|ඒ තුන තමයි partial fractions, power series, residues.
+381q|Example එකේ `z² - 0.25z - 0.375` වල factors මොනවද?
+382q|ඒවයේ product එක `z² - 0.25z - 0.375`.
+383q|Example එකේ `x[1]` කීයද?
+384|මේ lab එකෙන් practise කරන්නේ L14.
+385|හදලා පෙන්නපු example එක වගේ transform එකක් ඔයා invert කරනවා. ඊට පස්සේ මුල් samples check කරනවා.
+386|`x[n]` ට formula එකකුයි sample values තුනකුයි.
+387q|`X(z)` එක `z` වල බල වලින් ලියලා යට කොටස factor කරන්න.
+388q|ඒක `z [ A/(z - p1) + B/(z - p2) ]` විදිහට කඩලා `A`, `B` හොයන්න.
+389q|`x[n]` ලියන්න.
+390q|`x[0]`, `x[1]`, `x[2]` හදන්න.
+391q|උඩයි යටයි `z²` වලින් ගුණ කරන්න. එකතු කරාම `0.25` ත් ගුණ කරාම `-0.125` ත් එන numbers දෙකක් හොයන්න.
+392q|Poles තමයි `0.5`, `-0.25`.
+393q|Samples ටික `x[n] = δ[n-1] + 0.25 x[n-1] + 0.125 x[n-2]` difference equation එකට ගැළපෙනවා: `x[2] = 0.25 × 1 = 0.25`.
+394|Z-transform එකයි Laplace transform එකයි ගොඩක් ළඟින් සම්බන්ධයි. එක formula එකකින් s-plane එක z-plane එකට map වෙනවා.
+395|Mapping එක
+396|`z = e^(sT)` ගමු, `T` කියන්නේ sampling period එක, `s = σ + jω`.
+397|දේවල් වැටෙන තැන්
+398|`ω` එක `-∞` ඉඳන් `∞` වෙනකන් යද්දි:
+399|මුළු `jω` axis එකම **unit circle** එකට map වෙනවා.
+400|S-plane එකේ **වම් භාගය** unit circle එක **ඇතුළට** map වෙනවා.
+401|S-plane එකේ **දකුණු භාගය** unit circle එකෙන් **එළියට** map වෙනවා.
+402|S-plane එකේ stable region එක වම් භාගය. ඒ නිසා z-plane එකේ stable region එක unit circle එකේ ඇතුළ.
+403|Figure 4.1: s-plane එක z-plane එකට map කරන විදිහ.
+404|Frequency points
+405|Frequency response එකට වැදගත්ම දේ `jω` axis එක. එතන `σ = 0`, ඒ නිසා:
+406|`θ = π/2` තියෙන්නේ circle එකේ උඩම.
+407|`θ = ±π` තියෙන්නේ `z = -1` වල. ඒක sampling frequency එකෙන් බාගයක්, `f = fs/2`.
+409|Laplace variable `s = σ + jω` වල complex plane එක.
+411|`z` වල complex plane එක.
+413|S-plane එකේ වම් භාගය; z-plane එකේ unit circle එක ඇතුළ.
+414q|`jω` axis එක map වෙන්නේ කොහෙටද?
+415q|Z-plane එකේ real axis එකට
+416q|Origin එකට
+417q|Unit circle එකට
+418q|Circle එකෙන් එළියට
+419q|Axis එකේ `σ = 0`, ඒ නිසා `|z| = 1`.
+420q|S-plane එකේ වම් භාගය යන්නේ කොහෙටද?
+421q|Unit circle එක ඇතුළට
+422q|Unit circle එකෙන් එළියට
+423q|Z-plane එකේ වම් භාගයට
+424q|Unit circle එක උඩට
+425q|`σ < 0` නම් `|z| = e^(σT) < 1`.
+426q|`θ = π` වල තියෙන්නේ මොන frequency එකද?
+427q|`θ = 2πf/fs`, ඒ නිසා `θ = π` නම් `f = fs/2`.
+428q|`z = e^(sT)` නම් `|z|` කීයද?
+429q|`e^(jωT)` කොටසේ ගාණ 1.
+430|ගොඩක් වෙලාවට discrete-time system එකක **frequency response** එක ඕන වෙනවා: හැම frequency එකකටම ඒක සලකන විදිහ. ඒක z-transform එකෙන් කෙලින්ම ගන්න පුළුවන්.
+431|Unit circle එක වටේ යමු
+432|`z = e^(jθ)` දාන්න. Unit circle එක වටේ `H(z)` හැදුවම system එකේ Fourier transform එක එනවා.
+433|`|H(θ)|` කියන්නේ **magnitude response** එක: හැම frequency එකක්ම කොච්චර scale වෙනවද කියන එක.
+435|`0 < a < 1` එක්ක `H(z) = 1 / (1 - a z^-1)`, `a = 0.6` කියලා ගමු.
+436|Value එක ලොකුම `θ = 0` වලදී: `1/(1 - a)`. පොඩිම `θ = ±π` වලදී: `1/(1 + a)`. `a = 0.6` නම් මේවා `2.5`, `0.625` (අලුතෙන් දාපු example values).
+438|`θ = 0` වලදී ඒක `0`, `θ = ±π` වලදී `2`.
+439|පළවෙනි එක අඩු frequencies වලට කැමතියි. දෙවෙනි එක වැඩි ඒවට.
+440|ආපහු hertz වලට
+441|`θ = ωT = 2πf/fs`. ඒ නිසා `-π` ඉඳන් `π` පරාසය, analogue frequency වල `-fs/2` ඉඳන් `fs/2` පරාසය.
+443|Unit circle එක උඩ හදපු `H(z)`.
+445|හැම frequency එකකදීම `H(θ)` වල ගාණ.
+446q|`H(z)` වලින් `H(θ)` ගන්නේ කොහොමද?
+447q|`z = θ` දාලා
+448q|`z = e^(θ)` දාලා
+449q|`H(z)` differentiate කරලා
+450q|Frequency response එක කියන්නේ unit circle එක උඩ `H(z)`.
+451q|`0 < a < 1` එක්ක `H(z) = 1/(1 - a z^-1)` ට `|H(0)|` කීයද?
+452q|`H(z) = 1 - z^-1` ට `|H(π)|` කීයද?
+453q|Frequency response එක වැහෙන `θ` පරාසය මොකක්ද?
+454q|Digital frequency එක `-π` ඉඳන් `π` වෙනකන් යනවා, ඒක circle එකේ සම්පූර්ණ එක වටයක්.
+455|මේ lab එකෙන් practise කරන්නේ L17.
+456|ඔයා transfer function එකක් unit circle එක උඩ හදලා, ඊට පස්සේ ඒක තියාගන්නේ මොන වගේ frequencies ද කියලා කියවනවා.
+457|`H(θ)`, `|H(θ)|` ට formula එකක්, values දෙකක්, sketch එකක්.
+458q|`H(θ)` ලියන්න.
+459q|`|H(θ)|` ලියන්න.
+460q|`|H(0)|`, `|H(π)|` හොයන්න.
+461q|`-π` ඉඳන් `π` වෙනකන් `|H(θ)|` ඇඳලා, ඒක අඩු frequencies වලට ද වැඩි ඒවට ද කැමති කියලා කියන්න.
+462q|හැම `z^-1` එකක් වෙනුවටම `e^(-jθ)` දාන්න.
+463q|Fraction එකක ගාණ කියන්නේ උඩ කොටසේ ගාණ යට කොටසේ ගාණෙන් බෙදපු එක. `|1 + e^(-jθ)| = sqrt(2 + 2 cos θ)`.
+464q|Curve එක `θ = 0` වලදී 1 න් පටන් අරගෙන `θ = ±π` වලදී 0 ට smooth විදිහට වැටෙනවා. ඒක අඩු frequencies වලට කැමතියි.
+465|`H(z)` වල **zeros** කියන්නේ `H(z) = 0` වෙන `z` values. **Poles** කියන්නේ `H(z) = ∞` වෙන `z` values.
+466|Transfer function එක factor කරමු
+467|`H(z)` rational function එකක් නම් (එක polynomial එකක් තව එකකින් බෙදපු එක):
+468|`z1, z2, ...` කියන්නේ zeros, `p1, p2, ...` කියන්නේ poles. ඒවා real හරි complex හරි වෙන්න පුළුවන්. ඒ නිසා constant `a0` එක ඇරෙන්න, `H(z)` සම්පූර්ණයෙන්ම තීරණය වෙන්නේ ඒකේ poles, zeros වලින්.
+469|සටහන: factor කරපු form එක හරියටම හරි වෙන්නේ `M = L` නම්. නැත්නම් අමතර poles හරි zeros හරි origin එකේ තියෙනවා.
+470|Pole-zero diagram එක
+471|`×` වලින් pole එකක්, `○` වලින් zero එකක් ලකුණු කරනවා. Unit circle `|z| = 1` එක diagram එකේ වැදගත් කොටසක්. තියෙන තැන් වලින් frequency response එකයි system එක කොච්චර stable ද කියන එකයි තේරුම් ගන්න පුළුවන්.
+472|උදාහරණයක් විදිහට: `0.5 ± 0.5j`, `0.75` වල poles, `-1` වල එක zero එකක්.
+473|Diagram එකෙන් H(z) ට
+474|Diagram එකක `±j` වල zeros, `0.5 ± 0.5j` වල poles තියෙනවා. `K` කියන්නේ diagram එකෙන් පෙන්නන්න බැරි constant එකක්.
+475|සටහන: PDF එකේ යට කොටස `1 - z^-1 - 0.5z^-2` කියලා print වෙලා. අන්තිම term එකේ sign එක `+` වෙන්න ඕන.
+476|H(z) වලින් diagram එකට
+477|`H(z) = z/(z - a)` ට `z = 0` වල zero එකකුයි `z = a` වල pole එකකුයි තියෙනවා.
+478|දැන් මේක ගමු:
+479|උඩ කොටසේ zeros `M` ක් තියෙනවා, `|z| = a` circle එක උඩ සමාන දුරින්. ඒකෙන් එකක් තියෙන්නේ `z = a` වල. ඒකෙන් `z = a` වල pole එක **cancel** වෙනවා. ඉතුරු වෙන්නේ zeros `M - 1` කුයි poles `M - 1` කුයි (ඔක්කොම origin එකේ):
+480|සටහන: PDF එකේ අන්තිම factor එක `(z - M)` කියලා print වෙලා, `M = 8` ට origin එකේ "8 poles" කියලා දාලා. Cancel වුණාට පස්සේ zeros 7 යි poles 7 යි.
+481|`H(z) = 0` වෙන `z` value එකක්.
+482|`H(z) = ∞` වෙන `z` value එකක්.
+484|එක polynomial එකක් තව එකකින් බෙදපු එක.
+486|එකම තැන තියෙන zero එකකුයි pole එකකුයි එකිනෙක අයින් කරගන්නවා.
+487q|`H(z)` වල pole එකක් කියන්නේ මොකක්ද?
+488q|`H(z) = 0` වෙන `z` value එකක්
+489q|`H(z) = 1` වෙන `z` value එකක්
+490q|`H(z) = ∞` වෙන `z` value එකක්
+491q|`θ = π` වෙන point එකක්
+492q|Poles කියන්නේ transfer function එක අනන්තයට යන තැන්.
+493q|(අලුතෙන් දාපු example එකක්) `H(z) = (z + 2)/(z - 0.3)` වල zero එකයි pole එකයි තියෙන්නේ කොහෙද?
+494q|Zero එක `-2` වල, pole එක `0.3` වල
+495q|Zero එක `2` වල, pole එක `-0.3` වල
+496q|Zero එක `0.3` වල, pole එක `-2` වල
+497q|Zero එක `-0.3` වල, pole එක `2` වල
+498q|උඩ කොටස `z = -2` වලදී zero; යට කොටස `z = 0.3` වලදී zero.
+499q|Pole-zero diagram එකෙන් කියන්නේ නැති දේ මොකක්ද?
+500q|Poles තියෙන තැන්
+501q|Zeros තියෙන තැන්
+502q|Poles unit circle එක ඇතුළේ ද කියන එක
+503q|Constant gain එක
+504q|Constant එක ඇරෙන්න `H(z)` තීරණය වෙන්නේ ඒකේ poles, zeros වලින්.
+505q|`(z^M - a^M)/(z^(M-1)(z - a))` වල `z = a` වලදී මොකද වෙන්නේ?
+506q|Double pole එකක් තියෙනවා
+507q|Zero එකෙන් pole එක cancel වෙනවා
+508q|Double zero එකක් තියෙනවා
+509q|System එක unstable වෙනවා
+510q|උඩ කොටසේ එක root එකක් `a`, ඒකෙන් `(z - a)` factor එක අයින් වෙනවා.
+511|Poles දිහා එක පාරක් බැලුවම system එකක් stable ද කියලා කියන්න පුළුවන්.
+512|**Stable** system එකකට, poles ඔක්කොම unit circle එක **ඇතුළේ** තියෙන්නම ඕන. Zeros ඇතුළේ, උඩ, එළියේ ඕන තැනක තියෙන්න පුළුවන්.
+513|Stable සහ causal
+514|Stable ත් causal ත් වෙන system එකක poles ඔක්කොම unit circle එක ඇතුළේ තියෙන්නම ඕන.
+515|Circle එකෙන් එළියේ pole එකකින් inverse transform එකට මේ දෙකෙන් එකක් එනවා:
+516|right-sided **වැඩි වෙවී යන** exponential එකක්, ඒක stable නෑ, නැත්නම්
+517|left-sided decaying exponential එකක්, ඒක causal නෑ.
+518|ඒ නිසා stable, causal system එකකට circle එකෙන් එළියේ pole එකක් තියෙන්න බෑ.
+519|මෙතනදී zeros වැදගත් නෑ
+520|(අලුතෙන් දාපු example එකක්) `z = 3` වල zero එකකුයි `z = 0.5` වල pole එකකුයි තියෙන system එකක් causal නම් stable. `z = 0.5` වල zero එකකුයි `z = 3` වල pole එකකුයි තියෙන එකක් stable නෑ.
+521|කතිර (crosses) බලන්න, රවුම් නෙවෙයි.
+523|මෙතන: poles ඔක්කොම unit circle එක ඇතුළේ තියෙන causal system එකක්.
+525|Input එකට කලින් response එක පටන් ගන්නේ නෑ.
+526q|Stable, causal system එකක poles තියෙන්න ඕන කොහෙද?
+527q|Unit circle එක උඩ
+528q|Real axis එක උඩ
+529q|Poles ඔක්කොම unit circle එක ඇතුළේ තියෙන්නම ඕන.
+530q|Stable system එකක zeros තියෙන්න පුළුවන් කොහෙද?
+531q|Circle එක ඇතුළේ, උඩ, එළියේ ඕන තැනක
+532q|ඇතුළේ විතරයි
+533q|Circle එක උඩ විතරයි
+534q|Origin එකේ විතරයි
+535q|Stability rule එකෙන් සීමා කරන්නේ poles, zeros නෙවෙයි.
+536q|Circle එකෙන් එළියේ pole එකකින් එන right-sided signal එකක්:
+537q|අඩු වෙවී යනවා
+538q|වෙනස් වෙන්නේ නෑ
+539q|වැඩි වෙවී යන exponential එකක්
+540q|ඒක සීමාවක් නැතුව වැඩි වෙනවා, ඒ නිසා system එක stable නෑ.
+541q|(අලුතෙන් දාපු example එකක්) Stable causal system එක මොකක්ද?
+542q|`0.9`, `1.2` වල poles
+543q|`0.9`, `-0.9` වල poles
+544q|`-1.5` වල pole එකක්
+545q|`2` වල pole එකක්, `0.5` වල zero එකක්
+546q|Poles දෙකේම ගාණ 1 ට අඩුයි.
+547|**Complex conjugate** poles දෙකක් තියෙන system එකක් ගමු: ගාණ එකමයි, angles අනිත් පැත්තට. ඒකේ impulse response එක oscillate වෙනවා.
+548|System එක
+549|`r` කියන්නේ origin එකේ ඉඳන් හැම pole එකකටම දුර. සාමාන්‍ය transfer function එකක්:
+550|Impulse response එක
+551|හැම term එකක්ම invert කරන්න:
+552|`θ` කියන්නේ oscillation එකේ frequency එක. ගාණ වෙනස් වෙන විදිහ තීරණය වෙන්නේ `r^(n-1)` වලින්. `r < 1` වෙද්දි response එක zero ට අඩු වෙනවා. ඒ නිසා poles unit circle එක ඇතුළේ තියෙද්දි system එක stable.
+553|අවස්ථා හතරක්
+556|circle එක ඇතුළේ pair එකක් (`r < 1`)
+557|අඩු වෙවී යන sinewave එකක්; stable
+558|circle එක උඩ pair එකක් (`r = 1`)
+559|ගාණ වෙනස් නොවෙන sinewave එකක්
+560|circle එකෙන් එළියේ pair එකක් (`r > 1`)
+561|වැඩි වෙවී යන sinewave එකක්
+562|ඇතුළේ එක real pole එකක් (`θ = 0`)
+563|අඩු වෙවී යන `r^n`, oscillation නෑ
+564|Circle එක උඩ තියෙන pole එකක් ඒක ඇතුළේ නෙවෙයි, ඒ නිසා stability rule එකට ගැළපෙන්නේ නෑ.
+565|හැඩේ පෙන්නන sketches: h(n) වල constant scale factor එකයි r වල එක බලයක වෙනසයි දාලා නෑ.
+567|`r e^(jθ)`, `r e^(-jθ)` pair එකක්.
+569|Poles දෙකක් තියෙන system එකක්.
+571|Oscillation එකේ peaks සීමා කරන curve එක.
+572q|Oscillation එක වැඩි වෙනවද අඩු වෙනවද කියලා තීරණය වෙන්නේ මොකෙන්ද?
+573q|Angle `θ` එකෙන්
+574q|Origin එකේ zero එකෙන්
+575q|Radius `r` එකෙන්
+576q|`n` වල sign එකෙන්
+577q|`r < 1` නම් `r^(n-1)` factor එක අඩු වෙනවා, `r > 1` නම් වැඩි වෙනවා.
+578q|`θ` වලින් තීරණය වෙන්නේ මොකක්ද?
+579q|Oscillation එකේ frequency එක
+580q|අඩු වෙන වේගය
+581q|Poles ගාණ
+582q|Response එකේ `sin nθ` තියෙනවා.
+583q|Unit circle එක උඩ තියෙන poles වලින් එන්නේ මොකක්ද?
+584q|අඩු වෙවී යන sinewave එකක්
+585q|ගාණ වෙනස් නොවෙන sinewave එකක්
+586q|වැඩි වෙවී යන sinewave එකක්
+587q|තනි spike එකක්
+588q|Circle එක ඇතුළේ එක real positive pole එකකින් එන්නේ:
+589q|වැඩි වෙවී යන exponential එකක්
+590q|වෙනස් නොවෙන sinewave එකක්
+591q|Step එකක්
+592q|Oscillation නැති, අඩු වෙවී යන exponential එකක්
+593q|`θ = 0`, ඒ නිසා response එක `r^n`.
+594|මේ lab එකෙන් practise කරන්නේ L14, L19, L20, L21.
+595|ඔයා එක causal system එකක් invert කරලා ඒක stable වෙන්නේ කවද්ද කියලා පෙන්නනවා. ඊට පස්සේ diagram එකකින් `H(z)` ලියනවා.
+596|`h[n]` ට formula එකක්, stability ගැන කෙටි පැහැදිලි කිරීමක්, constant `K` එකක් තියෙන transfer function එකක්.
+597q|Part A ට `h[n]` හොයන්න.
+598q|`|a| < 1` නම් Part A එකේ system එක stable කියලා පෙන්නන්න.
+599q|Part B ට `z^-1` වල බල වලින් `H(z)` ලියන්න.
+600q|Part B එකේ system එක stable ද, ඒ ඇයි කියලා කියන්න.
+601q|`b = -a` එක්ක `b^n u[n] ⇄ 1/(1 - b z^-1)` පාවිච්චි කරන්න. උඩ `a z^-1` කියන්නේ gain එකකුයි delay එකකුයි.
+602q|Part B ට, උඩ කොටසට `(z - j)(z + j)` ත්, යට කොටසට `(z - 0.5j)(z + 0.5j)` ත් ගුණ කරන්න.
+603q|Part A: `|a| < 1` වෙද්දි pole `z = -a` තියෙන්නේ unit circle එක ඇතුළේ. එතකොට `(-a)^n` zero ට අඩු වෙනවා, ඒ නිසා system එක stable. Part B: poles දෙකේම ගාණ 0.5, unit circle එක ඇතුළේ, ඒ නිසා system එක stable (causal කියලා අරගෙන).
+604|Complex poles තියෙන second order system එකක් **resonant**: ඒක එක frequency එකක් ළඟදී, `θ0`, ලොකු response එකක් දෙනවා.
+605|Input එක adder එකකට යනවා. Output එක එක පාරක් delay කරලා gain `-b1` එක්ක feed back කරනවා, දෙපාරක් delay කරලා gain `-b2` එක්ක feed back කරනවා.
+606|මේක **all-pole** system එකක්: origin එකේ zeros ගණන් නොගත්තොත්, ඒකේ තියෙන්නේ poles විතරයි.
+607|Poles වලින් ලියමු
+608|(A) යි (B) යි compare කරමු
+609|`θ0` කියන්නේ **resonant frequency** එක. `f0` කියන්නේ hertz වලින් ඒ frequency එකම.
+610|සටහන: PDF එකේ එක පේළියක `z² + b1 z^-1 + b2` කියලා print වෙලා. ඒක `z² + b1 z + b2` වෙන්න ඕන.
+611|Poles ළං වෙද්දි peak එක තියුණු වෙනවා
+612|මේ තියෙන්නේ `θ0 = π/4` ම වගේ තියෙන filters හතරක්. (A) එකෙන් `H(θ)`, ඒකේ magnitude හදන්න පුළුවන්.
+614|Peak උස (දළ වශයෙන්)
+616|`r` එක 1 ට ළං වෙද්දි, poles unit circle එකට ළං වෙනවා. Peaks තව උස් වෙලා පටු වෙනවා.
+617|සටහන: peak උස formula (A) එකෙන් හදපු ඒවා, PDF graph එකට ගැළපෙනවා. PDF එකේ IV කියලා දාපු ඊතලේ 23 dB ළඟට පෙන්නනවා, ඒත් filter IV තමයි උසම curve එක.
+619|Pole pair එකේ angle එක, response එකේ peak එක එන තැන.
+621|Poles විතරක් තියෙන system එකක් (origin එකේ zeros ඇරෙන්න).
+622|Decibels, magnitude වලට logarithmic scale එකක්.
+623q|Pole radius එකෙන් ලිව්වොත් `b2` කීයද?
+624q|(A) යි (B) යි compare කරාම `b2 = r²` එනවා.
+625q|Resonant frequency එක දෙන formula එක මොකක්ද?
+626q|`b1 = -2r cos θ0`, `r = sqrt(b2)` වලින්.
+627q|`r` එක 1 ට ළං වෙද්දි මොකද වෙන්නේ?
+628q|Peak එක පහත් වෙලා පළල් වෙනවා
+629q|Peak එක උස් වෙලා පටු වෙනවා
+630q|Peak එක `θ = π` ට යනවා
+631q|Poles zeros බවට හැරෙනවා
+632q|Unit circle එකට ළඟ poles වලින් තියුණු, උස peak එකක් හැදෙනවා.
+633q|(අලුතෙන් දාපු example එකක්) System එකක `b1 = 0`, `b2 = 0.81`. `θ0` කීයද?
+634|අමාරු algebra නැතුව `|H(θ)|` අඳින්න පුළුවන්. Unit circle එක වටේ යමින් poles, zeros වලට කොච්චර ළං වෙනවද බලන්න.
+635|සරල rules දෙකක්
+636|Circle එකට ළඟ **pole** එකක් ළඟදී, magnitude එක **ලොකුයි**.
+637|Circle එක උඩ තියෙන **zero** එකකදී, magnitude එක **zero**.
+638|ඒකට `z = -1` වල zero එකකුයි `0.9 e^(±jπ/4)` වල poles ත් තියෙනවා. ඒ නිසා `θ = π` වලදී magnitude එක zero, `θ0 = ±π/4` වලදී ලොකුයි, මොකද poles unit circle එකට ළඟ නිසා.
+639|`z = 1`, `z = -1` වල zeros; `±0.8j` වල poles. Response එක `θ = 0`, `±π` වලදී zero, `±π/2` වලදී peak වෙනවා. `±π` කියන්නේ `±fs/2` කියලා මතක තියාගන්න.
+641|`±j` වල zeros; `±0.5j` වල poles. Response එක `±π/2` වලදී zero, `0`, `±π` වලදී වැඩියි.
+642|සටහන: PDF එකේ examples 2, 3 වල y axis එකට "dB" කියලා දාලා. ඇත්තම zero එකක් dB වලින් minus infinity, ඒ නිසා මේවා magnitude එකේ හැඩේ පෙන්නන sketches විදිහට ගන්න. Circle එකේ වම් point එකට `1` කියලත් දාලා; ඒක `-1` වෙන්න ඕන.
+643|දැන් ඔයා මේවා දැනගෙන ඉන්න ඕන:
+644|z-transforms වල properties, ඒවා පාවිච්චි කරන විදිහ,
+645|time domain එකෙයි z domain එකෙයි discrete convolution,
+646|transfer function එකකින් inverse z-transform එක හොයන විදිහ,
+647|z-transform එකයි Laplace transform එකයි අතර වෙනස, එකින් එක පාවිච්චි කරන්නේ කවද්ද කියලා,
+648|transfer function එකකින් frequency response එක estimate කරන විදිහ,
+649|සරල transfer functions වල magnitude, phase responses අතින් හදලා plot කරන විදිහ,
+650|system එකක pole-zero විස්තරය,
+651|pole-zero diagram, transfer function, difference equation අතර යන විදිහ, stability ගැන කතා කරන විදිහ,
+652|complex pole pair එකකට resonance frequency equation එක හදාගන්න විදිහ.
+654|Peaks, zeros පෙන්නන, `|H(θ)|` වල දළ curve එකක්.
+655q|Unit circle එකේ angle `θz` වල තියෙන zero එකකින් වෙන්නේ මොකක්ද?
+656q|`θz` වල තියුණු peak එකක්
+657q|`θz` වල magnitude එක zero වෙනවා
+658q|Unstable system එකක්
+659q|වෙනසක් නෑ
+660q|ඒ frequency එකේදී `z = e^(jθz)` හරියටම zero එක, ඒ නිසා `H = 0`.
+661q|`0.9 e^(±jπ/4)` වල poles වලින් ලොකු response එකක් එන්නේ මේ ළඟදී:
+662q|`θ = 0` විතරයි
+663q|ඒ angles වලදී poles circle එකට ළඟයි.
+664q|`z = ±1` වල zeros, `±0.8j` වල poles තියෙද්දි response එක zero වෙන්නේ:
+665q|කොහෙදිවත් නෑ
+666q|`0` සහ `±π`
+667q|`z = 1` කියන්නේ `θ = 0`, `z = -1` කියන්නේ `θ = ±π`.
+668q|`±j` වල zeros, `±0.5j` වල poles තියෙද්දි response එක:
+669q|0 වලදී zero, `±π/2` වලදී වැඩියි
+670q|හැමතැනම flat
+671q|`±π/2` වලදී zero, 0, `±π` වලදී වැඩියි
+672q|`±π` වලදී zero, `±π/4` වලදී වැඩියි
+673q|`±j` වල zeros තියෙන්නේ circle එකේ `±π/2` වල.
+674|මේ lab එකෙන් practise කරන්නේ L17, L19, L24.
+675|හැම response එකක්ම අඳින්න unit circle එක පාවිච්චි කරන්න. ඔයාගේ sketch එක විශ්වාස කරන්න පුළුවන් වෙන්න, හරියටම values කීපයක් check කරන්න.
+676|`-π` ඉඳන් `π` වෙනකන්, `θ = 0` වටේ symmetric sketches දෙකක්.
+677q|(a) ට, pole එකයි zero එකයි `|H(θ)|` එකයි හොයන්න.
+678q|(a) ට, `θ = 0`, `θ = π` වලදී values හොයලා, ඊට පස්සේ අඳින්න.
+679q|(b) ට, magnitude එක zero වෙන තැනුයි ලොකු වෙන්න ඕන තැනුයි ලකුණු කරන්න.
+680q|(b) ට, `K = 1` එක්ක `H(z)` ලියලා, `θ = 0`, `π/4`, `π` වලදී values හොයලා, ඊට පස්සේ අඳින්න.
+681q|(a) වල pole එක තියෙන්නේ positive real axis එකේ, ඒ නිසා peak එක `θ = 0` වල.
+682q|(b) වල zeros තියෙන්නේ `θ = ±π/2` වල. Poles තියෙන්නේ `±π/4` පැත්තට.
+683q|(a) smooth hump එකක්: මැද 1, `±π` වලදී `(1 - a)/(1 + a)` ට වැටෙනවා. ඒක අඩු frequencies වලට කැමතියි. (b) 0 ඉඳන් `±π/4` විතර වෙනකන් වැඩියි (ලොකුම 4.5 විතර, `±0.19π` ළඟ), `±π/2` වලදී zero ට වැටිලා, ඊට පස්සේ `±π` වලදී ටිකක් වැඩි වෙලා 0.8 ට එනවා.
+686|මේ chapter එකෙන් z-transform එක හඳුන්වලා දෙනවා, ඒක discrete-time signals, systems ගැන හොයන්න තියෙන ප්‍රධාන tool එක. ඒකේ properties, transfer function, inverse transform, frequency response, poles සහ zeros ඉගෙනගන්නවා. මේක ඉවර වුණාම ඔයාට difference equation, transfer function, pole-zero diagram අතර යන්න, stability තීරණය කරන්න, magnitude response එකක් අඳින්න පුළුවන්.
+687|Notes හැදුවේ Professor Eliathamby Ambikairajah (UNSW), ඉගැන්නුවේ Dr. T. Thiruvaran. මේ pages වල source page numbers කියන්නේ PDF page numbers; print වෙලා තියෙන page number එක, PDF page number එකට 81 ක් එකතු කරපු එක.
+688|PDF එකේ typo එකක් හදලා තියෙනවා නම්, ඒ page එකේ කෙටි සටහනකින් ඒක කියනවා. PDF එකේ exercises වලට උත්තර නෑ, ඒ නිසා lab solutions හැදුවේ මේ course එකටයි.
