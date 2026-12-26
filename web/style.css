@@ -439,3 +439,18 @@ sup, sub { line-height: 0; }
   .home .xpbar { display: none; }
   .h-flag { display: none; }
 }
+
+/* ---------- envelope detector: curves and circuit ---------- */
+.fig .sig.car { stroke: #4c8dff; stroke-width: 1; }
+.fig .sig.env { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fig .sig.out { stroke: var(--text); stroke-width: 2.2; }
+.fig .shade.tau { fill: var(--accent); }
+.fig text.bad { fill: var(--error); }
+.fig .part .hit { fill: transparent; stroke: none; }
+.fig .part .solid { fill: var(--panel); }
+.fig .part.off { opacity: .4; }
+.fig .part.hot .wire, .fig .part.on .wire { stroke: var(--accent); stroke-width: 2.4; }
+.fig .part.on .solid { fill: var(--accent-soft); }
+.fig .part.on text { fill: var(--accent); }
+.parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.parts .btn.on { border-color: var(--accent); color: var(--accent); }

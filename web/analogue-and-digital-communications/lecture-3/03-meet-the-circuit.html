@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L3 Meet the Circuit · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="03-meet-the-circuit" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 3</p>
+<p>The envelope detector needs very few parts. The main three are a diode, a capacitor and a resistor.</p>
+
+<h2>The parts</h2>
+<p>The detector has a <strong>series diode</strong>, followed by a <strong>parallel capacitor</strong> and <strong>load resistor</strong>.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"detector","parts":true,"alt":"Envelope detector: the AM input source, resistor Rs and a diode pointing right are in series, then capacitor C and load resistor RL are side by side to the bottom wire. The output vC(t) is at the top right."}</script></figure>
+<p class="caption">Hover over or tap a part or its name to highlight it.</p>
+<ul>
+<li><code>R_s</code> is the resistance in series with the AM source. (added note)</li>
+<li>The diode lets current flow in one direction only. (added note)</li>
+<li><code>C</code> is the capacitor. It stores charge.</li>
+<li><code>R_L</code> is the load resistor.</li>
+</ul>
+<p>"Series" means in the same single path. "Parallel" means side by side, across the same two points. (added note)</p>
+
+<h2>Where the output is</h2>
+<p>The output is measured across the parallel capacitor and load resistor. So the output is simply the capacitor voltage:</p>
+<div class="math">v_o(t) = v_C(t)</div>
+<p>Because of this, you study the detector by watching what the capacitor voltage does.</p>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Diode</td><td>A part that conducts in one direction only</td></tr>
+<tr><td>Capacitor <code>C</code></td><td>A part that stores charge and holds a voltage</td></tr>
+<tr><td>Load resistor <code>R_L</code></td><td>The resistor across the output</td></tr>
+<tr><td><code>R_s</code></td><td>Source resistance in series with the input</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"How is the diode connected?","options":["In series with the input","In parallel with the load resistor","Across the AM source","In parallel with the capacitor"],"answer":0,"why":"The detector uses a series diode, followed by a parallel capacitor and resistor."},
+{"q":"How are `C` and `R_L` connected to each other?","options":["In series","Through a second diode","In parallel","They are not connected"],"answer":2,"why":"The capacitor and load resistor sit side by side across the output."},
+{"q":"Where is the output measured?","options":["Across the diode","Across the parallel capacitor and load resistor","Across `R_s`","Across the AM source"],"answer":1,"why":"The output is taken across `C` and `R_L`."},
+{"q":"Which equation is correct for this circuit?","options":["`v_o(t) = v_(Rs)(t)`","`v_o(t) = s(t)`","`v_o(t) = 0`","`v_o(t) = v_C(t)`"],"answer":3,"why":"The output is the capacitor voltage."}
+]</script>
+</body>
+</html>

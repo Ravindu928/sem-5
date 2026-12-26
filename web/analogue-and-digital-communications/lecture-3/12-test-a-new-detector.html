@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 Test a New Detector · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="12-test-a-new-detector" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 6, 9–11</p>
+<p>This lab practises L10 and L11.</p>
+<h2>Brief</h2>
+<p>You get a new set of values. Answer the same six questions as in the worked example, then give your verdict on the design.</p>
+<h2>Starter</h2>
+<p>(added example)</p>
+<div class="math">R_s = 50 Ω        r_f = 30 Ω        C = 0.005 µF = 5 × 10^-9 F
+f_c = 100 kHz     R_L = 20 kΩ       W = 4 kHz</div>
+<h2>Expected result</h2>
+<p>Charging is fast enough. The discharge time constant is in the right order. The smaller margin is on the message side. With 100 kΩ the design fails and you expect diagonal clipping.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Find the charging time constant.","Find the carrier period.","Decide whether charging is fast enough.","Find the discharging time constant.","Find `{1//W}`.","Check `{1//f_c} ≪ R_L C ≪ {1//W}` and say which side has the smaller margin.","What happens if you change `R_L` to 100 kΩ?"],
+"hints":["Follow L10 for tasks 1 to 3 and L11 for tasks 4 to 6.","For each margin, divide the larger time by the smaller one."],
+"solution":{"math":true,"code":"1) τ_(charge) = (50 + 30)(5 × 10^-9) = 4 × 10^-7 s = 0.4 µs\n2) T_c = {1//100000} = 10 µs\n3) 0.4 µs ≪ 10 µs  → fast enough (25 times shorter)\n4) τ_(discharge) = (20000)(5 × 10^-9) = 10^-4 s = 100 µs\n5) {1//W} = {1//4000} = 250 µs\n6) 10 µs \u003c 100 µs \u003c 250 µs\n   left margin:  {100//10}  = 10 times\n   right margin: {250//100} = 2.5 times   ← smaller\n7) τ_(discharge) = (100000)(5 × 10^-9) = 500 µs, which is larger than 250 µs\n   → expect diagonal clipping","note":"The design with 20 kΩ keeps ripple low. Its weaker side is tracking: 2.5 times is not a strong separation, so with deep modulation the output may struggle to follow the falling envelope. `R_L = 20 kΩ` is also much larger than `R_s + r_f = 80 Ω`, so the charging approximation is valid."}
+}</script>
+</body>
+</html>

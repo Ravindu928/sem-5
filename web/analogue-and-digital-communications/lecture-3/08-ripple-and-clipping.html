@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L8 Ripple and Clipping · Analogue and Digital Communications · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="analogue-and-digital-communications" data-lesson="lecture-3" data-page="08-ripple-and-clipping" data-math>
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p class="src">PDF pages · 7–8</p>
+<p>What goes wrong if you pick <code>R_L C</code> badly? There are two different faults, one on each side.</p>
+
+<h2>Too small gives ripple</h2>
+<p>If <code>R_L C</code> is too small, the capacitor discharges too much between carrier peaks. The output has a large <strong>carrier ripple</strong>.</p>
+<p><strong>Ripple</strong> is the rapid fluctuation caused by repeated discharge and recharge.</p>
+
+<h2>Too large gives diagonal clipping</h2>
+<p>If <code>R_L C</code> is too large, the capacitor cannot discharge fast enough when the envelope falls. The result is <strong>diagonal clipping</strong>.</p>
+<p><strong>Diagonal clipping</strong> is distortion caused by the output failing to follow the falling envelope. The output slides down in a slanted line while the envelope drops away below it. (added note)</p>
+
+<h2>The trade-off</h2>
+<p>A suitable <code>R_L C</code> keeps charge between peaks and also follows envelope changes. The output is then approximately the message envelope.</p>
+<p>Increasing <code>R_L C</code> reduces ripple, but it makes it harder to track the envelope on the way down.</p>
+<p>The limits on <code>R_L C</code> are approximate guides. The modulation depth also affects how well the detector tracks.</p>
+<table class="tbl">
+<thead><tr><th>Choice of <code>R_L&nbsp;C</code></th><th>Capacitor behaviour</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>Too small</td><td>Discharges excessively between carrier peaks</td><td>Large carrier ripple</td></tr>
+<tr><td>Suitably chosen</td><td>Retains charge between peaks and follows envelope changes</td><td>Approximate message envelope</td></tr>
+<tr><td>Too large</td><td>Cannot discharge fast enough when the envelope falls</td><td>Diagonal clipping</td></tr>
+</tbody>
+</table>
+<div class="trio">
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","w":220,"h":190,"left":30,"depth":0.45,"fc":18,"rc":0.03,"y":[0,1.5],"xt":[0.5,1,1.5,2],"yt":[0.5,1,1.5],"show":["out","env"],"title":"Too small: ripple","alt":"Deep teeth that fall far below the dashed envelope"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","w":220,"h":190,"left":30,"depth":0.45,"fc":18,"rc":0.135,"y":[0,1.5],"xt":[0.5,1,1.5,2],"yt":[0.5,1,1.5],"show":["out","env"],"title":"Suitable compromise","alt":"Medium teeth that follow the dashed envelope"}</script></figure>
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","w":220,"h":190,"left":30,"depth":0.45,"fc":18,"rc":0.6,"y":[0,1.5],"xt":[0.5,1,1.5,2],"yt":[0.5,1,1.5],"show":["out","env"],"title":"Too large: clipping","alt":"Very small teeth, but the output stays above the dashed envelope on the falling parts"}</script></figure>
+</div>
+<p class="caption">Output (solid) against the true envelope (dashed). Clipping is drawn a little clearer than on slide 8.</p>
+<p>Move the slider to change <code>R_L C</code> yourself.</p>
+<figure class="fig" data-fig><script type="application/json">{"type":"envdet","h":230,"left":40,"depth":0.45,"fc":18,"rc":0.135,"y":[0,1.5],"xt":[0.5,1,1.5,2],"yt":[0.5,1,1.5],"show":["out","env"],"names":{"out":"output","env":"envelope"},"xlabel":"time","slider":{"kind":"envdet","label":"time constant","min":0.03,"max":1,"step":0.01,"value":0.14},"alt":"Detector output against the dashed envelope for the chosen time constant"}</script></figure>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Ripple</td><td>Rapid fluctuation from repeated discharge and recharge</td></tr>
+<tr><td>Diagonal clipping</td><td>Distortion when the output cannot follow the falling envelope</td></tr>
+<tr><td>Modulation depth</td><td>How strongly the message changes the carrier amplitude</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"`R_L C` is too small. What do you see at the output?","options":["Diagonal clipping","Large carrier ripple","A perfectly smooth envelope","A higher message frequency"],"answer":1,"why":"The capacitor drains too much between peaks, so the output jumps up and down."},
+{"q":"What causes diagonal clipping?","options":["The capacitor charging too quickly","The carrier frequency being too high","The capacitor discharging too slowly to follow the falling envelope","The capacitor discharging too fast between peaks"],"answer":2,"why":"When the discharge is too slow, the output stays above the falling envelope."},
+{"q":"What happens when you increase `R_L C`?","options":["Ripple and tracking both improve","Ripple gets larger and tracking gets easier","Nothing changes","Ripple gets smaller but downward tracking gets harder"],"answer":3,"why":"A slower discharge helps between peaks but hurts when the envelope falls."},
+{"q":"Which statement about the time-constant inequalities is true?","options":["They are approximate guides, and modulation depth also matters","They are exact limits for every signal","They only describe the charging path","They apply only when `μ > 1`"],"answer":0,"why":"The slides call them approximate guides, because modulation depth also affects tracking."}
+]</script>
+</body>
+</html>
