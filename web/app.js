@@ -57,6 +57,25 @@
   /* ---------- language: English is in the pages, Sinhala is in si/ and is looked up by the English text ---------- */
   var LANG = "en", SI = {};
   try { if (localStorage.getItem("lang") === "si") LANG = "si"; } catch (e) {}
+  /* opened from disk, Firefox gives every page its own localStorage, so there the links carry the language as ?lang= */
+  var ONDISK = location.protocol === "file:";
+  if (ONDISK) {
+    var asked = /[?&]lang=(si|en)\b/.exec(location.search);
+    if (asked) { LANG = asked[1]; try { localStorage.setItem("lang", LANG); } catch (e) {} }
+    ["mousedown", "click"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (a && a.getAttribute("href").charAt(0) !== "#") a.href = withLang(a.href, LANG);
+      }, true);
+    });
+  }
+  function withLang(url, l) {
+    var u = new URL(url, location.href);
+    if (!ONDISK || u.protocol !== "file:" || !/\.html$/.test(u.pathname)) return url;
+    u.searchParams.set("lang", l);
+    return u.href;
+  }
+  function reloadIn(l) { if (ONDISK) location.replace(withLang(location.href.split("#")[0], l)); else location.reload(); }
   window.SI_ADD = function (o) { for (var x in o) SI[x] = o[x]; };
   if (LANG === "si") {
     HTML.setAttribute("lang", "si");
@@ -68,7 +87,7 @@
       files.forEach(function (n) { document.write('<script src="' + base + "si/" + n + '.js"><\/script>'); });
     })();
   }
-  function syncLang() { var l; try { l = localStorage.getItem("lang") === "si" ? "si" : "en"; } catch (e) { return; } if (l !== LANG) location.reload(); }
+  function syncLang() { var l; try { l = localStorage.getItem("lang") === "si" ? "si" : "en"; } catch (e) { return; } if (l !== LANG) reloadIn(l); }
   window.addEventListener("pageshow", function (e) { if (e.persisted) syncLang(); });
   function norm(h) {
     return h.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -94,7 +113,7 @@
     var b = document.createElement("button"); b.type = "button"; b.className = "lang-switch";
     b.innerHTML = '<span lang="si"' + (LANG === "si" ? ' class="on"' : "") + '>SI</span><span lang="en"' + (LANG === "en" ? ' class="on"' : "") + ">EN</span>";
     var t = LANG === "si" ? "Switch to English" : "Switch to Sinhala"; b.setAttribute("aria-label", t); b.title = t;
-    b.addEventListener("click", function () { try { localStorage.setItem("lang", LANG === "si" ? "en" : "si"); } catch (e) { return; } location.reload(); });
+    b.addEventListener("click", function () { var l = LANG === "si" ? "en" : "si"; try { localStorage.setItem("lang", l); } catch (e) { if (!ONDISK) return; } reloadIn(l); });
     return b;
   }
 
@@ -794,8 +813,8 @@
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
     if (!PG) return;
-    if (e.key === "ArrowLeft" && IDX > 0) location.href = pageUrl(L.pages[IDX - 1]);
-    else if (e.key === "ArrowRight") location.href = nextUrl();
+    if (e.key === "ArrowLeft" && IDX > 0) location.href = withLang(pageUrl(L.pages[IDX - 1]), LANG);
+    else if (e.key === "ArrowRight") location.href = withLang(nextUrl(), LANG);
     else if (quizKeyHandler) quizKeyHandler(e);
   });
 
