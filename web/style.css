@@ -483,3 +483,18 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
 .fig .part.on text { fill: var(--accent); }
 .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .parts .btn.on { border-color: var(--accent); color: var(--accent); }
+
+/* account button and dialog */
+.nbtn.account { flex: none; background: transparent; color: var(--text); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.acct { width: min(360px, calc(100vw - 32px)); box-sizing: border-box; margin: auto; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); color: var(--text); }
+.acct::backdrop { background: rgba(0,0,0,.55); }
+.acct h2 { margin: 0 0 6px; font-size: 20px; overflow-wrap: anywhere; }
+.acct-sub, .acct-msg { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.acct-msg:empty { display: none; }
+.acct form .acct-msg { color: var(--error); }
+.acct label { display: block; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+.acct input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 11px; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+.acct input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.acct-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.acct .btn { cursor: pointer; }
+.acct-swap { margin-top: 14px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 14px; cursor: pointer; }
