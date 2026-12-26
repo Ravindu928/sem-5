@@ -1,0 +1,464 @@
+1|Engineers ලට ගොඩක් වෙලාවට හැමදේම test කරන්න බෑ. Items කීපයක් test කරලා, ඊට පස්සේ ඔක්කොම ගැන දෙයක් කියනවා. මේ අදහසට inferential statistics කියනවා.
+3|**Inferential statistics** කියන්නේ population එකකින් ගත්ත sample එකක information පාවිච්චි කරලා, ඒ population එක ගැන නිගමන ගන්න එක.
+4|**Population** එක කියන්නේ ඔයාට දැනගන්න ඕන මුළු group එකම. **Sample** එකක් කියන්නේ ඒකෙන් ඔයා ඇත්තටම බලන කොටස.
+5|මේකේ steps දෙකක් තියෙනවා:
+6|Population එකක sample එකක් ගැන data එකතු කරන්න.
+7|මුළු population එකම ගැන **inferences** (නිගමන) ගන්න මේ data analyze කරන්න.
+8|Probability වැදගත් ඇයි
+9|Sample data වලින්, නොදන්න population values ගැන inferences ගනිද්දි, **likelihood** එක, නැත්නම් **probability** එක තේරුම් ගන්න ඕන. Engineers ඒක හැමතැනම පාවිච්චි කරනවා:
+10|Reliability engineering: component එකක් fail වෙන්න තියෙන probability එක.
+11|Structural design: load එක යටතේ fail වෙන්න තියෙන probability එක.
+12|Signal processing: detection එකේ probability එක vs. false alarm එකේ එක.
+13|Manufacturing: defects නැතුව හදන්න තියෙන probability එක.
+14|Traffic engineering: intersections වල congestion වෙන්න තියෙන probability එක.
+15|Examples දෙකක්
+16|**Concrete cube testing.** Civil engineer කෙනෙක් cubes 10,000 ක batch එකකින් concrete cubes 500 ක් test කරනවා. 15 ක් ඕන compressive strength එක වෙන 30 MPa ගන්නේ නැතුව fail වෙනවා.
+17|**Steel rebar demand.** Project manager කෙනෙක් අන්තිම සති පහේ පාවිච්චි කරපු steel rebar ගාණ බලනවා.
+18|දෙකෙන්ම sample data පාවිච්චි කරලා population එක හැසිරෙන විදිහ ගැන නිගමන ගන්නවා. මේක තමයි statistical reasoning.
+19|හිතන දිශා දෙකක්
+20|**Probabilistic reasoning:** ඔයා population එක දන්නවා, sample එක predict කරනවා. Example: plant එකකින් එන resistors වල defect rate එක 2% කියලා දන්නවා. මුලින්ම test කරන resistor එක defective වෙන්න තියෙන probability එක කීයද?
+21|**Statistical reasoning:** ඔයා sample එකක් බලනවා, population එක estimate කරනවා. Example: defect rate එක දන්නේ නෑ. ඔයා resistors 200 ක් sample කරලා, දැකපු defect rate එකෙන් population එකේ defect rate එක estimate කරනවා.
+23|ඔයාට දැනගන්න ඕන මුළු group එකම
+25|Population එකෙන් ඔයා බලන කොටස
+27|Sample එකකින් population එක ගැන ගන්න නිගමනයක්
+29|Population එක දන්නවා, sample එක predict කරනවා
+31|Sample එක බලනවා, population එක estimate කරනවා
+32q|Inferential statistics කරන්නේ මොකක්ද?
+33q|Population එකක හැම item එකක්ම test කරනවා
+34q|Sample එකකින් population එකක් ගැන නිගමන ගන්නවා
+35q|Batch එකකින් defective items අයින් කරනවා
+36q|Sample එකක items ඔක්කොම list කරනවා
+37q|Sample එකක information පාවිච්චි කරලා මුළු population එකම ගැන දෙයක් නිගමනය කරනවා.
+38q|Concrete cube example එකේ sample එක මොකක්ද?
+39q|Test කරපු cubes 500
+40q|Batch එකේ cubes 10,000
+41q|Fail වුණු cubes 15
+42q|ඕන strength එක වෙන 30 MPa
+43q|Sample එක කියන්නේ ඇත්තටම test කරපු කොටස, ඒ කියන්නේ cubes 500.
+44q|Plant එකක defect rate එක 2% කියලා දන්නවා. මුලින්ම test කරන resistor එක defective වෙන්න කොච්චර ඉඩ තියෙනවද කියලා ඔයා අහනවා. මේක:
+46q|Population එකක් එකතු කරන එක
+47q|Population එක දන්නවා, sample එකකින් මොනවා පෙන්නයිද කියලා ඔයා predict කරනවා.
+48q|Tonnes `120, 135, 128, 142, 138` වල average එක:
+49q|එකතුව 663, 663 / 5 = 132.6.
+50|Probability පටන් ගන්නේ experiment එකකින්. දෙයක් වෙන්න කොච්චර ඉඩ තියෙනවද කියලා අහන්න කලින්, වෙන්න පුළුවන් හැමදේම දැනගන්න ඕන.
+51|Experiment එකක් කියන්නේ මොකක්ද?
+52|**Experiment** එකක් කියන්නේ data හැදෙන activity එකක්. ඒක information එකතු කරන එක විතරක් වෙන්නත්, test එකක් කරන එක වෙන්නත් පුළුවන්.
+53|Steel specimen එකක tensile strength එක test කරන එක.
+54|වෙනස් වෙන temperatures වලදී sensor එකක voltage output එක මනින එක.
+55|Production batch එකක defective items ගණන් කරන එක.
+56|Electronic component එකක් fail වෙන්න යන වෙලාව record කරන එක.
+57|**Coin tossing.** Fair coin එකක් තුන් පාරක් toss කරලා, heads (`H`) සහ tails (`T`) එන පිළිවෙළ බලන්න. හැම toss එකක්ම **trial** එකක්. ඒ පිළිවෙළ තමයි **outcome** එක. Communication channel එකක bit errors වගේ, digital systems වල binary outcomes මේකෙන් model කරනවා.
+58|**Concrete strength.** Building project එකකට පාවිච්චි කරපු batch එකකින් random විදිහට තෝරගත්ත concrete cylinders 50 ක compressive strengths record කරන්න.
+60|**Sample space** එක (**outcome space** කියලත් කියනවා) කියන්නේ experiment එකක වෙන්න පුළුවන් outcomes ඔක්කොම තියෙන set එක. ඒක ලියන්නේ `S` හරි `Ω` හරි කියලා.
+61|Coin tosses තුනකට:
+62|`|S|` කියන්නේ `S` වල තියෙන outcomes ගාණ.
+64|සමහර sample spaces එකින් එක list කරන්න බෑ, මොකද result එක measurement එකක් නිසා. ඒවා rule එකකින් විස්තර කරනවා.
+65|`{x ∈ ℝ : 0 ≤ x ≤ 80}` කියවන්නේ "0 ඉඳන් 80 වෙනකන් හැම real number x එකක්ම" කියලා.
+67|Data හැදෙන activity එකක්
+69|Toss එකක් වගේ, experiment එකක් ඇතුළේ එක පාරක්
+71|Experiment එකේ එක result එකක්
+73|වෙන්න පුළුවන් outcomes ඔක්කොම තියෙන set එක
+74q|Sample space එකක් කියන්නේ මොකක්ද?
+75q|Test කරන්න ඔයා තෝරගත්ත items set එක
+76q|වෙන්න වැඩිම ඉඩ තියෙන outcome එක
+77q|Experiment එකක වෙන්න පුළුවන් outcomes ඔක්කොම තියෙන set එක
+78q|Trials ගාණ
+79q|Sample space එකේ වෙන්න පුළුවන් හැම outcome එකක්ම තියෙනවා.
+80q|Coin එකක් තුන් පාරක් toss කරාම outcomes කීයක් තියෙනවද?
+81q|හැම toss එකකටම results 2 ක් තියෙනවා, ඒ නිසා sequences 2^3 = 8 යි.
+82q|LED bulb එකක් fail වෙන්න යන වෙලාවට ගැළපෙන sample space එක මොකක්ද?
+83q|වෙලාව කියන්නේ negative වෙන්න බැරි, උඩ සීමාවක් කියලා නැති real number එකක්.
+84q|Coin tosses තුනේදී, තනි toss එකකට කියන්නේ මොකක්ද?
+85q|Sample space එකක්
+86q|Outcome space එකක්
+87q|Population එකක්
+88q|Trial එකක්
+89q|හැම toss එකක්ම trial එකක්, මුළු sequence එකම outcome එක.
+90|සාමාන්‍යයෙන් ඔයාට මුළු sample space එකම ඕන නෑ. ඒකේ outcomes කීපයක් තමයි ඕන. ඒවට events කියනවා.
+92|**Event:** sample space එකක ඕනම subset එකක් (කොටසක්). ලියන්නේ `A ⊆ S` කියලා.
+93|**Simple event:** sample space එකක තනි තනි element එකක්.
+94|**Compound event:** simple events දෙකක් හරි වැඩි ගාණක් හරි තියෙන ඕනම event එකක්.
+95|එක die roll එකක් ගැන හිතන්න. ඒක states 6 ක් තියෙන system එකක්.
+96|Probability සහ ඒකේ axioms
+97|**Probability** කියන්නේ දෙයක් වෙන්න තියෙන ඉඩ ගැන අදහසක්. `P(A)` කියන්නේ "event A එකේ probability එක".
+98|**Axioms** කියන්නේ හැමවෙලේම ඇත්ත වෙන මූලික rules:
+99|`∅` කියන්නේ empty event එක: ඒකේ මුකුත් නෑ, ඒ නිසා ඒක වෙන්න බෑ.
+100|Reliability වැඩ වලදී `P(failure) = 0` කියන්නේ perfect reliability. `P(failure) = 1` කියන්නේ අනිවාර්යයෙන්ම fail වෙනවා.
+102|Sample space එකේ ඕනම subset එකක්
+104|තනි outcome එකක්
+106|Simple events දෙකක් හරි වැඩි ගාණක් හරි එකට
+108|0 ඉඳන් 1 වෙනකන්, දෙයක් වෙන්න තියෙන ඉඩේ මිනුමක්
+109|වෙන්න බැරි (empty) event එක
+110q|එක die roll එකකට compound event එකක් මොකක්ද?
+111q|1 ක් වැටෙන එක
+112q|4 ක් වැටෙන එක
+113q|6 ක් වැටෙන එක
+114q|Even number එකක් වැටෙන එක
+115q|"Even" වල simple events තුනක් තියෙනවා: 2, 4, 6.
+116q|කවදාවත් probability එකක් වෙන්න බැරි value එක මොකක්ද?
+117q|Probability එකක් 0 ත් 1 ත් අතර වෙන්නම ඕන.
+118q|`P(S)` කීයද?
+119q|Outcomes ගාණ
+120q|Sample space එකේ මොකක් හරි outcome එකක් වෙන්නම ඕන, ඒ නිසා ඒක අනිවාර්යයි.
+121q|Component එකකට `P(failure) = 0`. ඒකේ තේරුම:
+123q|අනිවාර්යයෙන්ම fail වෙනවා
+124q|බාගයක් වෙලාවට fail වෙනවා
+125q|ඒක ගැන මුකුත් දන්නේ නෑ
+126q|Probability එක zero කියන්නේ fail වෙන්න බෑ කියන එක.
+127|Probability එකක් ගන්න ක්‍රම තුනක් තියෙනවා:
+128|**Subjective:** කෙනෙක්ගේ තීරණයක්.
+129|**Relative frequency:** experiments වලින් එන data.
+130|**Classical:** වෙන්න සමාන ඉඩක් තියෙන outcomes.
+131|මේ page එකේ තියෙන්නේ මුල් දෙක. ඊළඟ page එකේ තුන්වෙනි එක තියෙනවා.
+133|Event `A` එකේ probability එක estimate කරන්නේ, අදාළ තත්ත්වය ගැන එක කෙනෙක්ගේ **තීරණය** අනුව.
+134|Example: අලුතෙන් design කරපු bridge එකක් පළවෙනි පාරම load test එක pass වෙන්න 70% ක ඉඩක් තියෙනවා කියලා senior project engineer කෙනෙක් estimate කරනවා. ඒක එන්නේ ඒ වගේ designs, materials එක්ක තියෙන experience එකෙන්.
+135|ආයෙ ආයෙ කරන්න පුළුවන් experiments කරන්න බැරි වෙලාවට මේක ප්‍රයෝජනවත්. Expert elicitation (experts ලගෙන් අහන එක), risk assessment, design reviews වල නිතර පාවිච්චි වෙනවා.
+137|Procedure එකක් `n` පාරක් කරන්න (නැත්නම් බලන්න). Event `A` ඇත්තටම වෙන පාරවල් ගාණ `s` කියලා ගමු. එතකොට:
+138|Engineering වල පාවිච්චි වෙන තැන්:
+139|Reliability testing: tests `n` න් failures.
+140|Quality control: බලපු items `n` න් defects.
+141|Traffic engineering: කාල පරාසයක් ඇතුළේ එන vehicles.
+142|`n` ගොඩක් ලොකු වෙද්දි, relative frequency එක ඇත්ත probability එකට ළං වෙනවා. මේකට **Law of Large Numbers** කියනවා.
+143|හදලා පෙන්නන examples
+144|**Component failure rate.** Accelerated stress යටතේ electronic components 2,500 ක් test කළා. පැය 1,000 ක් ඇතුළේ 75 ක් fail වුණා.
+145|ඒ කියන්නේ පැය 1,000 ක් ඇතුළේ components වලින් 3% ක් විතර fail වෙයි කියලා බලාපොරොත්තු වෙනවා.
+146|**Vehicle accidents, 2009.**
+147|<span class="label">Subjective</span>කෙනෙක්ගේ තීරණයක්
+148|<span class="label">Relative Frequency</span>experiments වල data
+149|<span class="label">Classical</span>වෙන්න සමාන ඉඩක්
+150|කෙනෙක්ගේ තීරණයකින් එන estimate එකක්
+151|`s / n`, පාරවල් `n` න් event එක වුණු ගාණ
+153|`n` වැඩි වෙද්දි, `s / n` ඇත්ත probability එකට ළං වෙනවා
+154q|අලුත් bridge design එකක් pass වෙන්න 70% ක ඉඩක් තියෙනවා කියලා engineer කෙනෙක් experience එකෙන් කියනවා. මේ මොන approach එකද?
+158q|Value එක එන්නේ කෙනෙක්ගේ තීරණයකින්, ආයෙ ආයෙ කරපු trials වලින් නෙවෙයි.
+159q|Components 2,500 න් 75 ක් fail වෙනවා. Estimate කරපු failure probability එක කීයද?
+160q|`P(A) ≈ s / n` වල `s` කියන්නේ මොකක්ද?
+161q|`A` වුණු පාරවල් ගාණ
+162q|Sample space එකේ size එක
+163q|Procedure එක කරපු පාරවල් ගාණ
+164q|`A` වුණේ නැති පාරවල් ගාණ
+165q|`s` වලින් `A` වුණු ගාණත්, `n` වලින් මුළු පාරවල් ගාණත් ගණන් කරනවා.
+166q|`n` ගොඩක් ලොකු වෙද්දි `s / n` වලට මොකද වෙන්නේ?
+167q|1 වෙනවා
+168q|0 වෙනවා
+169q|ඇත්ත probability එකට ළං වෙනවා
+170q|Subjective estimate එකක් වෙනවා
+171q|මේක තමයි Law of Large Numbers.
+172|සමහර වෙලාවට data මුකුත් ඕන නෑ. හැම outcome එකකටම වෙන්න සමාන ඉඩක් තියෙනවා නම්, ගණන් කරන එක විතරයි කරන්න ඕන.
+173|Classical approach එක
+174|Procedure එකක වෙනස් simple events `n` ක් තියෙනවා, හැම එකක්ම වෙන්න **සමාන ඉඩක්** තියෙනවා කියලා හිතමු. Event `A` මේ විදි `n` න් `s` කින් වෙන්න පුළුවන් නම්:
+175|`=` sign එක බලන්න. Relative frequency වලින් දෙන්නේ estimate එකක් (`≈`). Classical approach එකෙන් හරියටම value එක දෙනවා, ඒත් ඒ outcomes වලට සමාන ඉඩක් තියෙනවා නම් විතරයි.
+177|Fair die එකක් roll කරනවා (states 6 ක් තියෙන system එකක්).
+178|Random විදිහට තෝරන එක
+179|Spring 2011 වලදී Minnesota State University, Mankato එකේ students 15,000 විතර ඉඳලා ඒකෙන් 719 ක් international students. Random විදිහට තෝරගත්ත student කෙනෙක් international වෙන්න තියෙන probability එක:
+180|Manufacturing වලත් ඒ ක්‍රමයම වැඩ කරනවා. Components 10,000 ක lot එකක 480 ක් defective:
+181|සමාන ඉඩක් තියෙන faces 6 න් 3 යි, ඒ නිසා P = 1/2
+183|Outcomes `n` ටම සමාන ඉඩක් තියෙද්දි `s / n`
+185|හැම outcome එකකටම සමාන ඉඩක් තියෙනවා
+186q|`P(A) = s / n` classical විදිහට පාවිච්චි කරන්න පුළුවන් කවද්ද?
+187q|Expert කෙනෙක් අදහසක් දෙද්දි
+188q|`n` පොඩි වෙද්දි
+189q|Simple events ඔක්කොටම වෙන්න සමාන ඉඩක් තියෙද්දි
+190q|Event එක වෙන්න බැරි වෙද්දි
+191q|Classical approach එකේදී හැම simple event එකකටම සමාන ඉඩක් තියෙනවා කියලා ගන්නවා.
+192q|Fair die එකකට `P({2, 4, 6})` කීයද?
+193q|Faces 6 න් 3 ක් even.
+194q|Lot එකක components 10,000 ක් තියෙනවා, 480 ක් defective. එකක් random විදිහට ගන්නවා. `P(defective)`:
+195q|Fair die එකකට `P(4)` කීයද?
+196q|සමාන ඉඩක් තියෙන faces හයෙන් එකක විතරයි 4 තියෙන්නේ.
+197|මේ lab එකෙන් practise කරන්නේ L2, L3, L4, L5.
+198|Lecture එකේ Exercises 1 යි 2 යි වල මේ problems විසඳන්න. එකින් එකට, මුලින්ම ගැළපෙන approach එක තීරණය කරන්න: subjective, relative frequency, classical.
+199|හැම probability එකකටම 0 ත් 1 ත් අතර හරියටම fraction එකක් හරි decimal එකක් හරි, බලාපොරොත්තු වෙන failures ගාණක්, task 6 ට හේතු එක්ක කෙටි example එකක්.
+200q|(a) ට, sample space එක ලියලා, අඩුම ගානේ එක head එකක්වත් එන්න තියෙන probability එක හොයන්න.
+201q|(b) ට, resistor එක (i) defective, (ii) non-defective වෙන්න තියෙන probability එක හොයන්න.
+202q|(c) ට, සාමාන්‍යයෙන් failures කීයක් බලාපොරොත්තු වෙනවද කියලා හොයලා, පාවිච්චි කරපු probability approach එක කියන්න.
+203q|(d) ට, P(odd number), P(number > 4), P(number is 7) හොයන්න.
+204q|(e) ට, random විදිහට තෝරගත්ත sensor එකක් faulty වෙන්න තියෙන probability එක estimate කරන්න.
+205q|Subjective estimate එකක් ඕන වෙන, ඔයාගේම engineering field එකෙන් example එකක් දෙන්න. Frequency, classical methods පාවිච්චි කරන්න බැරි ඇයි කියලා පැහැදිලි කරන්න.
+206q|"අඩුම ගානේ එක head එකක්" කියන්නේ head එකක් හරි heads දෙකක් හරි.
+207q|(c) ට, `P(A) ≈ s / n` එක පෙරළන්න: `s ≈ n × P(A)`. P(number is 7) ට, 7 sample space එකේ තියෙනවද කියලා අහන්න.
+208q|Tasks 1, 2, 4 වලට classical approach එක. Tasks 3, 5 වලට relative frequency. Task 6 ට එක උත්තරයක් නෑ: ආයෙ ආයෙ trials කරන්න බැරි නම්, outcomes වලට සමාන ඉඩක් නැත්නම්, ඕනම example එකක් හරි.
+209|Events කියන්නේ outcomes sets. ඒ නිසා sets වගේම ඒවා එකිනෙකට සම්බන්ධ කරන්න පුළුවන්. අදහස් දෙකකින් පටන් ගමු: "ඇතුළේ" සහ "නෙවෙයි".
+211|`A` එකේ හැම member කෙනෙක්ම `B` එකෙත් member කෙනෙක් නම්, `A` කියන්නේ `B` එකේ **subset** එකක්, ලියන්නේ `A ⊆ B` කියලා. `A` වුණොත් `B` ත් වෙනවා.
+212|Coin tosses තුනක්:
+214|`A` එකේ **complement** එක, ලියන්නේ `Ā` කියලා, ඒකේ තියෙන්නේ `S` වල තියෙන, `A` වල නැති outcomes ඔක්කොම.
+215|`A = {TTH, THT, HTT}` එක්ක coin tosses තුනක්:
+216|පාට කරපු කොටස: Ā
+218|`A` එකේ හැම outcome එකක්ම `B` එකෙත් තියෙනවා
+220|`S` වල තියෙන, `A` වල නැති outcomes ඔක්කොම
+221q|`A ⊆ B` නම්, `A` වුණොත්:
+222q|`B` වෙන්න බෑ
+223q|`B` ත් වෙනවා
+224q|`B` බාගයක් වෙලාවට වෙනවා
+225q|`A` කියන්නේ `B` එකේ complement එක
+226q|`A` එකේ හැම outcome එකක්ම `B` එකෙත් outcome එකක්.
+227q|`P(A) = 3/8` නම්, `P(Ā)`:
+228q|Coin tosses තුනකදී, "අඩුම ගානේ එක head එකක්" එකේ complement එක මොකක්ද?
+229q|Empty event එක
+230q|Head එකක්වත් නැති එකම outcome එක `TTT`.
+231q|`P(A) + P(Ā)` කීයද?
+232q|ඒක `A` මත රඳා පවතිනවා
+233q|`P(Ā) = 1 − P(A)`, ඒ නිසා දෙක හැමවෙලේම 1 ට එකතු වෙනවා.
+234|ගොඩක් වෙලාවට events දෙකක් එකට ඕන වෙනවා. ඒ දෙකෙන් එකක් හරි, දෙකම හරි ඕන වෙන්න පුළුවන්.
+236|**Union** `A ∪ B` එකේ, `A` වල හරි, `B` වල හරි, දෙකේම හරි තියෙන elements ඔක්කොම තියෙනවා. කියවන්නේ "A or B" කියලා.
+237|`TTH` events දෙකේම තියෙනවා, ඒත් ලියන්නේ එක පාරයි.
+239|**Intersection** `A ∩ B` එකේ, `A`, `B` දෙකටම පොදු elements ඔක්කොම තියෙනවා. කියවන්නේ "A and B" කියලා.
+240|උඩ events දෙකට (අලුතෙන් දාපු example එකක්):
+242|Events දෙකක් එකට වෙන්න බැරි නම් ඒවා **mutually exclusive** (**disjoint** කියලත් කියනවා):
+243|එක die roll එකකට "1 ක් වැටෙන එක" සහ "2 ක් වැටෙන එක" mutually exclusive (අලුතෙන් දාපු example එකක්).
+247|`A` වල හරි, `B` වල හරි, දෙකේම හරි
+249|`A`, `B` දෙකේම
+251|`A ∩ B = ∅`, දෙකම වෙන්න බෑ
+252q|"A and B" කියන symbol එක මොකක්ද?
+253q|Intersection එකේ දෙකටම පොදු outcomes තියෙනවා.
+254q|`A = {1, 2, 3}`, `B = {3, 4}`. `A ∪ B` මොකක්ද?
+255q|Union එකේ sets දෙකෙන් කොයි එකේ හරි තියෙන හැමදේම, එක පාරක් ලියලා තියෙනවා.
+256q|`A`, `B` mutually exclusive වෙන්නේ කවද්ද?
+257q|`P(A) = P(B)` වෙද්දි
+258q|`A ∪ B = ∅` වෙද්දි
+259q|`A` එක `B` ඇතුළේ තියෙද්දි
+260q|`A ∩ B = ∅` වෙද්දි
+261q|Mutually exclusive events වලට පොදු outcomes නෑ.
+262q|Coin tosses තුනකට, `A` = එක head එකක්, `B` = තුන්වෙනි toss එකේ head. `A ∩ B` මොකක්ද?
+263q|හරියටම එක head එකක් තියෙන, ඒකත් තුන්වෙනි toss එකේ තියෙන එකම outcome එක `TTH`.
+264|ඔයාට `P(A ∪ B)` ඕන. `P(A)`, `P(B)` එකතු කරන එක හොඳ පටන් ගැන්මක්, ඒත් මුකුත් දෙපාරක් ගණන් නොවෙන්න පරිස්සම් වෙන්න ඕන.
+266|`A ∩ B` වල outcomes `P(A)` වල එක පාරකුත්, `P(B)` වල ආයෙත් ගණන් වෙනවා. ඒ නිසා ඒවා එක පාරක් අඩු කරනවා.
+267|Coin tosses වලින් check කරමු, `A` = එක head එකක්, `B` = තුන්වෙනි toss එකේ head (අලුතෙන් දාපු example එකක්):
+268|`A ∩ B = ∅` නම්, අඩු කරන්න මුකුත් නෑ:
+269|P(A) circle + P(B) circle
+270|overlap එක දෙපාරක් ගණන් වෙලා
+271|overlap එක එක පාරක් අඩු කරන්න
+273q|`P(A ∩ B)` අඩු කරන්නේ ඇයි?
+274q|ඒක වෙන්න බැරි නිසා
+275q|ඒක දෙපාරක් ගණන් වුණු නිසා
+276q|`A`, `B` හැමවෙලේම disjoint නිසා
+277q|ඒක complement එක නිසා
+278q|Overlap එක `P(A)`, `P(B)` දෙකේම තියෙනවා.
+279q|`P(A) = 0.3`, `P(B) = 0.6`, `P(A ∩ B) = 0.1`. `P(A ∪ B)` කීයද?
+280q|0.3 + 0.6 − 0.1 = 0.8 (අලුතෙන් දාපු example එකක්).
+281q|Mutually exclusive events වලට `P(A ∪ B)` සමාන වෙන්නේ:
+282q|ඒවයේ intersection එක empty, ඒ නිසා මුකුත් අඩු කරන්නේ නෑ.
+283q|`P(A) = 3/8`, `P(B) = 4/8`, `P(A ∩ B) = 1/8`. `P(A ∪ B)` කීයද?
+284|මේ lab එකෙන් practise කරන්නේ L7, L8, L9.
+285|මේ තියෙන්නේ Exercise 3 එකේ problems. Complements, unions වලට තියෙන rules පාවිච්චි කරන්න.
+286|0 ත් 1 ත් අතර decimal numbers හතරක්.
+287q|`P(A ∪ B)` හොයන්න.
+288q|`P(Ā)` හොයන්න.
+289q|`A`, `B` mutually exclusive වුණා නම් `P(A ∪ B)` හොයන්න.
+290q|System එකට, අඩුම ගානේ එක component එකක්වත් fail වෙන්න තියෙන probability එක හොයන්න.
+291q|"අඩුම ගානේ එකක් fail වෙනවා" කියන්නේ component 1 හරි component 2 හරි fail වෙනවා කියන එක.
+292q|ඒක union එකක්, ඒ නිසා `P(A ∪ B) = P(A) + P(B) − P(A ∩ B)` පාවිච්චි කරන්න.
+293q|Tasks 1, 4 වලදී overlap එක එක පාරක් අඩු කරනවා. Task 3 එකේ overlap එකක් නෑ.
+294|සමහර වෙලාවට දෙයක් වුණා කියලා ඔයා දැනටමත් දන්නවා. ඒකෙන් තව වෙන්න පුළුවන් දේවල් වෙනස් වෙනවා.
+295|පොඩි වුණු sample space එකක්
+296|"Conditional" එකකින් sample space එක පොඩි වෙනවා, නැත්නම් වෙනස් වෙනවා. Probabilities හදන්නේ ඒ පොඩි වුණු sample space එකෙන්.
+297|`P(B | A)` කියන්නේ "A වුණා කියලා දුන්නම B වෙන්න තියෙන probability එක" ("the probability of B given A").
+299|හරියටම එක head එකක් වැටුණා, ඒ නිසා `A = {TTH, THT, HTT}`. තුන්වෙනි toss එක head එකක් වෙන්න තියෙන probability එක කීයද?
+300|තව වෙන්න පුළුවන් මේ outcomes තුන විතරයි. තුන්වෙනි toss එකේ head තියෙන්නේ `TTH` වල විතරයි.
+302|Batch එකක:
+303|Component එකක් heat නිසා fail වෙලා. ඒක vibration නිසාත් fail වෙලා තියෙන්න තියෙන probability එක කීයද?
+304|Compare කරන්න: ඒ information එක නැතුව `P(V) = 0.03`. Heat නිසා fail වුණා කියලා දැනගත්තම ඒක 0.25 ට වැඩි වෙනවා.
+306|`A` වුණා කියලා දන්නකොට `B` වෙන්න තියෙන probability එක
+308|`A` වුණාට පස්සේ තව වෙන්න පුළුවන් outcomes විතරයි
+309q|`P(B | A)` කියන්නේ මොකක්ද?
+310q|`A` යි `B` යි දෙකම වෙන්න තියෙන probability එක
+311q|`B` වුණා කියලා දුන්නම `A` වෙන්න තියෙන probability එක
+312q|`A` වුණා කියලා දුන්නම `B` වෙන්න තියෙන probability එක
+313q|`A` හරි `B` හරි වෙන්න තියෙන probability එක
+314q|Bar එකට පස්සේ තියෙන event එක තමයි වුණා කියලා ඔයා දන්න එක.
+315q|හරි formula එක මොකක්ද?
+316q|Overlap එක, දන්න event එකේ probability එකෙන් බෙදනවා.
+317q|`P(H) = 0.02`, `P(H ∩ V) = 0.005`. `P(V | H)` කීයද?
+318q|හරියටම එක head එකක් තියෙන tosses තුනකදී, තුන්වෙනි toss එක head එක වෙන්න තියෙන probability එක කීයද?
+319q|පොඩි වුණු sample space එකේ outcomes 3 යි, ගැළපෙන්නේ `TTH` විතරයි.
+320|මේ lab එකෙන් practise කරන්නේ L11.
+321|දෙයක් වුණා කියලා දැනටමත් දන්නකොට probabilities හොයන්න. `P(B | A) = P(A ∩ B) / P(A)` පාවිච්චි කරන්න.
+322|0 ත් 1 ත් අතර fractions. Tasks 2 යි 3 යි වලට එන්නේ වෙනස් උත්තර.
+323q|`P(cracks)`, `P(cracks ∩ corrosion)` ලියන්න.
+324q|Beam එකක cracks තියෙනවා. ඒකේ corrosion ත් තියෙන්න තියෙන probability එක හොයන්න.
+325q|Beam එකක corrosion තියෙනවා. ඒකේ cracks ත් තියෙන්න තියෙන probability එක හොයන්න. (අලුතෙන් දාපු example එකක්)
+326q|Coins තුනක් toss කරනවා, අඩුම ගානේ එක head එකක්වත් වැටුණා කියලා ඔයා දන්නවා. Heads තුනක් වෙන්න තියෙන probability එක හොයන්න. (අලුතෙන් දාපු example එකක්)
+327q|ඔයාගේ අලුත් sample space එක වෙන්නේ මොන group එකද කියලා "given" එකෙන් කියනවා.
+328q|Task 2 ට, cracks තියෙන beams 30 විතරක් බලන්න. ඒකෙන් කීයක corrosion තියෙනවද?
+329q|පිළිවෙළ වැදගත්: `P(B | A)`, `P(A | B)` දෙක බෙදන්නේ වෙනස් numbers වලින්.
+330|Classical probability වලට ගණන් කරන්න ඕන. හැම outcome එකක්ම ලියන එක හෙමින්. මේ tools වලින් ඔයා වෙනුවට ගණන් කරනවා.
+331|Multiplication rule එක
+332|**Fundamental counting principle** එක: පළවෙනි operation එක විදි `n1` කටත්, දෙවෙනි එක විදි `n2` කටත්, එහෙම `k` වෙනි එක විදි `nk` කටත් කරන්න පුළුවන් කියලා හිතමු. එතකොට මුළු sequence එකම කරන්න පුළුවන් විදි ගාණ:
+333|Example: digital system එකක 4-bit binary code එකක් පාවිච්චි කරනවා. වෙනස් codes කීයක් හදන්න පුළුවන්ද?
+335|Positive integer `n` එකකට, `n!` (කියවන්නේ "n factorial" කියලා):
+337|හැම step එකකම විදි ගාණ ගුණ කරන්න
+339|`n` ඉඳන් 1 වෙනකන් whole numbers ඔක්කොම ගුණ කරපු එක
+340q|වෙනස් 4-bit codes කීයක් තියෙනවද?
+341q|හැම bit එකකටම choices 2 යි, ඒ නිසා 2^4 = 16.
+342q|`4!` කීයද?
+343q|`0!` කීයද?
+345q|සම්මතයක් විදිහට `0! = 1`.
+346q|Machine එකක speed වලට settings 3 කුයි heat වලට 5 කුයි තියෙනවා. Setting pairs කීයක් තියෙනවද? (අලුතෙන් දාපු example එකක්)
+347q|Multiplication rule එකෙන්, 3 × 5 = 15.
+348|පිළිවෙළ වැදගත් නම්, "A ඊට පස්සේ B" කියන එක "B ඊට පස්සේ A" එකෙන් වෙනස්.
+350|**Permutation** එකක් කියන්නේ objects පිළිවෙළකට තියන එකක්. වෙනස් objects `n` න්, එක පාරකට `r` ගානේ ගත්තම permutations ගාණ:
+351|Example: production line එකක stations 5 ක් තියෙනවා. වෙනස් tasks 3 ක් stations 3 කට දාන්න පුළුවන් විදි කීයද?
+352|Repetition එක්ක permutations
+353|සමහර වෙලාවට objects සමහරක් එක වගේ. Objects `n` ක් තියෙනවා, `n1` ක් එක වගේ, `n2` ක් එක වගේ, එහෙම `nk` වෙනකන් කියලා හිතමු. වෙනස් permutations ගාණ:
+354|Example (signal encoding): හරියටම ones 2 කුයි zeros 4 කුයි තියෙන වෙනස් 6-bit sequences කීයක් තියෙනවද?
+355|එක task එකකට එක station එකක් (එකම result එකට අලුතෙන් දාපු example එකක්)
+357|පිළිවෙළකට තියන එකක්
+358|Objects `n` න් `r` ක් පිළිවෙළකට තියන්න පුළුවන් විදි ගාණ
+359q|Permutation එකකදී:
+360q|පිළිවෙළ වැදගත් නෑ
+361q|පිළිවෙළ වැදගත්
+362q|Objects හැමවෙලේම එක වගේ
+363q|Objects `n` ම පාවිච්චි කරන්නම ඕන
+364q|Permutation එකක් කියන්නේ පිළිවෙළකට තියන එකක්.
+365q|`5P3` කීයද?
+366q|හරියටම ones 2 කුයි zeros 4 කුයි තියෙන වෙනස් 6-bit sequences කීයද?
+367q|`n1!`, `n2!`, … වලින් බෙදන්නේ ඇයි?
+368q|උත්තරය probability එකක් කරන්න
+369q|පිළිවෙළ කවදාවත් වැදගත් නැති නිසා
+370q|පළවෙනි object එක විතරක් ගණන් කරන්න
+371q|එක වගේ objects මාරු කරාම අලුත් දෙයක් එන්නේ නැති නිසා
+372q|එක වගේ objects මාරු කරපු එකෙන් විතරක් වෙනස් වෙන ඒවා එකමයි.
+373|සමහර වෙලාවට ඔයාට ඕන තෝරගන්නේ කවුද කියලා විතරයි, මොන පිළිවෙළටද කියලා නෙවෙයි. ඒක combination එකක්.
+375|**Combination** එකක් කියන්නේ පිළිවෙළ වැදගත් නැති, objects තෝරගැනීමක්. Objects `n` න් එක පාරකට `r` ගානේ ගත්තම combinations ගාණ:
+376|Example: concrete cubes 10 න් 3 ක් test කරන්න තෝරනවා. වෙනස් groups කීයක් හදන්න පුළුවන්ද?
+377|Permutation ද combination ද?
+378|පිළිවෙළ
+379|වැදගත්
+380|වැදගත් නෑ
+381|assembly line එකක tasks පිළිවෙළට තියන එක, devices වලට passwords දෙන එක
+382|test කරන්න samples තෝරන එක, team members තෝරන එක
+384|ගණන් කරලා probability හොයමු
+385|Outcomes වලට සමාන ඉඩක් තියෙද්දි:
+386|Example: lot එකක හොඳ components 8 කුයි defective ඒවා 4 කුයි තියෙනවා. තුනක් random විදිහට තෝරනවා. හරියටම 1 ක් defective වෙන්න තියෙන probability එක කීයද?
+387|Defective 4 න් 1 කුත්, හොඳ 8 න් 2 කුත් තෝරන්න. 12 න් 3 ක් තෝරන මුළු විදි ගාණෙන් බෙදන්න.
+389|පිළිවෙළ වැදගත් නැති තෝරගැනීමක්
+390|Objects `n` න් `r` ක් තෝරන්න පුළුවන් විදි ගාණ
+391q|Combination problem එකක් වෙන්නේ මොන වැඩේද?
+392q|Assembly line එකක tasks පිළිවෙළට තියන එක
+393q|Devices වලට passwords දෙන එක
+394q|Test කරන්න samples තෝරන එක
+395q|Race එකක runners ලව rank කරන එක
+396q|Test sample එකකට වැදගත් වෙන්නේ තෝරගත්ත items මොනවද කියන එක විතරයි.
+397q|`10C3` කීයද?
+398q|හොඳ parts 8 නුයි defective 4 නුයි ඔයා 3 ක් ගන්නවා. හරියටම 1 ක් defective වෙන විදි ගාණ දෙන්නේ මොකෙන්ද?
+399q|Defective 1 කුයි හොඳ 2 කුයි ඕන, ඒ නිසා ඒ ගණන් දෙක ගුණ කරනවා.
+400q|`nCr` එකයි `nPr` එකයි අතර සම්බන්ධය මොකක්ද?
+401q|ඒවා හැමවෙලේම සමානයි
+402q|`nCr` formula එකේ denominator එකේ අමතර `r!` එකක් තියෙනවා, ඒකෙන් පිළිවෙළ අයින් වෙනවා.
+403|මේ lab එකෙන් practise කරන්නේ L13, L14, L15.
+404|මේ තියෙන්නේ Exercise 5 එකේ problems. එකින් එකට අහන්න: පිළිවෙළ වැදගත්ද, එක වගේ items තියෙනවද?
+405|Whole numbers හතරක්, එකින් එකට පාවිච්චි කරපු method එකත් එක්ක.
+406q|වෙනස් 5-bit codes කීයක් හදන්න පුළුවන්ද?
+407q|Team එක තෝරන්න පුළුවන් විදි කීයද?
+408q|Tasks පිළිවෙළට තියන්න පුළුවන් විදි කීයද?
+409q|හරියටම ones 3 ක් තියෙන වෙනස් 8-bit strings කීයද?
+410q|Tools ටික: multiplication rule, `nCr`, factorial, repetition එක්ක permutations.
+411q|Team එකකට පිළිවෙළක් නෑ. Ones 3 ක් තියෙන 8-bit string එකක එක වගේ ones 3 කුයි එක වගේ zeros 5 කුයි තියෙනවා.
+412q|Task 4 එක `8C3` ටත් සමානයි: ones තියෙන positions 3 ඔයා තෝරනවා.
+413|සමහර වෙලාවට එක event එකක් වුණා කියලා දැනගත්තම තව එකක් ගැන මුකුත් කියවෙන්නේ නෑ. එහෙම events වලට independent කියනවා.
+415|එකක් වුණාම අනිකේ probability එකට බලපාන්නේ නැත්නම්, events `A`, `B` **independent**:
+416|මේකෙන් කියන්නෙත් ඒකමයි:
+417|Example: components දෙකක් එකිනෙකට සම්බන්ධ නැතුව වැඩ කරනවා. Component 1 fail වෙන්න probability එක 0.01, component 2 ට 0.02.
+418|Independent ද dependent ද?
+422|ආපහු දාන්නේ නැතුව cards අදින එක
+423|Independent component failures
+425|Replacement එක්ක sample කරන එක
+426|Replacement නැතුව sample කරන එක
+427|**With replacement** කියන්නේ ඊළඟ එක ගන්න කලින් item එක ආපහු දානවා කියන එක. **Cascading** කියන්නේ එක failure එකකින් ඊළඟ එක වෙනවා කියන එක.
+428|මේක mutually exclusive events එක්ක පටලවගන්න එපා. Mutually exclusive කියන්නේ දෙකම වෙන්න බෑ කියන එක, ඒ නිසා `P(A ∩ B) = 0`.
+430|එකකින් අනිකේ probability එක වෙනස් වෙන්නේ නෑ
+432|එකකින් අනිකේ probability එක වෙනස් වෙනවා
+433q|`A`, `B` independent කියලා පෙන්නන condition එක මොකක්ද?
+434q|Independence එකේ definition එක මේක තමයි.
+435q|Dependent අවස්ථාවක් මොකක්ද?
+436q|Coin එකක් දෙපාරක් toss කරන එක
+437q|එකිනෙකට සම්බන්ධ නැතුව fail වෙන components දෙකක්
+438q|Card එකක් අයින් කරාම ඊළඟට එන්න පුළුවන් ඒවා වෙනස් වෙනවා.
+439q|Independent components දෙකක් 0.01, 0.02 probabilities වලින් fail වෙනවා. `P(both fail)`:
+440q|`A`, `B` independent නම්, `P(A | B)` සමාන වෙන්නේ:
+441q|`B` ගැන දැනගත්තම `A` වල probability එක වෙනස් වෙන්නේ නෑ.
+442|මේ lab එකෙන් practise කරන්නේ L17 (L9, L11 ත් එක්ක).
+443|මේ තියෙන්නේ Exercise 6 එකේ problems. Addition rule, conditional probability, independence ඔක්කොම මේකේ මිශ්‍ර වෙලා තියෙනවා.
+444|Decimal numbers, task 2 ට හේතුවත් එක්ක ඔව් හරි නෑ හරි.
+445q|`P(A ∪ B)`, `P(A | B)`, `P(B | A)` හොයන්න.
+446q|`A`, `B` independent ද? ඒ ඇයි?
+447q|Components දෙකට, දෙකම fail වෙන්න තියෙන probability එක හොයන්න.
+448q|අඩුම ගානේ එකක්වත් fail වෙන්න තියෙන probability එක හොයන්න.
+449q|එකක්වත් fail නොවෙන්න තියෙන probability එක හොයන්න.
+450q|Independence test කරන්න, `P(A) × P(B)` එක `P(A ∩ B)` එක්ක compare කරන්න.
+451q|"එකක්වත් fail වෙන්නේ නෑ" කියන්නේ "අඩුම ගානේ එකක්වත් fail වෙනවා" එකේ complement එක.
+452q|Task 1 එකේ `P(A | B) = P(A)`, `P(B | A) = P(B)`, ඒකෙනුත් independence පෙන්නනවා.
+453|Factory එකක machines කීපයක් තියෙනවා. හැම එකකටම තමන්ගේ defect rate එකක් තියෙනවා. මුළු factory එකේම defect rate එක කීයද?
+454|Sample space එකේ partition එකක්
+455|`B1, B2, …, Bn` කියන්නේ **mutually exclusive** (දෙකක් එකට වෙන්නේ නෑ) සහ **exhaustive** (ඔක්කොම එකට ගත්තම මුළු `S` එකම වැහෙනවා) events කියලා ගමු. මේකට `S` එකේ **partition** එකක් කියනවා.
+456|එතකොට ඕනම event `A` එකකට:
+457|`Σ` කියන්නේ "එකතු කරන්න". Engineering වලදී `Bi` කියන්නේ "item එක හැදුවේ machine i එකෙන්" වෙන්නත්, `A` කියන්නේ "item එක defective" වෙන්නත් පුළුවන්.
+458|Production lines දෙකක්
+459|Line 1 items වලින් 60% ක් 2% defect rate එකකින් හදනවා. Line 2 40% ක් 5% defect rate එකකින් හදනවා. `D` කියන්නේ "defective".
+460|ඒ කියන්නේ items ඔක්කොමෙන් 3.2% ක් defective.
+462|Events ඔක්කොම එකට ගත්තම මුළු sample space එකම වැහෙනවා
+464|Mutually exclusive සහ exhaustive events
+466|Partition එක පුරාම `P(A | Bi) P(Bi)` එකතු කරන්න
+467q|`S` එකේ partition එකක තියෙන events:
+468q|Independent, වෙන්න සමාන ඉඩක් තියෙනවා
+469q|Mutually exclusive සහ exhaustive
+470q|එකිනෙකේ subsets
+471q|වෙන්න බෑ
+472q|ඒවා එකිනෙක උඩට එන්නේ නෑ, ඔක්කොම එකට ගත්තම මුළු `S` එකම වැහෙනවා.
+473q|Line 1: items වලින් 60%, 2% defective. Line 2: 40%, 5% defective. මුළු defect rate එක:
+474q|0.012 + 0.020 = 0.032. හැම rate එකක්ම ඒ line එකේ කොටසින් ගුණ කරන්න ඕන.
+475q|Law of total probability එකේදී හැම defect rate එකක්ම ගුණ වෙන්නේ:
+476q|ඒ source එකේ probability එකෙන්
+477q|Defects ගාණෙන්
+478q|අනිත් line එකේ defect rate එකෙන්
+479q|හැම term එකක්ම `P(A | Bi) × P(Bi)`.
+480q|Example එකේ `P(D | L2)` කීයද?
+481q|ඒක Line 2 එකේ defect rate එක.
+482|ඔයාට defective item එකක් හම්බුණා. ඒක ආවේ මොන line එකෙන්ද? Bayes' theorem එකෙන් result එකේ ඉඳන් හේතුවට ආපස්සට යනවා.
+483|Theorem එක
+484|Partition `B1, …, Bn` එකකටයි `P(A) > 0` වෙන event `A` එකකටයි:
+485|යට කොටස තමයි total probability `P(A)`.
+486|**Prior** `P(Bj)`: ඔයා මුලින් හිතාගෙන ඉන්න එක.
+487|**Likelihood** `P(A | Bj)`: `Bj` ඇත්ත නම් මේ evidence එක එන්න කොච්චර ඉඩ තියෙනවද කියන එක.
+488|**Posterior** `P(Bj | A)`: update කරාට පස්සේ ඔයා හිතන එක.
+489|Defect එක ආවේ කොහෙන්ද?
+490|Line 1 items වලින් 60% ක් (2% defective), Line 2 40% ක් (5% defective) හදනවා. කලින් හොයපු විදිහට `P(D) = 0.032`. Defective item එකක් හම්බුණා.
+491|Line 1 එකෙන් වැඩිපුර items (60%) හදනවා. ඒත් defective item එකක් Line 2 එකෙන් (62.5%) එන්න වැඩි ඉඩක් තියෙනවා, මොකද Line 2 එකේ defect rate එක වැඩියි.
+492|ඇත්තටම crack එකක් තියෙනවද?
+493|Structural health monitoring sensor එකකින් cracks detect කරනවා:
+494|Sensor එක alarm වෙනවා. ඇත්තටම එතන crack එකක් තියෙන්න තියෙන probability එක කීයද?
+495|හොඳ sensor එකක් තිබුණත් 32% ක් විතරයි. Cracks තියෙන්නේ කලාතුරකින්, ඒ නිසා alarms ගොඩක් false.
+499|alarms ඔක්කොම
+501|Evidence එක දකින්න කලින් probability එක
+503|හේතුවක් දුන්නම evidence එක එන්න තියෙන probability එක
+505|Evidence එක දැක්කට පස්සේ probability එක
+506q|Prior එක කියන්නේ මොකක්ද?
+507q|Evidence එකට පස්සේ probability එක
+508q|False alarm rate එක
+509q|මුලින් හිතාගෙන ඉන්න එක `P(Bj)`
+510q|Total probability `P(A)`
+511q|Prior එක කියන්නේ evidence මුකුත් දකින්න කලින් ඔයා හිතන එක.
+512q|Lines දෙකේ example එකේ defective item එකක් හම්බුණා. `P(L2 | D)`:
+513q|Bayes' theorem එකේ denominator එකට යන්නේ මොකක්ද?
+514q|Prior එක විතරයි
+515q|Evidence එකේ total probability එක
+516q|හේතු ගාණ
+517q|Posterior එක
+518q|ඒක `Σ P(A | Bi) P(Bi)`, ඒක `P(A)` ට සමානයි.
+519q|`P(crack | alarm)` 0.324 ක් විතර වෙන්නේ ඇයි?
+520q|Sensor එකට cracks වැඩි හරියක් මඟ ඇරෙනවා
+521q|Sensor එක කවදාවත් alarm වෙන්නේ නෑ
+522q|False alarm rate එක 95%
+523q|Cracks කලාතුරකින්, ඒ නිසා alarms ඔක්කොමෙන් ලොකු කොටසක් false alarms
+524q|False alarms (0.0198), ඇත්ත alarms (0.0095) වගේ දෙගුණයක් විතර එනවා.
+525|මේ lab එකෙන් practise කරන්නේ L19 එකයි L20 එකයි.
+526|මේ තියෙන්නේ Exercise 7 එකේ problems, Exercise 4 එකේ machine problem එකත් එක්ක. මුලින්ම total probability එක හොයලා, ඊට පස්සේ Bayes' theorem පාවිච්චි කරන්න.
+527|මුළු rate එකක්, 1 ට එකතු වෙන posterior probabilities තුනක්, තව posterior probabilities දෙකක්.
+528q|Problem 1 ට, මුළු defect rate එක හොයන්න.
+529q|Component එකක් defective. ඒක හැම supplier කෙනෙක්ගෙන්ම එන්න තියෙන probability එක හොයන්න.
+530q|Problem 2 ට, test එක positive කියලා දුන්නම fault එකක් තියෙන්න තියෙන probability එක හොයන්න.
+531q|Problem 3 ට, random විදිහට තෝරගත්ත item එකක් defective. ඒක හැදුවේ Machine A වෙන්න තියෙන probability එක හොයන්න.
+532q|හැම share එකක්ම ඒකේ rate එකෙන් ගුණ කරලා, ඊට පස්සේ එකතු කරන්න.
+533q|හැම posterior එකක්ම, ඒ products වලින් එකක් total එකෙන් බෙදපු එක. Problem 2 එකේ "no fault" වල probability එක 0.98.
+534q|Supplier 3 අඩුම components ගාණක් දෙනවා, ඒත් defective එකක් ආවොත් ඒක එයාගෙන් වෙන්න වැඩිම ඉඩක් තියෙනවා. Problem 2 එකේ, test එක positive වුණත් fault එක තියෙන්න ඉඩ 27% ක් විතරයි.
+537|මේ chapter එකෙන් probability වල මූලික අදහස් engineering examples එක්ක උගන්නනවා. Experiments, events විස්තර කරලා, events එකතු කරලා, conditional probability, counting, independence, total probability, Bayes' theorem පාවිච්චි කරනවා. මේක ඉවර වුණාම ඔයාට lecture එකේ exercises තනියම විසඳන්න පුළුවන්.
