@@ -134,10 +134,10 @@
     var h = fracs(scripts(esc(t)).replace(/Σ\[([^,\]]*),([^\]]*)\]/g, '<span class="sum"><small>$2</small><b>Σ</b><small>$1</small></span>'));
     return "<div>" + (h || "&nbsp;") + "</div>";
   }
-  /* {top//bottom} is a stacked fraction, in display equations and inline code */
+  /* {top//bottom} is a stacked fraction and {n¦x} is "n choose x", in display equations and inline code */
   function fracs(h) {
     var prev;
-    do { prev = h; h = h.replace(/\{([^{}]*?)\/\/([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>'); } while (h !== prev);
+    do { prev = h; h = h.replace(/\{([^{}]*?)\/\/([^{}]*)\}/g, '<span class="frac"><span>$1</span><span>$2</span></span>').replace(/\{([^{}¦]*)¦([^{}]*)\}/g, '<span class="binom"><span>$1</span><span>$2</span></span>'); } while (h !== prev);
     return h;
   }
   function buildMath() {
@@ -345,7 +345,7 @@
       h += '<div class="lab-sec"><h3>' + T("Solution") + "</h3>";
       if (solState === 0) h += '<button type="button" class="btn" id="sol">' + T("Show solution") + "</button>";
       else if (solState === 1) h += '<div class="confirm">' + T("Try the tasks and hints first. Show the full solution anyway?") + '<br><button type="button" class="btn" id="solyes">' + T("Yes, show it") + '</button><button type="button" class="btn" id="solno">' + T("Cancel") + '</button></div>';
-      else h += '<div class="sol-wrap"><pre data-lang="text"><code>' + esc(D.solution.code) + '</code></pre><p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
+      else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + D.solution.math.split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
       h += "</div>";
       h += '<div style="text-align:center"><button type="button" class="btn primary" id="done"' + (finished ? " disabled" : "") + ">" + T(finished ? "Lab done ✓" : "Mark lab done") + "</button></div>";
       var checks = Array.prototype.map.call(box.querySelectorAll(".tasks input"), function (c) { return c.checked; });

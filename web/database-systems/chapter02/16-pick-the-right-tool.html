@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L16 Pick the Right Tool · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="16-pick-the-right-tool">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>This lab practises L12, L13, L14, L15.</p>
+<h2>Brief</h2>
+<p>Each job below needs one tool. Pick it and give a short reason.</p>
+<h2>Starter</h2>
+<pre data-lang="text"><code>Jobs:
+1. A designer defines the tables of the conceptual schema.
+2. A DBA defines storage details, in a DBMS with a separate language for it.
+3. A designer defines a user view, in a DBMS with a separate language for it.
+4. A Java program calls functions to access the database.
+5. An analyst types a query directly and gets the answer.
+6. A clerk with no database training enters new student details.
+7. A developer writes a program inside Oracle using a language based on SQL.
+8. A customer pays for something using a phone app.
+
+Choices:
+DDL, SDL, VDL, JDBC, PL/SQL, Stand-alone query interface,
+Forms-based interface, Mobile interface</code></pre>
+<p>(added example)</p>
+<h2>Expected result</h2>
+<p>Eight matches, two approach names and one short explanation.</p>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="lab-data">{
+"tasks":["Match each job to one choice. Use each choice once.","For jobs 4 and 7, name the programming approach.","For job 5, say if SQL here is declarative or procedural, and why."],
+"hints":["Start with the definition jobs: which level does each one describe?","Calling functions is the procedure call approach. A language built on SQL is the database programming language approach."],
+"solution":{"code":"1. DDL\n2. SDL\n3. VDL\n4. JDBC (procedure call approach)\n5. Stand-alone query interface\n6. Forms-based interface\n7. PL/SQL (database programming language approach)\n8. Mobile interface","note":"SQL in job 5 is declarative: the analyst says what data is wanted, not how to retrieve it. Definition languages match schema levels: DDL for conceptual, SDL for internal, VDL for external."}
+}</script>
+</body>
+</html>

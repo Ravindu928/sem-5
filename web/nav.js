@@ -151,6 +151,27 @@ window.SITE = {
             { n: 13, title: "Analysts and Behind the Scene", slug: "13-analysts-and-behind-the-scene", type: "LESSON", min: 6, xp: 15 },
             { n: 14, title: "Match Person to Role",          slug: "14-match-person-to-role",          type: "LAB",    min: 6, xp: 20 }
           ]
+        },
+        {
+          ch: 2, title: "Database System Concepts and Architecture", slug: "chapter02",
+          pages: [
+            { n: 1,  title: "What a Data Model Is",        slug: "01-what-a-data-model-is",        type: "LESSON", min: 6, xp: 15 },
+            { n: 2,  title: "Data Model Operations",       slug: "02-data-model-operations",       type: "LESSON", min: 4, xp: 10 },
+            { n: 3,  title: "Kinds of Data Models",        slug: "03-kinds-of-data-models",        type: "LESSON", min: 7, xp: 15 },
+            { n: 4,  title: "Sort the Data Model Ideas",   slug: "04-sort-the-data-model-ideas",   type: "LAB",    min: 6, xp: 20 },
+            { n: 5,  title: "Database Schemas",            slug: "05-database-schemas",            type: "LESSON", min: 6, xp: 15 },
+            { n: 6,  title: "Database States",             slug: "06-database-states",             type: "LESSON", min: 7, xp: 15 },
+            { n: 7,  title: "Check the Database State",    slug: "07-check-the-database-state",    type: "LAB",    min: 8, xp: 25 },
+            { n: 8,  title: "Three Schema Levels",         slug: "08-three-schema-levels",         type: "LESSON", min: 7, xp: 15 },
+            { n: 9,  title: "Mappings Between Levels",     slug: "09-mappings-between-levels",     type: "LESSON", min: 5, xp: 12 },
+            { n: 10, title: "Data Independence",           slug: "10-data-independence",           type: "LESSON", min: 7, xp: 15 },
+            { n: 11, title: "Which Level Changed",         slug: "11-which-level-changed",         type: "LAB",    min: 7, xp: 25 },
+            { n: 12, title: "Data Definition Languages",   slug: "12-data-definition-languages",   type: "LESSON", min: 6, xp: 15 },
+            { n: 13, title: "Data Manipulation Languages", slug: "13-data-manipulation-languages", type: "LESSON", min: 8, xp: 20 },
+            { n: 14, title: "DBMS Interfaces",             slug: "14-dbms-interfaces",             type: "LESSON", min: 6, xp: 15 },
+            { n: 15, title: "Programming Language Access", slug: "15-programming-language-access", type: "LESSON", min: 7, xp: 15 },
+            { n: 16, title: "Pick the Right Tool",         slug: "16-pick-the-right-tool",         type: "LAB",    min: 8, xp: 25 }
+          ]
         }
       ]
     },
@@ -266,6 +287,65 @@ window.SITE = {
             { n: 23, title: "The Resonant System",                slug: "23-the-resonant-system",                 type: "LESSON", min: 8,  xp: 20 },
             { n: 24, title: "Sketch Magnitude Responses",         slug: "24-sketch-magnitude-responses",          type: "LESSON", min: 8,  xp: 20 },
             { n: 25, title: "Sketch From Pole-Zero Maps",         slug: "25-sketch-from-pole-zero-maps",          type: "LAB",    min: 10, xp: 30 }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Probability",
+      slug: "probability",
+      lessons: [
+        {
+          ch: 1, title: "Basic Concepts of Probability", slug: "lect-1-e25",
+          pages: [
+            { n: 1,  title: "From Sample to Population",     slug: "01-from-sample-to-population",     type: "LESSON", min: 7,  xp: 15 },
+            { n: 2,  title: "Experiments and Sample Spaces", slug: "02-experiments-and-sample-spaces", type: "LESSON", min: 6,  xp: 15 },
+            { n: 3,  title: "Events and Probability Rules",  slug: "03-events-and-probability-rules",  type: "LESSON", min: 5,  xp: 10 },
+            { n: 4,  title: "Judgment or Data",              slug: "04-judgment-or-data",              type: "LESSON", min: 6,  xp: 15 },
+            { n: 5,  title: "Classical Probability",         slug: "05-classical-probability",         type: "LESSON", min: 5,  xp: 15 },
+            { n: 6,  title: "Calculate Basic Probabilities", slug: "06-calculate-basic-probabilities", type: "LAB",    min: 10, xp: 30 },
+            { n: 7,  title: "Subsets and Complements",       slug: "07-subsets-and-complements",       type: "LESSON", min: 5,  xp: 15 },
+            { n: 8,  title: "Union and Intersection",        slug: "08-union-and-intersection",        type: "LESSON", min: 6,  xp: 15 },
+            { n: 9,  title: "The Addition Rule",             slug: "09-the-addition-rule",             type: "LESSON", min: 5,  xp: 15 },
+            { n: 10, title: "Combine Events",                slug: "10-combine-events",                type: "LAB",    min: 7,  xp: 20 },
+            { n: 11, title: "Conditional Probability",       slug: "11-conditional-probability",       type: "LESSON", min: 7,  xp: 20 },
+            { n: 12, title: "Shrink the Sample Space",       slug: "12-shrink-the-sample-space",       type: "LAB",    min: 6,  xp: 20 },
+            { n: 13, title: "Multiplication and Factorials", slug: "13-multiplication-and-factorials", type: "LESSON", min: 5,  xp: 15 },
+            { n: 14, title: "Permutations",                  slug: "14-permutations",                  type: "LESSON", min: 7,  xp: 20 },
+            { n: 15, title: "Combinations",                  slug: "15-combinations",                  type: "LESSON", min: 8,  xp: 20 },
+            { n: 16, title: "Count the Arrangements",        slug: "16-count-the-arrangements",        type: "LAB",    min: 8,  xp: 25 },
+            { n: 17, title: "Independent Events",            slug: "17-independent-events",            type: "LESSON", min: 6,  xp: 15 },
+            { n: 18, title: "Test for Independence",         slug: "18-test-for-independence",         type: "LAB",    min: 8,  xp: 25 },
+            { n: 19, title: "Total Probability",             slug: "19-total-probability",             type: "LESSON", min: 6,  xp: 15 },
+            { n: 20, title: "Bayes' Theorem",                slug: "20-bayes-theorem",                 type: "LESSON", min: 8,  xp: 20 },
+            { n: 21, title: "Trace Faults with Bayes",       slug: "21-trace-faults-with-bayes",       type: "LAB",    min: 10, xp: 30 }
+          ]
+        },
+        {
+          ch: 2, title: "Discrete Probability Distributions", slug: "lect-2-e25",
+          pages: [
+            { n: 1,  title: "Random Variables",              slug: "01-random-variables",              type: "LESSON", min: 5,  xp: 10 },
+            { n: 2,  title: "Discrete or Continuous",        slug: "02-discrete-or-continuous",        type: "LESSON", min: 4,  xp: 10 },
+            { n: 3,  title: "The Probability Mass Function", slug: "03-the-probability-mass-function", type: "LESSON", min: 6,  xp: 15 },
+            { n: 4,  title: "Check a Distribution",          slug: "04-check-a-distribution",          type: "LAB",    min: 7,  xp: 20 },
+            { n: 5,  title: "Expected Value",                slug: "05-expected-value",                type: "LESSON", min: 6,  xp: 15 },
+            { n: 6,  title: "Variance and Spread",           slug: "06-variance-and-spread",           type: "LESSON", min: 7,  xp: 15 },
+            { n: 7,  title: "Breakdowns and Power Surges",   slug: "07-breakdowns-and-power-surges",   type: "LAB",    min: 10, xp: 30 },
+            { n: 8,  title: "Bernoulli Trials",              slug: "08-bernoulli-trials",              type: "LESSON", min: 8,  xp: 20 },
+            { n: 9,  title: "Practise Bernoulli",            slug: "09-practise-bernoulli",            type: "LAB",    min: 6,  xp: 20 },
+            { n: 10, title: "When Binomial Fits",            slug: "10-when-binomial-fits",            type: "LESSON", min: 7,  xp: 15 },
+            { n: 11, title: "The Binomial Formula",          slug: "11-the-binomial-formula",          type: "LESSON", min: 8,  xp: 20 },
+            { n: 12, title: "Solve Binomial Questions",      slug: "12-solve-binomial-questions",      type: "LESSON", min: 7,  xp: 15 },
+            { n: 13, title: "Packets and Cables",            slug: "13-packets-and-cables",            type: "LAB",    min: 10, xp: 30 },
+            { n: 14, title: "Catch Proxy Signatures",        slug: "14-catch-proxy-signatures",        type: "LAB",    min: 10, xp: 30 },
+            { n: 15, title: "Sensors and Concrete Cubes",    slug: "15-sensors-and-concrete-cubes",    type: "LAB",    min: 10, xp: 30 },
+            { n: 16, title: "The Poisson Distribution",      slug: "16-the-poisson-distribution",      type: "LESSON", min: 8,  xp: 20 },
+            { n: 17, title: "Scale the Poisson Rate",        slug: "17-scale-the-poisson-rate",        type: "LESSON", min: 5,  xp: 10 },
+            { n: 18, title: "Count Calls and Errors",        slug: "18-count-calls-and-errors",        type: "LAB",    min: 10, xp: 30 },
+            { n: 19, title: "Defects and Pump Failures",     slug: "19-defects-and-pump-failures",     type: "LAB",    min: 9,  xp: 25 },
+            { n: 20, title: "Sampling Without Replacement",  slug: "20-sampling-without-replacement",  type: "LESSON", min: 8,  xp: 20 },
+            { n: 21, title: "Inspect a Batch",               slug: "21-inspect-a-batch",               type: "LAB",    min: 9,  xp: 25 },
+            { n: 22, title: "Choose the Right Distribution", slug: "22-choose-the-right-distribution", type: "LESSON", min: 7,  xp: 15 }
           ]
         }
       ]

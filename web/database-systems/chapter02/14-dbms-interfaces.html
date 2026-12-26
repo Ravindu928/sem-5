@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L14 DBMS Interfaces · Database Systems · sem 5</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+<script src="../../nav.js"></script>
+<script src="../../app.js"></script>
+</head>
+<body data-root="../../" data-module="database-systems" data-lesson="chapter02" data-page="14-dbms-interfaces">
+<header class="topbar" id="topbar"></header>
+<main class="lesson-grid">
+<article class="reading">
+<p>An <strong>interface</strong> is the way a person or program talks to the DBMS. Different users need different ones.</p>
+
+<h2>Main kinds</h2>
+<ul>
+<li><strong>Stand-alone query language interfaces.</strong> You type SQL at an interactive prompt, such as <code>SQL*Plus</code> in Oracle.</li>
+<li><strong>Programmer interfaces</strong> for embedding DML in programming languages.</li>
+<li><strong>User-friendly interfaces.</strong></li>
+<li><strong>Mobile interfaces</strong>, which let users do transactions with mobile apps.</li>
+</ul>
+
+<h2>User-friendly interfaces</h2>
+<ul>
+<li><strong>Menu-based</strong> (Web-based): popular for browsing on the web.</li>
+<li><strong>Forms-based:</strong> designed for naive users, who are used to filling in entries on a form. A <strong>naive</strong> user is one without database training. (added example)</li>
+<li><strong>Graphics-based:</strong> point and click, drag and drop, or building a query on a schema diagram.</li>
+<li><strong>Natural language:</strong> requests written in English.</li>
+<li><strong>Combinations:</strong> for example, Web database interfaces use both menus and forms a lot.</li>
+</ul>
+
+<table class="tbl">
+<thead><tr><th>Interface</th><th>How you use it</th></tr></thead>
+<tbody>
+<tr><td>Query language</td><td>Type SQL at an interactive prompt</td></tr>
+<tr><td>Programmer</td><td>Embed DML in a programming language</td></tr>
+<tr><td>Menu-based</td><td>Browse through menus on the web</td></tr>
+<tr><td>Forms-based</td><td>Fill in entries on a form</td></tr>
+<tr><td>Graphics-based</td><td>Point and click, drag and drop, or build a query on a schema diagram</td></tr>
+<tr><td>Natural language</td><td>Write requests in English</td></tr>
+<tr><td>Mobile</td><td>Do transactions with mobile apps</td></tr>
+</tbody>
+</table>
+
+<h2>Key terms</h2>
+<table class="tbl">
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Interface</td><td>The way you interact with the DBMS</td></tr>
+<tr><td>Forms-based interface</td><td>You fill in entries on a form</td></tr>
+<tr><td>Graphics-based interface</td><td>You point, click, drag or use a diagram</td></tr>
+<tr><td>Natural language interface</td><td>You write requests in English</td></tr>
+</tbody>
+</table>
+</article>
+<aside class="practice" id="practice" aria-label="Practice"></aside>
+</main>
+<script type="application/json" id="quiz-data">[
+{"q":"Which is a stand-alone query language interface?","options":["`SQL*Plus`","A paper form","A C++ compiler","A schema diagram printout"],"answer":0,"why":"You enter SQL directly at its interactive prompt."},
+{"q":"Which interface suits naive users who are used to filling in entries?","options":["Procedural DML","SDL commands","Forms-based","Embedded SQL"],"answer":2,"why":"Forms-based interfaces are designed for this group."},
+{"q":"Specifying a query on a schema diagram belongs to which interface?","options":["Natural language","Graphics-based","Stand-alone SQL","Procedure call"],"answer":1,"why":"It uses a visual diagram, like point and click."},
+{"q":"A user types \"Show me all CS courses\" in English. This is:","options":["A menu-based interface","A forms-based interface","A programmer interface","A natural language interface"],"answer":3,"why":"Natural language interfaces accept written English requests."}
+]</script>
+</body>
+</html>
