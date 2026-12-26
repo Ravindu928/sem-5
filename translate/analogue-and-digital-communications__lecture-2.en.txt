@@ -1,0 +1,448 @@
+# 01-what-is-modulation
+1|You want to send a message from a transmitter to a receiver. The message has to travel through a `communication channel`. Modulation is what lets it make that trip.
+2|The idea
+3|`Modulation` is the process of varying a characteristic of a `carrier wave` according to an `information-bearing signal`.
+4|The `carrier` is commonly a sinusoidal wave.
+5|The `information-bearing signal` contains the message you want to send.
+6|Modulation lets the message travel through a communication channel, from the transmitter to the receiver.
+7|The message changes the carrier. The carrier travels through the channel.
+8|Continuous-wave modulation
+9|When an analogue message varies a sinusoidal carrier, the process is called `continuous-wave modulation`.
+10|It has two main categories. They differ in which part of the carrier the message changes.
+11|Modulation type
+12|Carrier characteristic varied
+13|Amplitude modulation
+14|Amplitude
+15|Angle modulation
+16|Phase or frequency
+17|The rest of this chapter is about amplitude modulation.
+18|Modulation
+19|Varying a characteristic of a carrier according to an information-bearing signal
+20|Carrier
+21|The wave that gets changed, commonly a sinusoid
+22|Information-bearing signal
+23|The signal that contains the message
+24|An analogue message varying a sinusoidal carrier
+25q|What is modulation?
+26q|Removing noise from a message at the receiver
+27q|Varying a characteristic of a carrier wave according to an information-bearing signal
+28q|Turning a sinusoidal wave into a digital code
+29q|Increasing the power of the message without using a carrier
+30q|Modulation changes some property of the carrier so that it follows the message.
+31q|What shape is the carrier commonly?
+32q|A sinusoidal wave
+33q|A single pulse
+34q|A constant voltage
+35q|Random noise
+36q|The carrier is commonly a sinusoidal wave.
+37q|In angle modulation, what does the message vary?
+38q|Only the amplitude
+39q|The channel
+40q|The phase or the frequency
+41q|The resistance of the receiver
+42q|Angle modulation varies the phase or frequency of the carrier.
+43q|An analogue message varies the amplitude of a sinusoidal carrier. What is this?
+44q|Angle modulation, which is not continuous-wave
+45q|Digital modulation
+46q|Frequency modulation
+47q|Amplitude modulation, a kind of continuous-wave modulation
+48q|An analogue message on a sinusoidal carrier is continuous-wave modulation, and changing the amplitude makes it AM.
+# 02-carrier-and-message
+49|AM starts with two signals. One is the carrier. The other is the message. You need a clear name for each part before you combine them.
+50|The carrier wave
+51|A sinusoidal carrier wave is written like this.
+52|`Ac` is the carrier amplitude.
+53|`fc` is the carrier frequency.
+54|For simplicity, the initial phase of the carrier is assumed to be zero.
+55|<span class="tok"><b>c(t)</b><small>carrier signal</small></span> <span class="tok hl"><b>Ac</b><small>carrier amplitude</small></span> <span class="tok"><b>cos</b><small>sinusoidal shape</small></span> <span class="tok hl"><b>fc</b><small>carrier frequency</small></span> <span class="tok"><b>t</b><small>time</small></span>
+56|The message signal
+57|`m(t)` is the `message signal`. It contains the information you want to transmit.
+58|Carrier amplitude
+59|Carrier frequency
+60|Message signal
+61q|In `c(t) = Ac cos(2πfc t)`, what is `Ac`?
+62q|The carrier frequency
+63q|The carrier amplitude
+64q|The initial phase
+65q|`Ac` sets the peak size of the carrier.
+66q|Which symbol stands for the signal that holds the information?
+67q|`m(t)` is the message signal.
+68q|What is assumed about the initial phase of the carrier here?
+69q|It is zero
+70q|It equals the message
+71q|It changes with time
+72q|The phase is set to zero to keep the equation simple.
+73q|A carrier is `c(t) = 5 cos(2π·2000t)` (added example). What is `fc`?
+74q|Compare with `Ac cos(2πfc t)`: the number after `2π` that multiplies `t` is `fc`.
+# 03-the-am-equation
+75|Now you combine the message and the carrier. In AM, the message controls only one thing: the size of the carrier.
+76|The principle
+77|`Amplitude modulation` (`AM`) is the process of varying the amplitude of the carrier linearly with the message signal, around a mean value.
+78|The AM wave is written like this.
+79|The carrier amplitude changes according to `m(t)`.
+80|The carrier frequency stays the same.
+81|The carrier phase stays the same.
+82|<span class="tok"><b>Ac</b><small>carrier amplitude</small></span> <span class="tok hl"><b>[1 + ka m(t)]</b><small>amplitude factor that follows the message</small></span> <span class="tok"><b>cos(2πfc t)</b><small>unchanged carrier oscillation</small></span>
+83|Only the size changes. Frequency and phase stay the same.
+84|Amplitude sensitivity
+85|`ka` is the `amplitude sensitivity` of the modulator. It decides how strongly the message changes the carrier amplitude.
+86|A larger `ka` gives bigger amplitude changes for the same message.
+87|When `Ac` and `m(t)` are measured in volts, `ka` has the unit `V⁻¹` (per volt). That makes `ka m(t)` a plain number with no unit.
+88|When the message is off
+89|Switch the message off, so `m(t) = 0`. The bracket becomes 1. Only the carrier is left.
+90|Varying the carrier amplitude linearly with the message, around a mean value
+91|The AM wave
+92|Amplitude sensitivity of the modulator, unit `V⁻¹`
+93|Amplitude factor
+94|The part `1 + ka m(t)` that scales the carrier
+95q|Which equation describes an AM wave?
+96q|The message sits inside the factor that scales the carrier amplitude.
+97q|What stays unchanged in AM?
+98q|The carrier frequency and phase
+99q|The carrier amplitude only
+100q|The message amplitude and the carrier amplitude
+101q|Nothing stays unchanged
+102q|AM changes only the carrier amplitude.
+103q|You make `ka` larger and keep the same message. What happens?
+104q|The carrier frequency rises
+105q|The amplitude variations become greater
+106q|The amplitude variations become smaller
+107q|The message changes
+108q|`ka` sets how strongly `m(t)` changes the carrier amplitude.
+109q|`m(t) = 0`. What is `s(t)`?
+110q|Zero
+111q|The factor `1 + ka m(t)` becomes 1, so only the carrier remains.
+# 04-build-an-am-wave
+112|This lab practises L2 and L3.
+113|You are given a carrier, a message and a modulator (added example). Build the AM wave and check how big the carrier gets at different message values.
+114|A single equation for `s(t)`, four amplitude values in volts, a frequency of `100 kHz`, and a clear statement that a smaller `ka` gives a smaller swing.
+115q|Write down `Ac` and `fc`.
+116q|Write the full AM wave `s(t)`.
+117q|Find the carrier amplitude `Ac[1 + ka m(t)]` when `m(t)` is `+3 V`, `0 V`, `+1.5 V` and `-3 V`.
+118q|State the frequency of the carrier inside `s(t)`.
+119q|Repeat the amplitude for `m(t) = +3 V` and `m(t) = -3 V` with `ka = 0.1`. Say what changed.
+120q|Match the carrier with `Ac cos(2πfc t)`. Then put `ka` and `m(t)` into the bracket.
+121q|Work out `ka m(t)` first, add 1, then multiply by `Ac`.
+122q|The amplitude moves above and below the mean value of 10 V as the message goes up and down. The carrier frequency stays at 100 kHz. With `ka = 0.1` the swing is from 7 V to 13 V instead of 4 V to 16 V.
+# 05-follow-the-envelope
+123|Look at an AM wave and join its peaks with a smooth line. That line is where your message lives.
+124|The envelope
+125|The `envelope` is the outline traced by the varying amplitude of the AM wave. It carries the message information.
+126|When the amplitude factor stays positive, the upper envelope is:
+127|Note: PDF page 7 writes this line as `s(t) = Ac[1 + ka m(t)]`. It is the envelope. The full `s(t)` also has the factor `cos(2πfc t)`.
+128|Condition 1, a positive amplitude factor
+129|This condition makes sure the factor stays positive:
+130|It keeps `1 + ka m(t) > 0`. Under the required AM conditions, the envelope follows the shape of the message signal.
+131|Condition 2, a fast carrier
+132|The carrier frequency must be much larger than the message bandwidth.
+133|`W` is the highest frequency component of the message. It is called the `message bandwidth`.
+134|The carrier must oscillate much faster than the message changes. Then the envelope can be clearly identified and tracked.
+135|**Original message signal**
+136|**Properly modulated AM wave: `|ka m(t)| < 1`**
+137|The dashed envelope has the shape of the message.
+138|Envelope
+139|The outline traced by the varying amplitude of the AM wave
+140|Message bandwidth (`W`)
+141|The highest frequency component of the message
+142|The carrier frequency is much greater than the message bandwidth
+143q|What is the envelope of an AM wave?
+144q|The fast carrier oscillation itself
+145q|The outline traced by the varying amplitude
+146q|The average power of the wave
+147q|The range of frequencies used by the channel
+148q|The envelope is the outline of the changing peaks, and it carries the message.
+149q|Which condition keeps `1 + ka m(t)` positive?
+150q|`|ka m(t)| < 1` for all `t`
+151q|`|ka m(t)| > 1` for all `t`
+152q|`ka = 1` for all `t`
+153q|If `ka m(t)` is always between -1 and 1, adding 1 gives a positive number.
+154q|What does `W` stand for?
+155q|The total power of the wave
+156q|`W` is the message bandwidth.
+157q|Why must `fc` be much larger than `W`?
+158q|So the message has a larger amplitude
+159q|So the carrier uses no power
+160q|So `ka` can be ignored
+161q|So the envelope can be clearly identified and tracked
+162q|A carrier that oscillates much faster than the message changes outlines the envelope clearly.
+# 06-overmodulation
+163|The message can change the carrier too much. Then the envelope no longer looks like the message.
+164|What goes wrong
+165|Excessive amplitude sensitivity can cause `overmodulation`.
+166|Whenever `1 + ka m(t)` crosses zero, the carrier undergoes a 180° `phase reversal`.
+167|The envelope is distorted.
+168|An `envelope detector` (a circuit at the receiver that recovers the message from the envelope) can no longer recover the message accurately.
+169|Modulation depth
+170|The `modulation depth` is defined as:
+171|It is the largest size that `ka m(t)` ever reaches.
+172|Three cases
+173|Value of <span style="text-transform:none">µ</span>
+174|Below 100% modulation
+175|100% modulation, the limiting case
+176|Overmodulation
+177|Excessive amplitude variation gives envelope distortion and phase reversals.
+178|The case `µ > 1`, where the envelope is distorted
+179|Phase reversal
+180|A 180° jump in carrier phase when `1 + ka m(t)` crosses zero
+181|Modulation depth (`µ`)
+182|Envelope detector
+183|Receiver circuit that recovers the message from the envelope
+184q|What happens to the carrier when `1 + ka m(t)` crosses zero?
+185q|Its frequency doubles
+186q|It undergoes a 180° phase reversal
+187q|It stops for the rest of the signal
+188q|Its phase shifts by 90°
+189q|A change of sign in the amplitude factor flips the carrier by 180°.
+190q|How is modulation depth defined?
+191q|It is the largest absolute value of `ka m(t)`.
+192q|Which value of `µ` is the limiting case of 100% modulation?
+193q|`µ = 1` is the edge between normal modulation and overmodulation.
+194q|Why is overmodulation a problem?
+195q|The carrier disappears from the spectrum
+196q|The message bandwidth becomes zero
+197q|The transmitter cannot make a sinusoid
+198q|The distorted envelope stops an envelope detector from recovering the message accurately
+199q|The envelope no longer has the shape of the message.
+# 07-spot-overmodulation
+200|This lab practises L5 and L6.
+201|A message swings between `-4 V` and `+2 V` (added example). You try three modulators on it. Find out which ones keep the envelope clean.
+202|Three values of `µ`, one label for each, a note about phase reversals for C, and a maximum `ka` of `0.25` per volt.
+203q|Find `µ = max|ka m(t)|` for each modulator.
+204q|Classify each as below 100%, 100%, or overmodulation.
+205q|For modulator C, find the value of `1 + ka m(t)` at `m(t) = -4 V`. Say what happens to the carrier.
+206q|Find the largest `ka` that does not cause overmodulation.
+207q|Use the largest size of `m(t)`, ignoring its sign. It is not the positive peak here.
+208q|The largest `|m(t)|` is 4 V. Multiply it by each `ka`. For task 4, set `ka × 4 = 1`.
+209q|For modulator C the factor `1 + ka m(t)` goes below zero. Each time it crosses zero the carrier has a 180° phase reversal, and an envelope detector cannot recover the message accurately. At `ka = 0.25` you are exactly at the limit; keep `ka` below it to meet `|ka m(t)| < 1`.
+# 08-sidebands-and-bandwidth
+210|So far you looked at AM over time. Now look at which frequencies it uses. This view is called the `spectrum`.
+211|The spectrum moves
+212|Take a message limited to frequencies between `-W` and `W`. Modulation shifts the message spectrum so that it is centred around `+fc` and `-fc`.
+213|Conventional AM contains the carrier and two `sidebands`.
+214|Around the positive carrier frequency
+215|The message spectrum from `-W` to `0` becomes the `lower sideband`.
+216|The message spectrum from `0` to `W` becomes the `upper sideband`.
+217|Component
+218|Frequency or frequency range
+219|Lower sideband
+220|Upper sideband
+221|The condition `fc > W` keeps the copy at `+fc` apart from the copy at `-fc`.
+222|**(a) Message spectrum `M(f)`**
+223|**(b) AM spectrum `S(f)`**
+224|Transmission bandwidth
+225|The bandwidth runs from the lowest positive frequency to the highest.
+226|So conventional AM needs twice the message bandwidth.
+227|Spectrum
+228|The frequencies a signal contains
+229|The part from `fc - W` to `fc`
+230|The part from `fc` to `fc + W`
+231|Width of the band the AM signal occupies, `2W`
+232q|Where is the upper sideband at positive frequencies?
+233q|The upper sideband sits just above the carrier frequency.
+234q|A message has `W = 5 kHz` (added example). What is the AM bandwidth?
+235q|5 kHz
+236q|10 kHz
+237q|2.5 kHz
+238q|`fc` + 5 kHz
+239q|What does conventional AM contain?
+240q|The carrier and both sidebands
+241q|The upper sideband only
+242q|Both sidebands without a carrier
+243q|The carrier only
+244q|The spectrum has the carrier line and the two sidebands.
+245q|Which part of the message spectrum becomes the lower sideband?
+246q|From `0` to `W`
+247q|Only the point at `0`
+248q|From `W` to `2W`
+249q|From `-W` to `0`
+250q|After shifting by `fc`, the range `-W` to `0` lands just below the carrier.
+# 09-single-tone-modulation
+251|The simplest message is a single pure tone. It is a good way to see exactly what AM does.
+252|The single-tone message
+253|A `single-tone` message contains one sinusoidal frequency.
+254|The matching AM signal is:
+255|`Am` is the message amplitude.
+256|`fm` is the message frequency.
+257|The modulation factor
+258|`µ` is the `modulation factor`. It is also called the `modulation index`. For a single tone it equals the modulation depth `max|ka m(t)|`.
+259|Time view and frequency view
+260|Signal
+261|Time-domain appearance
+262|Frequency-domain components
+263|Message `m(t)`
+264|Low-frequency sinusoid
+265|Lines at `+fm` and `-fm`
+266|Carrier `c(t)`
+267|Constant-amplitude, high-frequency sinusoid
+268|Lines at `+fc` and `-fc`
+269|AM signal `s(t)`
+270|Carrier with a varying envelope
+271|Carrier and side-frequency components
+272|The message changes the amplitude of the carrier. This produces extra frequency components around the carrier.
+273|**Time domain (left) and frequency domain (right)**
+274|Single-tone message
+275|A message with one sinusoidal frequency
+276|Message amplitude
+277|Message frequency
+278|Modulation factor or modulation index, `ka Am`
+279q|What is a single-tone message?
+280q|A message with a constant value of 1
+281q|A carrier with no modulation
+282q|A message with all frequencies up to `W`
+283q|It is one sinusoid, `Am cos(2πfm t)`.
+284q|`ka = 0.1` per volt and `Am = 4 V` (added example). What is `µ`?
+285q|Where are the spectral lines of the message `m(t)`?
+286q|At `+fc` and `-fc`
+287q|At `+fm` and `-fm`
+288q|At `0` only
+289q|At `fc + fm` only
+290q|A single tone has lines at its own frequency, positive and negative.
+291q|How does the AM signal look in the time domain?
+292q|A low-frequency sinusoid
+293q|A constant-amplitude, high-frequency sinusoid
+294q|A straight line
+295q|A carrier with a varying envelope
+296q|The message shows up as the changing envelope of the carrier.
+# 11-three-frequencies
+297|A single-tone AM signal looks like one wave with a changing size. Expand the equation and you find three separate cosine waves.
+298|Expand the equation
+299|The three components
+300|Frequency
+301|Peak amplitude
+302|Upper side frequency
+303|Lower side frequency
+304|The carrier amplitude does not depend on `µ`. The two side frequencies do.
+305|Bandwidth
+306|The band runs from `fc - fm` to `fc + fm`. So for a single-tone message:
+307|The component at `fc + fm`
+308|The component at `fc - fm`
+309|Transmission bandwidth, `2 fm` for a single tone
+310q|What is the peak amplitude of each side frequency?
+311q|Expanding the equation gives `µAc/2` in front of each side-frequency cosine.
+312q|`fc = 200 kHz` and `fm = 3 kHz` (added example). Where is the lower side frequency?
+313q|197 kHz
+314q|203 kHz
+315q|194 kHz
+316q|3 kHz
+317q|The lower side frequency is `fc - fm`.
+318q|For the same signal, what is `B_T`?
+319q|200 kHz
+320q|400 kHz
+321q|6 kHz
+322q|You increase `µ` and keep `Ac` fixed. Which amplitude stays the same?
+323q|The upper side frequency
+324q|The carrier
+325q|The lower side frequency
+326q|Both side frequencies
+327q|The carrier term is `Ac cos(2πfc t)`, with no `µ` in it.
+# 12-read-a-tone-signal
+328|This lab practises L9, L10 and L11.
+329|You observe a single-tone AM wave on a screen (added example). Use the envelope values to work out everything else about it.
+330|`µ = 0.6`, `Ac = 10 V`, `Am = 3 V`, lines at 495, 500 and 505 kHz, and a bandwidth of 10 kHz.
+331q|Calculate `µ` and the percentage modulation.
+332q|Find the carrier amplitude `Ac`.
+333q|Find the message amplitude `Am`.
+334q|Write `s(t)`.
+335q|List the three frequency components with their peak amplitudes.
+336q|Calculate the transmission bandwidth.
+337q|Use `µ = (Amax - Amin) / (Amax + Amin)`. Then use `Amax = Ac(1 + µ)`.
+338q|`µ = ka Am`, so `Am = µ / ka`. Each side frequency has amplitude `µAc/2`.
+339q|Since `µ < 1`, the wave is not overmodulated, so the envelope formula applies. You can check `Amin = 10 × (1 - 0.6) = 4 V`.
+# 13-power-in-am
+340|Each of the three components carries power. Here you work out how much.
+341|Power of each component
+342|Take an AM voltage across a resistance `R`, with peak carrier amplitude `Ac`.
+343|Average power
+344|A sinusoid with peak amplitude `A` across `R` has average power `A² / (2R)`. Put `A = µAc/2` into this to get each side-frequency power (added example).
+345|Total power
+346|For a fixed carrier amplitude, increasing `µ` increases the sideband power.
+347|The carrier block stays fixed. Each side frequency holds `µ²Pc/4`, half of `P_(SB)`.
+348|Average carrier power
+349|Power in both side frequencies together
+350|Total transmitted power
+351q|What is the carrier power across a resistance `R`?
+352q|The carrier is a sinusoid of peak `Ac`, so its average power is `Ac² / (2R)`.
+353q|Which formula gives the total transmitted power?
+354q|Total power is the carrier power plus `(µ²/2) Pc` from the side frequencies.
+355q|`Pc = 100 W` and `µ = 1` (added example). What is the total power?
+356q|`Ac` is fixed and `µ` goes up. What happens?
+357q|Carrier power goes up
+358q|Sideband power goes down
+359q|Both stay the same
+360q|Sideband power goes up
+361q|`P_(SB)` grows with `µ²`, while `Pc` depends only on `Ac` and `R`.
+# 14-depth-and-power
+362|Now look at shares of the total power. Even at full modulation, the carrier takes most of it.
+363|The numbers
+364|Percentage modulation
+365|Carrier power (% of total)
+366|Both sidebands (% of total)
+367|What this tells you
+368|A deeper modulation puts a bigger share of the power into the sidebands.
+369|Below 20% modulation, each sideband carries less than 1% of the total transmitted power.
+370|At low modulation depths, most of the transmitted power stays in the carrier.
+371|Where the percentages come from
+372|Divide the sideband power by the total power (added example).
+373|`µ`, often given as a percentage
+374|Power share
+375|The part of the total transmitted power in one component
+376q|At 100% modulation, what share of the total power is in the carrier?
+377q|The carrier keeps two thirds of the total and both sidebands take one third.
+378q|At 50% modulation, what share is in both sidebands together?
+379q|The table gives 11.1% for both sidebands at 50%.
+380q|Below 20% modulation, how much of the total power does each sideband carry?
+381q|More than 10%
+382q|Exactly 2%
+383q|About 33%
+384q|Less than 1%
+385q|Both together are under 2%, so each one is under 1%.
+386q|As modulation depth rises from 0% to 100%, what does the carrier's share do?
+387q|It rises to 100%
+388q|It falls from 100% to 66.7%
+389q|It stays at 100%
+390q|It falls to 0%
+391q|The sidebands take a growing share of the total, so the carrier's share shrinks.
+# 15-split-the-power
+392|This lab practises L13 and L14.
+393|An AM voltage drives a resistor (added example). Work out where the power goes, then see what full modulation changes.
+394|At `µ = 0.6`: `Pc = 1 W`, `P_(SB) = 0.18 W`, `P_T = 1.18 W`, carrier 84.7%, sidebands 15.3%. At `µ = 1`: `P_(SB) = 0.5 W`, `P_T = 1.5 W`, sidebands 33.3%.
+395q|Calculate the carrier power `Pc`.
+396q|Calculate the power in each side frequency and in both together.
+397q|Calculate the total power `P_T`.
+398q|Find the share of total power, in percent, for the carrier and for the sidebands.
+399q|Repeat the sideband power, total power and sideband share for `µ = 1`.
+400q|Start with `Pc = Ac² / (2R)`. Everything else can be built from it.
+401q|`P_(SB) = (µ²/2) Pc`, and each side frequency is half of `P_(SB)`.
+402q|The carrier power is the same in both cases because `Ac` and `R` did not change. Only the sideband power grew. Even at full modulation the carrier takes two thirds of the total.
+# 10-measure-the-modulation-index
+403|You do not need to know `ka` to find `µ`. You can read it straight from the picture of the wave.
+404|The largest and smallest envelope
+405|For a single-tone AM wave without overmodulation:
+406|The formula for µ
+407|Combine the two equations.
+408|At 100% modulation, `µ = 1` and `Amin = 0`.
+409|What different values look like
+410|What you see
+411|No carrier-amplitude variation
+412|50% modulation, moderate envelope variation
+413|100% modulation, the minimum of the envelope touches zero
+414|Overmodulation, envelope detection becomes distorted
+415|The `Amax` and `Amin` formula is only for waves that are not overmodulated.
+416|Move the slider to draw `Ac[1 + µ cos(2πfm t)] cos(2πfc t)`.
+417|Maximum envelope amplitude
+418|Minimum envelope amplitude
+419q|Which formula gives `µ`?
+420q|The difference of the two envelope values divided by their sum gives `µ`.
+421q|`Amax = 6 V` and `Amin = 2 V` (added example). What is the percentage modulation?
+422q|`µ = (6 - 2) / (6 + 2) = 0.5`, which is 50%.
+423q|What is `Amin` at 100% modulation?
+424q|What does a wave with `µ = 0` look like?
+425q|Its envelope touches zero
+426q|Its envelope lines cross
+427q|Its carrier amplitude does not vary
+428q|It has no carrier
+429q|With `µ = 0` the message has no effect, so the amplitude stays constant.
+# index
+430|Ch2 · Analogue and Digital Communications
+431|Amplitude Modulation
+432|This chapter explains how a message rides on a carrier wave, and focuses on amplitude modulation (AM). After it you can write the AM equation, judge whether a wave is overmodulated, find its frequencies and bandwidth, and work out how its power is shared.

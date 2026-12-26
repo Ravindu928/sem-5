@@ -1,0 +1,385 @@
+# 01-the-course-at-a-glance
+1|Before you study a course, learn its basic facts. They fit in one small table.
+2|The basic facts
+3|Item
+4|Value
+5|Code
+6|Title
+7|Analogue and Digital Communications
+8|Academic credits
+9|Prerequisite/s
+10|What these mean
+11|The **course code** is the short name of the course.
+12|**Academic credits** are the number of credits the course is worth. This one is worth 3.
+13|A **prerequisite** is something you must complete before you can take a course. This course has none.
+14|Where this is heading
+15|The title names two kinds of communication: **analogue** and **digital**. The syllabus has five units that cover them, along with noise and information theory.
+16|Analogue modulation and demodulation
+17|Principle of digital transmission of data
+18|Random process and noise
+19|Performance of analogue and digital communication under noise
+20|Introduction to information theory
+21|Analogue modulation
+22|Digital transmission
+23|Performance under noise
+24|Information theory
+25|Course code
+26|The short identifier of a course. Here it is `EC5020`.
+27|The number of credits a course is worth.
+28|Something you must complete before taking a course.
+29q|What is the code of this course?
+30q|The outline lists the code as `EC5020`.
+31q|How many academic credits is the course worth?
+32q|The academic credits are `03`.
+33q|What must you complete before taking this course?
+34q|Nothing is listed
+35q|A signals course
+36q|A networking course
+37q|An information theory course
+38q|The prerequisite entry says "None".
+39q|How many units does the syllabus have?
+40q|The units are numbered 1 to 5.
+# 02-four-learning-outcomes
+41|A **learning outcome** says what you should be able to do at the end. This course has four of them.
+42|The four outcomes
+43|By the end of this course unit, you should be able to:
+44|**Design** analogue and digital modulation and demodulation techniques.
+45|**Demonstrate** understanding of random signals and noise processes.
+46|**Evaluate** the effects of noise in received signals for different modulation schemes.
+47|**Describe** the basics of information theory.
+48|Look at the verbs
+49|Each outcome starts with an action word.
+50|Verb
+51|What it is about
+52|Design
+53|Modulation and demodulation techniques
+54|Demonstrate
+55|Random signals and noise processes
+56|Evaluate
+57|Effects of noise in received signals
+58|Describe
+59|Basics of information theory
+60|Four outcomes: design, demonstrate, evaluate, describe.
+61|Use these four lines to check yourself as you study.
+62|Learning outcome
+63|Something you should be able to do by the end of the course.
+64q|Which verb goes with modulation and demodulation techniques?
+65q|The first outcome is to design analogue and digital modulation and demodulation techniques.
+66q|What should you be able to evaluate?
+67q|The effects of noise in received signals for different modulation schemes
+68q|The cost of building a transmitter
+69q|The basics of information theory
+70q|The history of analogue communication
+71q|The third outcome is about how noise affects received signals.
+72q|For information theory, what does the outcome ask you to do?
+73q|Design new codes
+74q|Describe the basics
+75q|Prove every theorem
+76q|Evaluate hardware
+77q|The fourth outcome is to describe the basics of information theory.
+78q|Which pair does the second outcome name?
+79q|Transmitters and receivers
+80q|Line codes and eye diagrams
+81q|Channels and source coding
+82q|The second outcome is about understanding random signals and noise processes.
+# 03-analogue-modulation-topics
+83|Unit 1 is **Analogue modulation and demodulation**. This page shows what is in it. You will study the details later, so you do not need to understand each name yet.
+84|Modulation types
+85|The unit lists these:
+86|`AM`, with three forms: `DSB`, `SSB` and `VSB`
+87|You also study their **frequency representations** and **demodulation schemes**.
+88|Hardware
+89|The unit covers **transmitters and receivers** for analogue modulation. One receiver is named: the **super-heterodyne receiver**.
+90|Analogue pulse modulation
+91|The unit ends with **analogue pulse modulation**. Three kinds are listed:
+92|Group
+93|Topics
+94|Modulation
+95|Receiving
+96|demodulation schemes, super-heterodyne receiver
+97|transmitters and receivers
+98|Pulse
+99|Unit 1
+100|Analogue modulation and demodulation.
+101|The three forms listed under `AM`.
+102|The three kinds of analogue pulse modulation listed.
+103q|Which three forms are listed under `AM`?
+104q|The outline writes "AM (DSB, SSB, VSB)".
+105q|Which receiver is named in Unit 1?
+106q|Coherent receiver
+107q|Super-heterodyne receiver
+108q|Bandpass receiver
+109q|Incoherent receiver
+110q|The super-heterodyne receiver is named in Unit 1. The other three appear in Unit 4.
+111q|Which of these is an analogue pulse modulation in this unit?
+112q|Unit 1 lists `PAM`, `PWM` and `PPM`.
+113q|What else do you study about `AM`, `FM` and `PM`?
+114q|Their channel capacity
+115q|Their constellation diagrams
+116q|Their frequency representations
+117q|Their source coding
+118q|The unit covers these modulations "and their frequency representations".
+# 04-digital-transmission-topics
+119|Unit 2 is **Principle of digital transmission of data**. It is a long list. It is easier to remember in groups. (The grouping on this page is an added study aid.)
+120|Digital pulse modulation and multiplexing
+121|Digital pulse modulation: `PCM`, `DM` and `DPCM`
+122|Multiplexing
+123|Baseband topics
+124|The unit lists a **baseband digital transmission system** and these topics:
+125|Line codes and power spectra
+126|Inter symbol interference
+127|Pulse shaping (Nyquist criterion)
+128|Equalization (zero-forcing)
+129|Baseband M-ary data
+130|Eye diagrams
+131|Passband topics
+132|The unit lists **digital passband modulation techniques**:
+133|`BASK`, `PSK`, `FSK` and `QAM`
+134|Binary and M-ary modulation schemes
+135|Constellation diagrams
+136|Digital pulse
+137|Baseband
+138|Passband
+139|Unit 2 in three groups.
+140|Unit 2
+141|Principle of digital transmission of data.
+142|The digital pulse modulation methods listed.
+143|The digital passband modulation techniques listed.
+144q|Which set is listed as digital pulse modulation?
+145q|The outline writes "Digital Pulse Modulation (PCM, DM, DPCM)".
+146q|Which criterion is named with pulse shaping?
+147q|Zero-forcing
+148q|Wiener-Khinchin
+149q|Super-heterodyne
+150q|Nyquist
+151q|The outline says "Pulse Shaping (Nyquist Criterion)".
+152q|Zero-forcing is named with which topic?
+153q|Equalization
+154q|Line codes
+155q|The outline says "Equalization (Zero-Forcing)".
+156q|Which of these is a digital passband modulation technique?
+157q|`QAM` is listed with `BASK`, `PSK` and `FSK`.
+# 05-random-signals-and-noise
+158|Unit 3 is **Random process and noise**. It gives you the tools to talk about signals you cannot predict exactly, and about noise.
+159|Signals and noise
+160|The unit lists:
+161|Random signals and processes
+162|Thermal noise and white noise
+163|Filtered noise
+164|Noise equivalent bandwidth
+165|Measures and theorems
+166|Correlation and covariance
+167|Power spectral density (`PSD`)
+168|The Wiener-Khinchin theorem
+169|Input-output relationship
+170|`PSD` is short for **power spectral density**.
+171|Kinds of random process
+172|Four kinds are named:
+173|Strict sense stationary process
+174|Wide sense stationary process
+175|Ergodic process
+176|Gaussian random process
+177|Noise
+178|Process types
+179|Unit 3
+180|Random process and noise.
+181|Power spectral density.
+182q|What does `PSD` stand for?
+183q|Pulse shaping design
+184q|Power spectral density
+185q|Passband signal detection
+186q|Probability of signal detection
+187q|The unit lists `PSD` and also writes "Power spectral density" in full.
+188q|Which theorem is named in Unit 3?
+189q|Nyquist criterion
+190q|Shannon theorem
+191q|Wiener-Khinchin theorem
+192q|Sampling theorem
+193q|Unit 3 lists "PSD and Wiener-Khinchin theorem".
+194q|Which of these is one of the process types listed?
+195q|Coherent process
+196q|Binary process
+197q|Multiplexed process
+198q|The listed types are strict sense stationary, wide sense stationary, ergodic and Gaussian.
+199q|Which pair of noise types is named?
+200q|Shot and flicker
+201q|Pink and white
+202q|Thermal and impulse
+203q|Thermal and white
+204q|The unit lists "thermal, white noise".
+# 06-communication-under-noise
+205|Unit 4 is **Performance of analogue and digital communication under noise**. It asks how well each system works when noise is present. It has two parts.
+206|Noise in analogue communication
+207|Signal to noise ratio
+208|Bandpass receivers
+209|Noise in coherent receivers
+210|Noise in incoherent receivers
+211|Noise in `FM` detection
+212|Noise in digital communication
+213|Detection of a single pulse in noise
+214|Optimum detection of binary `PAM`
+215|Optimum detection of `BPSK`
+216|Detection of `QPSK` and `QAM` in noise
+217|Optimum detection of binary `FSK`
+218|Analogue
+219|Digital
+220|Unit 4: the same question, asked of two kinds of system.
+221|Unit 4
+222|Performance of analogue and digital communication under noise.
+223|A topic in the digital part. A later lecture explains it.
+224q|Which topic belongs to the analogue part?
+225q|Noise in `FM` detection
+226q|Optimum detection of `BPSK`
+227q|`FM` detection is listed under noise in analogue communication.
+228q|Which topic belongs to the digital part?
+229q|`BER` is the first topic under noise in digital communications.
+230q|Which two receiver cases are studied for analogue noise?
+231q|Coherent and incoherent
+232q|Binary and M-ary
+233q|Strict and wide sense
+234q|Baseband and passband
+235q|The unit lists noise in coherent receivers and in incoherent receivers.
+236q|`QPSK` is studied in noise together with which technique?
+237q|The outline says "detection of QPSK and QAM in noise".
+# 07-information-theory-topics
+238|Unit 5 is **Introduction to Information Theory**. It is the shortest unit.
+239|The three topics
+240|Channel capacity
+241|Binary symmetric channels
+242|Introduction to source coding
+243|How it fits the outcomes
+244|One learning outcome is to **describe the basics of information theory**. This unit is where you do that.
+245|It has `02` hours in the `L` column. The other columns are empty for this unit.
+246|Source coding
+247|Unit 5
+248|Introduction to Information Theory.
+249q|Which topic is part of Unit 5?
+250q|Unit 5 lists channel capacity, binary symmetric channels and source coding.
+251q|What kind of channel is named?
+252q|Binary symmetric channel
+253q|Gaussian channel
+254q|Bandpass channel
+255q|M-ary channel
+256q|The outline names "Binary Symmetric Channels".
+257q|What kind of coding is introduced?
+258q|Line coding
+259q|Error coding
+260q|Pulse coding
+261q|The unit includes an introduction to source coding. Line codes are in Unit 2.
+262q|How many `L` hours does Unit 5 have?
+263q|Unit 5 shows `02` in the `L` column.
+# 08-place-each-topic
+264|This lab practises L3, L4, L5, L6 and L7.
+265|When you meet a topic, you should know where it sits in the course. Sort these ten topics into Units 1 to 5.
+266|Each unit has exactly two of the ten topics. "Noise in FM detection" goes in Unit 4.
+267q|Write a unit number next to each topic, `a` to `j`.
+268q|Check that every unit got two topics.
+269q|Say which unit you would study for "Noise in FM detection", and why.
+270q|Topics about how well a system detects a signal in noise go in Unit 4.
+271q|Unit 3 is about noise and random processes on their own. Unit 5 is about channels and coding.
+272q|Unit 1 has `b` and `f`. Unit 2 has `a` and `g`. Unit 3 has `c` and `h`. Unit 4 has `d` and `i`. Unit 5 has `e` and `j`. "Noise in FM detection" is in Unit 4 because it is about the performance of a system under noise, even though `FM` itself is introduced in Unit 1.
+# 09-read-the-hours-table
+273|The syllabus gives hours for each unit. They are split into four columns: `L`, `T`, `L/F` and `A`.
+274|The outline does not say what these letters stand for. Check with your lecturer if you need to know.
+275|The full table
+276|Unit
+277|1. Analogue modulation and demodulation
+278|2. Digital transmission of data
+279|3. Random process and noise
+280|4. Performance under noise
+281|5. Information theory
+282|**Total**
+283|An empty cell means no hours are listed there.
+284|What stands out
+285|Unit 2 has the most `L` hours: 11.
+286|Unit 5 has the fewest `L` hours: 2.
+287|Only Unit 3 has `T` hours.
+288|Units 1, 2 and 4 are the ones with `L/F` hours.
+289|8<i style="height:58%"></i>Unit 1
+290|11<i style="height:80%"></i>Unit 2
+291|6<i style="height:44%"></i>Unit 3
+292|9<i style="height:65%"></i>Unit 4
+293|2<i style="height:15%"></i>Unit 5
+294|`L` hours per unit.
+295|The four hour columns in the syllabus. The outline does not expand them.
+296q|Which unit has the most `L` hours?
+297q|Unit 2 has 11 hours in the `L` column.
+298q|What is the total of the `L` column?
+299q|Which unit is the only one with `T` hours?
+300q|Unit 3 shows `02` under `T`. No other unit has an entry there.
+301q|How many `A` hours does Unit 4 have?
+302q|Unit 4 shows `06` under `A`.
+# 10-how-you-are-assessed
+303|Your final mark comes from four pieces of work. Each one has a fixed percentage.
+304|The four assessments
+305|Assessment type
+306|Assessment method
+307|Percentage
+308|In-course assessment
+309|Assignment
+310|Lab / field work
+311|Mid semester assessment
+312|End of course evaluation
+313|End semester examination
+314|Two halves
+315|Add the in-course parts: 10 + 20 + 20 = 50.
+316|So half of your mark is earned **during** the course. The other half comes from the end semester examination.
+317|Half during the course, half at the end.
+318|Work assessed during the course: assignment, lab / field work and mid semester assessment.
+319|The end semester examination.
+320q|How much is the end semester examination worth?
+321q|The end semester examination is 50% of the mark.
+322q|What is the total of the in-course assessment?
+323q|Which part is worth the least?
+324q|The assignment is worth 10%.
+325q|Which two parts are worth the same?
+326q|Assignment and lab / field work
+327q|Mid semester assessment and end semester examination
+328q|Lab / field work and mid semester assessment
+329q|Assignment and end semester examination
+330q|Both are worth 20%.
+# 11-work-out-your-mark
+331|This lab practises L10.
+332|Use the percentages to work out a student's final mark. Each score below is out of 100. The scores are made up for practice (added example).
+333|An in-course total out of 50, a final mark out of 100, and the exam score needed for 75.
+334q|Work out the marks earned from each in-course part: `score × weight / 100`.
+335q|Add them to get the in-course total out of 50.
+336q|The student scores 64 in the end semester examination. Work out the final mark out of 100.
+337q|A different target: the student wants a final mark of 75. What end semester score is needed?
+338q|The assignment gives `80 × 10 / 100 = 8` marks.
+339q|For task 4, subtract the in-course total from 75. The exam gives half a mark for each point of score.
+340q|The final mark with 64 in the examination is 67. To reach 75, the student needs 80 in the end semester examination.
+# 12-books-for-the-course
+341|The outline lists three **reference books**. Use them when you want to read more about a topic.
+342|Haykin and Moher
+343|<em>Introduction to Analog &amp; Digital Communications</em>, by Simon Haykin and Michael Moher. 2nd Edition, John Wiley &amp; Sons, Inc., 2007.
+344|Proakis and Salehi
+345|<em>Communication Systems Engineering</em>, by John G. Proakis and Masoud Salehi. 2nd Edition, Prentice Hall, 2001.
+346|Ziemer and Tranter
+347|<em>Principles of Communications: Systems, Modulation and Noise</em>, by Rodger E. Ziemer and William H. Tranter. 7th Edition, Wiley &amp; Sons, Inc., 2014.
+348|Book
+349|Authors
+350|Edition
+351|Year
+352|Introduction to Analog &amp; Digital Communications
+353|Simon Haykin and Michael Moher
+354|Communication Systems Engineering
+355|John G. Proakis and Masoud Salehi
+356|Principles of Communications: Systems, Modulation and Noise
+357|Rodger E. Ziemer and William H. Tranter
+358|Reference book
+359|A book listed by the course for further reading.
+360q|Who wrote "Communication Systems Engineering"?
+361q|Haykin and Proakis
+362q|The book is by John G. Proakis and Masoud Salehi.
+363q|Which book has "Noise" in its title?
+364q|Principles of Communications
+365q|Its full title is "Principles of Communications: Systems, Modulation and Noise".
+366q|Which edition of the Ziemer and Tranter book is listed?
+367q|The outline lists the 7th Edition.
+368q|In which year was the listed Haykin and Moher edition published?
+369q|The outline gives 2007 for the 2nd Edition.
+# index
+370|Ch1 · Analogue and Digital Communications
+371|Course Outline of Analogue and Digital Communications
+372|This chapter is your map of the course `EC5020`. You learn what the course expects from you, what its five units cover, how the hours are split and how you are assessed. After it, you can place a topic in the right unit and work out your final mark.

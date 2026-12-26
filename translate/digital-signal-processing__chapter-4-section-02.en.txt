@@ -1,0 +1,714 @@
+# 01-meet-the-z-transform
+1|You already know how to describe signals in discrete time. The **z-transform** is a tool that turns a discrete-time signal into a function of a new variable, `z`. This makes systems much easier to study.
+2|Two parallel worlds
+3|There is an analogue (continuous-time) domain and a discrete-time domain. Sampling with `t = nT` takes you from the first to the second. `T` is the sampling period.
+4|In the analogue world, the **Laplace transform** turns `x(t)` into `X(s)`. Setting `s = jω` gives `X(ω)`. Here `ω` is analogue frequency.
+5|In the discrete world, the **z-transform** turns `x[n]` into `X(z)`. Setting `z = e^(jθ)` gives `X(e^(jθ))`. Here `θ` is digital frequency.
+6|Analogue (continuous time)
+7|↓ Laplace transform
+8|Discrete time
+9|↓ z-transform
+10|Sampling, `t = nT`, takes you from the left column to the right one.
+11|Each analogue idea has a discrete-time partner.
+12|Digital frequency
+13|Digital frequency links the two worlds. `fa` is the analogue frequency and `fs` is the sampling frequency.
+14|What each transform is for
+15|The main role of the **Laplace transform** in engineering is transient and stability analysis of causal **LTI** (linear time-invariant) systems described by differential equations.
+16|The main roles of the **z-transform** are:
+17|studying system characteristics,
+18|deriving computational structures to build discrete-time systems on computers,
+19|solving difference equations.
+20|Note: the PDF prints "also used solve difference equations". It means "used to solve".
+21|z-transform
+22|A transform that turns a sequence `x[n]` into a function `X(z)`.
+23|Laplace transform
+24|The continuous-time partner: turns `x(t)` into `X(s)`.
+25|Digital frequency `θ`
+26|`θ = 2π·fa/fs`, between `-π` and `π`.
+27|LTI system
+28|A linear time-invariant system.
+29q|Which transform is used for a discrete-time signal `x[n]`?
+30q|A derivative in `t`
+31q|The `s = jω` substitution
+32q|The z-transform turns `x[n]` into `X(z)`. The Laplace transform is for `x(t)`.
+33q|Which substitution takes `X(z)` to the digital frequency domain?
+34q|Setting `z = e^(jθ)` gives `X(e^(jθ))`.
+35q|How is digital frequency related to analogue frequency?
+36q|`θ = ωa·T = 2π·fa/fs`, since `T = 1/fs`.
+37q|Which of these is a main role of the z-transform?
+38q|Sampling an analogue voltage
+39q|Solving differential equations in `t`
+40q|Removing the sampling period from a circuit
+41q|Deriving structures to implement discrete-time systems on computers
+42q|The z-transform is used to study systems, derive computational structures and solve difference equations.
+# 02-the-z-transform-sum
+43|The z-transform is a sum. Each sample `x[n]` is multiplied by `z^(-n)`, and then everything is added.
+44|The two-sided transform
+45|`z` is a **complex variable**. You can write it as `z = r·e^(jθ)`, where `r` is its size and `θ` is the digital frequency.
+46|This sum runs over all `n`, so it is called the **two-sided** transform.
+47|The one-sided transform
+48|In **causal** systems, `x[n]` may be zero when `n < 0`. Then the sum can start at zero. This is the **one-sided** transform.
+49|A small example
+50|(added example) Take `x[n] = {2, 5, 3}` starting at `n = 0`, with zero everywhere else.
+51|The power of `z^-1` tells you which sample you are looking at.
+52|Sample
+53|Time n
+54|One sample, one term. The power records the time.
+55|The sum may not finish
+56|The z-transform is a **power series** with an infinite number of terms. So it may not converge (reach a finite value) for every value of `z`. The next page looks at this.
+57|Complex variable
+58|A variable with a size and an angle, `z = r·e^(jθ)`.
+59|Two-sided transform
+60|The sum over all `n` from `-∞` to `∞`.
+61|One-sided transform
+62|The sum from `n = 0` to `∞`.
+63|Power series
+64|A sum of terms in powers of a variable.
+65q|What multiplies the sample `x[n]` in the z-transform?
+66q|The definition is `X(z) = Σ x[n] z^(-n)`.
+67q|When can you use the one-sided transform?
+68q|When `x[n]` is zero for `n < 0`
+69q|When `x[n]` is zero for `n > 0`
+70q|When `z` is a real number
+71q|Only when `x[n]` has two samples
+72q|If there is nothing before `n = 0`, the sum can start at `n = 0`.
+73q|(added example) What is `X(z)` for `x[n] = {4, 0, 7}` starting at `n = 0`?
+74q|4 is at `n = 0` and 7 is at `n = 2`.
+75q|Why might `X(z)` not exist for some values of `z`?
+76q|`z` can only be an integer
+77q|The infinite series may not converge
+78q|`x[n]` is never causal
+79q|The one-sided sum has no terms
+80q|An infinite power series does not converge for all values of `z`.
+# 03-region-of-convergence
+81|The **region of convergence (ROC)** is the set of values of `z` where the z-transform converges. Inside this region, `X(z)` is finite.
+82|The step sequence
+83|Its transform is:
+84|Add up the series
+85|This is a **geometric series**: each term is the one before it times the same number, the **common ratio**. Here the ratio is `z^-1`. The series converges if `|z^-1| < 1`, which means `|z| > 1`.
+86|Try two values
+87|Note: the PDF prints the last shown power for `z = 0.5` as `-1` again. It should be `-2`.
+88|The unit circle and the pole
+89|`|z| = 1` is a circle of radius 1 centred at the origin. It is called the **unit circle**. The step transform is valid everywhere **outside** it.
+90|The ROC is bounded by the circle `|z| = 1`. That radius is the radius of the **pole** of `X(z) = z/(z - 1)`. A pole is a value of `z` where `X(z)` becomes infinite.
+91|For the step, X(z) converges only outside the unit circle.
+92|Region of convergence (ROC)
+93|The values of `z` for which `X(z)` converges.
+94|Geometric series
+95|A series with a fixed ratio between terms.
+96|Unit circle
+97|The circle `|z| = 1`.
+98|Pole
+99|A value of `z` where `X(z)` is infinite.
+100q|What is the z-transform of the unit step?
+101q|The geometric series sums to `1/(1 - z^-1) = z/(z - 1)`.
+102q|What is its ROC?
+103q|All `z`
+104q|`|z| = 1` only
+105q|The series converges only if `|z^-1| < 1`.
+106q|What is `X(z)` for the step at `z = 2`?
+107q|It diverges
+108q|What happens at `z = 0.5`?
+109q|The sum equals 2
+110q|The sum equals 0.5
+111q|The sum grows without limit
+112q|The sum is zero
+113q|The terms are `1, 2, 4, ...`, so the series diverges. `z = 0.5` is outside the ROC.
+# 04-delta-and-geometric-signals
+114|Two more basic signals appear again and again: the delta sequence and the geometric sequence.
+115|The delta sequence
+116|`δ[n]` is 1 at `n = 0` and 0 everywhere else. So only one term survives.
+117|`Z{ }` means "the z-transform of". The result is finite for all `z`.
+118|The geometric sequence
+119|Take `x[n] = a^n` for `n ≥ 0`.
+120|The common ratio is `a/z`.
+121|The step is a special case
+122|When `a = 1`, `x[n] = 1` for `n ≥ 0`. That is `x[n] = u[n]`, the unit step.
+123|This matches the result from the last page.
+124|Signal
+125|Transform
+126|ROC
+127|all `z`
+128|The step is the geometric sequence with a = 1.
+129|Delta sequence `δ[n]`
+130|1 at `n = 0`, 0 elsewhere.
+131|Geometric sequence
+132|`x[n] = a^n`, each sample `a` times the last.
+133|"The z-transform of".
+134q|What is `Z{δ[n]}`?
+135q|The only nonzero term is at `n = 0`, and it equals 1.
+136q|What is the transform of `x[n] = a^n u[n]`?
+137q|The series sums to `1/(1 - a/z) = z/(z - a)`.
+138q|(added example) What is the ROC for `x[n] = (0.5)^n u[n]`?
+139q|The ROC is `|z| > |a|`.
+140q|Which value of `a` turns `a^n u[n]` into the unit step?
+141q|`1^n = 1` for all `n ≥ 0`.
+# 05-cosine-and-sine
+142|You can get two transforms for the price of one. Transform a complex exponential, then split the answer into its two parts.
+143|Linearity
+144|The z-transform is **linear**: you can transform each part of a sum on its own, and constants stay outside.
+145|`⇄` links a signal and its z-transform.
+146|The complex exponential
+147|`x[n] = e^(jnθ)` is a geometric sequence with `a = e^(jθ)`.
+148|To make the bottom real, multiply top and bottom by `z - e^(-jθ)`.
+149|Split it into two parts
+150|By linearity, match the real part with the cosine and the `j` part with the sine.
+151|transform `e^(jθn)`
+152|make the bottom real
+153|split into real and `j` parts
+154|read off cosine and sine
+155|One exponential gives both cosine and sine.
+156|`a·x[n] + b·y[n]` transforms to `a·X(z) + b·Y(z)`.
+157|Complex exponential
+158q|What does linearity say about `3x[n] + 2y[n]`?
+159q|It transforms to `3X(z) + 2Y(z)`
+160q|It transforms to `6X(z)Y(z)`
+161q|It transforms to `X(3z) + Y(2z)`
+162q|It transforms to `X(z) + Y(z) + 5`
+163q|Constants stay outside and each part is transformed on its own.
+164q|What is `Z{e^(jθn)}` for `n ≥ 0`?
+165q|It is the geometric sequence result with `a = e^(jθ)`.
+166q|What is the bottom of both `Z{cos nθ}` and `Z{sin nθ}`?
+167q|Both come from the same fraction, so they share `z² - 2z cos θ + 1`.
+168q|What is the top of `Z{sin nθ}`?
+169q|The sine is the `j` part, which has `z sin θ` on top.
+# 06-the-delay-theorem
+170|A very important property of the z-transform is the **delay theorem**, also called the shifting property. Delaying a signal just multiplies its transform by a power of `z^-1`.
+171|For example:
+172|The unit delay box
+173|A block that delays by one sample is called a **unit delay**. You can label it `z^-1` (working with `X(z)`) or `T` (one sample delay, working with `x[n]`). Both mean the same thing.
+174|Example: a short pulse
+175|Find `X(z)` if `x[n] = u[n] - u[n - 10]`.
+176|The signal is 1 from `n = 0` to `n = 9`, and 0 elsewhere.
+177|(added example) The delay theorem gives the same answer: `1/(1 - z^-1) - z^-10/(1 - z^-1)`.
+178|The finite sum formula
+179|The pulse uses this useful formula:
+180|Delay theorem
+181|`x[n - k]` transforms to `z^(-k) X(z)`.
+182|Unit delay
+183|A block that delays a signal by one sample.
+184q|What is the z-transform of `x[n - 3]`?
+185q|A delay of `k` multiplies the transform by `z^(-k)`.
+186q|A block labelled `T` in a diagram means:
+187q|Multiply by `T`
+188q|A delay of one sample
+189q|Add all samples
+190q|Reverse time
+191q|`T` marks a one sample delay, the same as `z^-1`.
+192q|How many nonzero samples does `u[n] - u[n - 10]` have?
+193q|Infinitely many
+194q|It is 1 for `n = 0` to `n = 9`.
+195q|(added example) What is `1 + z^-1 + z^-2 + z^-3`?
+196q|There are `N = 4` terms, so use `(1 - z^-N)/(1 - z^-1)`.
+# 07-left-sided-signals
+197|Some signals go backwards in time. Their transforms converge **inside** a circle, not outside it.
+198|Time reversal
+199|Example: the reversed step
+200|Find the transform of `x[n] = u[-n]`. Start from the step, `u[n] ⇄ z/(z - 1)`, and replace `z` with `z^-1`.
+201|Example: a left-sided exponential
+202|Find `Y(z)` if `y[n] = -α^n u[-n - 1]`. The step `u[-n - 1]` is 1 only for `n ≤ -1`.
+203|The middle step uses `k = -n`. The sum converges if `|z/α| < 1`, that is `|z| < |α|`.
+204|Same formula, different region
+205|`α^n u[n]` also gives `z/(z - α)`, but with ROC `|z| > |α|`. So the formula alone does not identify the signal. You need the ROC too.
+206|In the z-plane, this `Y(z)` has a zero (where it is 0) at the origin and a pole at `z = α`. The ROC is the inside of the circle through the pole.
+207|Left-sided signal: the ROC is inside the pole.
+208|`x[-n]` transforms to `X(z^-1)`.
+209|Left-sided signal
+210|A signal that extends towards negative time.
+211|Zero
+212|A value of `z` where the transform is 0.
+213q|What is the z-transform of `x[-n]`?
+214q|Time reversal replaces `z` with `1/z`.
+215q|What is the ROC of `u[-n]`?
+216q|Reversing time turns "outside the unit circle" into "inside".
+217q|What is the ROC of `-α^n u[-n - 1]`?
+218q|`|z| < 1` for any `α`
+219q|The sum of `(z/α)^k` converges when `|z/α| < 1`.
+220q|`α^n u[n]` and `-α^n u[-n - 1]` have the same formula `z/(z - α)`. What tells them apart?
+221q|The position of the pole
+222q|The position of the zero
+223q|The linearity property
+224q|The region of convergence
+225q|One converges outside `|α|`, the other inside.
+# 08-build-z-transforms
+226|This lab practises L2, L3, L4, L5, L6 and L7.
+227|You will build transforms from pieces you already know. Write `X(z)` and the ROC where asked, before opening the solution.
+228|Six transforms. B, C and D each have a ROC.
+229q|Write `X(z)` for A by using the definition.
+230q|Write `X(z)` and the ROC for B, C and D.
+231q|Write `X(z)` for E as a single fraction, and list its samples.
+232q|Write `X(z)` for F and simplify it.
+233q|C uses linearity. D uses the delay theorem.
+234q|For F, `cos(π/2) = 0`, so the middle term of the bottom disappears.
+235q|In C, the sum converges only where both parts converge. The delta part is fine everywhere, so the step decides the ROC. In F, the samples are `1, 0, -1, 0, ...`.
+# 09-multiply-by-a-sequence
+236|What happens if you multiply a signal by `a^n` or by `n`? Each has its own shortcut.
+237|Multiply by an exponential
+238|A special case is multiplying by `e^(jnθ)`:
+239|Multiply by n
+240|This is called **differentiation in the z-domain**.
+241|Example: n times a^n
+242|Find `G(z)` if `g[n] = n a^n` for `n ≥ 0` and `0` for `n < 0`, where `a` is a constant.
+243|Let `x[n] = a^n`, so `X(z) = z/(z - a)`. Then:
+244|The ROC is `|z| > |a|`, as listed in the transform table.
+245|pick `x[n]`
+246|write `X(z)`
+247|differentiate
+248|multiply by `-z`
+249|Multiplication by exponential
+250|`a^n x[n]` transforms to `X(z/a)`.
+251|Differentiation in the z-domain
+252|`n x[n]` transforms to `-z dX(z)/dz`.
+253q|What is the transform of `a^n x[n]`?
+254q|Multiplying by `a^n` replaces `z` with `a^-1 z`.
+255q|What is the transform of `n x[n]`?
+256q|This is the differentiation property. The `-z` is part of it.
+257q|What is the transform of `n a^n u[n]`?
+258q|Differentiating `z/(z - a)` and multiplying by `-z` gives this result.
+259q|What is the transform of `e^(jθn) x[n]`?
+260q|It is the exponential rule with `a = e^(jθ)`, so `a^-1 = e^(-jθ)`.
+# 10-convolution-becomes-multiplication
+261|**Convolution**, written `*`, combines an input with a system to give the output. It is a long sum in time. With the z-transform it becomes a simple product.
+262|For causal signals, convolution means:
+263|`y = x * h` in time, `Y = X · H` in z.
+264|Why it works
+265|Both signals are causal, so write them with steps: `u[k]x[k]` and `u[n-k]h[n-k]`.
+266|Swap the two sums, then let `m = n - k`:
+267|Convolve `x1[n] = [1, -2, 1]` with `x2[n] = 1` for `0 ≤ n ≤ 5` (0 elsewhere).
+268|The last step is the **inverse z-transform**: you read each sample from its power of `z^-1`.
+269|Note: the PDF writes `z^-1` twice in `X2(z)`. The second one should be `z^-2`.
+270|Convolution `*`
+271|The operation that gives a system's output from its input and `h[n]`.
+272|Impulse response `h[n]`
+273|The signal that describes the system.
+274|Inverse z-transform
+275|Recovering the sequence from its transform.
+276q|If `y[n] = x[n] * h[n]`, what is `Y(z)`?
+277q|`X(z) * H(z)` computed as a time sum
+278q|Convolution in time is multiplication in the z-domain.
+279q|In the example, what is `y[1]`?
+280q|The `z^-1` term of `Y(z)` has coefficient `-1`.
+281q|(added example) What is `[1, 1] * [1, 1]`?
+282q|Which substitution is used in the proof?
+283q|`k = n + m`, with `m` negative only
+284q|It separates the double sum into two independent sums.
+# 11-the-transfer-function
+285|The **transfer function** (also called the system function) of a system is the output transform divided by the input transform: `H(z) = Y(z)/X(z)`.
+286|From difference equation to H(z)
+287|A **difference equation** gives the current output from current and past samples.
+288|Take the z-transform of both sides, using linearity and the delay theorem:
+289|difference equation
+290|z-transform both sides
+291|group `Y` and `X`
+292|divide
+293|From H(z) back to the difference equation
+294|Find the difference equation for:
+295|First rewrite it in powers of `z^-1` (divide top and bottom by `z²`), then cross-multiply.
+296|Take the inverse z-transform:
+297|`H(z)` in powers of `z^-1`
+298|cross-multiply `Y` and `X`
+299|inverse z-transform both sides
+300|Watch the signs
+301|Feedback terms change sign when they move to the bottom of `H(z)`. Later pages write the bottom as `1 + b1 z^-1 + b2 z^-2`. That is only a different choice of sign for `b1` and `b2`.
+302|Transfer function `H(z)`
+303|`Y(z)/X(z)`, also called the system function.
+304|Difference equation
+305|An equation linking current and past input and output samples.
+306q|What is `H(z)`?
+307q|The transfer function is output divided by input.
+308q|(added example) What is `H(z)` for `y[n] = x[n] + 0.5 y[n-1]`?
+309q|What is the first step before turning `H(z) = (5z + 2)/(z² + 3z + 2)` into a difference equation?
+310q|Set `z = e^(jθ)`
+311q|Rewrite it as a ratio of polynomials in `z^-1`
+312q|Differentiate it
+313q|Set `z = 0`
+314q|Powers of `z^-1` map directly to delays.
+315q|(added example) What is the difference equation for `H(z) = 1 + 4z^-2`?
+316q|`z^-2` on the top is a two sample delay of the input.
+# 12-convolve-and-read-diagrams
+317|This lab practises L10 and L11.
+318|In a block diagram, `+` adds its inputs, a triangle multiplies by the number beside it, and `T` delays by one sample. You will read two diagrams and write `H(z)` for each.
+319|**Part B, diagram (i)**
+320|The output is delayed by T, multiplied by a, and fed back into the adder.
+321|**Part B, diagram (ii)**
+322|The b1 and b2 branches feed back into the left adder. The −a1 and a2 branches feed forward into the right adder.
+323|One sequence for Part A, and one transfer function for each diagram.
+324q|For Part A, find `y[n] = x1[n] * x2[n]` by multiplying `X1(z)` and `X2(z)`.
+325q|For diagram (i), write the difference equation, then `H(z)`.
+326q|For diagram (ii), call the signal just after the left adder `w[n]`. Write an equation for `w[n]` and one for `y[n]`.
+327q|Turn both equations into the z-domain and find `H(z) = Y(z)/X(z)`.
+328q|After one `T` the signal is `w[n-1]`. After two it is `w[n-2]`.
+329q|Find `W(z)/X(z)` and `Y(z)/W(z)`, then multiply them.
+330q|Feed-forward gains appear on the top of `H(z)` with the same sign. Feedback gains appear on the bottom with the sign flipped.
+# 13-the-transform-tables
+331|You do not need to derive a transform every time. Keep these two tables close.
+332|Basic z-transforms
+333|Note: the PDF prints the top of the last row as `1 - z^-1 r sin θ`. That is a typo. It should be `z^-1 r sin θ`, matching the `sin(nθ)` row.
+334|Properties
+335|The same answer in two forms
+336|The tables use powers of `z^-1`. Earlier pages often used powers of `z`. They are equal:
+337|Sum formulas
+338|Transform pair
+339|A signal and its matching z-transform.
+340q|Which signal has transform `1 / (1 - α z^-1)` with `|z| > |α|`?
+341q|This is the geometric sequence pair.
+342q|Which signal has a transform that exists for all `z`?
+343q|`Z{δ[n]} = 1`, with no restriction on `z`.
+344q|What is the ROC of `r^n cos(nθ) u[n]`?
+345q|`|z| > 1` always
+346q|The factor `r^n` moves the edge of the ROC to radius `r`.
+347q|Which top belongs to `sin(nθ) u[n]`?
+348q|The sine pair has `z^-1 sin θ` on top.
+# 14-the-inverse-z-transform
+349|The **inverse z-transform** gets the sequence back from its transform.
+350|`Z^-1` means "inverse z-transform". `X(z)` is the z-transform of `x[n]`.
+351|Three methods
+352|**Partial fraction method**: split `X(z)` into simple fractions you can look up.
+353|**Power series method**.
+354|**Residue method**: evaluating a contour integral.
+355|The notes work through the partial fraction method only.
+356|Worked example, factor it
+357|Split and look up
+358|Keep one `z` outside, then split the rest.
+359|Each piece is the pair `a^n ⇄ z/(z - a)`. So:
+360|This assumes a causal (right-sided) signal. At `n = 0` the formula gives 0.
+361|How to find A and B
+362|(added example) To get `A`, cover the factor `(z - 0.75)` and put `z = 0.75` in what is left: `1/(0.75 + 0.5) = 4/5`. Do the same with `z = -0.5` for `B`: `1/(-0.5 - 0.75) = -4/5`.
+363|write in powers of `z`
+364|factor the bottom
+365|keep `z` outside
+366|partial fractions
+367|look up each term
+368|Recovering `x[n]` from `X(z)`.
+369|Partial fractions
+370|Splitting one fraction into a sum of simpler ones.
+371q|What does the inverse z-transform give you?
+372q|The sequence `x[n]`
+373q|The poles of `H(z)`
+374q|The frequency response
+375q|The sampling period
+376q|It recovers the discrete-time sequence from `X(z)`.
+377q|Which is NOT one of the three methods named?
+378q|The delay method
+379q|Residues
+380q|The three are partial fractions, power series and residues.
+381q|In the example, what are the factors of `z² - 0.25z - 0.375`?
+382q|Their product is `z² - 0.25z - 0.375`.
+383q|In the example, what is `x[1]`?
+# 15-invert-a-z-transform
+384|This lab practises L14.
+385|You will invert a transform that looks like the worked example. Then you will check the first samples.
+386|A formula for `x[n]` and three sample values.
+387q|Rewrite `X(z)` in powers of `z` and factor the bottom.
+388q|Split it as `z [ A/(z - p1) + B/(z - p2) ]` and find `A` and `B`.
+389q|Write `x[n]`.
+390q|Work out `x[0]`, `x[1]` and `x[2]`.
+391q|Multiply top and bottom by `z²`. Look for two numbers that add to `0.25` and multiply to `-0.125`.
+392q|The poles are `0.5` and `-0.25`.
+393q|The samples fit the difference equation `x[n] = δ[n-1] + 0.25 x[n-1] + 0.125 x[n-2]`: `x[2] = 0.25 × 1 = 0.25`.
+# 16-from-s-plane-to-z-plane
+394|The z-transform and the Laplace transform are closely linked. One formula maps the s-plane onto the z-plane.
+395|The mapping
+396|Let `z = e^(sT)`, where `T` is the sampling period and `s = σ + jω`.
+397|Where things land
+398|As `ω` varies from `-∞` to `∞`:
+399|The whole `jω` axis maps onto the **unit circle**.
+400|The **left half** of the s-plane maps **inside** the unit circle.
+401|The **right half** of the s-plane maps **outside** the unit circle.
+402|The left half is the stable region in the s-plane. So the inside of the unit circle is the stable region in the z-plane.
+403|Figure 4.1: Mapping of the s-plane to the z-plane.
+404|The frequency points
+405|For frequency response, the `jω` axis matters most. There `σ = 0`, so:
+406|`θ = π/2` is at the top of the circle.
+407|`θ = ±π` is at `z = -1`. That is half the sampling frequency, `f = fs/2`.
+408|s-plane
+409|The complex plane of the Laplace variable `s = σ + jω`.
+410|z-plane
+411|The complex plane of `z`.
+412|Stable region
+413|Left half of the s-plane; inside the unit circle of the z-plane.
+414q|Where does the `jω` axis map to?
+415q|The real axis of the z-plane
+416q|The origin
+417q|The unit circle
+418q|The outside of the circle
+419q|On the axis `σ = 0`, so `|z| = 1`.
+420q|Where does the left half of the s-plane go?
+421q|Inside the unit circle
+422q|Outside the unit circle
+423q|To the left half of the z-plane
+424q|Onto the unit circle
+425q|`σ < 0` gives `|z| = e^(σT) < 1`.
+426q|What frequency is at `θ = π`?
+427q|`θ = 2πf/fs`, so `θ = π` gives `f = fs/2`.
+428q|What is `|z|` when `z = e^(sT)`?
+429q|The `e^(jωT)` part has size 1.
+# 17-frequency-response
+430|Often you need the **frequency response** of a discrete-time system: how it treats each frequency. You get it straight from the z-transform.
+431|Walk around the unit circle
+432|Set `z = e^(jθ)`. Evaluating `H(z)` around the unit circle gives the Fourier transform of the system.
+433|`|H(θ)|` is the **magnitude response**: how much each frequency is scaled.
+434|Example 1
+435|`H(z) = 1 / (1 - a z^-1)` with `0 < a < 1`, say `a = 0.6`.
+436|The value is largest at `θ = 0`: `1/(1 - a)`. It is smallest at `θ = ±π`: `1/(1 + a)`. With `a = 0.6` these are `2.5` and `0.625` (added example values).
+437|Example 2
+438|It is `0` at `θ = 0` and `2` at `θ = ±π`.
+439|The first favours low frequencies. The second favours high ones.
+440|Back to hertz
+441|`θ = ωT = 2πf/fs`. So the range `-π` to `π` is the range `-fs/2` to `fs/2` in analogue frequency.
+442|Frequency response `H(θ)`
+443|`H(z)` evaluated on the unit circle.
+444|Magnitude response `|H(θ)|`
+445|The size of `H(θ)` at each frequency.
+446q|How do you get `H(θ)` from `H(z)`?
+447q|Set `z = θ`
+448q|Set `z = e^(θ)`
+449q|Differentiate `H(z)`
+450q|The frequency response is `H(z)` on the unit circle.
+451q|For `H(z) = 1/(1 - a z^-1)`, `0 < a < 1`, what is `|H(0)|`?
+452q|For `H(z) = 1 - z^-1`, what is `|H(π)|`?
+453q|Which range of `θ` covers the frequency response?
+454q|The digital frequency runs from `-π` to `π`, one full turn of the circle.
+# 18-find-frequency-responses
+455|This lab practises L17.
+456|You will evaluate a transfer function on the unit circle, then read what kind of frequencies it keeps.
+457|A formula for `H(θ)` and `|H(θ)|`, two values, and a sketch.
+458q|Write `H(θ)`.
+459q|Write `|H(θ)|`.
+460q|Find `|H(0)|` and `|H(π)|`.
+461q|Sketch `|H(θ)|` from `-π` to `π` and say whether it favours low or high frequencies.
+462q|Replace every `z^-1` with `e^(-jθ)`.
+463q|The size of a fraction is the size of the top over the size of the bottom. `|1 + e^(-jθ)| = sqrt(2 + 2 cos θ)`.
+464q|The curve starts at 1 at `θ = 0` and falls smoothly to 0 at `θ = ±π`. It favours low frequencies.
+# 19-poles-and-zeros
+465|The **zeros** of `H(z)` are the values of `z` where `H(z) = 0`. The **poles** are the values of `z` where `H(z) = ∞`.
+466|Factor the transfer function
+467|If `H(z)` is a rational function (one polynomial over another):
+468|`z1, z2, ...` are the zeros and `p1, p2, ...` are the poles. They can be real or complex. So `H(z)` is completely set by its poles and zeros, except for the constant `a0`.
+469|Note: the factored form is exact when `M = L`. Otherwise extra poles or zeros sit at the origin.
+470|The pole-zero diagram
+471|`×` marks a pole and `○` marks a zero. The unit circle `|z| = 1` is an important part of the diagram. From the positions you can infer the frequency response and how stable the system is.
+472|For example: poles at `0.5 ± 0.5j` and `0.75`, and a single zero at `-1`.
+473|From diagram to H(z)
+474|A diagram has zeros at `±j` and poles at `0.5 ± 0.5j`. `K` is a constant the diagram cannot show.
+475|Note: the PDF prints the bottom as `1 - z^-1 - 0.5z^-2`. The sign of the last term should be `+`.
+476|From H(z) to diagram
+477|`H(z) = z/(z - a)` has a zero at `z = 0` and a pole at `z = a`.
+478|Now take:
+479|The top has `M` zeros, spaced evenly on the circle `|z| = a`. One of them is at `z = a`. It **cancels** the pole at `z = a`. What is left has `M - 1` zeros and `M - 1` poles (all at the origin):
+480|Note: the PDF prints the last factor as `(z - M)` and labels the origin "8 poles" for `M = 8`. After cancelling there are 7 zeros and 7 poles.
+481|A value of `z` where `H(z) = 0`.
+482|A value of `z` where `H(z) = ∞`.
+483|Rational function
+484|One polynomial divided by another.
+485|Pole-zero cancellation
+486|A zero and a pole at the same place remove each other.
+487q|What is a pole of `H(z)`?
+488q|A value of `z` where `H(z) = 0`
+489q|A value of `z` where `H(z) = 1`
+490q|A value of `z` where `H(z) = ∞`
+491q|A point where `θ = π`
+492q|Poles are where the transfer function blows up.
+493q|(added example) Where are the zero and pole of `H(z) = (z + 2)/(z - 0.3)`?
+494q|Zero at `-2`, pole at `0.3`
+495q|Zero at `2`, pole at `-0.3`
+496q|Zero at `0.3`, pole at `-2`
+497q|Zero at `-0.3`, pole at `2`
+498q|The top is zero at `z = -2`; the bottom is zero at `z = 0.3`.
+499q|What does the pole-zero diagram not tell you?
+500q|Where the poles are
+501q|Where the zeros are
+502q|Whether poles are inside the unit circle
+503q|The constant gain
+504q|`H(z)` is set by its poles and zeros except for the constant.
+505q|In `(z^M - a^M)/(z^(M-1)(z - a))`, what happens at `z = a`?
+506q|There is a double pole
+507q|The zero cancels the pole
+508q|There is a double zero
+509q|The system becomes unstable
+510q|One root of the top is `a`, which removes the factor `(z - a)`.
+# 20-poles-and-stability
+511|One glance at the poles tells you whether a system is stable.
+512|For a **stable** system, all the poles must lie **inside** the unit circle. Zeros may lie inside, on, or outside it.
+513|Stable and causal
+514|A system that is both stable and causal must have all its poles inside the unit circle.
+515|A pole outside the circle contributes one of two things in the inverse transform:
+516|a right-sided **increasing** exponential, which is not stable, or
+517|a left-sided decaying exponential, which is not causal.
+518|So a stable and causal system cannot have a pole outside the circle.
+519|Zeros do not matter here
+520|(added example) A system with a zero at `z = 3` and a pole at `z = 0.5` is stable, when causal. A system with a zero at `z = 0.5` and a pole at `z = 3` is not.
+521|Check the crosses, not the circles.
+522|Stable system
+523|Here: a causal system with all poles inside the unit circle.
+524|Causal
+525|The response does not start before the input.
+526q|Where must the poles of a stable, causal system be?
+527q|On the unit circle
+528q|On the real axis
+529q|All poles must be inside the unit circle.
+530q|Where may zeros be in a stable system?
+531q|Inside, on, or outside the circle
+532q|Inside only
+533q|On the circle only
+534q|At the origin only
+535q|The stability rule limits poles, not zeros.
+536q|A right-sided signal from a pole outside the circle is:
+537q|Decaying
+538q|Constant
+539q|An increasing exponential
+540q|It grows without limit, so the system is not stable.
+541q|(added example) Which causal system is stable?
+542q|Poles at `0.9` and `1.2`
+543q|Poles at `0.9` and `-0.9`
+544q|Pole at `-1.5`
+545q|Pole at `2`, zero at `0.5`
+546q|Both poles have size less than 1.
+# 21-complex-pole-pairs
+547|Take a system with two **complex conjugate** poles: the same size, opposite angles. Its impulse response oscillates.
+548|The system
+549|`r` is the distance of each pole from the origin. A typical transfer function is:
+550|The impulse response
+551|Invert each term:
+552|`θ` is the frequency of oscillation. `r^(n-1)` sets how the size changes. The response decays to zero when `r < 1`. So the system is stable when the poles are inside the unit circle.
+553|Four cases
+554|Poles
+555|Impulse response
+556|pair inside the circle (`r < 1`)
+557|decaying sinewave; stable
+558|pair on the circle (`r = 1`)
+559|sinewave with constant size
+560|pair outside the circle (`r > 1`)
+561|growing sinewave
+562|one real pole inside (`θ = 0`)
+563|decaying `r^n`, no oscillation
+564|A pole on the circle is not inside it, so it does not meet the stability rule.
+565|Shape sketches: the constant scale factor in h(n) and the one-power offset in r are left out.
+566|Complex conjugate poles
+567|A pair `r e^(jθ)` and `r e^(-jθ)`.
+568|Second order system
+569|A system with two poles.
+570|Envelope
+571|The curve that bounds the peaks of the oscillation.
+572q|What sets whether the oscillation grows or decays?
+573q|The angle `θ`
+574q|The zero at the origin
+575q|The radius `r`
+576q|The sign of `n`
+577q|The factor `r^(n-1)` shrinks if `r < 1` and grows if `r > 1`.
+578q|What does `θ` set?
+579q|The frequency of oscillation
+580q|The rate of decay
+581q|The number of poles
+582q|The response contains `sin nθ`.
+583q|What do poles on the unit circle give?
+584q|A decaying sinewave
+585q|A sinewave of constant size
+586q|A growing sinewave
+587q|A single spike
+588q|One real positive pole inside the circle gives:
+589q|A growing exponential
+590q|A steady sinewave
+591q|A step
+592q|A decaying exponential with no oscillation
+593q|`θ = 0`, so the response is `r^n`.
+# 22-test-for-stability
+594|This lab practises L14, L19, L20 and L21.
+595|You will invert one causal system and show when it is stable. Then you will write `H(z)` from a diagram.
+596|A formula for `h[n]`, a short stability argument, and a transfer function with a constant `K`.
+597q|Find `h[n]` for Part A.
+598q|Show that the system in Part A is stable if `|a| < 1`.
+599q|Write `H(z)` for Part B in powers of `z^-1`.
+600q|Say whether the Part B system is stable, and why.
+601q|Use `b^n u[n] ⇄ 1/(1 - b z^-1)` with `b = -a`. The `a z^-1` on top is a gain and a delay.
+602q|For Part B, multiply `(z - j)(z + j)` for the top and `(z - 0.5j)(z + 0.5j)` for the bottom.
+603q|Part A: the pole `z = -a` is inside the unit circle when `|a| < 1`. Then `(-a)^n` decays to zero, so the system is stable. Part B: both poles have size 0.5, inside the unit circle, so the system is stable (taken as causal).
+# 23-the-resonant-system
+604|A second order system with complex poles is **resonant**: it responds strongly near one frequency, `θ0`.
+605|The input goes into an adder. The output is delayed once and fed back with gain `-b1`, and delayed twice and fed back with gain `-b2`.
+606|This is an **all-pole** system: it has only poles, not counting the zeros at the origin.
+607|Write it using the poles
+608|Compare (A) and (B)
+609|`θ0` is the **resonant frequency**. `f0` is the same frequency in hertz.
+610|Note: the PDF prints `z² + b1 z^-1 + b2` in one line. It should be `z² + b1 z + b2`.
+611|Sharper poles, sharper peak
+612|Here are four filters with nearly the same `θ0 = π/4`. You can work out `H(θ)` and its magnitude from (A).
+613|Filter
+614|Peak height (about)
+615|III
+616|As `r` gets closer to 1, the poles get closer to the unit circle. The peaks get taller and narrower.
+617|Note: the peak heights are computed from formula (A) and agree with the PDF graph. The PDF arrow labelled IV points near 23 dB, but filter IV is the tallest curve.
+618|Resonant frequency `θ0`
+619|The angle of the pole pair, where the response peaks.
+620|All-pole system
+621|A system with poles only (apart from zeros at the origin).
+622|Decibels, a logarithmic scale for magnitude.
+623q|What is `b2` in terms of the pole radius?
+624q|Comparing (A) with (B) gives `b2 = r²`.
+625q|Which formula gives the resonant frequency?
+626q|From `b1 = -2r cos θ0` and `r = sqrt(b2)`.
+627q|What happens as `r` gets closer to 1?
+628q|The peak gets lower and wider
+629q|The peak gets taller and narrower
+630q|The peak moves to `θ = π`
+631q|The poles turn into zeros
+632q|Poles close to the unit circle make a sharp, high peak.
+633q|(added example) A system has `b1 = 0` and `b2 = 0.81`. What is `θ0`?
+# 24-sketch-magnitude-responses
+634|You can sketch `|H(θ)|` without heavy algebra. Walk around the unit circle and watch how close you get to poles and zeros.
+635|Two simple rules
+636|Near a **pole** close to the circle, the magnitude is **large**.
+637|At a **zero** on the circle, the magnitude is **zero**.
+638|It has a zero at `z = -1` and poles at `0.9 e^(±jπ/4)`. So the magnitude is zero at `θ = π` and large at `θ0 = ±π/4`, because the poles are close to the unit circle.
+639|Zeros at `z = 1` and `z = -1`; poles at `±0.8j`. The response is zero at `θ = 0` and `±π`, and peaks at `±π/2`. Remember that `±π` is `±fs/2`.
+640|Example 3
+641|Zeros at `±j`; poles at `±0.5j`. The response is zero at `±π/2`, and high at `0` and `±π`.
+642|Note: the PDF labels the y axis "dB" in examples 2 and 3. A true zero would be minus infinity in dB, so treat these as shape sketches of the magnitude. It also labels the left point of the circle `1`; it should be `-1`.
+643|You should now know:
+644|the properties of z-transforms and how to use them,
+645|discrete convolution in the time and z domains,
+646|how to find the inverse z-transform from a transfer function,
+647|the difference between the z-transform and the Laplace transform, and when to use each,
+648|how to estimate frequency response from a transfer function,
+649|how to hand-calculate and plot magnitude and phase responses of simple transfer functions,
+650|the pole-zero description of a system,
+651|how to move between pole-zero diagram, transfer function and difference equation, and discuss stability,
+652|how to derive the resonance frequency equation for a complex pole pair.
+653|Magnitude response sketch
+654|A rough curve of `|H(θ)|` showing peaks and zeros.
+655q|What does a zero on the unit circle at angle `θz` cause?
+656q|A sharp peak at `θz`
+657q|Zero magnitude at `θz`
+658q|An unstable system
+659q|No change
+660q|At that frequency `z = e^(jθz)` is exactly the zero, so `H = 0`.
+661q|Poles at `0.9 e^(±jπ/4)` give a large response near:
+662q|`θ = 0` only
+663q|The poles are close to the circle at those angles.
+664q|With zeros at `z = ±1` and poles at `±0.8j`, the response is zero at:
+665q|Nowhere
+666q|`0` and `±π`
+667q|`z = 1` is `θ = 0` and `z = -1` is `θ = ±π`.
+668q|With zeros at `±j` and poles at `±0.5j`, the response is:
+669q|Zero at 0, high at `±π/2`
+670q|Flat everywhere
+671q|Zero at `±π/2`, high at 0 and `±π`
+672q|Zero at `±π`, high at `±π/4`
+673q|The zeros at `±j` sit on the circle at `±π/2`.
+# 25-sketch-from-pole-zero-maps
+674|This lab practises L17, L19 and L24.
+675|Use the unit circle to sketch each response. Check a few exact values to make your sketch trustworthy.
+676|Two sketches from `-π` to `π`, symmetric about `θ = 0`.
+677q|For (a), find the pole and zero, and `|H(θ)|`.
+678q|For (a), find the values at `θ = 0` and `θ = π`, then sketch.
+679q|For (b), mark where the magnitude is zero and where it should be large.
+680q|For (b), write `H(z)` with `K = 1`, find the values at `θ = 0`, `π/4` and `π`, then sketch.
+681q|(a) has its pole on the positive real axis, so the peak is at `θ = 0`.
+682q|In (b), the zeros are at `θ = ±π/2`. The poles point towards `±π/4`.
+683q|(a) is a smooth hump: 1 at the centre, falling to `(1 - a)/(1 + a)` at `±π`. It favours low frequencies. (b) stays high from 0 to about `±π/4` (largest, about 4.5, near `±0.19π`), drops to zero at `±π/2`, then rises a little to 0.8 at `±π`.
+# index
+684|Ch4 · Digital Signal Processing
+685|Introduction to z-Transform
+686|This chapter introduces the z-transform, the main tool for studying discrete-time signals and systems. You learn its properties, the transfer function, the inverse transform, frequency response, and poles and zeros. After it, you can move between a difference equation, a transfer function and a pole-zero diagram, judge stability, and sketch a magnitude response.
+687|The notes were prepared by Professor Eliathamby Ambikairajah (UNSW) and delivered by Dr. T. Thiruvaran. Source page numbers on these pages are PDF page numbers; the printed page number is the PDF page number plus 81.
+688|Where a typo in the PDF has been fixed, the page says so in a short Note. The PDF sets exercises without answers, so the lab solutions were worked out for this course.

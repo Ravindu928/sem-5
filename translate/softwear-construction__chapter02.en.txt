@@ -1,0 +1,698 @@
+# 01-what-is-a-collection
+1|Real data usually comes in groups. A library has a list of books. A class has a list of students. Java gives you ready-made containers for such groups. They are called collections.
+2|What a collection is
+3|A collection is an object that represents a group of objects. The objects in one collection are usually of a similar kind, for example all books.
+4|Without a collection, you would have to create `b1`, `b2`, `b3` and so on, one variable per book. With a collection, you create one `ArrayList` for books and put every book in it.
+5|(added example: `Book` is a made-up class for this illustration)
+6|What collections let you do
+7|Collections let you:
+8|store and retrieve data, and manipulate it.
+9|transmit data from one method to another (you pass one collection instead of many separate values).
+10|The Java Collections Framework
+11|The Java Collections Framework (JCF) is a ready-made library. It gives you classes and interfaces to store and manage groups of objects efficiently. It has three parts:
+12|Interface: describes what a collection can do.
+13|Implementation: a class that does the work.
+14|Algorithm: ready-made operations, such as sorting, that work on collections.
+15|Interface: what it can do
+16|Implementation: the class that does it
+17|Algorithm: ready-made operations
+18|Collection
+19|An object that represents a group of objects.
+20|Java Collections Framework (JCF)
+21|A ready-made library of interfaces, implementations and algorithms for groups of objects.
+22|Interface
+23|The part of the JCF that describes what a collection can do.
+24|Implementation
+25|A class that provides the real working collection.
+26q|What is a collection?
+27q|A single number stored in memory
+28q|An object that represents a group of objects
+29q|A loop that repeats code
+30q|A method that prints text
+31q|A collection is an object that holds and represents a group of objects, such as a list of books.
+32q|Why is one `ArrayList` for books better than variables `b1`, `b2`, `b3`, ...?
+33q|It stores all books in one container you can store, retrieve and manipulate
+34q|It makes each book smaller in memory
+35q|It stops you from adding books
+36q|It removes the need for a `Book` class
+37q|One collection replaces many separate variables and gives you ready-made ways to work with the whole group.
+38q|Which is NOT one of the three parts of the JCF?
+39q|Algorithm
+40q|Compiler
+41q|The JCF has interfaces, implementations and algorithms. The compiler is not part of it.
+42q|What else do collections help you do besides store and manipulate data?
+43q|Delete the program from disk
+44q|Draw graphics on screen
+45q|Transmit data from one method to another
+46q|Rename variables automatically
+47q|You can pass a whole collection from one method to another instead of passing many separate values.
+# 02-core-collection-interfaces
+48|The JCF is built around a few core interfaces. Each one describes a different kind of group. Knowing them helps you pick the right container later.
+49|The interface family
+50|At the top is `Collection`. Under it sit `Set`, `List`, `Queue` and `Dequeue`. `SortedSet` sits under `Set`.
+51|`Map` is a separate family. `SortedMap` sits under `Map`. A `Map` is not a child of `Collection`.
+52|Separate family
+53|What each interface means
+54|`Set`: cannot contain duplicate elements. Order is not important.
+55|`SortedSet`: a `Set` that keeps its elements in ascending order.
+56|`List`: an ordered collection, also called a sequence. It can contain duplicates.
+57|`Map`: maps keys to values. It cannot contain duplicate keys. Each key maps to at most one value. Order is not important.
+58|`SortedMap`: a `Map` that keeps its entries in ascending key order.
+59|Set
+60|A collection with no duplicates. Order is not important.
+61|List
+62|An ordered collection that allows duplicates.
+63|Map
+64|Maps keys to values. No duplicate keys.
+65|SortedSet / SortedMap
+66|A Set or Map that stays in ascending order.
+67q|Which interface cannot contain duplicate elements?
+68q|A `Set` allows no duplicates. A `List` can contain duplicates.
+69q|What does `SortedMap` add to a `Map`?
+70q|It keeps entries in ascending key order
+71q|It allows duplicate keys
+72q|It stores only numbers
+73q|It removes null values
+74q|`SortedMap` is a `Map` that maintains its mappings in ascending key order.
+75q|Which statement about `Map` is true?
+76q|It is a child of `List`
+77q|It allows many values for one key at the same time
+78q|It cannot contain duplicate keys
+79q|It always keeps insertion order
+80q|Each key maps to at most one value, so duplicate keys are not allowed. Order is not important for a plain `Map`.
+81q|Which interface is described as "an ordered collection (a sequence)"?
+82q|A `List` is an ordered collection, sometimes called a sequence.
+# 03-common-collection-methods
+83|Every class that implements the `Collection` interface offers the same core methods. Learn them once and you can use them on lists and sets alike.
+84|Four basic methods
+85|`public int size()`: returns the number of elements in the collection.
+86|`public boolean add(Object obj)`: adds an element. Returns `true` if the element is added.
+87|`public boolean contains(Object obj)`: checks if the element exists. Returns `true` if found.
+88|`public boolean isEmpty()`: checks if the collection has no elements. Returns `true` if empty.
+89|Traversal and conversion
+90|`public Iterator<E> iterator()`: returns an `Iterator` that steps through the elements.
+91|`public Object[] toArray()`: returns a new array with all the elements.
+92|`public <T> T[] toArray(T[] dest)`: returns an array with all the elements. It uses `dest` as that array if it can.
+93|Bulk operations
+94|The slides call these "very powerful". They work on a whole collection at once:
+95|Method
+96|What it does
+97|Returns the number of elements in the collection.
+98|Adds an element. Returns `true` if the element is added.
+99|Checks if the element exists. Returns `true` if found.
+100|Checks if the collection has no elements. Returns `true` if empty.
+101|Returns an `Iterator` that steps through the elements.
+102|Returns a new array with all the elements.
+103|Returns an array with all the elements. It uses `dest` as that array if it can.
+104|Bulk operations: they work on a whole collection at once.
+105|Returns how many elements are in the collection.
+106|Returns `true` when the collection has no elements.
+107|Returns the elements in a new array.
+108|Bulk operation
+109|A method that works on a whole collection at once, such as `addAll`.
+110q|What does `contains(obj)` return when the element is in the collection?
+111q|`contains` returns `true` if the element is found.
+112q|Which method tells you how many elements a collection holds?
+113q|`size()` returns the number of elements.
+114q|Which method would you use to turn a collection into an array?
+115q|`toArray()` returns a new array that holds all the elements.
+116q|Which is a bulk operation?
+117q|`removeAll` works on a whole collection `c` at once. The others work on a single element or on the collection's state.
+# 04-why-generics
+118|Early collection code stored everything as `Object`. That works for any type, but it is risky. Generics fix this.
+119|The problem with Object
+120|A collection that stores `Object`:
+121|stores data as `Object`.
+122|accepts any data type.
+123|needs explicit type casting when you read data back.
+124|may cause `ClassCastException` at runtime.
+125|gives no compile-time type safety.
+126|The slides show a class `BadLinkedList` with a field `Object[] data`. It can hold anything, which is exactly the problem.
+127|Why casting is bad
+128|If the item at index 1 is a `String`, the cast fails when the program runs. The compiler could not warn you.
+129|Generics to the rescue
+130|Generics mean "types to be specified later". The type is filled in when you need it for a specific case. Two benefits:
+131|No casting needed.
+132|Mistakes become compile-time errors.
+133|Before
+134|cast needed
+135|error at runtime
+136|After
+137|no cast
+138|error at compile time
+139|Generics
+140|Types that are specified later, when the class is used.
+141|Type casting
+142|Forcing a value to be treated as another type, such as `(String)`.
+143|A runtime error when a cast to the wrong type fails.
+144|Compile-time error
+145|A mistake the compiler finds before the program runs.
+146q|What goes wrong with `Points p = (Points) list.get(1);` if item 1 is a `String`?
+147q|The `String` is converted to `Points` automatically
+148q|A `ClassCastException` happens at runtime
+149q|The compiler stops with an error
+150q|The list deletes the item
+151q|The compiler allows the cast, but it fails at runtime with `ClassCastException`.
+152q|What does `ArrayList<String>` give you over a raw `ArrayList`?
+153q|A faster computer
+154q|The ability to store any type
+155q|No casting and compile-time checking
+156q|Automatic sorting
+157q|With a type given, you do not cast, and wrong types are caught when you compile.
+158q|Which is a problem of storing data as `Object`?
+159q|It accepts only one type
+160q|It has no compile-time type safety
+161q|It cannot store text
+162q|It needs generics to run
+163q|Because anything fits in an `Object`, the compiler cannot check that you put in the right type.
+164q|In `ArrayList<String> list = new ArrayList<>();`, what is `<String>`?
+165q|The type of items the list holds
+166q|A comment
+167q|The name of the list
+168q|A loop
+169q|The type in angle brackets says what the list stores. Here it stores `String` objects.
+# 05-generic-classes
+170|You can write your own generic classes. You put a type parameter in angle brackets after the class name. When you create an object, you choose the real type.
+171|A generic Stack
+172|The class `Stack<T>` uses `T` as a stand-in for the real type. Its internal array is `T[]`.
+173|Java does not allow `new T[block_size]`. The common workaround is to create an `Object` array and cast it to `T[]`, as above. (The slide has no semicolon after this line. It was added here as an obvious typo fix.)
+174|The `pop` method returns `T`:
+175|Choose the type when you use it
+176|The same class works for any type:
+177|(The slide reuses the name `s` in two separate examples.)
+178|You can also make one that holds strings or integers:
+179|One or many type parameters
+180|`class Stack<T>`: one type parameter. `T` is one unknown type.
+181|`class ClassName<T1, T2, ...>`: many type parameters. Each stands for a different type.
+182|Example: `class Pair<K, V>`. `Pair<Integer, String> p = new Pair<>();` stores an `Integer` key and a `String` value together, for example key = `101`, value = `"John"`.
+183|<span class="tok"><b>Pair</b><small>generic class</small></span> <span class="tok hl"><b>&lt;Integer, String&gt;</b><small>the real types for K and V</small></span> <span class="tok"><b>&lt;&gt;</b><small>Java works out the types from the left side (added explanation)</small></span>
+184|Letters you will see
+185|`E`: Element (used a lot in the Collections Framework)
+186|`T`: Type
+187|`N`: Number
+188|`K`: Key
+189|`V`: Value
+190|`S`, `U`, `V` etc.: 2nd, 3rd, 4th types
+191|Type parameter
+192|A placeholder such as `T` in `class Stack<T>`.
+193|Parameterized type
+194|A generic type with real types filled in, such as `Stack<String>`.
+195|Common letters: Element, Type, Key, Value.
+196|Multiple type parameters
+197|A class with several placeholders, such as `Pair<K, V>`.
+198q|In `class Stack<T>`, what does `T` stand for?
+199q|A fixed type called `T`
+200q|An unknown type chosen when the object is created
+201q|The number of items
+202q|A method name
+203q|`T` is a placeholder. You choose the real type, such as `Stack<String>`.
+204q|Which letter is used for a key in a generic class?
+205q|`K` means Key. `V` means Value, and `E` means Element.
+206q|What does `Pair<Integer, String> p = new Pair<>();` create?
+207q|A pair that holds an `Integer` and a `String` together
+208q|A pair of two `Integer` values
+209q|A pair that holds any two types
+210q|An error, because two types are not allowed
+211q|A class can have several type parameters. Here `K` is `Integer` and `V` is `String`.
+212q|How does `Stack<T>` create its internal array, since `new T[size]` is not allowed?
+213q|`new T[size]` anyway
+214q|It does not use an array
+215q|The slides show the workaround: create an `Object` array and cast it to `T[]`.
+# 06-fix-the-raw-list
+216|This lab practises <a href="04-why-generics.html">L4</a> and <a href="05-generic-classes.html">L5</a>.
+217|The code below uses a raw `ArrayList` and casts. You will make it generic so the compiler checks types and no casts are needed. Then you will write a small generic class.
+218|The list code compiles without a cast and prints `Nimal`. Task 3 gives a compile-time error instead of a runtime crash. The `Box<Integer>` example works with no casting.
+219q|Change the list so that it is declared as a list of `String`.
+220q|Remove the cast from `names.get(0)`.
+221q|Add the line `names.add(42);` and read what the compiler says.
+222q|Remove that line again. Then write a generic class `Box<T>` with one field `T obj`, a constructor `Box(T obj)` and a method `T get()`.
+223q|Create a `Box<Integer>` that holds `10` and read it into an `Integer`.
+224q|Put the type in angle brackets on the left side: `ArrayList<String>`. Use `<>` on the right.
+225q|For `Box`, replace the real type with `T` everywhere, and write `class Box<T>`.
+226q|With `ArrayList<String>`, the compiler knows every item is a `String`, so no cast is needed and `names.add(42)` is rejected before the program runs. `Box<T>` works for any type you choose when you create it. (added example: `Box` follows the `Box<T>` class pattern from the slides.)
+# 07-generic-limits-types-and-fields
+227|Generics have rules. Break them and the code will not compile. This page covers the first three.
+228|Rule 1: no primitive types
+229|Generic type parameters must be reference types. Use wrapper classes such as `Integer`, `Double` and `Character` instead of `int`, `double` and `char`.
+230|Rule 2: no new T()
+231|The actual type of `T` is unknown at runtime, so Java cannot create `new T()`. Receive the object instead.
+232|Rule 3: no static T fields
+233|Static members belong to the class, not to a particular generic type such as `Box<String>` or `Box<Integer>`. So a static field cannot have the type `T`.
+234|Rule
+235|Wrong
+236|Correct
+237|Primitives
+238|Instance creation
+239|pass the object in
+240|Static field
+241|Wrapper class
+242|A class for a primitive, such as `Integer` for `int`.
+243|Reference type
+244|A class, interface or array type. Generics need these.
+245|Static member
+246|A member that belongs to the class, not to one object.
+247q|Which declaration is correct?
+248q|Generic type parameters must be reference types, so use the wrapper `Integer`.
+249q|Why can Java not run `T obj = new T();`?
+250q|`T` is a reserved word
+251q|Objects cannot be named `obj`
+252q|Only static fields can use `T`
+253q|The actual type of `T` is unknown at runtime
+254q|Java does not know what `T` really is at runtime, so it cannot create one.
+255q|Why is `static T value;` not allowed in `Box<T>`?
+256q|Static members belong to the class, not to `Box<String>` or `Box<Integer>`
+257q|`static` fields must be `int`
+258q|`T` cannot be a field
+259q|It is allowed
+260q|A static field is shared by the whole class, so it cannot depend on one chosen type.
+261q|What is the correct wrapper class for `double`?
+262q|The slides name `Double` as the wrapper to use instead of `double`.
+# 08-generic-limits-type-erasure
+263|At runtime, generic type information is erased. This is called type erasure. Java only knows it is a `List`, not a `List<String>`. Four more rules come from this fact.
+264|<span class="tok"><b>List&lt;String&gt;</b><small>in your code</small></span> <span class="tok hl"><b>→</b><small>type erasure at runtime</small></span> <span class="tok"><b>List</b><small>what Java sees</small></span>
+265|Java cannot tell `List<String>` from `List<Integer>` at runtime.
+266|Rule 4: no casts or instanceof with a parameterized type
+267|Use the wildcard `?` when you only need to check the class.
+268|Rule 5: no arrays of parameterized types
+269|Arrays keep type information at runtime. Generics do not. Mixing them is unsafe.
+270|Rule 6: no generic exceptions
+271|Java does not allow generic exception classes, because exception handling happens at runtime after type erasure.
+272|Rule 7: no overloads that erase to the same type
+273|After erasure, `display(List<String>)` and `display(List<Integer>)` both become `display(List)`. That is a duplicate method error.
+274|(The slide text says both methods become `print(List list)`. The code uses the name `display`, so this page uses `display`. This is probably a slide typo.)
+275|Type erasure
+276|Generic type details are removed at runtime. Java sees only `List`.
+277|Wildcard `?`
+278|An "any type" mark, as in `ArrayList<?>`.
+279|Overload
+280|Two methods with the same name and different parameters.
+281q|What does type erasure mean?
+282q|The compiler deletes your code
+283q|Generic type information is removed at runtime
+284q|Generics become primitive types
+285q|Type names are erased from comments
+286q|At runtime Java knows only that something is a `List`, not a `List<String>`.
+287q|Which `instanceof` check is allowed?
+288q|None of these
+289q|Only the wildcard form is allowed, because the real type is erased.
+290q|Why can you not write `class MyException<T> extends Exception`?
+291q|`Exception` is final
+292q|Exceptions cannot have names
+293q|`T` must be an `int`
+294q|Exception handling happens at runtime after type erasure
+295q|Generic exception classes are not allowed because the type would be erased when exceptions are handled.
+296q|Why do `display(List<String>)` and `display(List<Integer>)` clash?
+297q|They have different names
+298q|Both erase to `display(List)`
+299q|`List` cannot be a parameter
+300q|They return different types
+301q|After erasure the two methods look the same, so Java reports a duplicate method.
+# 09-spot-illegal-generics
+302|This lab practises <a href="07-generic-limits-types-and-fields.html">L7</a> and <a href="08-generic-limits-type-erasure.html">L8</a>.
+303|The class below has five lines that break the rules of generics. Find each one, name the rule it breaks, and write a fixed version.
+304|Five fixes, each tied to a rule: A static field of type `T`, B `new T()`, C primitive type argument, D `instanceof` with a parameterized type, E overload that erases to the same type.
+305q|For each line A to E, write which rule it breaks.
+306q|Write a corrected version of each line.
+307q|Write the corrected full program.
+308q|Lines C and A can be fixed by changing only one word each.
+309q|For E, you can change one parameter type or add another parameter.
+310q|A static field cannot use `T`. `new T()` is not possible because `T` is unknown at runtime. Generic arguments must be reference types. `instanceof` needs the wildcard because of type erasure. Methods that erase to the same signature clash, so one parameter type was changed.
+# 10-sets
+311|A `Set` stores unique elements. Java has three common set classes. They all drop duplicates, but they differ in ordering and speed.
+312|Three set classes
+313|HashSet
+314|TreeSet
+315|LinkedHashSet
+316|Duplicates
+317|Order
+318|No order
+319|Sorted
+320|Insertion order
+321|Speed
+322|Fast
+323|Slower
+324|Medium
+325|The same data array is used in all three demos: `int[] data = {11, 123, 3, 14, 23, 3, 412, 3, 2};`
+326|Output on the slide: `[2, 3, 23, 11, 412, 123, 14]`. The order is unpredictable. It may be different each time or on different JVMs.
+327|Change only the set class: `Set<Integer> set = new LinkedHashSet<>();`
+328|Output: `[11, 123, 3, 14, 23, 412, 2]`. Duplicates are removed, but the first insertion order is preserved.
+329|Use `Set<Integer> set = new TreeSet<>();`
+330|Output: `[2, 3, 11, 14, 23, 123, 412]`. The elements are automatically sorted.
+331|HashSet · unpredictable
+332|LinkedHashSet · insertion order
+333|TreeSet · sorted
+334|A set with no duplicates, no guaranteed order, and fast operations.
+335|A set with no duplicates that remembers insertion order.
+336|A set with no duplicates that keeps elements sorted.
+337|Unique
+338|Appearing only once.
+339q|Which set keeps elements sorted automatically?
+340q|`TreeSet` keeps its elements in sorted order.
+341q|You add `3` three times to a `LinkedHashSet`. How many times does `3` appear?
+342q|Once
+343q|Twice
+344q|Three times
+345q|A `Set` contains no duplicates. Only the first insertion counts.
+346q|Which set is the fastest of the three?
+347q|They are equal
+348q|The slides rate `HashSet` as fast, `LinkedHashSet` as medium and `TreeSet` as slower.
+349q|What can you say about the print order of a `HashSet`?
+350q|It is always sorted
+351q|It is always the insertion order
+352q|It is reverse insertion order
+353q|It is unpredictable and may change on different JVMs
+354q|`HashSet` has no guaranteed order, so you must not depend on it.
+# 11-trace-a-set
+355|This lab practises <a href="10-sets.html">L10</a>.
+356|On slides 28 and 29, a `LinkedHashSet` is filled while its size is printed after each add. You will do the same by hand for a new data array, and then compare a `LinkedHashSet` with a `TreeSet`.
+357|(added example: uses the pattern from the "Set Example" slide with new numbers)
+358|Sizes grow `1, 2, 2, 3, 3, 4`. The `LinkedHashSet` keeps first-seen order. The `TreeSet` is sorted.
+359q|Write the six lines of output that start with `Inserted`.
+360q|Write the final line for the `LinkedHashSet`.
+361q|Write the final line for the `TreeSet`.
+362q|Explain in one sentence why the size did not change on some lines.
+363q|Adding a value that is already in a set does nothing.
+364q|A `LinkedHashSet` prints in first-insertion order. A `TreeSet` prints smallest to largest.
+365q|The size stayed the same when `7` and `3` were added a second time, because a set ignores duplicates. The `LinkedHashSet` keeps the order in which values first appeared. The `TreeSet` sorts them.
+# 12-lists
+366|A `List` is ordered and allows duplicates. Because you can reach elements by index, it works like an array that can grow. The traversal pages that follow use an `ArrayList`, so learn it first.
+367|ArrayList and LinkedList
+368|(The slide shows both lines with the same variable name for comparison.)
+369|ArrayList
+370|LinkedList
+371|Best at
+372|Faster random access
+373|Faster insertion and deletion
+374|Built with
+375|Uses an array
+376|Uses linked nodes
+377|Main operations
+378|Operation
+379|Purpose
+380|Methods
+381|Positional access
+382|Access using an index
+383|Search
+384|Find the position of an element
+385|Iteration
+386|Walk through the elements
+387|Range view
+388|Work with part of a list
+389|java.util.List&lt;E&gt;
+390|Access by index, like arrays:
+391|Search:
+392|Also: a specialised iterator called `ListIterator`, and extraction of a sublist with `subList(int fromIndex, int toIndex)`.
+393|(The slide writes `Public`, `object` and `Object x` with inconsistent capitals. They are fixed here.)
+394|List algorithms
+395|`sort`: sorts a list with merge sort. It is fast and stable (equal elements are not reordered).
+396|`shuffle`: randomly permutes the elements.
+397|`reverse`: reverses the order.
+398|`rotate`: rotates all elements by a given distance.
+399|`swap`: swaps the elements at two positions.
+400|`replaceAll`: replaces all occurrences of one value with another.
+401|`fill`: overwrites every element with a value.
+402|`copy`: copies the source list into the destination list.
+403|`binarySearch`: searches an ordered list using binary search.
+404|`indexOfSubList`: index of the first sublist equal to another list.
+405|`lastIndexOfSubList`: index of the last sublist equal to another list.
+406|A list built on an array. Fast random access.
+407|A list built on linked nodes. Fast insertion and deletion.
+408|Stable sort
+409|A sort that does not reorder equal elements.
+410|A view of part of a list, from one index to another.
+411q|Which list is better for fast random access by index?
+412q|`ArrayList` uses an array, so access by index is fast.
+413q|What does `indexOf(x)` do?
+414q|Removes `x`
+415q|Finds the position of `x`
+416q|Counts items
+417q|Sorts the list
+418q|`indexOf` is a search method that gives the position of an element.
+419q|What is a stable sort?
+420q|A sort that never fails
+421q|A sort that only works on numbers
+422q|A sort that does not reorder equal elements
+423q|A sort that removes duplicates
+424q|Stable means equal elements stay in their original relative order.
+425q|Which list algorithm overwrites every element with one value?
+426q|`fill` overwrites every element in the list with the given value.
+# 13-iterator
+427|There are three ways to traverse a collection: iterators, the for-each construct, and aggregate operations. This page covers iterators.
+428|The three ways
+429|Iterators
+430|for-each construct
+431|Aggregate operations
+432|All the examples use this list:
+433|What an Iterator does
+434|An `Iterator` is an object that moves through a collection one element at a time.
+435|Is there another element?
+436|Returns the next element.
+437|Removes the current element.
+438|yes: `next()`
+439|use the element
+440|back to `hasNext()?`
+441|When the answer is no, stop.
+442|Print and remove
+443|Output: `Apple`, `Orange`, `Mango`, `Banana`, each on its own line.
+444|To remove an item while walking:
+445|Output: `[Apple, Mango, Banana]`. (This is a fresh iterator on the original list.)
+446|Traverse
+447|Visit the elements of a collection one by one.
+448|Iterator
+449|An object that steps through a collection one element at a time.
+450|Asks whether another element exists.
+451|Returns the next element and moves forward.
+452q|Which method checks whether there is another element?
+453q|`hasNext()` answers "is there another element?".
+454q|How do you get an `Iterator` from `fruits`?
+455q|The collection method `iterator()` returns an `Iterator` for it.
+456q|After the removal loop for `"Orange"`, what does `System.out.println(fruits)` show?
+457q|`it.remove()` removed `Orange`, leaving the other three fruits.
+458q|What does `remove()` on an iterator remove?
+459q|The first element
+460q|The last element
+461q|All elements
+462q|The current element
+463q|The table says `remove()` removes the current element, the one last returned by `next()`.
+# 14-for-each-loop
+464|The for-each loop is the shortest way to visit every element. It has one limit that you must know.
+465|Syntax
+466|Example:
+467|The limitation
+468|You cannot safely remove elements while traversing with for-each.
+469|This throws `ConcurrentModificationException`. If you need to remove while walking, use the iterator's `remove()` from <a href="13-iterator.html">the last page</a>.
+470|Need
+471|Use
+472|just read every element
+473|for-each
+474|remove while walking
+475|`Iterator` with `it.remove()`
+476|for-each loop
+477|A loop that visits every element: `for (Type v : collection)`.
+478|An error thrown when a collection is changed during for-each traversal.
+479q|Which is the correct for-each syntax?
+480q|for-each uses `Type variable : collection`.
+481q|What happens if you call `fruits.remove(fruit)` inside a for-each over `fruits`?
+482q|A `ConcurrentModificationException` is thrown
+483q|The loop skips that fruit with no error
+484q|The fruit is removed safely
+485q|The program fixes itself
+486q|for-each cannot safely handle changes to the collection during the loop.
+487q|How should you remove items while walking a list?
+488q|Use a bigger list
+489q|Use an `Iterator` and call `it.remove()`
+490q|Use `size()`
+491q|You cannot
+492q|The iterator's `remove()` removes the current element safely.
+493q|When is for-each a good choice?
+494q|When you only need to visit every element
+495q|When you must delete elements
+496q|When you need to sort
+497q|When you have no collection
+498q|for-each is simple and fine for reading every element.
+# 15-stream-basics
+499|Aggregate operations do work on a whole collection without you writing a loop. You tell Java what you want, not how to loop. The work flows through steps, like a pipeline.
+500|The pipeline idea
+501|The example data is a list of fruits: `Apple`, `Orange`, `Mango`, `Banana`.
+502|`fruits` source
+503|`stream()` start
+504|`filter` keep
+505|`map` change
+506|`forEach` use
+507|forEach: visit every element
+508|`stream()` creates a stream from the collection. `forEach` does something with each element.
+509|`System.out::println` means "print each element" (added explanation). The slides need these imports: `import java.util.*;` and `import java.util.stream.Collectors;`.
+510|filter: select matching elements
+511|`filter` keeps only the elements that match a rule. Here, fruits that start with `M`:
+512|It checks every fruit. If the fruit starts with `M`, it is kept. Otherwise it is ignored. Output (added example, worked out from the list): `Mango`.
+513|`fruit -> fruit.startsWith("M")` is a short rule: "for each `fruit`, test `fruit.startsWith("M")`" (added explanation).
+514|map: transform elements
+515|`map` changes every element.
+516|It converts every fruit to uppercase. Output (added example): `APPLE`, `ORANGE`, `MANGO`, `BANANA`.
+517|Aggregate operation
+518|An operation done on a whole collection without writing a loop.
+519|Creates a stream from a collection.
+520|Does an action for every element.
+521|Keeps only matching elements.
+522|Transforms every element.
+523q|Which call starts a stream from the collection `fruits`?
+524q|`stream()` creates a stream from the collection.
+525q|What does `.filter(fruit -> fruit.startsWith("M"))` keep?
+526q|Fruits that end with `M`
+527q|All fruits
+528q|Fruits that start with `M`
+529q|Fruits that contain no `M`
+530q|Fruits that start with `M` are kept. The others are ignored.
+531q|What does `.map(String::toUpperCase)` do?
+532q|Removes uppercase fruits
+533q|Counts the fruits
+534q|Sorts the fruits
+535q|Converts every fruit to uppercase
+536q|`map` transforms every element. Here it turns each string into uppercase.
+537q|What do aggregate operations let you avoid?
+538q|Writing explicit loops
+539q|Using collections
+540q|Importing packages
+541q|Using strings
+542q|You tell Java what you want, and it does the looping.
+# 16-sort-and-collect
+543|The last two pipeline steps put your results in order and save them in a collection.
+544|sorted: sort elements
+545|`sorted()` sorts the elements in alphabetical order. Output (added example): `Apple`, `Banana`, `Mango`, `Orange`.
+546|collect: store the result
+547|`collect` stores the result of the pipeline in a new collection.
+548|This stores the filtered results in a new list. It needs `import java.util.stream.Collectors;`. Output (added example): `[Orange, Banana]`.
+549|The whole pipeline
+550|Output: `[4, 16, 20, 28]`.
+551|Step by step (added explanation): `filter` keeps the even numbers `8, 2, 14, 10`. `map` doubles them to `16, 4, 28, 20`. `sorted` puts them in order `4, 16, 20, 28`. `collect` stores them in a list.
+552|filter even: `[8, 2, 14, 10]`
+553|map ×2: `[16, 4, 28, 20]`
+554|sorted: `[4, 16, 20, 28]`
+555|collect: List
+556|Sorts the stream elements in natural order.
+557|Stores the stream result in a collection.
+558|Collects the results into a new `List`.
+559|Pipeline
+560|A chain of steps: filter, map, sorted, collect.
+561q|What does `.collect(Collectors.toList())` do?
+562q|Stores the result in a new list
+563q|Prints each element
+564q|Deletes the list
+565q|Sorts the elements
+566q|`collect` with `toList()` gathers the stream into a new `List`.
+567q|In the numbers pipeline, what does `.filter(num -> num % 2 == 0)` keep?
+568q|Odd numbers
+569q|Numbers greater than 2
+570q|All numbers
+571q|Even numbers
+572q|`num % 2 == 0` is true for even numbers.
+573q|What is printed by the full numbers pipeline?
+574q|The even numbers are doubled and then sorted, giving `[4, 16, 20, 28]`.
+575q|Why is `sorted()` placed before `collect()` in the pipeline?
+576q|`collect` cannot run first by accident
+577q|So the results are in order when they are stored
+578q|Because `sorted` creates the list
+579q|It makes no difference
+580q|The steps run in the order you write them. Sorting first means the collected list is already in order.
+# 17-build-a-pipeline
+581|This lab practises <a href="15-stream-basics.html">L15</a> and <a href="16-sort-and-collect.html">L16</a>.
+582|You will write two pipelines. One works on fruits, the other on numbers. Predict the output before you run each.
+583|Task 1 prints `[BANANA, ORANGE]`. Task 2 prints `[15, 21, 33]`.
+584q|Write a pipeline that keeps fruits with more than 5 letters, converts them to uppercase, sorts them, and collects them into a `List<String>`. Print it.
+585q|Write a pipeline that keeps the odd numbers, multiplies each by 3, sorts them, and collects them into a `List<Integer>`. Print it.
+586q|Predict both outputs before you run them.
+587q|Use `fruit.length() > 5` inside `filter`, then `String::toUpperCase` in `map`.
+588q|A number is odd when `num % 2 != 0`.
+589q|`Orange` and `Banana` have 6 letters, so they pass the filter. After `map` and `sorted` they are `BANANA` then `ORANGE`. The odd numbers are `5, 11, 7`. Tripled they are `15, 33, 21`, and sorted they are `15, 21, 33`. (added example: the data and rules are new, built from the slide pattern.)
+# 18-maps
+590|A `Map` stores key-value pairs. You look up a value by its key. Keys cannot repeat, and each key maps to at most one value.
+591|Key
+592|Value
+593|Look up by key. No duplicate keys.
+594|Three map classes
+595|(The slide reuses the name `map` to show the three forms.)
+596|Feature
+597|HashMap
+598|LinkedHashMap
+599|TreeMap
+600|Ordering
+601|No guaranteed order
+602|Maintains insertion order
+603|Sorted order (ascending by key)
+604|Allows null key
+605|Yes (one null key)
+606|No null key
+607|Allows null values
+608|Use when
+609|Fast searching is needed
+610|You need insertion order
+611|You need sorted keys
+612|Map methods
+613|`V put(K key, V value)`: `map.put(key, value);` adds a key-value pair. It returns the previous value, or `null`.
+614|`V get(Object key)`: `map.get(key);` looks up the value for the key.
+615|`boolean containsKey(Object key)`: is this key in the map?
+616|`boolean containsValue(Object value)`: is this value in the map?
+617|Small example (added example):
+618|A collection of key-value pairs.
+619|The unique label used to find a value.
+620|The data stored under a key.
+621|Adds a key-value pair.
+622|Looks up the value for a key.
+623q|Which map keeps keys in ascending order?
+624q|`TreeMap` keeps entries sorted in ascending key order.
+625q|What does `map.get(key)` do?
+626q|Adds a pair
+627q|Looks up the value for the key
+628q|Removes the key
+629q|Counts the pairs
+630q|`get` looks up the associated value for the given key.
+631q|Which map does NOT allow a null key?
+632q|All three allow it
+633q|The table says `TreeMap` has no null key. The other two allow one.
+634q|Which map would you pick if you need insertion order?
+635q|`LinkedHashMap` maintains insertion order.
+# 19-list-set-or-map
+636|You have now met three families. This page puts them side by side.
+637|The comparison table
+638|<span class="chip">Yes</span>
+639|No (depends on implementation)
+640|Duplicate values
+641|<span class="chip">Values: Yes</span>
+642|Duplicate keys
+643|Index
+644|Key-Value
+645|Reading the table
+646|A `List` keeps order, allows duplicates, and gives you access by index.
+647|A `Set` allows no duplicates. Whether it has an order depends on the class (`HashSet`, `LinkedHashSet` or `TreeSet`).
+648|A `Map` stores key-value pairs. Keys cannot repeat, but values can. Order depends on the class (`HashMap`, `LinkedHashMap` or `TreeMap`).
+649|A position number used to reach an element. Only `List` has it.
+650|Key-value
+651|A pair of a unique key and its value. Only `Map` has it.
+652q|Which collection gives access by index?
+653q|Only `List` has index access among the three.
+654q|Which statement about duplicates in a `Map` is true?
+655q|Duplicate keys are allowed
+656q|Duplicate keys are not allowed, but duplicate values are
+657q|Neither is allowed
+658q|Both are allowed
+659q|Keys must be unique, and values may repeat.
+660q|Which is true for `Set`?
+661q|It has an index
+662q|It stores key-value pairs
+663q|It allows no duplicate values
+664q|A `Set` allows no duplicates. Order depends on the implementation.
+665q|Which collection stores key-value pairs?
+666q|`Map` is the only one with key-value storage.
+# 20-choose-a-collection
+667|This lab practises <a href="10-sets.html">L10</a>, <a href="12-lists.html">L12</a>, <a href="18-maps.html">L18</a> and <a href="19-list-set-or-map.html">L19</a>.
+668|For each scenario, choose one class from this list: `ArrayList`, `LinkedList`, `HashSet`, `LinkedHashSet`, `TreeSet`, `HashMap`, `TreeMap`. Say why.
+669q|Choose a class for each scenario A to F.
+670q|Write one short reason for each choice.
+671q|Ask yourself: do I need duplicates, an index, a key, or an order?
+672q|`Tree...` means sorted. `LinkedHash...` means insertion order. `Hash...` means fastest.
+673q|Each choice follows the tables in the chapter: List versus Set versus Map decides the family, and then order and speed decide the class.
+# index
+674|Ch2 · Softwear Construction
+675|Data Collections (Containers)
+676|This chapter introduces the Java Collections Framework (JCF): ready-made classes that store and manage groups of objects. It covers generics (type-safe containers and their restrictions), the Set, List and Map families, the ways to walk through a collection (iterators, for-each, streams), and how to pick the right collection. After it, you can store data in the right container, traverse it safely, and filter, transform and sort it with a stream pipeline.
+677|The source is a lecture slide deck of 50 slides (adapted from slides by Dr. (Mrs.) J. Jananie, University of Jaffna), so this chapter has 20 pages. Each page teaches one idea. All code is Java.

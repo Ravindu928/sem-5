@@ -1,0 +1,563 @@
+# 01-random-variables
+1|Many experiments end in words, such as "heads, tails". Maths works better with numbers. A random variable gives each outcome a number.
+2|What is a random variable?
+3|A **random variable** is a quantitative variable whose values are decided by **chance**. "Quantitative" means its values are numbers.
+4|We use a capital letter, like `X`, to name the random variable. We use small letters, like `x_1, x_2, …`, to list its possible values. Each value has a probability, written `P(x_i)`.
+5|Toss a coin twice
+6|You toss a coin twice. Let `X` be the **number of heads**. The **sample space** `S` is the set of all possible outcomes. `H` means heads and `T` means tails.
+7|Outcome
+8|Probability
+9|The probability distribution
+10|Now group the outcomes by the value of `X`. The result is the **probability distribution** of `X`.
+11|TH and HT merge into x = 1.
+12|Notice that `X = 1` happens in two ways: `TH` or `HT`. So you add them: `P(X = 1) = P(TH) + P(HT) = {1//4} + {1//4} = {1//2}`.
+13|Random variable
+14|A numeric variable whose value is decided by chance
+15|Sample space
+16|The set of all possible outcomes
+17|Probability distribution
+18|The list of values of `X` with their probabilities
+19q|What decides the value of a random variable?
+20q|The person doing the experiment
+21q|Chance
+22q|A fixed formula only
+23q|The order of the alphabet
+24q|A random variable is a quantitative variable whose values are determined by chance.
+25q|How do we usually name the random variable and its values?
+26q|Capital letter for the variable, small letters for its values
+27q|Small letter for the variable, capital letters for its values
+28q|Both with capital letters
+29q|Both with numbers
+30q|`X` is the random variable and `x_1, x_2, …` are the values it can take.
+31q|A coin is tossed twice and `X` is the number of heads. What is `X` for the outcome `HT`?
+32q|`HT` contains exactly one head.
+33q|In the same experiment, what is `P(X = 1)`?
+34q|Two outcomes, `TH` and `HT`, give one head. `{1//4} + {1//4} = {1//2}`.
+# 02-discrete-or-continuous
+35|Random variables come in two types: **discrete** and **continuous**. The type decides which tools you use. This chapter is about the discrete type.
+36|Two families
+37|A **discrete** random variable can take only distinct, separate values. You usually **count** it. (added note)
+38|A **continuous** random variable is something you usually **measure**, such as a length or a time. (added note)
+39|Discrete
+40|Continuous
+41|Number of sales
+42|Length
+43|Number of calls
+44|Depth
+45|Shares of stock
+46|Volume
+47|People in line
+48|Time
+49|Mistakes per page
+50|Weight
+51|In engineering
+52|Discrete: number of defective items in a batch; number of vehicle arrivals at a toll booth.
+53|Continuous: time to failure of a component (h); compressive strength of concrete (MPa).
+54|Discrete random variable
+55|Takes only distinct values
+56|Continuous random variable
+57|A measured quantity, such as length or time
+58q|Which one is a discrete random variable?
+59q|The weight of a beam
+60q|The time to failure of a component
+61q|The number of defective items in a batch
+62q|The depth of a river
+63q|You count defective items: 0, 1, 2 and so on.
+64q|Which one is a continuous random variable?
+65q|Compressive strength of concrete in MPa
+66q|Strength is measured, not counted.
+67q|Which picture matches a discrete distribution?
+68q|One smooth curve
+69q|Separate bars at distinct values
+70q|A single straight line
+71q|A shaded circle
+72q|A discrete variable has separate values, so each value gets its own bar.
+73q|"Number of vehicle arrivals at a toll booth" is:
+74q|Continuous, because time passes
+75q|Not a random variable
+76q|Continuous, because there can be many vehicles
+77q|Discrete, because you count vehicles
+78q|The count takes only separate whole values.
+# 03-the-probability-mass-function
+79|Not every table of numbers is a probability distribution. There are three rules to check.
+80|The three conditions
+81|The random variable is **discrete**. It has only distinct values.
+82|The **probability mass function** (**pmf**) gives the probability of each value, and each probability is between 0 and 1.
+83|All the probabilities add up to 1.
+84|`P(x)` is a short way to write `P(X = x)`.
+85|See it as bars
+86|The bar heights add up to 1.
+87|Example: grade distribution
+88|In a typical elementary statistics course, the grades (after drops and withdrawals) are spread like this.
+89|Grade
+90|Numeric value
+91|Total
+92|`0.1253 + 0.3419 + 0.4218 + 0.0812 + 0.0298 = 1.0000`, and every probability is between 0 and 1. So this is a valid discrete probability distribution.
+93|pmf
+94|Probability mass function: gives `P(X = x)` for each value `x`
+95|"Add up all of these"
+96q|What must all the probabilities in a discrete distribution add up to?
+97q|The number of values
+98q|The third condition says `Σ P(X = x) = 1`.
+99q|Which value can never be a probability?
+100q|A probability must be from 0 to 1.
+101q|A table has probabilities `0.5, 0.3, 0.3`. Is it a valid distribution?
+102q|No, because the sum is 1.1
+103q|Yes, because each value is below 1
+104q|Yes, because there are three values
+105q|No, because two values are equal
+106q|Each value is fine on its own, but the sum must be exactly 1.
+107q|What does `pmf` stand for?
+108q|Possible mean factor
+109q|Probability mean formula
+110q|Probability mass function
+111q|Population measure function
+112q|The probability mass function gives the probability of each discrete value.
+# 04-check-a-distribution
+113|This lab practises L1, L2 and L3.
+114|You are the checker. Use the three conditions to test each table. Then build one distribution yourself. All the data here is new. (added example)
+115|A verdict with a reason for A, B and C, a value for `k`, and a table of `y` with `P(Y = y)` that adds to 1.
+116q|Say whether tables A, B and C are valid. Give the reason.
+117q|Find `k` so that table D is valid.
+118q|Write the probability distribution of `Y`.
+119q|Check two things for each table: every value is from 0 to 1, and the sum is 1.
+120q|For `Y`, list `HH, HT, TH, TT` and count the tails in each.
+121q|Table C shows that a sum of 1 is not enough. Every single probability must also be between 0 and 1.
+# 05-expected-value
+122|If you repeat an experiment many times, what value do you get on average? The **expected value** answers that.
+123|The formula
+124|The **mean**, or **expected value**, of a discrete random variable `X` with pmf `P(x)` is:
+125|Multiply each value by its probability. Then add the results. The expected value is the long-run average of `X` over repeated trials.
+126|Example: expected number of defects
+127|A quality-control engineer inspects batches of 5 components. `X` is the number of defective components in a batch.
+128|On average, a batch has 1.25 defective components. No single batch has 1.25 defects. It is an average. (added note)
+129|Expected value `E(X)`
+130|The long-run average value of `X`
+131|Symbol for the mean
+132q|How do you find `E(X)`?
+133q|Add all the values of `x`
+134q|Add all the probabilities
+135q|Multiply each `x` by `P(x)` and add the results
+136q|Take the `x` with the biggest `P(x)`
+137q|What does the expected value tell you?
+138q|The long-run average of `X`
+139q|The value you will get on the next trial
+140q|The largest value of `X`
+141q|How spread out `X` is
+142q|It is the average over many repeated trials.
+143q|`X` is 0 with probability 0.5 and 10 with probability 0.5. What is `E(X)`? (added example)
+144q|In the defect example, what is `E(X)`?
+145q|The products `x · P(x)` add up to 1.25.
+# 06-variance-and-spread
+146|The mean tells you the centre. It does not tell you how far the values spread around it. Variance and standard deviation do that.
+147|Variance
+148|The **variance** of `X` is:
+149|`E(X²)` means: square each value first, then multiply by its probability, then add.
+150|Standard deviation
+151|The **standard deviation** is the square root of the variance.
+152|The defect example again
+153|We had `x = 0, 1, 2, 3, 4` with `P(x) = 0.30, 0.35, 0.20, 0.10, 0.05` and `μ = 1.25`.
+154|Find μ
+155|Find E(X²)
+156|Subtract μ² to get σ²
+157|Take the square root to get σ
+158|Variance `σ²`
+159|A measure of spread around the mean
+160|Standard deviation `σ`
+161|The square root of the variance
+162q|Which formula gives the variance?
+163q|Variance is the mean of the squares minus the square of the mean.
+164q|If `σ² = 4`, what is `σ`? (added example)
+165q|In the defect example, what is `E(X²)`?
+166q|Adding `x² · P(x)` for every value gives 2.85.
+167q|To find `E(X²)`, what do you do with each value?
+168q|Square the probability
+169q|Square `x · P(x)`
+170q|Square the final mean
+171q|Square `x`, then multiply by `P(x)`
+172q|Only the value is squared. The probability stays as it is.
+# 07-breakdowns-and-power-surges
+173|This lab practises L5 and L6.
+174|This is Exercise 1 from the lecture. Use `E(X) = Σ x · P(x)` and `Var(X) = E(X²) − [E(X)]²`.
+175|Problem 1: an expected number of breakdowns, a cost in dollars and `σ`. Problem 2: a mean and a variance.
+176q|For problem 1, find `E(X)`.
+177q|Find the expected weekly repair cost.
+178q|Find the standard deviation of `X`.
+179q|For problem 2, find `E(X)` and `Var(X)`.
+180q|The expected cost is the cost of one breakdown times the expected number of breakdowns. (added note)
+181q|Find `E(X²)` before you find the variance.
+182q|The machine averages 1.75 breakdowns a week, so plan for about $875 of repairs a week. There is on average 1 power surge a day.
+# 08-bernoulli-trials
+183|The rest of the chapter covers four discrete distributions: Bernoulli, Binomial, Poisson and Hypergeometric. For each one you learn the conditions, the pmf, the mean and variance, and engineering examples. The simplest one is Bernoulli.
+184|Two outcomes only
+185|When a procedure has only **two possible outcomes**, it is called a **Bernoulli experiment** or **Bernoulli trial**. You choose one outcome as "success" and the other as "failure". `X` is the number of successes.
+186|A manufactured component passes or fails a quality inspection.
+187|A communication bit is received correctly or in error.
+188|A structural element withstands a load or fails.
+189|A circuit breaker operates or does not operate when triggered.
+190|Other typical trials: tossing a coin, rolling a die, passing a test or not. A die has six faces, so it is a Bernoulli trial only when you group the faces into "success" and "failure". (added note)
+191|The pmf
+192|`X` can be only 0 ("failure") or 1 ("success"). The probabilities are fixed but usually unknown. `p` is the probability of success and `1 − p` is the probability of failure, where `0 < p < 1`.
+193|<span>1 − p</span><i style="height:60%"></i><span>x = 0 · failure</span>
+194|<span>p</span><i style="height:30%"></i><span>x = 1 · success</span>
+195|Heights drawn for p = 1/3.
+196|This is the **Bernoulli probability distribution**, and `X` is a **Bernoulli random variable**.
+197|Worked example: a fair die is tossed. Let `X = 1` only if the first toss shows a 4 or a 5.
+198|Mean and variance
+199|For `X ~ Bernoulli(p)` (read `~` as "follows"):
+200|Engineering example: a component is defective (`X = 1`) with probability `p = 0.08`.
+201|Bernoulli trial
+202|A procedure with exactly two possible outcomes
+203|Probability of success
+204|`X` follows a Bernoulli distribution with success probability `p`
+205q|What makes a procedure a Bernoulli trial?
+206q|It is repeated many times
+207q|It has exactly two possible outcomes
+208q|Both outcomes have probability 0.5
+209q|It uses a coin
+210q|Two outcomes are enough. Their probabilities do not have to be equal.
+211q|What values can a Bernoulli random variable take?
+212q|Any whole number
+213q|1 and 2
+214q|Any number from 0 to 1
+215q|0 and 1
+216q|0 stands for failure and 1 stands for success.
+217q|For `X ~ Bernoulli(p)`, what is `Var(X)`?
+218q|The mean is `p` and the variance is `p(1 − p)`.
+219q|A fair die is tossed and success means "4 or 5". What is `p`?
+220q|Two of the six faces are successes: `{2//6} = {1//3}`.
+# 09-practise-bernoulli
+221|This lab practises L8.
+222|This is Exercise 2 from the lecture. Choose what "success" means first. Then use `E(X) = p` and `Var(X) = p(1 − p)`.
+223|A two-line pmf, a mean and variance for each problem, and one sentence about the meaning of `E(X)`.
+224q|Write the pmf of `X` for problem 1.
+225q|Find `E(X)` and `Var(X)`.
+226q|Say what the expected value means for this process.
+227q|For problem 2, define a Bernoulli random variable for detection and find its mean and variance.
+228q|The two probabilities in the pmf must add to 1.
+229q|In problem 2, let `Y = 1` mean "the intruder is detected".
+230q|Here "success" means the event you count. In problem 1 it is a defective item, even though a defect is a bad thing.
+# 10-when-binomial-fits
+231|One Bernoulli trial is rarely the whole story. You often test many items. Then you want to count the successes.
+232|A binomial experiment
+233|If a Bernoulli trial is repeated **independently** `n` times, you have a **binomial experiment**. `X` is the number of successes in these `n` trials.
+234|The BINS criteria
+235|The word **BINS** helps you remember when a binomial distribution applies.
+236|Letter
+237|Name
+238|Bivariate
+239|Two categories, "success" and "failure", that cannot both happen and cover every case
+240|Independent
+241|The outcome of one observation does not affect another
+242|Fixed number
+243|A fixed number of trials `n`, such as 15 coin tosses or 10 light bulbs from a warehouse
+244|Constant probability
+245|The success probability `p` is the same for each trial, such as the chance of a tail on each toss
+246|"Bivariate" here just means two possible categories. (added note)
+247|✓ **B** · two categories
+248|✓ **I** · independent
+249|✓ **N** · fixed number of trials
+250|✓ **S** · same success probability
+251|A situation is binomial only if all four are ticked.
+252|Try it
+253|Which of these could be binomially distributed? Think before you open the answer.
+254|The number of defective resistors in a batch of 50 tested resistors.
+255|The number of vehicles passing a toll booth in one hour.
+256|The number of bit errors in a packet of 1000 bits, where each bit has the same error probability and errors are independent.
+257|The number of earthquakes in a region during a year.
+258|Show answer
+259|1 and 3. Both have a fixed `n` and two outcomes per trial. Item 1 also needs the resistors to be independent with the same defect probability. Items 2 and 4 have no fixed number of trials. (added answer)
+260|The slide also asks about these: (a) the number of cows in a herd with tuberculosis, (b) whether a seed from a packet of `n` seeds germinates or not, (c) the number of boars (male piglets) in litters of size `n`, (d) whether a tree in a forest of `n` trees is infected or not.
+261|(c) fits best. (b) and (d) describe one yes/no result, so each is a Bernoulli trial as worded; counting over all `n` could be binomial if independent. In (a) and (d), disease can spread, so independence is doubtful. (added answer)
+262|Binomial experiment
+263|A Bernoulli trial repeated independently `n` times
+264|One result does not change the chance of another
+265q|What does the N in BINS mean?
+266q|Normal distribution
+267q|A fixed number of trials
+268q|No replacement
+269q|Numbers greater than zero
+270q|You must know the number of trials `n` before you start.
+271q|Which one breaks the BINS rules?
+272q|Counting heads in 15 coin tosses
+273q|Counting defective bulbs among 10 independent bulbs with the same defect chance
+274q|Counting bit errors in 1000 independent bits
+275q|Counting vehicles passing a booth in one hour
+276q|There is no fixed number of trials.
+277q|In a binomial experiment, `p` must be:
+278q|The same for every trial
+279q|Equal to 0.5
+280q|Larger after each success
+281q|Equal to `{1//n}`
+282q|S stands for constant probability of success.
+283q|What does `X` count in a binomial experiment?
+284q|The number of trials
+285q|The number of failures before the first success
+286q|The number of successes in `n` trials
+287q|The probability of success
+288q|`X` is the number of successes in the `n` independent trials.
+# 11-the-binomial-formula
+289|Once you know a situation is binomial, one formula gives every probability.
+290|`X` is a **binomial random variable**. Write `q = 1 − p` for the probability of failure.
+291|Symbol
+292|Number of independent trials
+293|Probability of success in each trial
+294|Number of successes, `0 ≤ x ≤ n`
+295|`{n¦x} = {n!//x! (n − x)!}` counts the ways to pick which `x` trials are the successes. The slides also write it as `nCx`. `n!` means `n × (n − 1) × … × 1`. (added note)
+296|The three parts
+297|<span class="tok hl"><b><span class="binom"><span>n</span><span>x</span></span></b><small>ways</small></span> <span class="tok"><b>p<sup>x</sup></b><small>successes</small></span> <span class="tok"><b>q<sup>n − x</sup></b><small>failures</small></span>
+298|`{n¦x}`: the number of ways of getting the result you want.
+299|`p^x`: the probability of getting the required number of successes.
+300|`q^(n - x)`: the probability of getting the required number of failures.
+301|Multiply the three together.
+302|Flip a coin three times
+303|`P(H) = 0.5` and `P(T) = 1 − 0.5 = 0.5`. A head on one flip does not change `P(H)` on the next.
+304|Heads x
+305|Outcomes
+306|Formula
+307|TTT
+308|HTT, THT, TTH
+309|HHT, HTH, THH
+310|HHH
+311|`{3¦1} = 3` because one head can fall in any of three places.
+312|Number of ways to choose `x` items from `n`
+313|Probability of failure, `1 − p`
+314q|In `{n¦x} p^x q^(n - x)`, what does `q^(n - x)` stand for?
+315q|The number of ways
+316q|The probability of the successes
+317q|The probability of the failures
+318q|There are `n − x` failures, each with probability `q`.
+319q|If `p = 0.2`, what is `q`? (added example)
+320q|A fair coin is flipped 3 times. What is `P(X = 2)` for `X` = number of heads?
+321q|Three of the eight outcomes have two heads: `HHT, HTH, THH`.
+322q|Which values can `x` take in `Binomial(n, p)`?
+323q|Only 0 and 1
+324q|1, 2, 3, … with no upper limit
+325q|Any number from 0 to `p`
+326q|You cannot have more successes than trials.
+# 12-solve-binomial-questions
+327|Exam questions use a few common phrases. Each one tells you which probabilities to add.
+328|For `X ~ Binomial(n, p)`:
+329|Quality control example
+330|A production line makes resistors. Each one is defective with probability 0.05. You take a random sample of 20. So `X ~ Binomial(20, 0.05)`.
+331|Exactly 2 defective:
+332|At most 2 defective means 0, 1 or 2:
+333|The three terms are `P(X = 0)`, `P(X = 1)` and `P(X = 2)`.
+334|Note: the slide shows 0.9246, the sum of the rounded terms. Without early rounding the value is 0.9245.
+335|Expected number and standard deviation:
+336|Read the words
+337|"Exactly 2": `P(X = 2)`.
+338|"At most 2": `P(X ≤ 2)`.
+339|"At least 2": `P(X ≥ 2) = 1 − P(X = 0) − P(X = 1)`. (added note)
+340|At most `k`
+341|`k` or fewer
+342|At least `k`
+343|`k` or more
+344q|For `X ~ Binomial(n, p)`, what is `E(X)`?
+345q|The mean number of successes is `n` times `p`.
+346q|What does `P(X ≤ 2)` include?
+347q|`X = 2` only
+348q|`X = 2` and above
+349q|"At most 2" means 2 or fewer.
+350q|For `n = 20` and `p = 0.05`, what is `E(X)`?
+351q|Which gives "at least 1" success? (added example)
+352q|The only case left out is zero successes.
+# 13-packets-and-cables
+353|This lab practises L10, L11 and L12.
+354|This is Exercise 3 from the lecture. In each problem, write down `n` and `p` before you calculate.
+355|Two answers for the packets and three for the bridge.
+356q|Find the probability that a packet is acceptable.
+357q|If 100 packets are sent, find the expected number of acceptable packets.
+358q|For the bridge, find the probability that exactly one cable fails.
+359q|Find the probability that at least two cables fail.
+360q|Find the mean and variance of the number of failing cables.
+361q|"No more than 1 error" means `X = 0` or `X = 1`.
+362q|For task 2, each packet is a new trial with success probability equal to your answer to task 1.
+363q|"At least two" is one minus the chance of zero or one.
+364q|Task 2 uses the binomial mean twice: once inside a packet, and once across the 100 packets.
+# 14-catch-proxy-signatures
+365|This is Exercise 4 from the lecture. You test a claim about a signing rate with real-looking numbers. You need a calculator or a spreadsheet for the last parts.
+366|Note: in this exercise `q` is the chance of a proxy signature (the "success"), not the chance of failure.
+367|A named distribution with `n` and `p`, a mean, a variance, two probabilities and a short conclusion.
+368q|State the distribution of `Y` and write its pmf.
+369q|Find `E(Y)` and `Var(Y)`.
+370q|Find the probability of exactly 15 proxy signatures.
+371q|Find the probability of at least 15 proxy signatures.
+372q|Using task 4, say whether 15 proxy signatures suggest that the rate is higher than 10%.
+373q|Only the present students can sign for a friend, so `n` is 156, not 191.
+374q|`P(Y ≥ 15) = 1 - P(Y ≤ 14)`. In a spreadsheet, `=1-BINOM.DIST(14, 156, 0.1, TRUE)`. (added example)
+375q|Compare 15 with the expected value.
+376q|No. A result of 15 or more happens about 60% of the time when the rate is 10%. Also, 15 is a little below the expected 15.6. The data give no sign that the rate is higher than 10%.
+# 15-sensors-and-concrete-cubes
+377|These are the two extra binomial engineering problems. Both ask for "at least" a number of successes, so you add several terms.
+378|Two named distributions, three probabilities, one mean and one variance.
+379q|State the distribution of `X`, the number of sensors that detect the condition.
+380q|Find the probability that the system alarms.
+381q|For the cubes, define a binomial variable and state its parameters.
+382q|Find the probability that the batch is accepted.
+383q|Find the probability that exactly 9 cubes meet the specification.
+384q|"At least 4 of 6" means 4, 5 or 6.
+385q|"At least 10 of 12" means 10, 11 or 12.
+386q|Six sensors with 90% detection each give a system that alarms about 98% of the time. That is why engineers add redundancy.
+# 16-the-poisson-distribution
+387|Sometimes there is no fixed number of trials. You only know how often something happens on average. Then you can use the Poisson distribution.
+388|When it applies
+389|The **Poisson distribution** models the number of times an event occurs in a fixed interval of time, length, area or volume, when:
+390|events occur **independently** of one another,
+391|the **average rate** `λ` (mean number of events per interval) is **constant**, and
+392|two events cannot occur at exactly the same instant.
+393|<span class="tok hl"><b>e<sup>−λ</sup></b><small>fixed by λ</small></span> <span class="tok"><b>λ<sup>x</sup></b><small>rate to the power x</small></span> <span class="tok"><b>x!</b><small>divide by the factorial</small></span>
+394|One number, λ, describes the whole distribution.
+395|`e ≈ 2.71828` is the base of the natural logarithm. `x!` means `x × (x − 1) × … × 1`, and `0! = 1`. (added note)
+396|Mean, variance and examples
+397|For `X ~ Poisson(λ)`:
+398|Vehicles arriving at a toll booth per minute.
+399|Defects per square metre of sheet metal.
+400|Bit errors per transmitted packet.
+401|Calls received by a technical helpline per hour.
+402|Failures of a component during a fixed operating period.
+403|Toll booth example
+404|Vehicles arrive at an average rate of `λ = 4` per minute. Assume a Poisson process.
+405|Exactly 3 in a minute:
+406|(With the rounded 0.0183 you get 0.1952. The value 0.1954 comes from the unrounded `e^(-4)`.)
+407|Fewer than 2:
+408|Mean and variance: `E(X) = λ = 4` and `Var(X) = λ = 4`.
+409|Average number of events per interval
+410|Poisson process
+411|Events that happen independently at a constant average rate
+412q|For `X ~ Poisson(λ)`, what are the mean and variance?
+413q|Mean `λ`, variance `λ²`
+414q|Mean `λ`, variance `λ`
+415q|Mean `λ²`, variance `λ`
+416q|Mean `{1//λ}`, variance `λ`
+417q|In a Poisson distribution both equal `λ`.
+418q|Which is not a condition of the Poisson distribution?
+419q|There is a fixed number of trials `n`
+420q|Events occur independently
+421q|The average rate is constant
+422q|Two events cannot occur at exactly the same instant
+423q|A fixed `n` belongs to the binomial distribution.
+424q|What is `P(X = 0)` for `X ~ Poisson(λ)`?
+425q|With `x = 0`, `λ^0 = 1` and `0! = 1`.
+426q|"Fewer than 2" means you add:
+427q|`P(2)` only
+428q|Fewer than 2 does not include 2.
+# 17-scale-the-poisson-rate
+429|The rate you are given may be per 1 square metre, but the question asks about 2. You must scale the rate first.
+430|The proportional rule
+431|If events occur at a constant average rate `λ` per **unit interval**, then for an interval of length `t` units:
+432|Key idea
+433|The mean number of events is **proportional to the length of the interval**.
+434|Sheet panel example
+435|Defects occur at `λ = 0.5` per m². For a 2 m² panel, the mean is `0.5 × 2 = 1`.
+436|Double the interval, double the mean.
+437|Unit interval
+438|The interval size the rate `λ` is given for
+439|Length of your interval, in those units
+440q|A rate is 3 per hour. What is the mean for 4 hours? (added example)
+441q|For an interval of length `t`, what is `Var(X)`?
+442q|Both the mean and the variance equal `λt`.
+443q|Defects occur at 0.5 per m². What is `λt` for a 2 m² panel?
+444q|A rate is 6 per hour. What is the mean for 10 minutes? (added example)
+445q|10 minutes is `{1//6}` of an hour, and `6 × {1//6} = 1`.
+# 18-count-calls-and-errors
+446|This lab practises L16 and L17.
+447|These are Exercises 5 and 6 from the lecture. Before each calculation, check that your rate matches the interval in the question.
+448|One pmf and six probabilities.
+449q|Find the probability of exactly 0 errors in a packet.
+450q|Find the probability that a 2 m² panel has exactly 2 defects.
+451q|Find the probability of exactly 4 calls to the helpline in a given hour.
+452q|For the call centre, state the distribution of `X` and write its pmf.
+453q|Find the probability of exactly 4 calls in an hour.
+454q|Find the probability of at least 2 calls in an hour.
+455q|Find the probability of exactly 2 calls in a day (24 hours).
+456q|"At least 2" is `1 - P(0) - P(1)`.
+457q|For a whole day, the mean is `1.8 × 24`.
+458q|The last answer is almost zero. That makes sense: you expect about 43 calls in a day, so only 2 is practically impossible.
+# 19-defects-and-pump-failures
+459|These are the two extra Poisson engineering problems. In each part, first find `λt` for the interval asked about.
+460|Three probabilities, one mean and variance, and one expected count.
+461q|Find the probability that a 1 m² sheet has no defects.
+462q|Find the probability that a 3 m² sheet has exactly 2 defects.
+463q|Find the mean and variance of the number of defects on a 3 m² sheet.
+464q|Find the probability of exactly 1 failure in 2000 operating hours.
+465q|Find the probability of at least 2 failures in 4000 operating hours.
+466q|Find the expected number of failures in 10,000 operating hours.
+467q|The unit interval for the pump is 1000 hours, so 2000 hours means `t = 2`.
+468q|The rate never changes. Only the length of the interval changes, and `λt` changes with it.
+# 20-sampling-without-replacement
+469|You take a part from a box and do not put it back. The mix left in the box has changed. So the trials are **not independent**, and the binomial model does not apply.
+470|The **hypergeometric distribution** models the number of "successes" in a sample of size `n` drawn **without replacement** from a finite population of size `N` that contains `K` successes.
+471|Top: ways to pick `x` successes, times ways to pick the other `n − x` from the non-successes. Bottom: ways to pick any sample of `n`. (added note)
+472|For `X ~ Hypergeometric(N, K, n)`:
+473|Defective items in a sample drawn without replacement from a lot.
+474|Non-conforming components in an inspection batch.
+475|Faulty resistors in a sample from a warehouse bin.
+476|Resistor lot example
+477|A lot has `N = 20` resistors, of which `K = 5` are defective. You draw `n = 4` without replacement.
+478|Without replacement
+479|A drawn item is not put back
+480|Population size
+481|Number of successes in the population
+482|Sample size
+483q|When do you use the hypergeometric distribution instead of the binomial?
+484q|When there are more than two outcomes
+485q|When you sample without replacement from a finite population
+486q|When you only know an average rate
+487q|When `n = 1`
+488q|Without replacement, the trials are not independent.
+489q|In `Hypergeometric(N, K, n)`, what is `K`?
+490q|The sample size
+491q|The population size
+492q|The number of successes in the sample
+493q|The number of successes in the population
+494q|`x` counts successes in the sample. `K` counts them in the whole population.
+495q|What is `E(X)`?
+496q|It is the sample size times the share of successes in the population.
+497q|A lot of 20 has 5 defective items and you draw 4. What is the expected number defective?
+# 21-inspect-a-batch
+498|This lab practises L20.
+499|This is Exercise 7 from the lecture. Write down `N`, `K` and `n` for each problem first.
+500|Three probabilities and one mean.
+501q|Find the probability that exactly 1 component is faulty.
+502q|Find the probability that none are faulty.
+503q|Find the mean number of faulty components in the sample.
+504q|Find the probability that at most 1 bolt is undersized.
+505q|In problem 1, `N = 30`, `K = 6`, `n = 5`.
+506q|"At most 1" means `P(0) + P(1)`.
+507q|There is about a 49% chance that a sample of 10 bolts has at most one undersized bolt.
+# 22-choose-the-right-distribution
+508|You now know four distributions. The hardest part of a question is often choosing the right one.
+509|The core ideas
+510|A **random variable** maps outcomes to numbers. Its values are determined by chance.
+511|A **discrete distribution** has `0 ≤ P(x) ≤ 1` and `Σ P(x) = 1`.
+512|**Mean**: `E(X) = Σ x P(x)`.
+513|**Variance**: `Var(X) = E(X²) − [E(X)]²`.
+514|The four distributions
+515|Distribution
+516|Parameters
+517|Bernoulli
+518|Binomial
+519|Poisson
+520|Hypergeometric
+521|The Bernoulli line is a short form: put in `x = 0` to get `1 − p`, and `x = 1` to get `p`.
+522|Which one?
+523|One trial with two outcomes: **Bernoulli**.
+524|Successes in `n` independent trials (BINS): **Binomial**.
+525|Event counts in a fixed interval with a constant average rate `λ`: **Poisson**.
+526|Successes in a sample drawn **without** replacement from a finite population: **Hypergeometric**.
+527|Parameter
+528|A number that fixes the exact shape of a distribution
+529q|"Count the faulty chips when 10 are drawn without replacement from a box of 100." Which distribution? (added example)
+530q|The sample is drawn without replacement from a finite population.
+531q|"Count the emails a server receives in one minute, at a steady average rate." Which distribution? (added example)
+532q|It is an event count in a fixed interval with a constant average rate.
+533q|"Count the heads in 20 independent coin tosses." Which distribution? (added example)
+534q|There is a fixed number of independent trials with the same `p`.
+535q|Which distribution has only the parameter `λ`?
+536q|The average rate `λ` alone defines a Poisson distribution.
+# index
+537|Ch2 · Probability
+538|Discrete Probability Distributions
+539|This chapter explains random variables, their mean and variance, and four discrete distributions: Bernoulli, Binomial, Poisson and Hypergeometric. After it, you can pick the right distribution for an engineering problem and work out its probabilities, mean and variance.
+540|The slides are MC3020 Discrete Probability Distributions, by Dr. T. Mayooran, University of Jaffna.

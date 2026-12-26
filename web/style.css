@@ -84,6 +84,11 @@ code, pre, .mono { font-family: var(--mono); }
 .theme:hover { border-color: var(--accent); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--panel); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 14px var(--accent-soft); }
 .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme:active { transform: scale(.9); }
+.lang-switch { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); }
+.lang-switch span { padding: 0 9px; line-height: 26px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.lang-switch .on { background: var(--accent); color: var(--accent-dark); }
+.lang-switch:hover { border-color: var(--accent); }
+.lang-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .theme svg { width: 19px; height: 19px; overflow: visible; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
 .theme:hover svg { transform: rotate(20deg); }
 .theme .icon, .theme .core, .theme .rays, .theme .bite { transform-origin: 12px 12px; transition: transform .65s cubic-bezier(.34,1.4,.64,1), opacity .35s; }

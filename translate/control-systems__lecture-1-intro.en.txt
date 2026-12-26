@@ -1,0 +1,692 @@
+# 01-your-course-plan
+1|This is `EC5030` Control Systems, a 3 credit course with no prerequisites. Before you learn the theory, look at where you are going.
+2|What you should be able to do
+3|By the end of the course you should be able to:
+4|Demonstrate the basics of a control system and its components.
+5|Demonstrate how different systems are represented and analysed.
+6|Analyse properties of systems in the time domain and the frequency domain.
+7|Analyse different control techniques used in real applications.
+8|Design control system techniques in engineering applications.
+9|How you are marked
+10|Assessment type
+11|Method
+12|Percentage
+13|In-course assessment
+14|Assignment
+15|Lab / field work
+16|Mid semester assessment
+17|End of course evaluation
+18|End semester examination
+19|In-course work is half of your mark. The end semester examination is the other half. The course also has quizzes, in-class activities and a design task.
+20|Reference books
+21|"Control Systems Engineering" by I J Nagrath and M Gopal
+22|"Automatic Control Systems" by B C Kuo
+23|"Control Systems Engineering" by Norman S Nise
+24|"Modern Control Engineering" by Katsuhiko Ogata
+25|Intended learning outcome
+26|A thing you should be able to do when the course ends
+27|Marks you earn during the semester
+28|A course you must finish first. This course has none
+29q|How much of your final mark is the end semester examination?
+30q|The end semester examination is 50 percent. In-course assessment makes up the other 50.
+31q|Which in-course item is worth 10 percent?
+32q|The assignment is 10 percent. Lab work and the mid semester assessment are 20 each.
+33q|Which of these is one of the course outcomes?
+34q|Build an operating system
+35q|Analyse properties of systems in time and frequency domain
+36q|Design a relational database
+37q|Write a compiler
+38q|Time and frequency domain analysis is listed in the intended learning outcomes.
+39q|Who wrote "Modern Control Engineering"?
+40q|B C Kuo
+41q|Norman S Nise
+42q|M Gopal
+43q|Katsuhiko Ogata
+44q|The reference list gives "Modern Control Engineering" by Katsuhiko Ogata.
+# 02-the-syllabus-topics
+45|The syllabus has seven parts. You do not need to understand the hard words yet. Use this page as a map.
+46|Introduction
+47|Representation
+48|State space analysis
+49|Stability
+50|Classic control
+51|Digital control
+52|Design
+53|The first three parts
+54|**Introduction**: the concept of a control system and its components. Feedback systems, block diagrams and block diagram algebra, modelling physical systems, classification of control systems, open and closed loop systems, the control design process and physical level concerns.
+55|**Dynamic system representation**: linear and nonlinear models in the time domain, state space models, linearization of nonlinear state space models, and models for linear time invariant systems.
+56|**Analysis and properties of linear state space systems**: state space equations in the time and Laplace domains, transfer functions of SISO systems (poles and zeros), stability, observability, controllability and realisation of transfer functions.
+57|The last four parts
+58|**System stability analysis**: stability criteria in the s-domain including Routh-Hurwitz, time domain analysis of 1st and 2nd order systems, and frequency domain analysis (Bode diagram, Nyquist diagram, phase and gain margin, root-locus design), and nominal closed loop stability.
+59|**Classic control techniques**: P, PI, PD and PID controllers (ideal and practical forms of PD and PID), and lag, lead and lead-lag compensation.
+60|**Modern digital control**: zero order hold sampling, pole placement, observer-based state feedback, reduced order observers, choosing closed loop poles, and the linear quadratic regulator problem for MIMO systems.
+61|**Control system design and performance analysis**: design for sampled systems, robust stability, disturbance rejection and noise attenuation, design trade-offs and output regulation.
+62|The hours
+63|The slide gives hours under four headings: `L`, `T`, `L/F` and `A`. It does not spell these out.
+64|Part
+65|1 Introduction
+66|2 Representation
+67|3 State space analysis
+68|4 Stability analysis
+69|5 Classic control
+70|6 Digital control
+71|7 Design and performance
+72|Total
+73|Syllabus
+74|The list of topics in a course
+75|PID controller
+76|A proportional-integral-derivative controller
+77|SISO / MIMO
+78|Single input single output / multiple input multiple output
+79q|Where in the syllabus do PID controllers appear?
+80q|Classic control techniques
+81q|Dynamic system representation
+82q|Design and performance analysis
+83q|Part 5, classic control techniques, lists P, PI, PD and PID controllers.
+84q|Which part includes the Routh-Hurwitz criterion?
+85q|System stability analysis
+86q|Modern digital control
+87q|Part 4 covers stability criteria in the s-domain, including Routh-Hurwitz.
+88q|How many lecture (`L`) hours does the syllabus total?
+89q|The `L` column adds up to 35.
+90q|Which topic belongs to modern digital control?
+91q|Block diagram algebra
+92q|Lead-lag compensation
+93q|Zero order hold sampling
+94q|Nyquist diagram
+95q|Zero order hold sampling is listed under part 6.
+# 03-matlab-and-the-labs
+96|You will test control ideas on a computer. The tool is MATLAB.
+97|Why MATLAB
+98|MATLAB is well suited to control systems because it has a wide set of tools, including `Simulink`. You use them to model, simulate, analyse and design control algorithms. It also has built-in functions for analysis techniques such as `Bode plots` and `root locus`.
+99|The slide also shows the `Control System Toolbox`, which is used to design and analyse control systems.
+100|The four lab sessions
+101|Modeling control systems in MATLAB
+102|Modeling control systems in MATLAB Simulink
+103|Analyzing control systems in the time domain and frequency domain using Control &amp; Instrumentation Principles
+104|Digital control systems
+105|Modeling dynamic systems
+106|A MathWorks poster on the slide groups the modelling work into three ideas:
+107|**Model structures**: linear models (such as transfer function and state space), nonlinear models, and third-party models.
+108|**Model parameters**: found from physical laws (white box), from system data (black box), or a mix (grey box).
+109|**Model manipulation**: transform, linearize or reduce the order of a model.
+110|MATLAB
+111|The software tool used in this course
+112|Simulink
+113|The MATLAB tool shown for modeling and simulating control systems
+114|White box model
+115|A model built from physical laws
+116|Black box model
+117|A model built from system data
+118q|Which tool inside MATLAB does the slide name for modeling and simulating?
+119q|Excel
+120q|Eclipse
+121q|SPICE
+122q|The slide says MATLAB has comprehensive tools, including Simulink.
+123q|Which two analysis techniques are named as built into MATLAB?
+124q|Sorting and searching
+125q|Truth tables and Karnaugh maps
+126q|Bode plots and root locus
+127q|Pie charts and histograms
+128q|The slide gives Bode plots and root locus as examples.
+129q|How many laboratory sessions are listed?
+130q|The list has four sessions, ending with digital control systems.
+131q|A model built from physical laws is called what?
+132q|Black box
+133q|White box
+134q|Open loop
+135q|Discrete box
+136q|On the poster, modeling based on physical laws is the white box end.
+# 04-what-is-a-control-system
+137|A home thermostat keeps a room at the temperature you want. Cruise control keeps a car at the speed you set. Both are control systems.
+138|A **control system** is a system, or a set of devices, that manages, commands and directs the behaviour of other devices or systems.
+139|It works on the **input-process-output** cycle.
+140|It is mainly made of three components: a **sensor**, a **controller** and an **actuator**. A sensor measures, a controller decides and an actuator acts. (added explanation)
+141|Examples around you
+142|Home thermostat (temperature control)
+143|Cruise control in cars
+144|Automatic washing machines
+145|Robotics
+146|Drone stabilization
+147|Smart coffee machine
+148|Traffic light control systems
+149|Power and energy systems
+150|Industrial automation
+151|Aircraft controls
+152|Why we need them
+153|**Automation and efficiency**: they reduce manual work and improve productivity.
+154|**Precision and accuracy**: they achieve exact control over systems.
+155|**Safety and reliability**: they make performance consistent.
+156|**Energy optimization**: they help use less fuel in cars and less energy in industry.
+157|Automation
+158|Precision
+159|Safety
+160|Energy
+161|Control system
+162|Devices that manage, command and direct the behaviour of other devices or systems
+163|Sensor
+164|The part that measures
+165|Controller
+166|The part that decides the action
+167|Actuator
+168|The part that carries out the action
+169q|What does a control system do?
+170q|Only stores data about devices
+171q|Manages, commands and directs the behaviour of other devices or systems
+172q|Converts every signal into sound
+173q|Only supplies power to machines
+174q|This is the definition of a control system.
+175q|Which cycle does a control system work on?
+176q|Fetch-decode-execute
+177q|Charge-discharge
+178q|Input-process-output
+179q|Compile-link-run
+180q|A control system takes an input, processes it and gives an output.
+181q|Which three components mainly make up a control system?
+182q|Sensor, controller, actuator
+183q|Resistor, capacitor, inductor
+184q|Keyboard, monitor, printer
+185q|Adder, multiplier, delay
+186q|The lecture names sensor, controller and actuator.
+187q|A car uses less fuel because of its control system. Which benefit is this?
+188q|Safety and reliability
+189q|Precision and accuracy
+190q|Energy optimization
+191q|The slide gives fuel consumption in cars as an example of energy optimization.
+# 05-parts-of-the-loop
+192|Most control systems can be drawn as blocks joined by signals. Think of an air conditioner (AC) as you read.
+193|The basic components
+194|**Input (reference signal)**: the output you want, set by the user. For example, the temperature you set on the AC.
+195|**Controller**: processes the input and decides the action. For example, a microcontroller or a PID controller.
+196|**Process (plant or system)**: the thing being controlled. For example, a motor or a robotic arm.
+197|**Output**: the actual response of the system. For example, the temperature the AC gives.
+198|**Feedback**: information sent back to adjust control. For example, a temperature sensor in the AC.
+199|The general diagram
+200|The **error detector** compares the input with the feedback signal. The input enters with a `+` sign and the feedback with a `-` sign. The result is the **error signal**.
+201|Follow one signal round
+202|You set the input.
+203|The error detector subtracts the feedback signal from it.
+204|The controller reads the error signal and produces the actuating signal.
+205|The plant responds and gives the output.
+206|The feedback elements send information about the output back to the error detector.
+207|With an AC set to 24 degrees in a room at 30 degrees, there is a large error, so the controller asks for cooling. (added example)
+208|Reference signal
+209|The desired output, set by the user
+210|Plant
+211|The process or system being controlled
+212|Error detector
+213|The point that compares input and feedback
+214|Error signal
+215|Input minus feedback
+216|Actuating signal
+217|The signal from the controller to the plant
+218|Feedback elements
+219|The parts that send output information back
+220q|What is another name for the input of a control system?
+221q|Feedback signal
+222q|The input, or reference signal, is the desired output set by the user.
+223q|What is the plant?
+224q|The sensor
+225q|The set value
+226q|The signal sent back
+227q|Plant is another word for the process or system under control, such as a motor.
+228q|In the general diagram, which signal goes from the controller to the plant?
+229q|The controller takes the error signal and sends the actuating signal to the plant.
+230q|In an AC, what is the temperature sensor an example of?
+231q|The reference input
+232q|The plant
+233q|The output
+234q|Feedback
+235q|It sends information about the actual temperature back to adjust control.
+# 06-build-the-control-loop
+236|This lab practises L4 and L5.
+237|You get the items of an air conditioner in mixed order. Put each one in its place in the loop. This shows you can use the general diagram on a real device.
+238|This is an added exercise built on the AC example in the slides.
+239|Every box has one item, the circle is named, and both signals are named correctly.
+240q|Match items a) to e) to boxes 1, 3, 4, 5 and 6.
+241q|Name the circle marked 2.
+242q|Say which signal item f) is, and between which two boxes it travels.
+243q|Name the signal that travels from box 3 to box 4.
+244q|Start with the two ends of the top line: what you want, and what you really get.
+245q|The circle does not decide anything. It only compares two values.
+246q|The input is what you want and the output is what you get. The sensor brings the output back, the error detector finds the difference, and the controller acts on it.
+# 07-open-loop-or-closed-loop
+247|Control systems can be classified in seven ways:
+248|Open loop or closed loop
+249|Linear or nonlinear
+250|Time-variant or time-invariant
+251|Continuous-time or discrete-time
+252|SISO or MIMO
+253|Feedback or feedforward
+254|The first one asks a simple question. Does the system look at its own output?
+255|**Open loop** systems (non-feedback systems) work without considering the output. The controller sends commands and the system responds, with no feedback.
+256|**Toaster**: runs for a set time and does not adjust for how brown the toast is.
+257|**Washing machine**: runs fixed cycles without sensing the water or clothes.
+258|**Traffic signals**: use pre-set timing, not live traffic feedback.
+259|**Electric oven**: heats for the time or temperature you set, without adjusting.
+260|Closed loop
+261|**Closed loop** systems (feedback control systems) keep watching the output and adjust it using feedback. The controller changes its action based on live feedback. This improves stability, accuracy and adaptability.
+262|**Thermostat** in heating: adjusts heating from temperature feedback.
+263|**Autopilot** in aircraft: corrects flight path errors by itself.
+264|**Robotics and automated manufacturing**: uses live position feedback for precision.
+265|**Cruise control**: adjusts the throttle to hold the set speed.
+266|A system that works without looking at its output
+267|A system that uses feedback to adjust its output
+268|Information about the output sent back to the controller
+269q|What makes a system open loop?
+270q|It has a sensor on the output
+271q|It works without considering the output
+272q|It has two inputs
+273q|It runs on a computer
+274q|An open loop system has no feedback from the output.
+275q|Which of these is an open loop system?
+276q|Autopilot
+277q|Cruise control
+278q|Toaster
+279q|Heating thermostat
+280q|A toaster runs for a set time and does not check the toast.
+281q|What does a closed loop system use to adjust its output?
+282q|A longer timer
+283q|A bigger input
+284q|Random changes
+285q|Closed loop systems monitor the output and correct it using feedback.
+286q|Which block appears on the return path of the closed loop diagram?
+287q|Input
+288q|Timer
+289q|The sensor measures the output and sends it back to the comparison point.
+# 08-fix-the-toaster
+290|This lab practises L7.
+291|A toaster runs for a set time, so the toast can come out too pale or burnt. Redesign it so that it uses feedback.
+292|The starting toaster is from the slides. The redesign is an added exercise.
+293|A loop where the toast is measured, compared with the wanted result, and the heating changes because of that difference.
+294q|Say why the starting toaster is open loop.
+295q|Choose what the toaster should measure.
+296q|Draw the new loop with a sensor and a comparison point.
+297q|Name the input, controller, process, output and feedback of your design.
+298q|The user does not really want "2 minutes". The user wants a certain level of browning.
+299q|Add a sensor that reads the colour of the toast and send its signal back to a comparison point.
+300q|The old toaster never checks the toast, so it is open loop. In the new design the input is the wanted browning, the process is the heater and bread, the output is the toast colour, and the colour sensor gives the feedback. The controller stops heating when the measured colour matches the wanted colour.
+# 09-linear-or-nonlinear
+301|The second question is about the relationship between input and output. Is it linear?
+302|Linear systems
+303|A **linear** control system keeps a linear relationship between input and output. The principle of **superposition** holds: the response to several inputs together equals the sum of the responses to each input alone. Linear systems are easier to analyse and design with mathematics.
+304|For `y = 3u`: an input of 2 gives 6, an input of 4 gives 12, and an input of 6 gives 18, which is 6 + 12. (added example)
+305|**HVAC** (heating, ventilation and air conditioning): controls temperature linearly from the user input.
+306|**Electric motor speed control**: speed changes in proportion to input voltage.
+307|**Robot position control**: moves arms precisely according to control signals.
+308|**Voltage regulation** in power systems: keeps the supply voltage stable.
+309|Nonlinear systems
+310|A **nonlinear** control system has a complex, nonlinear relationship between input and output. Nonlinear equations govern it, so analysis and control are harder. You need it when a linear approximation is not good enough, especially in highly dynamic or chaotic systems.
+311|For `y = u * u`: inputs 2 and 3 give 4 and 9, but input 5 gives 25, not 13. Superposition fails. (added example)
+312|**Chaos theory**: controlling systems with unpredictable behaviour in uncertain environments.
+313|**Biological systems**: regulating enzyme reactions and genetic networks.
+314|**Aerospace maneuvering**: keeping aircraft stable in changing flight conditions.
+315|**Flexible robots**: adapting to nonlinear behaviour in parts that bend.
+316|Output against input. (added visual)
+317|The diagrams in the lecture
+318|The linear slide shows a state space block diagram. Input `u(t)` passes through `B(t)`, an integrator turns `ẋ(t)` into `x(t)`, `A(t)` feeds `x(t)` back, `C(t)` leads to the output, and `D(t)` connects the input straight to the output. You will study this form later in the course.
+319|The nonlinear slide shows a feedback loop: Reference → compare → Controller → System → System output, with a Sensor sending the measured output back.
+320|Linear system
+321|Input and output have a linear relationship
+322|Superposition
+323|Response to a sum of inputs equals the sum of the responses
+324|Nonlinear system
+325|Input and output have a nonlinear relationship
+326q|What does the principle of superposition say?
+327q|The output is always equal to the input
+328q|The response to multiple inputs is the sum of the individual responses
+329q|Only one input can act at a time
+330q|The output never changes with time
+331q|This is the property that linear systems have.
+332q|Why are linear systems popular in design?
+333q|They need no input
+334q|They never need feedback
+335q|They are easier to analyse and design mathematically
+336q|They exist only in biology
+337q|The slides say linear systems are easier to analyse and design.
+338q|When do you need nonlinear control?
+339q|When linear approximations are not good enough
+340q|When there is only one input
+341q|When the system is switched off
+342q|When superposition holds
+343q|Highly dynamic or chaotic systems cannot be described well by a linear model.
+344q|Which system obeys superposition? (added example)
+345q|Multiplying by a constant keeps sums: 5(u1 + u2) equals 5u1 + 5u2.
+# 10-do-parameters-change
+346|The third question is about time. Does the system behave the same way today as it did yesterday?
+347|Time-invariant systems
+348|In a **time-invariant** system, the system parameters stay constant over time. Its characteristics are stable, so it is predictable and easier to analyse. A parameter is a value that describes the system itself, such as a gain. (added explanation)
+349|**HVAC**: keeps temperature constant with fixed control parameters.
+350|**Audio volume control**: adjusts volume with unchanging control behaviour.
+351|**Hydraulic pressure control**: keeps pressure stable without parameter changes.
+352|Time-variant systems
+353|In a **time-variant** system, the parameters change over time because of external factors. The control must adapt. This improves performance in dynamic environments.
+354|**Aircraft flight control**: parameters change across flight stages.
+355|**Autonomous vehicles**: control strategy changes with road and driving conditions.
+356|A test with a delay
+357|The slide shows two paths for the same input `x(t)`:
+358|If both paths give the same output, the system is time-invariant. In other words, delaying the input only delays the output. (added explanation)
+359|Time-invariant
+360|System parameters stay constant over time
+361|Time-variant
+362|System parameters change over time
+363|Time delay
+364|The same signal, arriving later by `To`
+365q|What stays constant in a time-invariant system?
+366q|The input
+367q|The system parameters
+368q|The time
+369q|Inputs and outputs can change. The parameters of the system do not.
+370q|Which is given as a time-variant example?
+371q|Aircraft flight control
+372q|Audio volume control
+373q|Hydraulic pressure control
+374q|HVAC with fixed parameters
+375q|Flight control adjusts its parameters across flight stages.
+376q|Why do parameters change in a time-variant system?
+377q|The diagram is drawn differently
+378q|The system has no controller
+379q|The input is constant
+380q|External factors, so the system needs to adapt
+381q|The slide says parameters change over time due to external factors.
+382q|In a time-invariant system, what happens if you delay the input by `To`?
+383q|The output doubles
+384q|The output is the same as before, delayed by `To`
+385q|The output becomes zero
+386q|The output arrives earlier
+387q|The system behaves the same at any time, so only the timing of the output moves.
+# 11-continuous-or-discrete-time
+388|The fourth question is about signals. Are they defined at every moment, or only at fixed moments?
+389|Continuous-time control
+390|A **continuous-time** control system works with smooth, uninterrupted signals. It adjusts its inputs all the time to keep the system stable and performing well. It is used in real-time jobs where constant feedback is essential. For example, PID controllers regulate continuous processes such as temperature and speed.
+391|Applications:
+392|**Aerospace navigation and control**: aircraft and spacecraft maneuvering.
+393|**Power systems**: power factor correction, frequency and voltage regulation.
+394|**Robotics**: motion control and real-time behaviour changes.
+395|Discrete-time control
+396|A **discrete-time** control system processes signals at fixed time intervals. It is used in digital systems, automation and communication networks. Its controllers study system behaviour using **difference equations**, which link the current value of a signal to earlier values.
+397|**Flight control and navigation**: precision and stability in aircraft.
+398|**Signal processing**: telecommunications, image and audio processing.
+399|**Robotics**: coordinated movement and task execution.
+400|**Digital communication**: channel equalization, error correction and modulation.
+401|Continuous-time signal
+402|A signal defined at every moment, written `x(t)`
+403|Discrete-time signal
+404|A signal given at fixed time intervals, written `x[n]`
+405|Difference equation
+406|An equation that relates samples of a signal at different steps
+407q|How does a discrete-time system process signals?
+408q|Only once
+409q|At fixed time intervals
+410q|Without any pause
+411q|Only when a person presses a button
+412q|Discrete-time systems work at fixed intervals, not continuously.
+413q|Which tool do discrete-time controllers use to analyse behaviour?
+414q|Difference equations
+415q|Truth tables
+416q|Circuit colour codes
+417q|Pie charts
+418q|The slide says controllers analyse behaviour using difference equations.
+419q|Which notation shows a discrete-time output?
+420q|Square brackets with `n` mark a signal that exists at numbered steps.
+421q|Which describes a continuous-time signal?
+422q|Separate dots
+423q|A list of whole numbers
+424q|A signal with only two values
+425q|A smooth, uninterrupted curve over time
+426q|Continuous-time systems operate with smooth and uninterrupted signals.
+# 12-siso-and-mimo
+427|The fifth question is about counting. How many inputs and outputs does the system have?
+428|SISO
+429|**SISO** means Single Input Single Output. The system has one input and one output. Its structure is simple, with a direct relationship between input and output. It is easier to analyse and design using classical control techniques.
+430|Applications: temperature control in HVAC systems, speed control in DC motors, audio amplifiers.
+431|MIMO
+432|**MIMO** means Multiple Input Multiple Output. The system has several inputs and several outputs. It uses multiple antennas or sensors for better performance, for example in Wi-Fi and radar. It is more complex to design because the variables are interconnected. This means one input can affect more than one output. (added explanation)
+433|Applications: wireless communication (5G, Wi-Fi, LTE), aerospace flight control systems, multi-axis robotic arms.
+434|Single Input Single Output
+435|Multiple Input Multiple Output
+436|Interconnected variables
+437|Variables that affect each other
+438q|What does SISO stand for?
+439q|Signal In Signal Out
+440q|Simple Input Simple Output
+441q|Sampled Input Sampled Output
+442q|A SISO system has one input and one output.
+443q|Which is a MIMO example?
+444q|A multi-axis robotic arm
+445q|An audio amplifier
+446q|Speed control of one DC motor
+447q|One temperature loop in an HVAC system
+448q|A multi-axis arm has many joints to drive, so many inputs and outputs.
+449q|Why are MIMO systems harder to design?
+450q|They have no output
+451q|Their variables are interconnected
+452q|They cannot use sensors
+453q|They only work with timers
+454q|The slide gives interconnected variables as the reason.
+455q|Which techniques make SISO systems easy to analyse and design?
+456q|Chaos theory
+457q|Database techniques
+458q|Guessing and testing only
+459q|Classical control techniques
+460q|The slide says SISO systems are easier to handle with classical control techniques.
+# 13-feedback-and-feedforward
+461|A **disturbance** is something unwanted from outside that pushes the output away, such as an open window in a heated room. (added explanation) The sixth question is how the system deals with it.
+462|Feedback control
+463|In a **feedback** control system, the output depends on feedback signals. The system processes these signals and uses them as inputs for adjustments. The slide adds that it includes resistors, transistors and electrical components.
+464|Two kinds:
+465|**Positive feedback** enhances the system response, for example in audio amplifiers.
+466|**Negative feedback** stabilizes the system, for example in temperature control and cruise control.
+467|Feedforward control
+468|A **feedforward** control system acts before a disturbance affects the controlled variable. It measures the disturbance directly and adjusts in advance.
+469|It rejects disturbances before they affect the system.
+470|It is often used together with feedback control for better accuracy.
+471|It is sensitive to modeling errors, because it needs precise knowledge of the system.
+472|Disturbance
+473|An outside effect on the process
+474|Manipulated input
+475|The input the controller changes to steer the process
+476|Positive feedback
+477|Feedback that enhances the response
+478|Negative feedback
+479|Feedback that stabilizes the system
+480|Feedforward
+481|Acting on a measured disturbance before it has an effect
+482q|What does a feedforward controller measure to act early?
+483q|The output after it changes
+484q|The disturbance
+485q|The price of the parts
+486q|The error signal only
+487q|It measures disturbances directly and makes adjustments before they matter.
+488q|Which kind of feedback stabilizes a system?
+489q|No feedback
+490q|Negative feedback stabilizes, as in temperature and cruise control.
+491q|What is a weakness of feedforward control?
+492q|It can never be combined with feedback
+493q|It acts only after the output changes
+494q|It has no controller
+495q|It is sensitive to modeling errors
+496q|It needs precise knowledge of the system.
+497q|Why use feedforward together with feedback?
+498q|To remove the process
+499q|To stop measuring anything
+500q|To improve accuracy
+501q|To make the system open loop
+502q|The slide says feedforward is often used alongside feedback for improved accuracy.
+# 14-digital-control-systems
+503|The last class is defined by what does the computing.
+504|What it is
+505|A **digital control system** uses computers or microprocessors to run control algorithms. It offers high precision, flexibility and the ability to handle complex computations.
+506|Inside the loop
+507|The diagram on the slide has some Polish labels. The English meanings are added here.
+508|Block
+509|Slide label
+510|Meaning (added)
+511|(none)
+512|reference input
+513|impulsator
+514|sampler, analog-to-digital converter
+515|regulator cyfrowy
+516|digital controller
+517|ekstrapolator
+518|hold, digital-to-analog converter
+519|regulator analogowy
+520|analog controller
+521|obiekt
+522|plant
+523|feedback element
+524|The computer part works on numbers, so the signal is converted into digital form and then back to analog. (added explanation)
+525|Applications
+526|**Automotive engine control**: optimizes fuel injection and ignition timing.
+527|**Industrial automation**: regulates temperature, pressure and flow.
+528|**Aircraft flight control**: adjusts control surfaces for stable flight.
+529|**Robotics and motion control**: precise movements in manufacturing and healthcare.
+530|**Digital audio processing**: better sound in music production and telecommunications.
+531|Digital control system
+532|A system that runs its control algorithm on a computer or microprocessor
+533|A/C converter
+534|Turns an analog signal into digital form
+535|C/A converter
+536|Turns a digital value back into an analog signal
+537q|What runs the control algorithm in a digital control system?
+538q|A spring
+539q|A computer or microprocessor
+540q|A person with a dial
+541q|A fixed resistor only
+542q|This is what makes the control system digital.
+543q|Which is a listed advantage of digital control?
+544q|It needs no computation
+545q|It can never be changed
+546q|It works without signals
+547q|High precision and flexibility
+548q|The slide lists precision, flexibility and complex computation.
+549q|In the diagram, which block is the digital controller?
+550q|`Gr(z)` is labelled "regulator cyfrowy", which means digital controller.
+551q|Which application optimizes fuel injection and ignition timing?
+552q|Digital audio processing
+553q|Automotive engine control
+554q|The slide gives this as the job of automotive engine control.
+# 15-classify-real-systems
+555|This lab practises L7, L9, L10, L11, L12, L13 and L14.
+556|One system can belong to several classes at once. Read each description and pick the class it asks about. Use only what the description tells you.
+557|These scenarios are added examples.
+558|One clear class for each question, with a one-line reason.
+559q|S1 and S2: open loop or closed loop?
+560q|S3 and S4: linear or nonlinear? Test each with inputs 1 and 2.
+561q|S5: time-variant or time-invariant?
+562q|S6: continuous-time or discrete-time? Is it digital?
+563q|S7: SISO or MIMO?
+564q|S8: feedback or feedforward?
+565q|Ask one question at a time: does it look at the output, does superposition hold, do parameters change, when are signals read, how many inputs and outputs, what does it measure.
+566q|For S3 and S4, compare the output for input 3 with the output for 1 plus the output for 2.
+567q|Each class answers a different question, so a single device can be, for example, closed loop, digital, discrete-time and MIMO at the same time.
+# 16-the-laplace-transform
+568|The **Laplace transform** takes a function from the **time domain** to the **frequency domain**. You will use it all through this course.
+569|Note: the slide image ends the integral with `t'` and calls it "first derivative of the function f(t)". This is an error. The integration is with respect to `t`, so this page writes `dt`.
+570|The symbols
+571|Symbol
+572|a function of time
+573|its Laplace transform
+574|a complex number, `σ + iω`
+575|a real number, `t >= 0`
+576|`σ` is the real part of `s` and `ω` is the imaginary part. (added explanation)
+577|Going there and back
+578|You write `F(s) = L{f(t)}` for the transform. You write `f(t) = L⁻¹{F(s)}` for the **inverse** transform, which takes you back to the time domain.
+579|Time domain
+580|A function described against time, `f(t)`
+581|Frequency domain
+582|The function described with the variable `s`, `F(s)`
+583|Inverse Laplace transform
+584|The step from `F(s)` back to `f(t)`
+585q|What does the Laplace transform do?
+586q|Turns a digital signal into sound
+587q|Takes a function from the time domain to the frequency domain
+588q|Removes feedback from a loop
+589q|Samples a signal at fixed intervals
+590q|This is the purpose shown on the slide.
+591q|What kind of number is `s`?
+592q|A complex number
+593q|Always a whole number
+594q|Always zero
+595q|A time in seconds only
+596q|`s = σ + iω` has a real part and an imaginary part.
+597q|What are the limits of the integral in the definition?
+598q|The transform integrates from time 0 to infinity.
+599q|What does `L⁻¹{F(s)}` give?
+600q|The value `1 / F(s)`
+601q|The derivative of `F(s)`
+602q|The number `s`
+603q|The time function `f(t)`
+604q|`L⁻¹` is the inverse transform. It is not a reciprocal.
+# 17-read-the-laplace-table
+605|You do not have to solve the integral every time. A table lists common pairs. Read from `f(t)` to `F(s)` to transform. Read from `F(s)` to `f(t)` to invert.
+606|The pairs you meet first
+607|For `f(t) = sin(3t)`, set `a = 3` and get `F(s) = 3/(s² + 9)`. (added example)
+608|<b>sin(at)</b><small>function</small>
+609|<b>a</b><small>sine: a on top</small>
+610|<b>cos(at)</b><small>function</small>
+611|<b>s</b><small>cosine: s on top</small>
+612|Both share the bottom s² + a². Only the numerator differs.
+613|Shifts, derivatives and integrals
+614|`u_c(t) = u(t - c)` (Heaviside function)
+615|`δ(t - c)` (Dirac delta function)
+616|`f(t + T) = f(t)` (periodic)
+617|The rest of the table
+618|Show the other 13 pairs
+619|Transform pair
+620|An `f(t)` and its matching `F(s)`
+621|Heaviside function
+622|The unit step, here delayed by `c`
+623|Dirac delta function
+624|The impulse, here delayed by `c`
+625q|What is the Laplace transform of `e^(at)`?
+626q|The table gives `1/(s - a)`. Watch the minus sign.
+627q|Which function has the transform `s/(s² + a²)`?
+628q|Cosine has `s` on top. Sine has `a` on top.
+629q|What is `L{f'(t)}`?
+630q|A derivative becomes multiplication by `s`, minus the starting value.
+631q|What happens to `F(s)` when you multiply `f(t)` by `e^(ct)`?
+632q|It is divided by `s`
+633q|It is multiplied by `e^(-cs)`
+634q|It stays the same
+635q|It shifts to `F(s - c)`
+636q|The table gives `L{e^(ct) f(t)} = F(s - c)`.
+# 18-impulse-step-and-ramp
+637|Three simple signals are used as basic inputs. Learn their shapes and their transforms.
+638|Impulse
+639|The **impulse** `δ(t)` is drawn as an arrow at `t = 0`.
+640|Unit step
+641|The **unit step** `u(t)` jumps from 0 to 1 at `t = 0`.
+642|Ramp
+643|The **ramp** `r(t) = t u(t)` starts at zero and rises in a straight line.
+644|The ramp is the case `n = 1`, so `L[r(t)] = 1/s²`. (added example)
+645|Impulse `δ(t)`
+646|A signal that is zero everywhere except at `t = 0`
+647|Unit step `u(t)`
+648|0 before time zero, 1 from time zero
+649|Ramp `r(t)`
+650|`t` from time zero, 0 before it
+651q|What is the Laplace transform of the impulse `δ(t)`?
+652q|The slide gives `L[δ(t)] = 1`.
+653q|What is `u(t)` when `t < 0`?
+654q|The unit step is zero before time zero.
+655q|Which formula is the ramp?
+656q|Multiplying the step by `t` gives a line that rises from zero.
+657q|What is the Laplace transform of the unit step?
+658q|The slide gives `L[u(t)] = 1/s`.
+# 19-transform-these-signals
+659|This lab practises L16, L17 and L18.
+660|Find each transform by matching a row of the table. You do not need to solve any integral. This is the last practice of the chapter.
+661|These exercises are added examples that use the table from the slides.
+662|Eight functions of `s` and three functions of `t`.
+663q|For each of 1) to 8), write the table pair you use and the values of `a`, `b`, `c` or `n`.
+664q|Write each `F(s)`.
+665q|For 9) to 11), find the pair whose `F(s)` has the same shape, then write `f(t)`.
+666q|`n!` means `n × (n-1) × ... × 1`, so `3! = 6`.
+667q|In 11), write `s + 5` as `s - (-5)` to find `a`.
+668q|Match the shape first, then read off the constants. An `s` on top points to cosine, and a constant on top points to sine.
+# index
+669|Ch1 · Control systems
+670|Introduction to Control Systems
+671|This chapter introduces EC5030 Control Systems: what the course covers, what a control system is, and the parts of a feedback loop. It then sorts control systems into seven classes and starts the Laplace transform. After it, you can draw and name a control loop, classify a real system, and look up basic Laplace transforms.
+672|The source is a PowerPoint lecture deck by P. Saranya, Department of Electrical and Electronic Engineering, Faculty of Engineering, University of Jaffna. Source numbers on these pages are slide numbers.

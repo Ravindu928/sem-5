@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,31 +13,31 @@
 <header class="topbar" id="topbar"></header>
 <main class="lesson-grid">
 <article class="reading">
-<p>ඉස්සර collection code වල හැම දේම store කළේ <code>Object</code> විදිහට. ඒක ඕනම type එකකට වැඩ කරනවා, ඒත් risk එකක් තියෙනවා. Generics වලින් තමයි ඒක හදලා තියෙන්නේ.</p>
+<p>Early collection code stored everything as <code>Object</code>. That works for any type, but it is risky. Generics fix this.</p>
 
-<h2>Object එක්ක තියෙන ප්‍රශ්නේ</h2>
-<p><code>Object</code> store කරන collection එකක් ගත්තොත්:</p>
+<h2>The problem with Object</h2>
+<p>A collection that stores <code>Object</code>:</p>
 <ul>
-<li>data store වෙන්නේ <code>Object</code> විදිහට.</li>
-<li>ඕනම data type එකක් දාන්න පුළුවන්.</li>
-<li>data ආපහු ගනිද්දි අපිම explicit type casting කරන්න ඕන.</li>
-<li>runtime එකේදී <code>ClassCastException</code> එකක් එන්න පුළුවන්.</li>
-<li>compile-time type safety එකක් නෑ.</li>
+<li>stores data as <code>Object</code>.</li>
+<li>accepts any data type.</li>
+<li>needs explicit type casting when you read data back.</li>
+<li>may cause <code>ClassCastException</code> at runtime.</li>
+<li>gives no compile-time type safety.</li>
 </ul>
-<p>Slides වල <code>BadLinkedList</code> කියලා class එකක් පෙන්නනවා. ඒකේ <code>Object[] data</code> කියලා field එකක් තියෙනවා. ඒකට ඕනම දෙයක් දාන්න පුළුවන්, ප්‍රශ්නෙත් ඒකම තමයි.</p>
+<p>The slides show a class <code>BadLinkedList</code> with a field <code>Object[] data</code>. It can hold anything, which is exactly the problem.</p>
 
-<h2>Casting හොඳ නැත්තේ ඇයි?</h2>
+<h2>Why casting is bad</h2>
 <pre data-lang="java"><code>Points p = new Points(i, j);
 list.add((Object) p);</code></pre>
 <pre data-lang="java"><code>Points p = (Points) list.get(1);
 // ClassCastException if it is a String</code></pre>
-<p>Index 1 එකේ තියෙන item එක <code>String</code> එකක් නම්, program එක run වෙද්දි cast එක fail වෙනවා. Compiler එකට ඒ ගැන කලින් warning එකක් දෙන්න විදිහක් නෑ.</p>
+<p>If the item at index 1 is a <code>String</code>, the cast fails when the program runs. The compiler could not warn you.</p>
 
-<h2>Generics වලින් ඒක හදාගන්න හැටි</h2>
-<p>Generics කියන්නේ "types to be specified later", ඒ කියන්නේ type එක මොකක්ද කියලා පස්සේ කියනවා. ඔයාට ඒක පාවිච්චි කරන්න ඕන වුණාම, ඒ වෙලාවට ඕන type එක දානවා. මේකෙන් වාසි දෙකක් තියෙනවා:</p>
+<h2>Generics to the rescue</h2>
+<p>Generics mean "types to be specified later". The type is filled in when you need it for a specific case. Two benefits:</p>
 <ul>
-<li>Casting කරන්න ඕන නෑ.</li>
-<li>වැරදි තියෙනවා නම් compile-time errors විදිහට කලින්ම අහුවෙනවා.</li>
+<li>No casting needed.</li>
+<li>Mistakes become compile-time errors.</li>
 </ul>
 <pre data-lang="java"><code>// Before
 ArrayList list = new ArrayList();
@@ -49,30 +49,30 @@ ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();
 list.add("Hello");
 String s = list.get(0);</code></pre>
 
-<div class="row" role="group" aria-label="Generics වලට කලින් සහ පස්සේ">
-<div class="box"><span class="label">කලින්</span><div class="node"><code>ArrayList</code></div><div class="node">cast කරන්න ඕන</div><div class="node">error එක එන්නේ runtime එකේදී</div></div>
+<div class="row" role="group" aria-label="Before and after generics">
+<div class="box"><span class="label">Before</span><div class="node"><code>ArrayList</code></div><div class="node">cast needed</div><div class="node">error at runtime</div></div>
 <div class="arrow" style="flex:0;align-self:center">→</div>
-<div class="box dbms"><span class="label">පස්සේ</span><div class="node"><code>ArrayList&lt;String&gt;</code></div><div class="node">cast කරන්න ඕන නෑ</div><div class="node">error එක එන්නේ compile time එකේදී</div></div>
+<div class="box dbms"><span class="label">After</span><div class="node"><code>ArrayList&lt;String&gt;</code></div><div class="node">no cast</div><div class="node">error at compile time</div></div>
 </div>
 
-<h2>මතක තියාගන්න ඕන terms</h2>
+<h2>Key terms</h2>
 <table class="tbl">
-<thead><tr><th>Term</th><th>තේරුම</th></tr></thead>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td>Generics</td><td>Class එක පාවිච්චි කරද්දි, පස්සේ දාන types.</td></tr>
-<tr><td>Type casting</td><td>Value එකක් බලෙන්ම වෙන type එකක් විදිහට ගන්න එක. උදාහරණයක් විදිහට <code>(String)</code>.</td></tr>
-<tr><td><code>ClassCastException</code></td><td>වැරදි type එකකට cast කරලා ඒක fail වුණාම එන runtime error එක.</td></tr>
-<tr><td>Compile-time error</td><td>Program එක run වෙන්න කලින් compiler එක අල්ලගන්න වැරැද්දක්.</td></tr>
+<tr><td>Generics</td><td>Types that are specified later, when the class is used.</td></tr>
+<tr><td>Type casting</td><td>Forcing a value to be treated as another type, such as <code>(String)</code>.</td></tr>
+<tr><td><code>ClassCastException</code></td><td>A runtime error when a cast to the wrong type fails.</td></tr>
+<tr><td>Compile-time error</td><td>A mistake the compiler finds before the program runs.</td></tr>
 </tbody>
 </table>
 </article>
 <aside class="practice" id="practice" aria-label="Practice"></aside>
 </main>
 <script type="application/json" id="quiz-data">[
-{"q":"Item 1 එක `String` එකක් නම්, `Points p = (Points) list.get(1);` වලදී මොකක්ද වැරදෙන්නේ?","options":["`String` එක ඉබේම `Points` වලට convert වෙනවා","Runtime එකේදී `ClassCastException` එකක් එනවා","Compiler එක error එකක් දීලා නවතිනවා","List එකෙන් item එක delete වෙනවා"],"answer":1,"why":"Compiler එක මේ cast එකට ඉඩ දෙනවා, ඒත් runtime එකේදී `ClassCastException` එකක් ඇවිල්ලා fail වෙනවා."},
-{"q":"Raw `ArrayList` එකකට වඩා `ArrayList<String>` එකකින් ඔයාට ලැබෙන්නේ මොකක්ද?","options":["වේගවත් computer එකක්","ඕනම type එකක් store කරන්න පුළුවන් වෙන එක","Casting ඕන නැති එකයි, compile-time checking එකයි","ඉබේම sort වෙන එක"],"answer":2,"why":"Type එක දුන්නම cast කරන්න ඕන නෑ, වැරදි types දැම්මොත් compile කරද්දිම අහුවෙනවා."},
-{"q":"Data `Object` විදිහට store කරන එකේ තියෙන ප්‍රශ්නයක් මොකක්ද?","options":["එක type එකක් විතරයි දාන්න පුළුවන්","Compile-time type safety එකක් නෑ","Text store කරන්න බෑ","Run වෙන්න generics ඕන"],"answer":1,"why":"`Object` එකකට ඕනම දෙයක් දාන්න පුළුවන් නිසා, ඔයා දැම්මේ හරි type එකද කියලා compiler එකට check කරන්න බෑ."},
-{"q":"`ArrayList<String> list = new ArrayList<>();` වල `<String>` කියන්නේ මොකක්ද?","options":["List එකේ තියෙන items වල type එක","Comment එකක්","List එකේ නම","Loop එකක්"],"answer":0,"why":"Angle brackets ඇතුළේ තියෙන type එකෙන් කියන්නේ list එකේ store කරන්නේ මොනවද කියලා. මෙතන store කරන්නේ `String` objects."}
+{"q":"What goes wrong with `Points p = (Points) list.get(1);` if item 1 is a `String`?","options":["The `String` is converted to `Points` automatically","A `ClassCastException` happens at runtime","The compiler stops with an error","The list deletes the item"],"answer":1,"why":"The compiler allows the cast, but it fails at runtime with `ClassCastException`."},
+{"q":"What does `ArrayList<String>` give you over a raw `ArrayList`?","options":["A faster computer","The ability to store any type","No casting and compile-time checking","Automatic sorting"],"answer":2,"why":"With a type given, you do not cast, and wrong types are caught when you compile."},
+{"q":"Which is a problem of storing data as `Object`?","options":["It accepts only one type","It has no compile-time type safety","It cannot store text","It needs generics to run"],"answer":1,"why":"Because anything fits in an `Object`, the compiler cannot check that you put in the right type."},
+{"q":"In `ArrayList<String> list = new ArrayList<>();`, what is `<String>`?","options":["The type of items the list holds","A comment","The name of the list","A loop"],"answer":0,"why":"The type in angle brackets says what the list stores. Here it stores `String` objects."}
 ]</script>
 </body>
 </html>

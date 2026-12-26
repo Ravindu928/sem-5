@@ -1,0 +1,504 @@
+# 01-what-a-control-system-is
+1|You want something to behave in a certain way: a motor to turn at one speed, a room to stay at one temperature. A **control system** is built to do that.
+2|A **control system** is an interconnection of components forming a system configuration that will provide a desired system response.
+3|In plain words: parts are connected so that the whole thing does what you want.
+4|The three basic parts
+5|**Input** (also called the reference signal): the desired output set by the user.
+6|**Process** (also called the plant or system): the system being controlled.
+7|**Output**: the actual response of the system.
+8|Desired and actual
+9|The input is what you **want**. The output is what you **get**. A good control system keeps these two close.
+10|Input (what you want)
+11|Process (what is controlled)
+12|Output (what you get)
+13|Control system
+14|Connected components that give a desired response.
+15|Reference signal
+16|The input: the desired output set by the user.
+17|Plant
+18|Another name for the process being controlled.
+19|Output
+20|The actual response of the system.
+21q|What is a control system?
+22q|Any machine that uses electricity
+23q|An interconnection of components that will provide a desired system response
+24q|A single sensor that reads a value
+25q|A program that stores measurements
+26q|The definition is about connected components working to give a desired response.
+27q|What is the reference signal?
+28q|The actual response of the system
+29q|The system being controlled
+30q|The desired output set by the user
+31q|A disturbance from outside
+32q|The input, or reference signal, says what you want the output to be.
+33q|Which word means the same as "process" here?
+34q|Reference
+35q|Branch
+36q|The process is also called the plant or system.
+37q|A motor should spin at 100 rpm but spins at 95 rpm. What is 95 rpm?
+38q|The input
+39q|The plant
+40q|The reference signal
+41q|The output
+42q|The output is the actual response. (added example)
+# 02-open-and-closed-loops
+43|Does the system look at what it actually produced? That one question splits control systems into two kinds.
+44|Open loop
+45|An **open-loop control system** uses an **actuating device** (the part that drives the process) to control the process directly, **without using feedback**.
+46|The signal only moves forward.
+47|Closed loop
+48|A **closed-loop control system** measures the output and feeds that signal back. It compares it with the desired input (the reference or command).
+49|No return path: open loop. Return path: closed loop.
+50|**Feedback** means sending a measurement of the output back towards the input.
+51|Control without using feedback.
+52|Control that measures the output and compares it with the input.
+53|Actuating device
+54|The part that drives the process.
+55|Feedback
+56|The measured output sent back for comparison.
+57q|What is missing from an open-loop system?
+58q|A process
+59q|An input
+60q|An actuating device
+61q|An open-loop system controls the process directly without using feedback.
+62q|In a closed-loop system, what is compared with the desired input?
+63q|The feedback of the measured output
+64q|The size of the controller
+65q|The name of the process
+66q|The input with itself
+67q|The output is measured, fed back and compared with the reference.
+68q|Which block sits on the return path of the closed-loop diagram?
+69q|Process
+70q|Controller
+71q|Comparison
+72q|Measurement
+73q|The measurement block takes the output and sends it back to the comparison.
+74q|Which chain describes an open-loop system?
+75q|Desired response → process → measurement → comparison
+76q|Desired response → actuating device → process → output
+77q|Output → comparison → controller → input
+78q|Desired response → comparison → controller → process → measurement
+79q|The open-loop chain only runs forward.
+# 03-control-a-turntable
+80|**Design objective:** design a system for turntable speed control, so that the actual speed of rotation is within a specified percentage of the desired speed.
+81|The open-loop design
+82|A battery and a variable resistor give a **speed setting** voltage. A dc amplifier boosts it and drives a dc motor, which turns the turntable.
+83|Nothing checks the actual speed.
+84|The closed-loop design
+85|Now a **tachometer** (a sensor that measures rotation speed) is added to the motor shaft. Its signal is subtracted from the speed setting.
+86|The symbol `Σ` marks the summing point. It works out desired minus measured.
+87|Role
+88|Control device
+89|Amplifier
+90|Actuator
+91|dc motor
+92|Turntable
+93|Sensor
+94|none
+95|Tachometer
+96|Here the dc amplifier.
+97|The part that produces the motion, here the dc motor.
+98|The part that measures the output.
+99|A sensor for rotation speed.
+100q|In the turntable system, what is the process?
+101q|The battery
+102q|The dc amplifier
+103q|The turntable
+104q|The tachometer
+105q|The turntable is what is being controlled.
+106q|What does the dc motor do?
+107q|It is the actuator
+108q|It is the sensor
+109q|It sets the desired speed
+110q|It is the summing point
+111q|The motor is labelled as the actuator.
+112q|Which part is added to make the loop closed?
+113q|A second amplifier
+114q|A larger battery
+115q|A second turntable
+116q|A tachometer with a summing point
+117q|The tachometer measures the speed and the summing point compares it with the setting.
+118q|In what form is the desired speed given to the system?
+119q|As a mass
+120q|As a voltage
+121q|As a temperature
+122q|As a count of turns typed in
+123q|The diagram shows "Desired speed (voltage)".
+# 04-when-to-use-feedback
+124|Feedback helps, but it also brings a risk. You should know both.
+125|What feedback gives you
+126|Feedback makes the system response relatively **insensitive** to:
+127|**external disturbances** (outside things that push the output off), and
+128|**internal variations** in system parameters (the parts themselves changing).
+129|What it costs
+130|**Stability** is a major problem in closed-loop systems. The system may tend to **overcorrect** errors. That can cause **oscillations** (repeated swinging) of constant or changing amplitude.
+131|How to choose
+132|If there are no disturbances, it is advisable to use **open-loop** control.
+133|Closed-loop control has advantages only when there are unpredictable disturbances and/or unpredictable variations.
+134|Uses feedback
+135|Handles disturbances
+136|poorly
+137|relatively well
+138|Stability risk
+139|not the main concern
+140|major concern
+141|Disturbance
+142|An outside effect that changes the output.
+143|Parameter variation
+144|A change inside the system's own parts.
+145|Stability
+146|Whether the system settles instead of swinging away.
+147|Oscillation
+148|A repeated swinging of the output.
+149q|What does feedback make the system relatively insensitive to?
+150q|The reference input
+151q|External disturbances and internal parameter variations
+152q|The sensor reading
+153q|The controller settings only
+154q|This is the main benefit of feedback.
+155q|What is a major problem of closed-loop systems?
+156q|They cannot use a sensor
+157q|They never respond to the input
+158q|They only work without disturbances
+159q|A closed-loop system may overcorrect and oscillate.
+160q|There are no disturbances. Which is advised?
+161q|Open-loop control
+162q|Closed-loop control
+163q|Two feedback loops
+164q|Positive feedback
+165q|Without disturbances, open-loop control is advisable.
+166q|What can overcorrecting errors cause?
+167q|A loss of the reference signal
+168q|A change from closed loop to open loop
+169q|A zero output at all times
+170q|Oscillations of constant or changing amplitude
+171q|Each correction overshoots, so the output keeps swinging.
+# 05-sort-real-systems
+172|This lab practises L1, L2, L3 and L4.
+173|For each system, decide whether it is open loop or closed loop. Then name the input, the process and the output. All scenarios are (added example), except cruise control, which appears on slide 15.
+174|Systems 1 and 4 are open loop. Systems 2 and 3 are closed loop.
+175q|Mark each system `open` or `closed`.
+176q|For each, write the input, process and output.
+177q|For each closed-loop system, name what does the measuring.
+178q|It starts to rain on system 4. Say what happens and why.
+179q|Ask: does the system measure its own output?
+180q|A timer counts time. It does not measure toast colour or soil wetness.
+181q|The sprinkler keeps watering in the rain. Rain is a disturbance, and an open-loop system has no feedback to notice it.
+# 06-error-and-the-comparator
+182|In **feedback control**, the variable being controlled is measured and compared with a target value. The system then changes an input so that the **error** gets as small as possible.
+183|The error detector
+184|The **error detector** produces a signal which is the difference between the reference input and the feedback signal.
+185|Note: slide 8 prints `Error = Output - Desired Output`. That has the opposite sign to the comparator equations on slide 9 and to the definition above (reference minus feedback). This page uses `e = r - y`. Check with your lecturer if it matters in an exam.
+186|Signs on the comparator
+187|The **comparator** (also called a summing point) adds its inputs using the sign written next to each arrow.
+188|The same signs apply in time (`t`) and in the Laplace domain (`s`).
+189|Error
+190|The gap between the target and the measured value.
+191|Error detector
+192|The part that produces the difference signal.
+193|Comparator
+194|A summing point that adds signals with signs.
+195q|A comparator has `+r(t)` and `-y(t)` as inputs. What comes out?
+196q|Each input is added with its own sign.
+197q|Inputs are `+R_1(s)`, `+R_2(s)` and `-Y(s)`. What is `E(s)`?
+198q|Two inputs have plus signs and `Y(s)` has a minus sign.
+199q|What does feedback control try to do with the error?
+200q|Make it as large as possible
+201q|Keep it constant
+202q|Minimize it
+203q|Ignore it
+204q|It manipulates an input to the system to minimize the error.
+205q|What does the error detector compare?
+206q|Two processes
+207q|The reference input and the feedback signal
+208q|The controller and the process
+209q|The time and Laplace domains
+210q|Its output is the difference between those two signals.
+# 07-blocks-in-two-domains
+211|A **block diagram** is a picture of a system. You can draw it in the **time domain** (signals change with `t`) or in the **Laplace domain** (signals are written with `s`).
+212|The pieces of a diagram
+213|**Functional block**: each element of the practical system is shown as a block.
+214|**Branch**: a line showing the connection between blocks.
+215|**Arrow**: on each branch, to show the direction of signal flow.
+216|**Summing point**: compares different signals.
+217|Time and Laplace
+218|The transfer function
+219|In the Laplace domain, the output is the input times the block:
+220|`G(s)` is the **transfer function**: output divided by input.
+221|<span class="tok"><b>U(s)</b><small>input</small></span> <span class="tok hl"><b>G(s)</b><small>transfer function</small></span> <span class="tok"><b>X(s)</b><small>output</small></span>
+222|In the s-domain, a block simply multiplies.
+223|Functional block
+224|A box for one element of the system.
+225|A connecting line that carries a signal.
+226|Summing point
+227|Where signals are compared.
+228|Transfer function
+229|Output over input in the Laplace domain.
+230q|What is `G(s)` for a block with input `U(s)` and output `X(s)`?
+231q|What does the arrow on a branch show?
+232q|The size of the signal
+233q|The sign of the signal
+234q|The direction of signal flow
+235q|The type of block
+236q|Arrows indicate which way the signal travels.
+237q|`G(s) = 5` and `U(s) = {2//s}`. What is `X(s)`?
+238q|`X(s) = G(s)U(s) = {10//s}`. (added example)
+239q|What does a functional block represent?
+240q|A line between two points
+241q|The direction of flow
+242q|The comparison of two signals
+243q|One element of the practical system
+244q|Each element of the real system gets its own block.
+# 08-blocks-in-series
+245|Two blocks are in **series** when the output of the first is the input of the second. You want one block `G(s)` that does the job of both.
+246|The diagram
+247|Note: the slide titles say "`G(s)` and `G_2(s)`". The diagrams show `G_1(s)` and `G_2(s)`, which is what is meant.
+248|Work it out
+249|**Blocks in series multiply.**
+250|Before and after: two boxes in a row become one box.
+251|Series connection
+252|One block feeds straight into the next.
+253|Equivalent block
+254|One block with the same input-output behaviour.
+255q|What is the overall transfer function of `G_1` and `G_2` in series?
+256q|The first output is multiplied again by the second block.
+257q|In the series diagram, what is `A(s)`?
+258q|`A(s)` is the output of the first block.
+259q|`G_1 = 3` and `G_2 = {1//s}`. What is `G`?
+260q|Multiply them: `3 · {1//s}`. (added example)
+261q|When are two blocks in series?
+262q|When both get the same input
+263q|When their outputs are added
+264q|When one is on the feedback path
+265q|When the output of one is the input of the next
+266q|The signal passes through one block and then the other.
+# 09-blocks-in-parallel
+267|Two blocks are in **parallel** when both get the same input and their outputs are combined at a summing point.
+268|`P` is a **branch point**: the signal splits, and each path gets the whole signal.
+269|**Blocks in parallel add.** If a sign at the summing point were `-`, that term would be subtracted. (added example)
+270|Before and after: the two-path picture becomes one box.
+271|Parallel connection
+272|Same input, outputs combined at a summing point.
+273|Branch point
+274|A point where one signal splits into two paths.
+275q|What is the overall transfer function of `G_1` and `G_2` in parallel with `+` signs?
+276q|Both act on the same input and the results are added.
+277q|`U(s)` splits at point `P`. What does each branch carry?
+278q|`A_1(s) = U(s)` on both branches. The signal is not shared out.
+279q|`G_1 = {2//s}` and `G_2 = {3//s}`. What is the parallel result?
+280q|Add them: `{2//s} + {3//s} = {5//s}`. (added example)
+281q|What joins the two outputs?
+282q|A branch point
+283q|A third block in series
+284q|A summing point
+285q|A sensor
+286q|The summing point forms `X(s) = A_2(s) + A_3(s)`.
+# 10-combine-the-blocks
+287|This lab practises L8 and L9.
+288|Reduce the diagram to one transfer function `{X(s)//U(s)}`. Work from the inside out. (added example)
+289|A single block:
+290q|Find the two blocks in series and combine them.
+291q|Find the two paths in parallel and combine them.
+292q|Write `{X(s)//U(s)}` in its simplest form.
+293q|`G_1` and `G_2` are on the same path, one after the other.
+294q|The two paths have the same denominator, so add the numerators.
+295q|Series blocks multiply first. The result is then in parallel with `G_3`, so they add.
+# 11-parts-of-a-feedback-loop
+296|A feedback control system is also known as a **closed-loop system**. The controlled variable is fed back and compared with the reference input. The comparison gives an error signal, which is used to drive the system.
+297|The standard loop
+298|A necessary part of every feedback control system is an **output sensor**. It converts the output signal to a quantity with the **same units** as the reference input, so the two can be compared.
+299|Tap a label to see its name.
+300|reference input (command)
+301|actuating signal
+302|forward-path transfer function
+303|output (controlled variable)
+304|feedback transfer function
+305|feedback signal
+306|The names
+307|Symbol
+308|Name
+309|actuating signal. It equals the error signal `e(t)`, `E(s)` when `H(s) = 1`
+310|loop transfer function
+311|closed-loop (system) transfer function
+312|A real loop, cruise control
+313|The reference `r` comes from the cruise control lever. The speed `y` comes from the speedometer. A small computer sends the command `u` to the engine.
+314|`K*(r-y)` is a constant `K` times the error. If the car is too slow, `r - y` is positive, so the engine gets a positive command.
+315|Output sensor
+316|Converts the output to the units of the reference.
+317|Forward path
+318|The path from the error to the output, `G(s)`.
+319|Loop transfer function
+320|Actuating signal
+321|`u`, the signal that drives the forward path.
+322q|What is the loop transfer function?
+323q|Why does a feedback system need an output sensor?
+324q|To make the output larger
+325q|To create the reference input
+326q|To remove the summing point
+327q|To convert the output to the same units as the reference input
+328q|Only quantities with the same units can be compared.
+329q|When is the actuating signal equal to the error signal?
+330q|When `H(s) = 1`
+331q|When `G(s) = 0`
+332q|When `R(s) = 0`
+333q|Always
+334q|With `H = 1`, `u = r - y`, which is the error.
+335q|In the cruise control program, what is `y`?
+336q|The engine command
+337q|The chosen speed
+338q|The measured speed
+339q|The constant gain
+# 12-closed-loop-transfer-function
+340|The **closed-loop transfer function** `M(s)` replaces the whole loop with one block. You can write it using only `G(s)` and `H(s)`.
+341|Three equations from the diagram
+342|Solve for Y over R
+343|Put the last two into the first:
+344|Note: slide 19 prints `Y(s) = G(s)R(s) - G(s)H(s)` with the last `Y(s)` missing. The line above has it restored.
+345|When the comparator **adds** the feedback, it is called **positive feedback**. The sign in the bottom line changes:
+346|When it subtracts, as in the diagram above, the bottom line has `+`. (This is usually called negative feedback.) (added example)
+347|Two special cases
+348|`H = 1`: a **unity feedback** loop.
+349|`H = 0`: the system is **open loop**. Then `M(s) = G(s)`. (added example)
+350|<span class="tok"><b>G(s)</b><small>on top: forward path</small></span> <span class="tok"><b>/</b><small>over</small></span> <span class="tok"><b>1</b><small>one</small></span> <span class="tok hl"><b>+</b><small>flips to - for positive feedback</small></span> <span class="tok"><b>G(s)H(s)</b><small>loop transfer function</small></span>
+351|Forward over one plus loop.
+352|Closed-loop transfer function
+353|The comparator adds the feedback signal.
+354|Unity feedback
+355|A loop with `H = 1`.
+356q|With the feedback subtracted, what is `M(s)`?
+357q|Solving `Y(1 + GH) = GR` gives this.
+358q|What changes with positive feedback?
+359q|The bottom becomes `1 - GH`
+360q|The top becomes `-G`
+361q|`H` moves to the top
+362q|Adding the feedback flips the sign in the denominator.
+363q|What is a unity feedback loop?
+364q|Unity means the feedback transfer function is one.
+365q|What is the system when `H = 0`?
+366q|A parallel connection
+367q|Nothing returns to the comparator.
+# 13-solve-feedback-loops
+368|This lab practises L11 and L12.
+369|The forward path is `G(s) = {10//s+2}`. Find `M(s)` for four kinds of feedback. (added example)
+370|Each answer is a single fraction of the form `{10//s + number}`.
+371q|Write the loop transfer function `GH` for (b).
+372q|Find `M(s)` for (a) to (d).
+373q|Say which case is unity feedback and which is open loop.
+374q|Use `{G//1 + GH}` for subtracted and `{G//1 - GH}` for added feedback.
+375q|Multiply the top and bottom of the big fraction by `(s+2)`.
+376q|Only the number added to `s` changes. It is `2`, plus or minus `10H`.
+# 14-from-equation-to-diagram
+377|A block diagram is another way to write an equation. Take this **second-order prototype system**. `u(t)` is the input, `x(t)` is the output, and `ζ` and `ω_n` are constants. Each dot over `x` means one time derivative.
+378|Go to the Laplace domain
+379|Assume zero initial conditions, `x(0) = x'(0) = 0`. Then each derivative becomes a multiply by `s`.
+380|Keep the highest term alone on one side:
+381|Draw it
+382|The last line is a summing point: one `+` input, two `-` inputs, and `s^(2)X(s)` coming out. A block `{1//s^2}` turns that into `X(s)`. Then `X(s)` is fed back.
+383|Split into integrators
+384|`{1//s^2}` is two `{1//s}` blocks in series. `2ζω_n s` is an `s` block and a `2ζω_n` block in series. The signal between the two `{1//s}` blocks is `V(s) = sX(s)`, so take that feedback straight from `V(s)` and drop the `s` block.
+385|Move the slider to go from diagram (1) to diagram (3).
+386|`A(s)` is the signal after the summing point, `V(s)` is after the first `{1//s}`, and `X(s)` is after the second.
+387|Zero initial conditions
+388|The output and its first derivative are zero at `t = 0`.
+389|Second-order system
+390|The highest derivative is the second.
+391|`{1//s}` block
+392|An integrator: it undoes one multiply by `s`.
+393q|With zero initial conditions, what does `x''(t)` become?
+394q|Each derivative multiplies by `s`.
+395q|In diagram (1), which block is in the forward path?
+396q|`ω_n^2` on a feedback path
+397q|It turns `s^(2)X(s)` into `X(s)`.
+398q|How many minus inputs does the summing point have?
+399q|One
+400q|Two
+401q|Three
+402q|Both `2ζω_n sX(s)` and `ω_n^2 X(s)` are subtracted.
+403q|In diagram (3), what is `V(s)` in terms of `X(s)`?
+# 15-move-points-past-blocks
+404|Sometimes a diagram has no series, parallel or simple loop to reduce. Then you move a point to the other side of a block. The rule: **every signal that leaves the picture must stay the same.**
+405|Move a branch point
+406|Before, the branch point `P` is after `G_2(s)`:
+407|After, the branch point `Q` is before `G_2(s)`. The branch no longer passes through `G_2`, so put `G_2` into the branch block:
+408|Move a summing point
+409|Before, the summing point is on the right of `G_2(s)`. This is diagram (a):
+410|After, it is on the left. `B` will now pass through `G_2`, so divide its block by `G_2`. This is diagram (b):
+411|`Y(s)` is the same as before: `G_2` cancels.
+412|Add back what the signal skips. Cancel what it gains.
+413|The other direction
+414|(added example) Moving a branch point to the **right** past `G_2` needs the branch block **divided** by `G_2`. Moving a summing point to the **right** past `G_2` needs the incoming block **multiplied** by `G_2`.
+415|Where a signal is tapped off.
+416|Where signals are added or subtracted.
+417|Relocation
+418|Moving a point and adjusting a block so signals stay the same.
+419q|A branch point moves from the right of `G_2` to the left. The branch had `H_1`. What is it now?
+420q|The branch must still carry `A·G_2·H_1`.
+421q|A summing point moves from the right of `G_2` to the left. The side input had `H_1`. What is it now?
+422q|The side signal now goes through `G_2`, so divide to cancel it.
+423q|What must stay the same after a move?
+424q|The number of blocks only
+425q|The position of every point
+426q|The signals that leave the picture
+427q|The signs of all blocks on paper
+428q|The new diagram must give the same outputs for the same inputs.
+429q|(added example) A branch point moves from the left of `G` to the right. The branch had gain `1`. What block does it need?
+430q|The tapped signal is now `G` times too big, so divide by `G`.
+# 16-reduce-a-block-diagram
+431|**Block diagram reduction** means shrinking a diagram, one rule at a time, until one block is left.
+432|The procedure
+433|Reduce the blocks connected in series.
+434|Reduce the blocks connected in parallel.
+435|Reduce the minor (inner) feedback loops.
+436|Try to shift branch points towards the right and summing points towards the left.
+437|Repeat steps 1 to 4 until a simple form is obtained.
+438|Obtain the transfer function of the overall system.
+439|Example 01, the diagram
+440|Find `{C(s)//R(s)}`.
+441|`H_1` is subtracted. `H_2` is added. (The `+` on the `G_4` input of `S3` is implied by the slide's result.)
+442|Series, then parallel
+443|Step 1: `G_1` and `G_2` are in series, giving `G_1 G_2`.
+444|Step 2: `G_3` and `G_4` are in parallel, giving `G_3 + G_4`.
+445|Close the loops
+446|The inner loop (`G_1 G_2` with `H_1`) is negative feedback:
+447|Put it in series with `G_3 + G_4`:
+448|The outer loop with `H_2` is **positive** feedback, so use `1 - GH`. The result is:
+449|Move the slider to replay the whole reduction.
+450|Block diagram reduction
+451|Simplifying a diagram to one equivalent block.
+452|Minor loop
+453|A feedback loop inside a larger loop.
+454q|What do you reduce first in the procedure?
+455q|The outer loop
+456q|Blocks in series
+457q|The summing points
+458q|The overall transfer function
+459q|Step 1 is to reduce blocks connected in series.
+460q|In Example 01, how do `G_3` and `G_4` combine?
+461q|They are in parallel, so they add.
+462q|Why is there a minus before `G_1 G_2 (G_3 + G_4) H_2`?
+463q|Because `H_2` is added at `S1`, which is positive feedback
+464q|Because `H_2` is subtracted at `S1`
+465q|Because `G_4` is subtracted
+466q|Because series blocks subtract
+467q|Positive feedback gives `1 - GH` in the denominator.
+468q|Which way does step 4 try to move summing points?
+469q|Down
+470q|Towards the right
+471q|Towards the left
+472q|They are never moved
+473q|Branch points go right and summing points go left.
+# 17-reduce-one-yourself
+474|This lab practises L16.
+475|Find `{C(s)//R(s)}` in symbols, then put in numbers. Use the procedure step by step. (added example)
+476q|Combine the parallel blocks.
+477q|Reduce the minor loop made by `G_3` and `H_1`.
+478q|Combine what is left in the forward path.
+479q|Close the outer loop. It has `H = 1`.
+480q|Put in the numbers.
+481q|The outer loop is unity negative feedback, so the result is `{F//1 + F}`, where `F` is the whole forward path.
+482q|Reduce from the inside out. The last step is always the outermost loop.
+# index
+483|Ch2 · Control systems
+484|The Concept of a Control System and Its Components
+485|This chapter shows what a control system is and how open-loop and closed-loop systems differ. You learn to draw systems as block diagrams and to turn those diagrams into transfer functions. After it, you can reduce a block diagram with several loops to one block.
+486|The slides are from EC5030 Control Systems, by P. Saranya, University of Jaffna.

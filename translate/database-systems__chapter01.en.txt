@@ -1,0 +1,573 @@
+# 01-kinds-of-databases
+1|Databases are not all the same. Early ones stored simple numbers and text. Newer ones store much richer things. This page gives you a quick map.
+2|Traditional and recent applications
+3|Traditional applications use **numeric and textual databases**. These hold numbers and words, such as names and amounts.
+4|More recent applications include:
+5|Multimedia databases
+6|Geographic Information Systems (GIS)
+7|Biological and genome databases
+8|Data warehouses
+9|Mobile databases
+10|Real-time and active databases
+11|The first part of the book focuses on traditional applications. Recent ones come later (for example Chapters 24 to 29).
+12|Group
+13|Traditional
+14|numeric and textual
+15|Recent
+16|multimedia, GIS, genome, data warehouse, mobile, real-time and active
+17|Web era
+18|social networks, search engines, Big Data, NOSQL, cloud
+19|Recent developments (1): social networks and search
+20|Social networks such as Facebook, Twitter and Linked-In capture a lot of information about people. This includes posts, tweets, photos, videos and the communication between people. All of this is data.
+21|Search engines such as Google, Bing and Yahoo collect their own repository (a store) of web pages so they can search them.
+22|Recent developments (2): big data and the cloud
+23|New technologies are coming from so-called non-database software vendors. They manage the huge amount of data created on the web:
+24|**Big Data** storage systems use large clusters of distributed computers (Chapter 25).
+25|**NOSQL** (Not Only SQL) systems (Chapter 24).
+26|A large amount of data now lives in the **cloud**. This means huge data centers that use thousands of machines.
+27|Multimedia database
+28|A database for things like images, audio and video
+29|Big Data
+30|Very large data stored on big clusters of distributed computers
+31|NOSQL
+32|"Not Only SQL"; newer systems for managing web-scale data
+33|Cloud
+34|Data kept in huge data centers with thousands of machines
+35q|Which one is a traditional database application?
+36q|Numeric and textual databases
+37q|Genome databases
+38q|The slides call numeric and textual databases the traditional kind. The others are listed as more recent applications.
+39q|What does NOSQL stand for?
+40q|No SQL allowed
+41q|New Object SQL
+42q|Not Only SQL
+43q|Network Oriented SQL
+44q|The slides define NOSQL as "Not Only SQL".
+45q|Why do search engines like Google and Bing keep their own repository of web pages?
+46q|To let users post photos
+47q|For searching purposes
+48q|To replace social networks
+49q|To store bank accounts
+50q|The slides say search engines collect their own repository of web pages for searching purposes.
+51q|What does "the cloud" mean in this chapter?
+52q|Data in huge data centers using thousands of machines
+53q|Data stored only on a phone
+54q|A weather database
+55q|Data that has no structure
+56q|The slides describe the cloud as huge data centers using thousands of machines.
+# 02-basic-definitions
+57|Five words come up all the time in this course. Learn them now. They sound close to each other, so keep them apart.
+58|Five key definitions
+59|**Database**: a collection of related data.
+60|**Data**: known facts that can be recorded and have an implicit meaning.
+61|**Mini-world**: some part of the real world about which data is stored in a database. For example, student grades and transcripts at a university.
+62|**Database Management System (DBMS)**: a software package or system that helps create and maintain a computerized database.
+63|**Database system**: the DBMS software together with the data itself. Sometimes the applications are also included.
+64|One-line meaning
+65|Database
+66|A collection of related data
+67|Data
+68|Known facts that can be recorded and have an implicit meaning
+69|Mini-world
+70|The part of the real world a database describes
+71|DBMS
+72|Software that helps create and maintain a computerized database
+73|Database system
+74|DBMS plus the data (sometimes plus the applications)
+75|Where databases are used
+76|Databases have a big impact on many fields:
+77|Businesses: banking, insurance, retail, transportation, healthcare, manufacturing.
+78|Service industries: financial, real-estate, legal, electronic commerce, small businesses.
+79|Education: resources for content and delivery.
+80|More recently: social networks, environmental and scientific applications, medicine and genetics.
+81|Personalized applications based on smart mobile devices.
+82q|Which is the best definition of a DBMS?
+83q|Software to help create and maintain a computerized database
+84q|A part of the real world
+85q|A person who manages data
+86q|A DBMS is a software package or system. A collection of related data is a database.
+87q|Student grades and transcripts at a university are an example of a:
+88q|Catalog
+89q|Transaction
+90q|The slide uses this as its example of a mini-world.
+91q|What does a "database system" include?
+92q|Only the data
+93q|Only the DBMS software
+94q|The DBMS software together with the data (and sometimes the applications)
+95q|Only the users
+96q|The slide defines it as the DBMS software together with the data, sometimes with applications too.
+97q|In this chapter, "data" means:
+98q|Any random symbols
+99q|Only numbers
+100q|Only files on a disk
+101q|That is the definition on the slide.
+# 03-the-database-system-picture
+102|Figure 1.1 shows a simplified database system. Read it from top to bottom.
+103|The flow of a request
+104|**Users or programmers** send requests through **application programs or queries**.
+105|The **DBMS software** handles them. First, "software to process queries/programs".
+106|Then "software to access stored data" reads or writes the data.
+107|The data lives in two stores: the **stored database** and the **stored database definition (meta-data)**.
+108|Everything inside the outer box is the **database system**. The grey inner box is the **DBMS software**.
+109|Users / Programmers
+110|Application programs / Queries
+111|DBMS software
+112|Software to process queries / programs
+113|Software to access stored data
+114|Stored database definition (meta-data)
+115|Stored database
+116|Figure 1.1: A simplified database system environment.
+117|Two stores, two jobs
+118|The stored database holds the data itself. The stored definition (meta-data) describes that data. You will meet meta-data again in L8.
+119|Meta-data
+120|The stored definition (description) of the database
+121|The actual data
+122|Application program / query
+123|What users and programmers use to send requests to the DBMS
+124q|In Figure 1.1, who sends requests to the application programs and queries?
+125q|The stored database
+126q|Users and programmers
+127q|The meta-data
+128q|The catalog
+129q|The arrow starts at "Users/Programmers" and goes into application programs and queries.
+130q|Which part touches the stored data directly?
+131q|The users
+132q|The application program
+133q|The outer box label
+134q|The DBMS has software to access stored data, which connects to both stores.
+135q|What is the "stored database definition" also called?
+136q|Query
+137q|The figure labels it "Stored Database Definition (Meta-Data)".
+138q|What does the large outer box in the figure represent?
+139q|The database system
+140q|Only the disk
+141q|A single query
+142q|The outer box is labelled "Database System". The grey box inside is the DBMS software.
+# 04-what-a-dbms-does
+143|A DBMS is more than storage. It has a set of jobs. Some are typical (almost every DBMS does them). Others are extras.
+144|Typical DBMS functions
+145|**Define** a database: its data types, structures and constraints.
+146|**Construct** (load) the initial contents onto a secondary storage medium.
+147|Manipulate
+148|the database:
+149|Retrieval: querying and generating reports.
+150|Modification: insertions, deletions and updates.
+151|Access through web applications.
+152|**Process and share** the data among many concurrent users and programs, while keeping all data valid and consistent.
+153|How applications use a database
+154|Applications interact with a database by generating:
+155|**Queries**: they access different parts of the data and build the result of a request.
+156|**Transactions**: they may read some data and update values, or create new data and store it in the database.
+157|Applications must also:
+158|Not allow unauthorized users to access data.
+159|Keep up with changing user requirements.
+160|Additional DBMS functions
+161|A DBMS may also provide:
+162|Protection or security to prevent unauthorized access.
+163|"Active" processing that takes internal actions on data.
+164|Presentation and visualization of data.
+165|Maintenance of the database and its programs over the life of the application. This is called database, software and system maintenance.
+166|Functions
+167|Typical
+168|define, construct, manipulate, process and share
+169|Additional
+170|security, active processing, presentation and visualization, maintenance
+171|Define
+172|Specify data types, structures and constraints
+173|Construct
+174|Load the initial data onto storage
+175|A request that reads parts of the data and forms a result
+176|An action that may read data and update or add data
+177|Constraint
+178|A rule the data must obey (used when defining a database)
+179q|Which DBMS function means loading the initial data onto storage?
+180q|Retrieve
+181q|Share
+182q|"Construct or load the initial database contents on a secondary storage medium."
+183q|Inserting, deleting and updating data are examples of:
+184q|Retrieval
+185q|Defining
+186q|Modification
+187q|Visualization
+188q|The slide lists insertions, deletions and updates under modification.
+189q|What is the difference between a query and a transaction?
+190q|A query only reads and builds a result; a transaction may also update or add data
+191q|A query changes the structure; a transaction never changes anything
+192q|They are the same thing
+193q|A query is only for administrators
+194q|Queries access data and form the result of a request. Transactions may read data and also update values or store new data.
+195q|Which is an additional (not typical) DBMS function?
+196q|Defining data types
+197q|Loading the initial data
+198q|Security to prevent unauthorized access
+199q|Retrieving data with queries
+200q|Protection and security is listed under "Additional DBMS functionality".
+# 05-sort-the-dbms-jobs
+201|This lab practises L4.
+202|Each situation below describes one DBMS job. Name the job. This checks that you can tell the functions apart.
+203|Seven correct labels, and a Typical/Additional mark for each.
+204q|For each of S1 to S7, write the function: Define, Construct, Manipulate (retrieval), Manipulate (modification), Process and share, Security, or Presentation and visualization.
+205q|For S3 and S4, say whether it is a query or a transaction that changes data.
+206q|Mark each function as Typical or Additional.
+207q|Look for key verbs: states a rule, copies first data, looks up, changes, blocks, many at once, chart.
+208q|"Many users at once while data stays valid" is the share/consistency function.
+209q|S1 sets a constraint, which belongs to defining. S2 loads initial contents. S3 only reads, so it is retrieval. S4 updates data. S5 is protection. S6 is sharing among concurrent users while keeping data consistent. S7 is presentation of data. (The situations are added examples.)
+# 06-the-university-mini-world
+210|The chapter uses one running example: a part of a UNIVERSITY. This is the mini-world. You first describe it in plain terms, then you store it in tables.
+211|Entities
+212|**Entities** are the "things" of the mini-world:
+213|STUDENTs
+214|COURSEs
+215|SECTIONs (of COURSEs)
+216|(academic) DEPARTMENTs
+217|INSTRUCTORs
+218|Relationships
+219|**Relationships** connect entities:
+220|SECTIONs are of specific COURSEs
+221|STUDENTs take SECTIONs
+222|COURSEs have prerequisite COURSEs
+223|INSTRUCTORs teach SECTIONs
+224|COURSEs are offered by DEPARTMENTs
+225|STUDENTs major in DEPARTMENTs
+226|Entities and relationships like these are usually written in a **conceptual data model**, such as the ENTITY-RELATIONSHIP model (Chapters 3 and 4).
+227|The simple database (Figure 1.2)
+228|The data is stored in tables. Four are shown.
+229|**COURSE**
+230|Course_name
+231|Course_number
+232|Credit_hours
+233|Department
+234|Intro to Computer Science
+235|Data Structures
+236|Discrete Mathematics
+237|MATH2410
+238|MATH
+239|**SECTION**
+240|Section_identifier
+241|Semester
+242|Year
+243|Instructor
+244|Fall
+245|King
+246|Anderson
+247|Spring
+248|Knuth
+249|Chang
+250|Stone
+251|**GRADE_REPORT**
+252|Student_number
+253|Grade
+254|**PREREQUISITE**
+255|Prerequisite_number
+256|Figure 1.2: A simple database. The book also has a STUDENT table, but it is not shown on this slide.
+257|Entities and their links
+258|Entity
+259|Relationship links
+260|STUDENT
+261|takes SECTION, majors in DEPARTMENT
+262|INSTRUCTOR
+263|teaches SECTION
+264|SECTION
+265|is of a specific COURSE
+266|COURSE
+267|has prerequisite COURSEs, is offered by DEPARTMENT
+268|A "thing" in the mini-world, such as a student or course
+269|Relationship
+270|A link between entities, such as "students take sections"
+271|Conceptual data model
+272|A way to describe entities and relationships, such as the Entity-Relationship model
+273|A course you must take before another
+274q|Which one is a relationship in the UNIVERSITY example?
+275q|DEPARTMENTs
+276q|The others are entities. A relationship links entities with a verb.
+277q|Which conceptual data model is named in the slides?
+278q|Entity-Relationship model
+279q|Spreadsheet model
+280q|Flat-file model
+281q|Cloud model
+282q|The slides say entities and relationships are typically expressed in the ENTITY-RELATIONSHIP data model.
+283q|In Figure 1.2, which instructor teaches section 135?
+284q|The SECTION table lists section 135 with instructor Stone.
+285q|Which table records that CS3380 needs CS3320?
+286q|GRADE_REPORT
+287q|PREREQUISITE
+288q|PREREQUISITE has the row CS3380 | CS3320.
+# 07-read-the-tables
+289|This lab practises L6.
+290|Data in one table often points to another table through a shared value, like `Course_number` or `Section_identifier`. You will answer questions by following those links.
+291|Open <a href="06-the-university-mini-world.html">L6</a> to see the rows.
+292|Short answers for all five questions that match the rows in the tables.
+293q|What grade did student 17 get in section 112?
+294q|What is the course number and course name of section 112?
+295q|Who taught that section, and in which semester and year?
+296q|List every grade of student 8 with the course number of each section.
+297q|Which courses are prerequisites of `CS3380`, and what are their names?
+298q|Start in GRADE_REPORT, then jump to SECTION using `Section_identifier`.
+299q|To get a course name, jump from SECTION to COURSE using `Course_number`.
+300q|For task 5, filter PREREQUISITE on `Course_number = CS3380`, then look the results up in COURSE.
+301q|Each answer comes from following a shared column: Section_identifier links GRADE_REPORT to SECTION, and Course_number links SECTION and PREREQUISITE to COURSE. (The scan of the slide shows "CS3360" in the last SECTION row. It is read here as CS3380, since that is the Database course.)
+# 08-self-describing-databases
+302|A database does not only hold data. It also holds a description of itself. This is one of the main features of the database approach.
+303|Self-describing: the catalog and meta-data
+304|A DBMS **catalog** stores the description of a particular database, such as its data structures, types and constraints. This description is called **meta-data**. Because of the catalog, the same DBMS software can work with many different database applications.
+305|Some newer systems, such as a few NOSQL systems, need no meta-data. They store the data definition within the data structure itself, which makes them self-describing too.
+306|A simplified catalog (Figure 1.3)
+307|The catalog for the university database has two tables.
+308|**RELATIONS**
+309|Relation_name
+310|No_of_columns
+311|**COLUMNS**
+312|Column_name
+313|Data_type
+314|Belongs_to_relation
+315|Name
+316|Class
+317|Major
+318|The catalog is data about data.
+319|`Major_type` is an enumerated type with all known majors. `XXXXNNNN` is a type with four alpha characters followed by four digits.
+320|Program-data independence
+321|Programs and data are kept apart. This insulation is called **program-data independence**. You can change data structures and storage organization without changing the DBMS access programs.
+322|The place where the DBMS stores the description of a database
+323|The description of the database: structures, types, constraints
+324|Self-describing
+325|The database holds its own description
+326|Changing data structures or storage without changing the access programs
+327q|What is meta-data?
+328q|The description of a database stored in the catalog
+329q|Extra-large data
+330q|Data from social networks
+331q|A backup copy
+332q|The slide says the description of the database stored in the catalog is called meta-data.
+333q|What does program-data independence allow?
+334q|Programs never need to run
+335q|Changing data structures and storage without changing the DBMS access programs
+336q|Users to skip passwords
+337q|Data to have no types
+338q|That is exactly how the slide defines it.
+339q|In Figure 1.3, the COLUMNS table says Course_number has the type `XXXXNNNN`. What does that mean?
+340q|Eight digits
+341q|Eight letters
+342q|Four alpha characters followed by four digits
+343q|A name up to 10 characters
+344q|The note under the figure says XXXXNNNN is a type with four alpha characters followed by four digits.
+345q|Why can one DBMS work with many different applications?
+346q|Because it stores the description of each database in a catalog
+347q|Because it deletes old data
+348q|Because all databases have the same tables
+349q|Because it has no constraints
+350q|The catalog meta-data lets the DBMS software work with different database applications.
+# 09-abstraction-and-views
+351|Users do not want to know how bytes sit on a disk. A database system hides those details. It also lets each user see only what they need.
+352|Data abstraction
+353|A **data model** is used to hide storage details. It gives users a **conceptual view** of the database. Programs refer to data model constructs, not to storage details.
+354|Multiple views
+355|A database can support **multiple views** of the data. Each user may see a different view, which describes **only** the data of interest to that user.
+356|Added example: in the university database, an instructor might see only their sections and grades, while a registrar sees courses, sections and all grade reports.
+357|User A view
+358|User B view
+359|User C view
+360|One database, many views.
+361|Data model
+362|A set of concepts used to hide storage details and give a conceptual view
+363|Hiding storage details behind a conceptual view
+364|View
+365|The part of the database one user sees, with only the data of interest
+366q|What is a data model used for here?
+367q|To hide storage details and give a conceptual view
+368q|To speed up the network
+369q|To delete old data
+370q|To store passwords
+371q|The slide says a data model hides storage details and presents a conceptual view.
+372q|Programs refer to:
+373q|Disk addresses
+374q|Data model constructs rather than storage details
+375q|Only meta-data
+376q|Only users
+377q|This is the second point under data abstraction.
+378q|What does "multiple views" mean?
+379q|Each user may see a different view with only the data they care about
+380q|The database is copied many times
+381q|Every user sees all data
+382q|Many DBMSs run at once
+383q|Each user may see a different view describing only the data of interest to that user.
+384q|Which approach lets the DBMS present a conceptual view to users?
+385q|Concurrency control
+386q|Recovery
+387q|Maintenance
+388q|Data abstraction through a data model gives the conceptual view.
+# 10-sharing-and-transactions
+389|Many people use a database at the same time. A DBMS has to make that safe.
+390|Concurrent users
+391|A database lets a set of **concurrent users** (users at the same time) retrieve from and update it.
+392|Concurrency control and recovery
+393|**Concurrency control** inside the DBMS guarantees that each **transaction** is correctly executed or aborted (cancelled).
+394|The **recovery** subsystem ensures that each completed transaction has its effect permanently recorded in the database.
+395|Many users
+396|Transactions
+397|Concurrency control (run correctly or abort)
+398|Recovery (completed effects are permanent)
+399|OLTP
+400|**OLTP** (Online Transaction Processing) is a major part of database applications. It allows hundreds of concurrent transactions to run per second.
+401|Users who use the database at the same time
+402|DBMS part that makes sure each transaction runs correctly or is aborted
+403|DBMS part that makes sure completed transactions are permanently recorded
+404|Online Transaction Processing: hundreds of concurrent transactions per second
+405q|What does concurrency control guarantee?
+406q|That every user has the same view
+407q|That each transaction is correctly executed or aborted
+408q|That the catalog is empty
+409q|That data is never read
+410q|This is the guarantee stated on the slide.
+411q|Which subsystem makes sure a completed transaction is permanently recorded?
+412q|Presentation
+413q|The recovery subsystem records the effects of completed transactions permanently.
+414q|What does OLTP stand for?
+415q|Open Language Transfer Protocol
+416q|Online Transaction Processing
+417q|Object Level Table Processing
+418q|Offline Transaction Planning
+419q|The slide gives the expansion directly.
+420q|How many concurrent transactions can OLTP handle?
+421q|One per minute
+422q|Only one at a time
+423q|Hundreds per second
+424q|The slide says hundreds of concurrent transactions per second.
+# 11-who-runs-the-database
+425|Many people work with a database. The slides split them into two groups by where they stand.
+426|Two groups
+427|**Actors on the scene**: those who actually use and control the database content, and those who design, develop and maintain database applications.
+428|**Workers behind the scene**: those who design and develop the DBMS software and related tools, and the computer systems operators.
+429|Roles
+430|Actors on the scene
+431|database administrators, database designers, end users, system analysts and application developers
+432|Workers behind the scene
+433|system designers and implementors, tool developers, operators and maintenance personnel
+434|Database administrators
+435|They are responsible for authorizing access to the database, coordinating and monitoring its use, acquiring software and hardware resources, controlling its use and monitoring the efficiency of operations.
+436|Database designers
+437|They are responsible for defining the content, the structure, the constraints, and the functions or transactions against the database. They must talk with the end users and understand their needs.
+438|People who use the database or build its applications
+439|People who build the DBMS and its tools, and run the systems
+440|Database administrator
+441|Authorizes access, coordinates and monitors use, acquires resources
+442|Database designer
+443|Defines content, structure, constraints and transactions
+444q|Who authorizes access to the database?
+445q|The database administrator
+446q|The tool developer
+447q|The end user
+448q|The application programmer
+449q|Authorizing access is the first listed duty of the database administrator.
+450q|Who defines the structure and constraints and must talk to end users?
+451q|Operator
+452q|Casual user
+453q|The designers define content, structure, constraints and transactions, and must understand end-user needs.
+454q|Which group builds the DBMS software and tools?
+455q|Casual users
+456q|Stand-alone users
+457q|Workers behind the scene design and develop the DBMS software and related tools.
+458q|Which duty belongs to the database administrator?
+459q|Writing the DBMS compiler interface
+460q|Monitoring the efficiency of operations
+461q|Posting on social media
+462q|Designing mobile app screens
+463q|Monitoring the efficiency of operations is listed for the administrator.
+# 12-end-users
+464|**End users** use the data for queries and reports, and some update the database. The slides sort them into four kinds.
+465|Casual and naive (parametric) users
+466|**Casual** users access the database occasionally, when needed.
+467|**Naive or parametric** users are a large part of all end users. They use well-defined functions called **canned transactions**. Mobile app users mostly fall in this group. So do bank tellers and reservation clerks, who do this for a whole shift. Social media users who post and read information from websites also fit.
+468|Sophisticated and stand-alone users
+469|**Sophisticated** users include business analysts, scientists, engineers and others who know the system capabilities very well. Many use software packages that work closely with the stored database.
+470|**Stand-alone** users mostly maintain personal databases using ready-to-use packaged applications. Examples: a user of a tax program that creates its own internal database, or a user who keeps a database of personal photos and videos.
+471|Type
+472|How they use the database
+473|Casual
+474|occasionally
+475|(none given)
+476|Naive / parametric
+477|canned transactions
+478|bank teller, reservation clerk, mobile app user
+479|Sophisticated
+480|deep knowledge, software tools
+481|business analyst, scientist, engineer
+482|Stand-alone
+483|personal database in packaged app
+484|tax program, photo collection
+485|End user
+486|A person who uses the data for queries, reports or updates
+487|Accesses the database occasionally when needed
+488|Naive (parametric) user
+489|Uses predefined canned transactions
+490|Canned transaction
+491|A previously well-defined function run against the database
+492|Sophisticated user
+493|Knows system capabilities thoroughly, often uses tools
+494|Stand-alone user
+495|Maintains a personal database with a packaged application
+496q|A bank teller who runs fixed, predefined operations all shift is a:
+497q|The slides name bank tellers and reservation clerks as parametric users.
+498q|What is a canned transaction?
+499q|A deleted record
+500q|A previously well-defined function used against the database
+501q|A backup
+502q|A type of query written fresh each time
+503q|Naive users use previously well-defined functions in the form of canned transactions.
+504q|A scientist who uses software packages that work closely with the database is a:
+505q|Business analysts, scientists and engineers are the examples given for sophisticated users.
+506q|A person who keeps a database of personal photos using a ready-made app is a:
+507q|System analyst
+508q|Tool developer
+509q|Stand-alone users maintain personal databases with packaged applications.
+# 13-analysts-and-behind-the-scene
+510|The last people in the list build applications, or build the DBMS itself. This group is a large share of the IT work force.
+511|Analysts and developers (actors on the scene)
+512|**System analysts** understand the needs of naive and sophisticated users. They design applications, including canned transactions, to meet those needs.
+513|**Application programmers** implement the analysts' specifications, then test and debug them before deployment.
+514|**Business analysts** are increasingly needed to analyze vast business data and real-time data ("Big Data") for better decisions about planning, advertising, marketing and more.
+515|User needs
+516|System analyst (design)
+517|Application programmer (implement, test, debug)
+518|Deployment
+519|<span class="label">Behind the scene</span>DBMS builders, tool developers, operators
+520|**System designers and implementors** design and implement DBMS packages as modules and interfaces, and test and debug them. The DBMS must work with applications, language compilers, operating system components and more.
+521|**Tool developers** build tools for modeling and designing databases, performance monitoring, prototyping, test data generation, user interface creation, simulation and so on. These help build applications and use the database effectively.
+522|**Operators and maintenance personnel** manage the actual running and maintenance of the database system hardware and software environment.
+523|Turns user requirements into application designs
+524|Application programmer
+525|Implements, tests and debugs the analysts' specifications
+526|Business analyst
+527|Analyzes business and real-time data for decisions
+528|System designers and implementors
+529|Build the DBMS software
+530|Tool developers
+531|Build tools that help create applications and use databases
+532|Operators and maintenance personnel
+533|Run and maintain the hardware and software environment
+534q|Who implements the specifications written by analysts?
+535q|Application programmers
+536q|Operators
+537q|Application programmers implement the specifications, then test and debug them before deployment.
+538q|Who understands user requirements and designs applications and canned transactions?
+539q|System analysts
+540q|Business analysts
+541q|Maintenance personnel
+542q|System analysts understand naive and sophisticated user requirements and design applications to meet them.
+543q|Which role builds tools for database design, performance monitoring and test data generation?
+544q|These are listed as examples of what tool developers build.
+545q|Who manages the actual running and maintenance of the database system hardware and software?
+546q|That is the stated job of operators and maintenance personnel.
+# 14-match-person-to-role
+547|This lab practises L11, L12 and L13.
+548|Each scenario describes a person at work. Pick the role from the chapter. Also say if they are "on the scene" or "behind the scene".
+549|Ten roles with correct group marks, and four end-user types.
+550q|Name the role for each of P1 to P10.
+551q|Mark each as "on the scene" or "behind the scene".
+552q|For the end users (P3, P6, P7, P10), name the end-user type.
+553q|Admins authorize and monitor. Designers define structure. Analysts design applications. Programmers implement them.
+554q|Anyone who builds the DBMS or its tools, or keeps the systems running, is behind the scene.
+555q|Each role matches its definition in L11 to L13. (The scenarios are added examples.)
+# index
+556|Ch1 · Database Systems
+557|Databases and Database Users
+558|This chapter introduces what a database is, what a Database Management System (DBMS) does, and how a database is described and shared. It ends with the people who work with databases. After it, you can define the basic terms, name the main DBMS jobs, read a small example database, and say who does what around a database.

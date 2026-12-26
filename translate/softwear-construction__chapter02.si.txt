@@ -1,0 +1,591 @@
+1|ඇත්තටම data එන්නේ groups විදිහට. Library එකක books list එකක් තියෙනවා. Class එකක students ලගේ list එකක් තියෙනවා. මේ වගේ groups වලට Java එකෙන් කලින්ම හදපු containers දෙනවා. ඒවට තමයි collections කියන්නේ.
+2|Collection එකක් කියන්නේ මොකක්ද
+3|Collection එකක් කියන්නේ objects group එකක් represent කරන object එකක්. එක collection එකක තියෙන objects ගොඩක් වෙලාවට එකම වර්ගේ ඒවා, උදාහරණයක් විදිහට ඔක්කොම books.
+4|Collection එකක් නැත්නම් `b1`, `b2`, `b3` වගේ book එකකට variable එකක් ගානේ හදන්න වෙනවා. Collection එකක් තියෙනවා නම්, books වලට එක `ArrayList` එකක් හදලා හැම book එකක්ම ඒකට දානවා.
+5|(අලුතෙන් දාපු example එකක්: `Book` කියන්නේ මේක පෙන්නන්න හදාගත්ත class එකක්)
+6|Collections වලින් කරන්න පුළුවන් දේවල්
+7|Collections වලින් පුළුවන්:
+8|data store කරන්න, ආපහු ගන්න, වෙනස් කරන්න.
+9|එක method එකකින් තව එකකට data යවන්න (වෙන වෙනම values ගොඩක් වෙනුවට එක collection එකක් pass කරනවා).
+11|Java Collections Framework (JCF) කියන්නේ කලින්ම හදලා තියෙන library එකක්. Objects groups ලේසියෙන් store කරලා manage කරන්න ඕන classes එක්ක interfaces ඒකෙන් දෙනවා. ඒකේ කොටස් තුනක් තියෙනවා:
+12|Interface: collection එකකට මොනවද කරන්න පුළුවන් කියලා කියනවා.
+13|Implementation: ඇත්තටම වැඩේ කරන class එක.
+14|Algorithm: collections වලට වැඩ කරන, sorting වගේ කලින්ම හදපු operations.
+15|Interface: මොනවද කරන්න පුළුවන්
+16|Implementation: ඒක කරන class එක
+17|Algorithm: කලින්ම හදපු operations
+19|Objects group එකක් represent කරන object එකක්.
+21|Objects groups වලට කලින්ම හදපු interfaces, implementations, algorithms තියෙන library එකක්.
+23|Collection එකකට මොනවද කරන්න පුළුවන් කියලා කියන JCF එකේ කොටස.
+25|ඇත්තටම වැඩ කරන collection එක දෙන class එකක්.
+26q|Collection එකක් කියන්නේ මොකක්ද?
+27q|Memory එකේ store කරපු එක number එකක්
+28q|Objects group එකක් represent කරන object එකක්
+29q|Code ආයෙ ආයෙ run කරන loop එකක්
+30q|Text print කරන method එකක්
+31q|Collection එකක් කියන්නේ books list එකක් වගේ objects group එකක් තියාගෙන ඒක represent කරන object එකක්.
+32q|`b1`, `b2`, `b3`, ... කියලා variables හදනවට වඩා books වලට එක `ArrayList` එකක් හොඳ ඇයි?
+33q|Books ඔක්කොම එක container එකක තියෙනවා, store කරන්න, ආපහු ගන්න, වෙනස් කරන්න පුළුවන්
+34q|Memory එකේ book එකක size එක අඩු කරනවා
+35q|Books add කරන එක නවත්තනවා
+36q|`Book` class එකක් ඕන නැති කරනවා
+37q|වෙන වෙනම variables ගොඩක් වෙනුවට එක collection එකයි. මුළු group එකත් එක්කම වැඩ කරන්න කලින්ම හදපු ක්‍රමත් ලැබෙනවා.
+38q|JCF එකේ කොටස් තුනට අයිති නැත්තේ මොකක්ද?
+41q|JCF එකේ තියෙන්නේ interfaces, implementations, algorithms. Compiler එක ඒකට අයිති නෑ.
+42q|Data store කරලා වෙනස් කරනවට අමතරව collections වලින් තව මොකක්ද කරන්න පුළුවන්?
+43q|Disk එකෙන් program එක delete කරන්න
+44q|Screen එකේ graphics අඳින්න
+45q|එක method එකකින් තව එකකට data යවන්න
+46q|Variables වල නම් ඉබේම වෙනස් කරන්න
+47q|Values ගොඩක් වෙන වෙනම යවනවා වෙනුවට, මුළු collection එකම එක method එකකින් තව එකකට pass කරන්න පුළුවන්.
+48|JCF එක හැදිලා තියෙන්නේ ප්‍රධාන interfaces කීපයක් වටා. එකින් එක කියන්නේ වෙනස් වර්ගේ group එකක් ගැන. මේවා දැනගෙන හිටියොත් පස්සේ හරි container එක තෝරගන්න ලේසියි.
+49|Interface family එක
+50|උඩින්ම තියෙන්නේ `Collection`. ඒක යටින් `Set`, `List`, `Queue`, `Dequeue` තියෙනවා. `SortedSet` තියෙන්නේ `Set` යටින්.
+51|`Map` කියන්නේ වෙනම family එකක්. `SortedMap` තියෙන්නේ `Map` යටින්. `Map` එකක් `Collection` එකේ child කෙනෙක් නෙවෙයි.
+52|වෙනම family එකක්
+53|එක එක interface එකේ තේරුම
+54|`Set`: duplicate elements තියෙන්න බෑ. Order එක වැදගත් නෑ.
+55|`SortedSet`: elements ascending order එකට තියාගන්න `Set` එකක්.
+56|`List`: order එකක් තියෙන collection එකක්, sequence එකක් කියලත් කියනවා. Duplicates තියෙන්න පුළුවන්.
+57|`Map`: keys, values වලට map කරනවා. Duplicate keys තියෙන්න බෑ. එක key එකකට උපරිම එක value එකයි. Order එක වැදගත් නෑ.
+58|`SortedMap`: entries, key එකේ ascending order එකට තියාගන්න `Map` එකක්.
+60|Duplicates නැති collection එකක්. Order එක වැදගත් නෑ.
+62|Order එකක් තියෙන, duplicates දාන්න පුළුවන් collection එකක්.
+64|Keys, values වලට map කරනවා. Duplicate keys නෑ.
+66|හැමතිස්සෙම ascending order එකට තියෙන Set එකක් හරි Map එකක් හරි.
+67q|Duplicate elements තියෙන්න බැරි මොන interface එකේද?
+68q|`Set` එකක duplicates තියෙන්න බෑ. `List` එකක duplicates තියෙන්න පුළුවන්.
+69q|`SortedMap` එකෙන් `Map` එකකට අලුතෙන් එකතු වෙන්නේ මොකක්ද?
+70q|Entries, key එකේ ascending order එකට තියාගන්නවා
+71q|Duplicate keys දාන්න දෙනවා
+72q|Numbers විතරයි store කරන්නේ
+73q|Null values අයින් කරනවා
+74q|`SortedMap` කියන්නේ mappings ටික key එකේ ascending order එකට තියාගන්න `Map` එකක්.
+75q|`Map` ගැන හරි කතාව මොකක්ද?
+76q|ඒක `List` එකේ child කෙනෙක්
+77q|එකම වෙලාවේ එක key එකකට values ගොඩක් දාන්න දෙනවා
+78q|Duplicate keys තියෙන්න බෑ
+79q|හැමතිස්සෙම insertion order එක තියාගන්නවා
+80q|එක key එකක් map වෙන්නේ උපරිම එක value එකකට, ඒ නිසා duplicate keys දාන්න බෑ. සාමාන්‍ය `Map` එකක order එක වැදගත් නෑ.
+81q|"An ordered collection (a sequence)" කියලා කියන්නේ මොන interface එකටද?
+82q|`List` එකක් කියන්නේ order එකක් තියෙන collection එකක්. සමහර වෙලාවට sequence එකක් කියලත් කියනවා.
+83|`Collection` interface එක implement කරන හැම class එකකම තියෙන්නේ එකම core methods ටික. එක පාරක් ඉගෙනගත්තම lists වලටයි sets වලටයි දෙකටම පාවිච්චි කරන්න පුළුවන්.
+84|මූලික methods හතර
+85|`public int size()`: collection එකේ තියෙන elements ගාන return කරනවා.
+86|`public boolean add(Object obj)`: element එකක් add කරනවා. Add වුණා නම් `true` return කරනවා.
+87|`public boolean contains(Object obj)`: element එක තියෙනවද කියලා බලනවා. හම්බුණා නම් `true` return කරනවා.
+88|`public boolean isEmpty()`: collection එකේ elements නැද්ද කියලා බලනවා. හිස් නම් `true` return කරනවා.
+89|Traversal සහ conversion
+90|`public Iterator<E> iterator()`: elements එකින් එක බලාගෙන යන `Iterator` එකක් return කරනවා.
+91|`public Object[] toArray()`: elements ඔක්කොම තියෙන අලුත් array එකක් return කරනවා.
+92|`public <T> T[] toArray(T[] dest)`: elements ඔක්කොම තියෙන array එකක් return කරනවා. පුළුවන් නම් ඒ array එක විදිහට `dest` එකම පාවිච්චි කරනවා.
+94|Slides වල මේවට කියන්නේ "very powerful" කියලා. මේවා මුළු collection එකටම එක පාර වැඩ කරනවා:
+96|කරන දේ
+97|Collection එකේ තියෙන elements ගාන return කරනවා.
+98|Element එකක් add කරනවා. Add වුණා නම් `true` return කරනවා.
+99|Element එක තියෙනවද බලනවා. හම්බුණා නම් `true` return කරනවා.
+100|Collection එකේ elements නැද්ද බලනවා. හිස් නම් `true` return කරනවා.
+101|Elements එකින් එක බලාගෙන යන `Iterator` එකක් return කරනවා.
+102|Elements ඔක්කොම තියෙන අලුත් array එකක් return කරනවා.
+103|Elements ඔක්කොම තියෙන array එකක් return කරනවා. පුළුවන් නම් `dest` එකම ඒකට පාවිච්චි කරනවා.
+104|Bulk operations: මුළු collection එකටම එක පාර වැඩ කරනවා.
+105|Collection එකේ elements කීයක් තියෙනවද කියලා return කරනවා.
+106|Collection එකේ elements නැත්නම් `true` return කරනවා.
+107|Elements ටික අලුත් array එකක දාලා return කරනවා.
+109|`addAll` වගේ, මුළු collection එකටම එක පාර වැඩ කරන method එකක්.
+110q|Element එක collection එකේ තියෙනවා නම් `contains(obj)` එකෙන් return වෙන්නේ මොකක්ද?
+111q|Element එක හම්බුණොත් `contains` එකෙන් `true` return වෙනවා.
+112q|Collection එකක elements කීයක් තියෙනවද කියලා කියන method එක මොකක්ද?
+113q|`size()` එකෙන් elements ගාන return කරනවා.
+114q|Collection එකක් array එකක් කරන්න පාවිච්චි කරන method එක මොකක්ද?
+115q|`toArray()` එකෙන් elements ඔක්කොම තියෙන අලුත් array එකක් return කරනවා.
+116q|Bulk operation එකක් වෙන්නේ මොකක්ද?
+117q|`removeAll` එක මුළු collection `c` එකටම එක පාර වැඩ කරනවා. අනිත් ඒවා වැඩ කරන්නේ එක element එකකට, නැත්නම් collection එකේ state එකට.
+118|ඉස්සර collection code වල හැම දේම store කළේ `Object` විදිහට. ඒක ඕනම type එකකට වැඩ කරනවා, ඒත් risk එකක් තියෙනවා. Generics වලින් තමයි ඒක හදලා තියෙන්නේ.
+119|Object එක්ක තියෙන ප්‍රශ්නේ
+120|`Object` store කරන collection එකක් ගත්තොත්:
+121|data store වෙන්නේ `Object` විදිහට.
+122|ඕනම data type එකක් දාන්න පුළුවන්.
+123|data ආපහු ගනිද්දි අපිම explicit type casting කරන්න ඕන.
+124|runtime එකේදී `ClassCastException` එකක් එන්න පුළුවන්.
+125|compile-time type safety එකක් නෑ.
+126|Slides වල `BadLinkedList` කියලා class එකක් පෙන්නනවා. ඒකේ `Object[] data` කියලා field එකක් තියෙනවා. ඒකට ඕනම දෙයක් දාන්න පුළුවන්, ප්‍රශ්නෙත් ඒකම තමයි.
+127|Casting හොඳ නැත්තේ ඇයි?
+128|Index 1 එකේ තියෙන item එක `String` එකක් නම්, program එක run වෙද්දි cast එක fail වෙනවා. Compiler එකට ඒ ගැන කලින් warning එකක් දෙන්න විදිහක් නෑ.
+129|Generics වලින් ඒක හදාගන්න හැටි
+130|Generics කියන්නේ "types to be specified later", ඒ කියන්නේ type එක මොකක්ද කියලා පස්සේ කියනවා. ඔයාට ඒක පාවිච්චි කරන්න ඕන වුණාම, ඒ වෙලාවට ඕන type එක දානවා. මේකෙන් වාසි දෙකක් තියෙනවා:
+131|Casting කරන්න ඕන නෑ.
+132|වැරදි තියෙනවා නම් compile-time errors විදිහට කලින්ම අහුවෙනවා.
+133|කලින්
+134|cast කරන්න ඕන
+135|error එක එන්නේ runtime එකේදී
+136|පස්සේ
+137|cast කරන්න ඕන නෑ
+138|error එක එන්නේ compile time එකේදී
+140|Class එක පාවිච්චි කරද්දි, පස්සේ දාන types.
+142|Value එකක් බලෙන්ම වෙන type එකක් විදිහට ගන්න එක. උදාහරණයක් විදිහට `(String)`.
+143|වැරදි type එකකට cast කරලා ඒක fail වුණාම එන runtime error එක.
+145|Program එක run වෙන්න කලින් compiler එක අල්ලගන්න වැරැද්දක්.
+146q|Item 1 එක `String` එකක් නම්, `Points p = (Points) list.get(1);` වලදී මොකක්ද වැරදෙන්නේ?
+147q|`String` එක ඉබේම `Points` වලට convert වෙනවා
+148q|Runtime එකේදී `ClassCastException` එකක් එනවා
+149q|Compiler එක error එකක් දීලා නවතිනවා
+150q|List එකෙන් item එක delete වෙනවා
+151q|Compiler එක මේ cast එකට ඉඩ දෙනවා, ඒත් runtime එකේදී `ClassCastException` එකක් ඇවිල්ලා fail වෙනවා.
+152q|Raw `ArrayList` එකකට වඩා `ArrayList<String>` එකකින් ඔයාට ලැබෙන්නේ මොකක්ද?
+153q|වේගවත් computer එකක්
+154q|ඕනම type එකක් store කරන්න පුළුවන් වෙන එක
+155q|Casting ඕන නැති එකයි, compile-time checking එකයි
+156q|ඉබේම sort වෙන එක
+157q|Type එක දුන්නම cast කරන්න ඕන නෑ, වැරදි types දැම්මොත් compile කරද්දිම අහුවෙනවා.
+158q|Data `Object` විදිහට store කරන එකේ තියෙන ප්‍රශ්නයක් මොකක්ද?
+159q|එක type එකක් විතරයි දාන්න පුළුවන්
+160q|Compile-time type safety එකක් නෑ
+161q|Text store කරන්න බෑ
+162q|Run වෙන්න generics ඕන
+163q|`Object` එකකට ඕනම දෙයක් දාන්න පුළුවන් නිසා, ඔයා දැම්මේ හරි type එකද කියලා compiler එකට check කරන්න බෑ.
+164q|`ArrayList<String> list = new ArrayList<>();` වල `<String>` කියන්නේ මොකක්ද?
+165q|List එකේ තියෙන items වල type එක
+166q|Comment එකක්
+167q|List එකේ නම
+168q|Loop එකක්
+169q|Angle brackets ඇතුළේ තියෙන type එකෙන් කියන්නේ list එකේ store කරන්නේ මොනවද කියලා. මෙතන store කරන්නේ `String` objects.
+170|ඔයාටම generic classes ලියාගන්න පුළුවන්. Class එකේ නමට පස්සේ angle brackets ඇතුළේ type parameter එකක් දානවා. Object එකක් හදද්දි තමයි ඇත්ත type එක තෝරන්නේ.
+171|Generic Stack එකක්
+172|`Stack<T>` class එකේ ඇත්ත type එක වෙනුවට `T` පාවිච්චි කරනවා. ඇතුළේ තියෙන array එක `T[]`.
+173|Java එකේ `new T[block_size]` ලියන්න දෙන්නේ නෑ. සාමාන්‍යයෙන් කරන්නේ උඩ තියෙනවා වගේ `Object` array එකක් හදලා ඒක `T[]` වලට cast කරන එක. (Slide එකේ මේ line එකට පස්සේ semicolon එකක් නෑ. ඒක typo එකක් නිසා මෙතන හදලා තියෙන්නේ.)
+174|`pop` method එකෙන් return වෙන්නේ `T`:
+175|පාවිච්චි කරද්දි type එක තෝරන්න
+176|එකම class එක ඕනම type එකකට වැඩ කරනවා:
+177|(Slide එකේ වෙන වෙනම examples දෙකකටම `s` කියන නමම පාවිච්චි කරලා තියෙනවා.)
+178|Strings හරි integers හරි දාන්න පුළුවන් එකකුත් හදන්න පුළුවන්:
+179|Type parameters එකක් හරි ගොඩක් හරි
+180|`class Stack<T>`: එක type parameter එකයි. `T` කියන්නේ තාම දන්නේ නැති type එකක්.
+181|`class ClassName<T1, T2, ...>`: type parameters ගොඩක්. එකින් එක වෙනස් type එකක් වෙනුවෙන්.
+182|Example: `class Pair<K, V>`. `Pair<Integer, String> p = new Pair<>();` එකෙන් `Integer` key එකකුයි `String` value එකකුයි එකට store කරනවා, උදාහරණයක් විදිහට key = `101`, value = `"John"`.
+183|<span class="tok"><b>Pair</b><small>generic class එක</small></span> <span class="tok hl"><b>&lt;Integer, String&gt;</b><small>K වලටයි V වලටයි ඇත්ත types</small></span> <span class="tok"><b>&lt;&gt;</b><small>Java එක වම් පැත්තෙන් types හොයාගන්නවා (අලුතෙන් දාපු විස්තරයක්)</small></span>
+184|ඔයාට දකින්න ලැබෙන අකුරු
+185|`E`: Element (Collections Framework එකේ ගොඩක් පාවිච්චි වෙනවා)
+190|`S`, `U`, `V` වගේ ඒවා: 2nd, 3rd, 4th types
+192|`class Stack<T>` වල `T` වගේ placeholder එකක්.
+194|ඇත්ත types දාපු generic type එකක්, `Stack<String>` වගේ.
+195|නිතර එන අකුරු: Element, Type, Key, Value.
+197|Placeholders කීපයක් තියෙන class එකක්, `Pair<K, V>` වගේ.
+198q|`class Stack<T>` වල `T` කියන්නේ මොකක්ද?
+199q|`T` කියන fixed type එකක්
+200q|Object එක හදද්දි තෝරන, කලින් දන්නේ නැති type එකක්
+201q|Items ගාන
+202q|Method එකක නමක්
+203q|`T` කියන්නේ placeholder එකක්. ඇත්ත type එක ඔයා තෝරනවා, `Stack<String>` වගේ.
+204q|Generic class එකක key එකට පාවිච්චි කරන අකුර මොකක්ද?
+205q|`K` කියන්නේ Key. `V` කියන්නේ Value, `E` කියන්නේ Element.
+206q|`Pair<Integer, String> p = new Pair<>();` එකෙන් හැදෙන්නේ මොකක්ද?
+207q|`Integer` එකකුයි `String` එකකුයි එකට තියාගන්න pair එකක්
+208q|`Integer` values දෙකක pair එකක්
+209q|ඕනම types දෙකක් තියාගන්න pair එකක්
+210q|Error එකක්, types දෙකක් දාන්න බැරි නිසා
+211q|Class එකකට type parameters කීපයක් තියෙන්න පුළුවන්. මෙතන `K` කියන්නේ `Integer`, `V` කියන්නේ `String`.
+212q|`new T[size]` ලියන්න බැරි නම්, `Stack<T>` ඇතුළේ array එක හදන්නේ කොහොමද?
+213q|කොහොමත් `new T[size]` කියලම
+214q|Array එකක් පාවිච්චි කරන්නේ නෑ
+215q|Slides වල පෙන්නන විදිහ: `Object` array එකක් හදලා ඒක `T[]` වලට cast කරනවා.
+216|මේ lab එකෙන් practise කරන්නේ <a href="04-why-generics.html">L4</a> එකයි <a href="05-generic-classes.html">L5</a> එකයි.
+217|පහළ code එකේ raw `ArrayList` එකකුයි casts උයි තියෙනවා. ඔයා ඒක generic කරන්න ඕන, එතකොට compiler එක types check කරනවා, casts ඕන වෙන්නේ නෑ. ඊට පස්සේ පොඩි generic class එකකුත් ලියනවා.
+218|List code එක cast එකක් නැතුව compile වෙලා `Nimal` print වෙනවා. Task 3 වලදී runtime crash එකක් වෙනුවට compile-time error එකක් එනවා. `Box<Integer>` example එක casting නැතුව වැඩ කරනවා.
+219q|List එක `String` list එකක් විදිහට declare වෙන්න වෙනස් කරන්න.
+220q|`names.get(0)` එකේ cast එක අයින් කරන්න.
+221q|`names.add(42);` කියන line එක දාලා compiler එක කියන දේ බලන්න.
+222q|ඒ line එක ආයෙ අයින් කරන්න. ඊට පස්සේ `T obj` කියන එක field එකයි, `Box(T obj)` constructor එකයි, `T get()` method එකයි තියෙන generic class `Box<T>` එකක් ලියන්න.
+223q|`10` තියෙන `Box<Integer>` එකක් හදලා, ඒක `Integer` එකකට අරගන්න.
+224q|වම් පැත්තේ angle brackets ඇතුළේ type එක දාන්න: `ArrayList<String>`. දකුණු පැත්තේ `<>` පාවිච්චි කරන්න.
+225q|`Box` එකේ ඇත්ත type එක තියෙන හැම තැනම `T` දාලා, `class Box<T>` කියලා ලියන්න.
+226q|`ArrayList<String>` දැම්මම හැම item එකක්ම `String` එකක් කියලා compiler එක දන්නවා. ඒ නිසා cast එකක් ඕන නෑ, `names.add(42)` එක program එක run වෙන්න කලින්ම reject වෙනවා. `Box<T>` එක හදද්දි ඔයා තෝරන ඕනම type එකකට වැඩ කරනවා. (අලුතෙන් දාපු example එකක්: `Box` එක slides වල `Box<T>` class pattern එක අනුව හදපු එකක්.)
+227|Generics වලට rules තියෙනවා. ඒවා කැඩුවොත් code එක compile වෙන්නේ නෑ. මේ page එකේ තියෙන්නේ මුල් rules තුන.
+228|Rule 1: primitive types දාන්න බෑ
+229|Generic type parameters, reference types වෙන්නම ඕන. `int`, `double`, `char` වෙනුවට `Integer`, `Double`, `Character` වගේ wrapper classes පාවිච්චි කරන්න.
+230|Rule 2: new T() බෑ
+231|`T` වල ඇත්ත type එක runtime එකේදී දන්නේ නෑ, ඒ නිසා Java එකට `new T()` හදන්න බෑ. ඒ වෙනුවට object එක එළියෙන් ගන්න.
+232|Rule 3: static T fields බෑ
+233|Static members අයිති class එකට, `Box<String>`, `Box<Integer>` වගේ වෙනම generic type එකකට නෙවෙයි. ඒ නිසා static field එකකට `T` type එක දාන්න බෑ.
+235|වැරදියි
+236|හරි
+239|object එක එළියෙන් pass කරන්න
+242|Primitive එකකට තියෙන class එකක්, `int` වලට `Integer` වගේ.
+244|Class, interface නැත්නම් array type එකක්. Generics වලට ඕන මේවා.
+246|එක object එකකට නෙවෙයි, class එකට අයිති member එකක්.
+247q|හරි declaration එක මොකක්ද?
+248q|Generic type parameters, reference types වෙන්නම ඕන. ඒ නිසා `Integer` wrapper එක පාවිච්චි කරන්න.
+249q|Java එකට `T obj = new T();` run කරන්න බැරි ඇයි?
+250q|`T` කියන්නේ reserved word එකක්
+251q|Objects වලට `obj` කියලා නම දාන්න බෑ
+252q|`T` පාවිච්චි කරන්න පුළුවන් static fields වලට විතරයි
+253q|`T` වල ඇත්ත type එක runtime එකේදී දන්නේ නෑ
+254q|Runtime එකේදී `T` ඇත්තටම මොකක්ද කියලා Java දන්නේ නෑ, ඒ නිසා එකක් හදන්න බෑ.
+255q|`Box<T>` එකේ `static T value;` දාන්න බැරි ඇයි?
+256q|Static members අයිති class එකට, `Box<String>` එකට හරි `Box<Integer>` එකට හරි නෙවෙයි
+257q|`static` fields, `int` වෙන්නම ඕන
+258q|`T` field එකක් වෙන්න බෑ
+259q|ඒක දාන්න පුළුවන්
+260q|Static field එකක් මුළු class එකටම පොදුයි, ඒ නිසා ඒක තෝරපු එක type එකක් මත රඳා පවතින්න බෑ.
+261q|`double` වලට හරි wrapper class එක මොකක්ද?
+262q|Slides වල කියන්නේ `double` වෙනුවට `Double` wrapper එක පාවිච්චි කරන්න කියලා.
+263|Runtime එකේදී generic type information මැකිලා යනවා. ඒකට type erasure කියනවා. Java දන්නේ ඒක `List` එකක් කියලා විතරයි, `List<String>` එකක් කියලා නෙවෙයි. තව rules හතරක් එන්නේ මේ නිසා.
+264|<span class="tok"><b>List&lt;String&gt;</b><small>ඔයාගේ code එකේ</small></span> <span class="tok hl"><b>→</b><small>runtime එකේදී type erasure</small></span> <span class="tok"><b>List</b><small>Java දකින දේ</small></span>
+265|Runtime එකේදී Java එකට `List<String>` එකයි `List<Integer>` එකයි වෙන් කරලා අඳුරගන්න බෑ.
+266|Rule 4: parameterized type එකක් එක්ක casts, instanceof බෑ
+267|Class එක විතරක් check කරන්න ඕන නම් `?` wildcard එක පාවිච්චි කරන්න.
+268|Rule 5: parameterized types වල arrays බෑ
+269|Arrays, runtime එකේදීත් type information තියාගන්නවා. Generics එහෙම නෑ. දෙක mix කරන එක safe නෑ.
+270|Rule 6: generic exceptions බෑ
+271|Java එකේ generic exception classes හදන්න බෑ. මොකද exception handling වෙන්නේ type erasure එකට පස්සේ, runtime එකේදී.
+272|Rule 7: erase වුණාම එකම type එක වෙන overloads බෑ
+273|Erasure එකට පස්සේ `display(List<String>)` එකයි `display(List<Integer>)` එකයි දෙකම `display(List)` වෙනවා. ඒක duplicate method error එකක්.
+274|(Slide එකේ text එකේ කියන්නේ methods දෙකම `print(List list)` වෙනවා කියලා. Code එකේ නම `display`, ඒ නිසා මේ page එකෙත් `display` පාවිච්චි කරනවා. මේක slide එකේ typo එකක් වෙන්න ඇති.)
+276|Runtime එකේදී generic type විස්තර අයින් වෙනවා. Java දකින්නේ `List` විතරයි.
+278|"ඕනම type එකක්" කියන ලකුණ, `ArrayList<?>` වල වගේ.
+280|එකම නම තියෙන, ඒත් parameters වෙනස් methods දෙකක්.
+281q|Type erasure කියන්නේ මොකක්ද?
+282q|Compiler එක ඔයාගේ code එක delete කරනවා
+283q|Runtime එකේදී generic type information අයින් වෙනවා
+284q|Generics, primitive types බවට පත් වෙනවා
+285q|Comments වලින් type names මැකෙනවා
+286q|Runtime එකේදී Java දන්නේ මේක `List` එකක් කියලා විතරයි, `List<String>` එකක් කියලා නෙවෙයි.
+287q|දාන්න පුළුවන් `instanceof` check එක මොකක්ද?
+288q|මේ එකක්වත් නෙවෙයි
+289q|ඇත්ත type එක මැකිලා යන නිසා, wildcard එක තියෙන විදිහ විතරයි දාන්න පුළුවන්.
+290q|`class MyException<T> extends Exception` කියලා ලියන්න බැරි ඇයි?
+291q|`Exception` කියන්නේ final class එකක්
+292q|Exceptions වලට නම් දාන්න බෑ
+293q|`T`, `int` එකක් වෙන්නම ඕන
+294q|Exception handling වෙන්නේ type erasure එකට පස්සේ, runtime එකේදී
+295q|Exceptions handle කරද්දි type එක මැකිලා ඉවරයි, ඒ නිසා generic exception classes හදන්න බෑ.
+296q|`display(List<String>)` එකයි `display(List<Integer>)` එකයි clash වෙන්නේ ඇයි?
+297q|නම් දෙක වෙනස්
+298q|දෙකම erase වෙලා `display(List)` වෙනවා
+299q|`List` එකක් parameter එකක් වෙන්න බෑ
+300q|Return වෙන types වෙනස්
+301q|Erasure එකට පස්සේ methods දෙකම එකම වගේ පේනවා, ඒ නිසා Java එක duplicate method එකක් කියලා error එකක් දෙනවා.
+302|මේ lab එකෙන් practise කරන්නේ <a href="07-generic-limits-types-and-fields.html">L7</a> එකයි <a href="08-generic-limits-type-erasure.html">L8</a> එකයි.
+303|පහළ class එකේ generics වල rules කඩන lines පහක් තියෙනවා. එකින් එක හොයාගෙන, කැඩෙන rule එක මොකක්ද කියලා, හදපු එකක් ලියන්න.
+304|හදපු ඒවා පහක්, එකින් එක rule එකකට අදාළව: A `T` type එකේ static field එකක්, B `new T()`, C primitive type argument එකක්, D parameterized type එකක් එක්ක `instanceof`, E erase වුණාම එකම type එක වෙන overload එකක්.
+305q|A ඉඳන් E වෙනකන් හැම line එකකින්ම කැඩෙන rule එක ලියන්න.
+306q|හැම line එකකම හදපු version එක ලියන්න.
+307q|හදපු මුළු program එකම ලියන්න.
+308q|C line එකයි A line එකයි හදන්න එක වචනයක් ගානේ වෙනස් කළාම ඇති.
+309q|E වලට, එක parameter එකක type එක වෙනස් කරන්න හරි තව parameter එකක් දාන්න හරි පුළුවන්.
+310q|Static field එකකට `T` පාවිච්චි කරන්න බෑ. Runtime එකේදී `T` මොකක්ද කියලා දන්නේ නැති නිසා `new T()` කරන්න බෑ. Generic arguments, reference types වෙන්නම ඕන. Type erasure නිසා `instanceof` එකට wildcard එක ඕන. Erase වුණාම එකම signature එක වෙන methods clash වෙනවා, ඒ නිසා එක parameter එකක type එක වෙනස් කළා.
+311|`Set` එකක store වෙන්නේ unique elements. Java වල නිතර පාවිච්චි වෙන set classes තුනක් තියෙනවා. තුනම duplicates අයින් කරනවා, ඒත් order එකයි speed එකයි වෙනස්.
+312|Set classes තුන
+318|Order එකක් නෑ
+319|Sort වෙලා
+322|වේගවත්
+323|ටිකක් හෙමින්
+324|මධ්‍යම
+325|Demos තුනේම පාවිච්චි කරන්නේ එකම data array එක: `int[] data = {11, 123, 3, 14, 23, 3, 412, 3, 2};`
+326|Slide එකේ output එක: `[2, 3, 23, 11, 412, 123, 14]`. Order එක කලින් කියන්න බෑ. හැම පාරම වෙනස් වෙන්න පුළුවන්, JVM එකෙන් එකටත් වෙනස් වෙන්න පුළුවන්.
+327|Set class එක විතරක් වෙනස් කරන්න: `Set<Integer> set = new LinkedHashSet<>();`
+328|Output: `[11, 123, 3, 14, 23, 412, 2]`. Duplicates අයින් වෙලා, ඒත් මුලින්ම දාපු order එක එහෙමම තියෙනවා.
+329|`Set<Integer> set = new TreeSet<>();` පාවිච්චි කරන්න.
+330|Output: `[2, 3, 11, 14, 23, 123, 412]`. Elements ඉබේම sort වෙලා.
+331|HashSet · order එක කියන්න බෑ
+332|LinkedHashSet · insertion order එක
+333|TreeSet · sort වෙලා
+334|Duplicates නැති, order එකක් සහතික නැති, වේගවත් set එකක්.
+335|Duplicates නැති, insertion order එක මතක තියාගන්න set එකක්.
+336|Duplicates නැති, elements sort කරලා තියාගන්න set එකක්.
+338|එක පාරක් විතරක් තියෙන.
+339q|Elements ඉබේම sort කරලා තියාගන්නේ මොන set එකද?
+340q|`TreeSet` එකේ elements තියෙන්නේ sorted order එකට.
+341q|`LinkedHashSet` එකකට ඔයා `3` තුන් පාරක් add කරනවා. `3` කී පාරක් තියෙනවද?
+342q|එක පාරයි
+343q|දෙපාරක්
+344q|තුන් පාරක්
+345q|`Set` එකක duplicates නෑ. ගණන් ගන්නේ පළවෙනි පාර දාපු එක විතරයි.
+346q|මේ තුනෙන් වේගවත්ම set එක මොකක්ද?
+347q|ඔක්කොම සමානයි
+348q|Slides වල කියන්නේ `HashSet` වේගවත්, `LinkedHashSet` මධ්‍යම, `TreeSet` ටිකක් හෙමින් කියලා.
+349q|`HashSet` එකක print වෙන order එක ගැන මොකක්ද කියන්න පුළුවන්?
+350q|හැමතිස්සෙම sort වෙලා
+351q|හැමතිස්සෙම insertion order එකට
+352q|Insertion order එකේ අනිත් පැත්තට
+353q|කලින් කියන්න බෑ, JVM එකෙන් එකට වෙනස් වෙන්නත් පුළුවන්
+354q|`HashSet` එකේ order එකක් සහතික නෑ, ඒ නිසා ඒක විශ්වාස කරලා code ලියන්න එපා.
+355|මේ lab එකෙන් practise කරන්නේ <a href="10-sets.html">L10</a> එක.
+356|Slides 28, 29 වල `LinkedHashSet` එකක් පුරවගෙන යද්දි, හැම add එකකටම පස්සේ size එක print කරනවා. ඔයා ඒකම අලුත් data array එකකට අතින් කරලා, ඊට පස්සේ `LinkedHashSet` එකක් `TreeSet` එකක් එක්ක compare කරනවා.
+357|(අලුතෙන් දාපු example එකක්: "Set Example" slide එකේ pattern එකම අලුත් numbers එක්ක)
+358|Size එක `1, 2, 2, 3, 3, 4` විදිහට වැඩි වෙනවා. `LinkedHashSet` එක මුලින්ම දැකපු order එක තියාගන්නවා. `TreeSet` එක sort වෙලා.
+359q|`Inserted` වලින් පටන් ගන්න output lines හය ලියන්න.
+360q|`LinkedHashSet` එකේ අන්තිම line එක ලියන්න.
+361q|`TreeSet` එකේ අන්තිම line එක ලියන්න.
+362q|සමහර lines වල size එක වෙනස් නොවුණේ ඇයි කියලා එක වාක්‍යයකින් කියන්න.
+363q|Set එකේ දැනටමත් තියෙන value එකක් add කළාට මොකුත් වෙන්නේ නෑ.
+364q|`LinkedHashSet` එක print වෙන්නේ මුලින්ම දාපු order එකට. `TreeSet` එක print වෙන්නේ පොඩි එකේ ඉඳන් ලොකු එකට.
+365q|`7` යි `3` යි දෙවෙනි පාරට add කරද්දි size එක වෙනස් වුණේ නෑ, මොකද set එකක් duplicates ගණන් ගන්නේ නෑ. `LinkedHashSet` එක values මුලින්ම ආපු order එක තියාගන්නවා. `TreeSet` එක ඒවා sort කරනවා.
+366|`List` එකකට order එකක් තියෙනවා, duplicates දාන්නත් පුළුවන්. Index එකෙන් elements ගන්න පුළුවන් නිසා, ඒක ලොකු වෙන්න පුළුවන් array එකක් වගේ වැඩ කරනවා. ඊළඟට එන traversal pages වල `ArrayList` එකක් පාවිච්චි කරනවා, ඒ නිසා මුලින්ම මේක ඉගෙනගන්න.
+367|ArrayList සහ LinkedList
+368|(Compare කරන්න ලේසි වෙන්න, slide එකේ lines දෙකටම එකම variable නම දාලා තියෙනවා.)
+371|හොඳම දේ
+372|Random access වේගවත්
+373|Insertion, deletion වේගවත්
+374|හදලා තියෙන්නේ
+375|Array එකකින්
+376|Linked nodes වලින්
+377|ප්‍රධාන operations
+379|මොකටද
+382|Index එකකින් access කරන එක
+384|Element එකක position එක හොයාගන්න එක
+386|Elements එකින් එක බලාගෙන යන එක
+388|List එකක කොටසක් එක්ක වැඩ කරන එක
+390|Arrays වල වගේ index එකෙන් access කරන්න:
+392|තව තියෙනවා: `ListIterator` කියලා special iterator එකක්, `subList(int fromIndex, int toIndex)` එකෙන් sublist එකක් ගන්න එක.
+393|(Slide එකේ `Public`, `object`, `Object x` කියලා capitals පටලවලා ලියලා තියෙනවා. මෙතන ඒවා හදලා තියෙන්නේ.)
+395|`sort`: merge sort එකෙන් list එකක් sort කරනවා. ඒක වේගවත්, stable (සමාන elements වල order එක මාරු වෙන්නේ නෑ).
+396|`shuffle`: elements අහඹු විදිහට කලවම් කරනවා.
+397|`reverse`: order එක අනිත් පැත්ත හරවනවා.
+398|`rotate`: elements ඔක්කොම දීපු දුරකින් rotate කරනවා.
+399|`swap`: positions දෙකක තියෙන elements මාරු කරනවා.
+400|`replaceAll`: එක value එකක් තියෙන හැම තැනටම වෙන value එකක් දානවා.
+401|`fill`: හැම element එකක් උඩින්ම එක value එකක් ලියනවා.
+402|`copy`: source list එක destination list එකට copy කරනවා.
+403|`binarySearch`: order වෙලා තියෙන list එකක binary search එකෙන් හොයනවා.
+404|`indexOfSubList`: තව list එකකට සමාන පළවෙනි sublist එකේ index එක.
+405|`lastIndexOfSubList`: තව list එකකට සමාන අන්තිම sublist එකේ index එක.
+406|Array එකක් උඩ හදපු list එකක්. Random access වේගවත්.
+407|Linked nodes උඩ හදපු list එකක්. Insertion, deletion වේගවත්.
+409|සමාන elements වල order එක මාරු නොකරන sort එකක්.
+410|එක index එකක ඉඳන් තව එකකට, list එකේ කොටසක් විතරක් බලන view එකක්.
+411q|Index එකෙන් වේගයෙන් random access කරන්න හොඳ list එක මොකක්ද?
+412q|`ArrayList` එක array එකක් පාවිච්චි කරනවා, ඒ නිසා index එකෙන් access කරන එක වේගවත්.
+413q|`indexOf(x)` එකෙන් කරන්නේ මොකක්ද?
+414q|`x` අයින් කරනවා
+415q|`x` තියෙන position එක හොයනවා
+416q|Items ගණන් කරනවා
+417q|List එක sort කරනවා
+418q|`indexOf` කියන්නේ element එකක position එක දෙන search method එකක්.
+419q|Stable sort එකක් කියන්නේ මොකක්ද?
+420q|කවදාවත් fail නොවෙන sort එකක්
+421q|Numbers වලට විතරක් වැඩ කරන sort එකක්
+422q|සමාන elements වල order එක මාරු නොකරන sort එකක්
+423q|Duplicates අයින් කරන sort එකක්
+424q|Stable කියන්නේ සමාන elements තිබුණු order එකටම තියෙනවා කියන එක.
+425q|හැම element එකක් උඩින්ම එක value එකක් ලියන list algorithm එක මොකක්ද?
+426q|`fill` එකෙන් list එකේ හැම element එකක් උඩින්ම දීපු value එක ලියනවා.
+427|Collection එකක් traverse කරන්න ක්‍රම තුනක් තියෙනවා: iterators, for-each construct එක, aggregate operations. මේ page එකේ තියෙන්නේ iterators.
+428|ක්‍රම තුන
+432|Examples ඔක්කොම මේ list එක පාවිච්චි කරනවා:
+433|Iterator එකක් කරන දේ
+434|`Iterator` එකක් කියන්නේ collection එකක් දිගේ එක පාරකට එක element එක ගානේ යන object එකක්.
+435|තව element එකක් තියෙනවද?
+436|ඊළඟ element එක return කරනවා.
+437|දැන් ඉන්න element එක අයින් කරනවා.
+438|ඔව්: `next()`
+439|element එක පාවිච්චි කරනවා
+440|ආපහු `hasNext()?` එකට
+441|උත්තරේ නෑ නම්, නවතිනවා.
+442|Print කරන එකයි remove කරන එකයි
+443|Output: `Apple`, `Orange`, `Mango`, `Banana`, එකින් එක වෙන වෙනම lines වල.
+444|දිගටම යන ගමන් item එකක් remove කරන්න:
+445|Output: `[Apple, Mango, Banana]`. (මේක මුල් list එකට අලුතෙන් ගත්ත iterator එකක්.)
+447|Collection එකක elements එකින් එක බලාගෙන යන එක.
+449|Collection එකක් දිගේ එක element එක ගානේ යන object එකක්.
+450|තව element එකක් තියෙනවද කියලා අහනවා.
+451|ඊළඟ element එක return කරලා ඉස්සරහට යනවා.
+452q|තව element එකක් තියෙනවද කියලා බලන method එක මොකක්ද?
+453q|`hasNext()` එකෙන් "තව element එකක් තියෙනවද?" කියන එකට උත්තර දෙනවා.
+454q|`fruits` එකෙන් `Iterator` එකක් ගන්නේ කොහොමද?
+455q|Collection එකේ `iterator()` method එකෙන් ඒකට `Iterator` එකක් return කරනවා.
+456q|`"Orange"` remove කරන loop එකට පස්සේ, `System.out.println(fruits)` එකෙන් පෙන්නන්නේ මොකක්ද?
+457q|`it.remove()` එකෙන් `Orange` අයින් වුණා, අනිත් fruits තුන ඉතුරුයි.
+458q|Iterator එකක `remove()` එකෙන් අයින් වෙන්නේ මොකක්ද?
+459q|පළවෙනි element එක
+460q|අන්තිම element එක
+461q|Elements ඔක්කොම
+462q|දැන් ඉන්න element එක
+463q|Table එකේ කියන්නේ `remove()` එකෙන් current element එක අයින් වෙනවා කියලා. ඒ කියන්නේ `next()` එකෙන් අන්තිමට return කරපු එක.
+464|හැම element එකක්ම බලන්න තියෙන කෙටිම ක්‍රමය for-each loop එක. ඒත් ඔයා දැනගන්නම ඕන සීමාවක් ඒකේ තියෙනවා.
+465|Syntax එක
+466|Example එකක්:
+467|සීමාව
+468|for-each එකෙන් යන ගමන් elements safe විදිහට remove කරන්න බෑ.
+469|මේකෙන් `ConcurrentModificationException` එකක් throw වෙනවා. යන ගමන් remove කරන්න ඕන නම්, <a href="13-iterator.html">කලින් page එකේ</a> තියෙන iterator එකේ `remove()` පාවිච්චි කරන්න.
+470|ඕන දේ
+471|පාවිච්චි කරන්න
+472|හැම element එකක්ම නිකන් කියවන්න
+474|යන ගමන් remove කරන්න
+475|`Iterator` එක, `it.remove()` එක්ක
+477|හැම element එකක්ම බලන loop එකක්: `for (Type v : collection)`.
+478|for-each එකෙන් යද්දි collection එක වෙනස් කළාම එන error එක.
+479q|හරි for-each syntax එක මොකක්ද?
+480q|for-each එකේ ලියන්නේ `Type variable : collection` විදිහට.
+481q|`fruits` උඩ යන for-each එකක් ඇතුළේ `fruits.remove(fruit)` call කළොත් මොකද වෙන්නේ?
+482q|`ConcurrentModificationException` එකක් throw වෙනවා
+483q|Error එකක් නැතුව loop එක ඒ fruit එක මඟ අරිනවා
+484q|Fruit එක safe විදිහට remove වෙනවා
+485q|Program එක ඉබේම හැදෙනවා
+486q|Loop එක යද්දි collection එකේ වෙන වෙනස්කම් for-each එකට safe විදිහට handle කරන්න බෑ.
+487q|List එකක් දිගේ යන ගමන් items remove කරන්න ඕන කොහොමද?
+488q|ලොකු list එකක් පාවිච්චි කරලා
+489q|`Iterator` එකක් අරගෙන `it.remove()` call කරලා
+490q|`size()` පාවිච්චි කරලා
+491q|කරන්න බෑ
+492q|Iterator එකේ `remove()` එකෙන් current element එක safe විදිහට අයින් වෙනවා.
+493q|for-each එකක් හොඳ මොන වෙලාවටද?
+494q|හැම element එකක්ම බලන්න විතරක් ඕන වෙලාවට
+495q|Elements delete කරන්නම ඕන වෙලාවට
+496q|Sort කරන්න ඕන වෙලාවට
+497q|Collection එකක් නැති වෙලාවට
+498q|for-each එක simple, හැම element එකක්ම කියවන්න හොඳටම ඇති.
+499|Aggregate operations වලින් ඔයා loop එකක් ලියන්නේ නැතුව මුළු collection එකටම වැඩේ කරනවා. ඔයා Java එකට කියන්නේ ඕන දේ මොකක්ද කියලා විතරයි, loop කරන හැටි නෙවෙයි. වැඩේ pipeline එකක් වගේ steps දිගේ යනවා.
+500|Pipeline අදහස
+501|Example data එක fruits list එකක්: `Apple`, `Orange`, `Mango`, `Banana`.
+503|`stream()` පටන් ගන්නවා
+504|`filter` තියාගන්නවා
+505|`map` වෙනස් කරනවා
+506|`forEach` පාවිච්චි කරනවා
+507|forEach: හැම element එකක්ම බලන්න
+508|`stream()` එකෙන් collection එකෙන් stream එකක් හදනවා. `forEach` එකෙන් හැම element එකකටම මොකක් හරි කරනවා.
+509|`System.out::println` කියන්නේ "හැම element එකක්ම print කරන්න" කියන එක (අලුතෙන් දාපු විස්තරයක්). Slides වලට මේ imports ඕන: `import java.util.*;` සහ `import java.util.stream.Collectors;`.
+510|filter: ගැළපෙන elements තෝරන්න
+511|`filter` එකෙන් rule එකකට ගැළපෙන elements විතරක් තියාගන්නවා. මෙතන `M` වලින් පටන් ගන්න fruits:
+512|ඒක හැම fruit එකක්ම check කරනවා. Fruit එක `M` වලින් පටන් ගන්නවා නම් තියාගන්නවා. නැත්නම් මඟ අරිනවා. Output (අලුතෙන් දාපු example එකක්, list එකෙන් හොයාගත්තේ): `Mango`.
+513|`fruit -> fruit.startsWith("M")` කියන්නේ කෙටි rule එකක්: "හැම `fruit` එකකටම `fruit.startsWith("M")` test කරන්න" (අලුතෙන් දාපු විස්තරයක්).
+514|map: elements වෙනස් කරන්න
+515|`map` එකෙන් හැම element එකක්ම වෙනස් කරනවා.
+516|ඒක හැම fruit එකක්ම uppercase කරනවා. Output (අලුතෙන් දාපු example එකක්): `APPLE`, `ORANGE`, `MANGO`, `BANANA`.
+518|Loop එකක් ලියන්නේ නැතුව මුළු collection එකටම කරන operation එකක්.
+519|Collection එකකින් stream එකක් හදනවා.
+520|හැම element එකකටම action එකක් කරනවා.
+521|ගැළපෙන elements විතරක් තියාගන්නවා.
+522|හැම element එකක්ම වෙනස් කරනවා.
+523q|`fruits` collection එකෙන් stream එකක් පටන් ගන්න call එක මොකක්ද?
+524q|`stream()` එකෙන් collection එකෙන් stream එකක් හදනවා.
+525q|`.filter(fruit -> fruit.startsWith("M"))` එකෙන් තියාගන්නේ මොනවද?
+526q|`M` වලින් ඉවර වෙන fruits
+527q|Fruits ඔක්කොම
+528q|`M` වලින් පටන් ගන්න fruits
+529q|`M` නැති fruits
+530q|`M` වලින් පටන් ගන්න fruits තියාගන්නවා. අනිත් ඒවා මඟ අරිනවා.
+531q|`.map(String::toUpperCase)` එකෙන් කරන්නේ මොකක්ද?
+532q|Uppercase fruits අයින් කරනවා
+533q|Fruits ගණන් කරනවා
+534q|Fruits sort කරනවා
+535q|හැම fruit එකක්ම uppercase කරනවා
+536q|`map` එකෙන් හැම element එකක්ම වෙනස් කරනවා. මෙතන හැම string එකක්ම uppercase කරනවා.
+537q|Aggregate operations නිසා ඔයාට කරන්න ඕන නැති වෙන්නේ මොකක්ද?
+538q|Loops ලියන එක
+539q|Collections පාවිච්චි කරන එක
+540q|Packages import කරන එක
+541q|Strings පාවිච්චි කරන එක
+542q|ඔයා Java එකට ඕන දේ කියනවා, looping එක Java එක කරනවා.
+543|Pipeline එකේ අන්තිම steps දෙකෙන් results order කරලා collection එකකට දානවා.
+544|sorted: elements sort කරන්න
+545|`sorted()` එකෙන් elements alphabetical order එකට sort කරනවා. Output (අලුතෙන් දාපු example එකක්): `Apple`, `Banana`, `Mango`, `Orange`.
+546|collect: result එක store කරන්න
+547|`collect` එකෙන් pipeline එකේ result එක අලුත් collection එකක store කරනවා.
+548|මේකෙන් filter වුණු results අලුත් list එකක store කරනවා. ඒකට `import java.util.stream.Collectors;` ඕන. Output (අලුතෙන් දාපු example එකක්): `[Orange, Banana]`.
+549|මුළු pipeline එකම
+551|Step by step (අලුතෙන් දාපු විස්තරයක්): `filter` එකෙන් `8, 2, 14, 10` කියන even numbers තියාගන්නවා. `map` එකෙන් ඒවා දෙගුණ කරලා `16, 4, 28, 20` කරනවා. `sorted` එකෙන් `4, 16, 20, 28` විදිහට order කරනවා. `collect` එකෙන් list එකක store කරනවා.
+556|Stream එකේ elements natural order එකට sort කරනවා.
+557|Stream එකේ result එක collection එකක store කරනවා.
+558|Results ටික අලුත් `List` එකකට එකතු කරනවා.
+560|Steps දාමයක්: filter, map, sorted, collect.
+561q|`.collect(Collectors.toList())` එකෙන් කරන්නේ මොකක්ද?
+562q|Result එක අලුත් list එකක store කරනවා
+563q|හැම element එකක්ම print කරනවා
+564q|List එක delete කරනවා
+565q|Elements sort කරනවා
+566q|`toList()` එක්ක `collect` එකෙන් stream එක අලුත් `List` එකකට එකතු කරනවා.
+567q|Numbers pipeline එකේ `.filter(num -> num % 2 == 0)` එකෙන් තියාගන්නේ මොනවද?
+569q|2 ට වඩා ලොකු numbers
+570q|Numbers ඔක්කොම
+572q|Even numbers වලට `num % 2 == 0` එක true වෙනවා.
+573q|මුළු numbers pipeline එකෙන් print වෙන්නේ මොකක්ද?
+574q|Even numbers දෙගුණ කරලා sort කළාම `[4, 16, 20, 28]` එනවා.
+575q|Pipeline එකේ `collect()` එකට කලින් `sorted()` දාන්නේ ඇයි?
+576q|`collect` එකට වැරදිලාවත් මුලින්ම run වෙන්න බෑ
+577q|Store කරද්දි results order එකට තියෙන්න
+578q|List එක හදන්නේ `sorted` එකෙන් නිසා
+579q|වෙනසක් වෙන්නේ නෑ
+580q|Steps run වෙන්නේ ඔයා ලියන order එකට. මුලින්ම sort කළාම, collect කරන list එක දැනටමත් order වෙලා.
+581|මේ lab එකෙන් practise කරන්නේ <a href="15-stream-basics.html">L15</a> එකයි <a href="16-sort-and-collect.html">L16</a> එකයි.
+582|ඔයා pipelines දෙකක් ලියනවා. එකක් fruits වලට, අනිත් එක numbers වලට. Run කරන්න කලින් output එක මොකක් වෙයිද කියලා හිතලා බලන්න.
+583|Task 1 එකෙන් `[BANANA, ORANGE]` print වෙනවා. Task 2 එකෙන් `[15, 21, 33]` print වෙනවා.
+584q|අකුරු 5 කට වඩා තියෙන fruits තියාගෙන, ඒවා uppercase කරලා, sort කරලා, `List<String>` එකකට collect කරන pipeline එකක් ලියන්න. ඒක print කරන්න.
+585q|Odd numbers තියාගෙන, එකින් එක 3 න් වැඩි කරලා, sort කරලා, `List<Integer>` එකකට collect කරන pipeline එකක් ලියන්න. ඒක print කරන්න.
+586q|Run කරන්න කලින් outputs දෙකම මොනවා වෙයිද කියලා හිතලා බලන්න.
+587q|`filter` ඇතුළේ `fruit.length() > 5` දාලා, ඊට පස්සේ `map` එකේ `String::toUpperCase` දාන්න.
+588q|`num % 2 != 0` නම් number එක odd.
+589q|`Orange` වලයි `Banana` වලයි අකුරු 6 ක් තියෙනවා, ඒ නිසා filter එකෙන් යනවා. `map` එකටයි `sorted` එකටයි පස්සේ ඒවා `BANANA`, `ORANGE` වෙනවා. Odd numbers තමයි `5, 11, 7`. තුන් ගුණ කළාම `15, 33, 21`, sort කළාම `15, 21, 33`. (අලුතෙන් දාපු example එකක්: data එකයි rules ටිකයි අලුත්, slide එකේ pattern එකෙන් හදපු ඒවා.)
+590|`Map` එකක store වෙන්නේ key-value pairs. Value එකක් හොයාගන්නේ ඒකේ key එකෙන්. Keys repeat වෙන්න බෑ, එක key එකකට උපරිම එක value එකයි.
+593|Key එකෙන් හොයනවා. Duplicate keys නෑ.
+594|Map classes තුන
+595|(Forms තුන පෙන්නන්න slide එකේ `map` කියන නමම පාවිච්චි කරලා තියෙනවා.)
+601|Order එකක් සහතික නෑ
+602|Insertion order එක තියාගන්නවා
+603|Sorted order (key එකෙන් ascending)
+604|Null key එකක් දාන්න පුළුවන්ද
+605|පුළුවන් (එක null key එකයි)
+606|Null key බෑ
+607|Null values දාන්න පුළුවන්ද
+608|පාවිච්චි කරන්නේ
+609|ඉක්මනට හොයන්න ඕන නම්
+610|Insertion order එක ඕන නම්
+611|Keys sort වෙලා ඕන නම්
+613|`V put(K key, V value)`: `map.put(key, value);` එකෙන් key-value pair එකක් add කරනවා. කලින් තිබුණු value එක return කරනවා, නැත්නම් `null`.
+614|`V get(Object key)`: `map.get(key);` එකෙන් key එකට අදාළ value එක හොයනවා.
+615|`boolean containsKey(Object key)`: මේ key එක map එකේ තියෙනවද?
+616|`boolean containsValue(Object value)`: මේ value එක map එකේ තියෙනවද?
+617|පොඩි example එකක් (අලුතෙන් දාපු එකක්):
+618|Key-value pairs වල collection එකක්.
+619|Value එකක් හොයාගන්න පාවිච්චි කරන unique label එක.
+620|Key එකක් යටතේ store කරපු data එක.
+621|Key-value pair එකක් add කරනවා.
+622|Key එකකට අදාළ value එක හොයනවා.
+623q|Keys ascending order එකට තියාගන්නේ මොන map එකද?
+624q|`TreeMap` එකේ entries තියෙන්නේ key එකේ ascending order එකට sort වෙලා.
+625q|`map.get(key)` එකෙන් කරන්නේ මොකක්ද?
+626q|Pair එකක් add කරනවා
+627q|Key එකට අදාළ value එක හොයනවා
+628q|Key එක අයින් කරනවා
+629q|Pairs ගණන් කරනවා
+630q|`get` එකෙන් දීපු key එකට අදාළ value එක හොයනවා.
+631q|Null key එකක් දාන්න බැරි මොන map එකටද?
+632q|තුනටම දාන්න පුළුවන්
+633q|Table එකේ කියන්නේ `TreeMap` එකට null key බෑ කියලා. අනිත් දෙකට එකක් දාන්න පුළුවන්.
+634q|Insertion order එක ඕන නම් ඔයා තෝරන map එක මොකක්ද?
+635q|`LinkedHashMap` එක insertion order එක තියාගන්නවා.
+636|දැන් ඔයා families තුනක් දන්නවා. මේ page එකේ ඒ තුන ළඟින් තියලා බලමු.
+637|Comparison table එක
+638|<span class="chip">ඔව්</span>
+639|නෑ (implementation එක අනුව වෙනස් වෙනවා)
+641|<span class="chip">Values: ඔව්</span>
+645|Table එක කියවන හැටි
+646|`List` එකක් order එක තියාගන්නවා, duplicates දාන්න දෙනවා, index එකෙන් access දෙනවා.
+647|`Set` එකකට duplicates දාන්න බෑ. Order එකක් තියෙනවද නැද්ද කියන එක class එක අනුව වෙනස් වෙනවා (`HashSet`, `LinkedHashSet` නැත්නම් `TreeSet`).
+648|`Map` එකක store වෙන්නේ key-value pairs. Keys repeat වෙන්න බෑ, values වලට පුළුවන්. Order එක class එක අනුව වෙනස් වෙනවා (`HashMap`, `LinkedHashMap` නැත්නම් `TreeMap`).
+649|Element එකක් ගන්න පාවිච්චි කරන position number එක. ඒක තියෙන්නේ `List` එකේ විතරයි.
+651|Unique key එකකුයි ඒකේ value එකයි තියෙන pair එකක්. ඒක තියෙන්නේ `Map` එකේ විතරයි.
+652q|Index එකෙන් access දෙන collection එක මොකක්ද?
+653q|මේ තුනෙන් index access තියෙන්නේ `List` එකට විතරයි.
+654q|`Map` එකක duplicates ගැන හරි කතාව මොකක්ද?
+655q|Duplicate keys දාන්න පුළුවන්
+656q|Duplicate keys දාන්න බෑ, ඒත් duplicate values දාන්න පුළුවන්
+657q|දෙකම දාන්න බෑ
+658q|දෙකම දාන්න පුළුවන්
+659q|Keys unique වෙන්නම ඕන, values repeat වෙන්න පුළුවන්.
+660q|`Set` ගැන හරි මොකක්ද?
+661q|ඒකට index එකක් තියෙනවා
+662q|ඒකේ store වෙන්නේ key-value pairs
+663q|ඒකට duplicate values දාන්න බෑ
+664q|`Set` එකකට duplicates දාන්න බෑ. Order එක implementation එක අනුව වෙනස් වෙනවා.
+665q|Key-value pairs store කරන collection එක මොකක්ද?
+666q|Key-value storage තියෙන්නේ `Map` එකේ විතරයි.
+667|මේ lab එකෙන් practise කරන්නේ <a href="10-sets.html">L10</a>, <a href="12-lists.html">L12</a>, <a href="18-maps.html">L18</a>, <a href="19-list-set-or-map.html">L19</a>.
+668|හැම scenario එකකටම මේ list එකෙන් එක class එකක් තෝරන්න: `ArrayList`, `LinkedList`, `HashSet`, `LinkedHashSet`, `TreeSet`, `HashMap`, `TreeMap`. ඒක තෝරපු හේතුවත් කියන්න.
+669q|A ඉඳන් F වෙනකන් හැම scenario එකකටම class එකක් තෝරන්න.
+670q|හැම තේරීමකටම කෙටි හේතුවක් ගානේ ලියන්න.
+671q|ඔයාගෙන්ම අහන්න: මට duplicates ඕනද, index එකක් ඕනද, key එකක් ඕනද, order එකක් ඕනද?
+672q|`Tree...` කියන්නේ sort වෙලා. `LinkedHash...` කියන්නේ insertion order එක. `Hash...` කියන්නේ වේගවත්ම එක.
+673q|හැම තේරීමක්ම chapter එකේ tables අනුව. List, Set, Map වලින් family එක තීරණය වෙනවා, ඊට පස්සේ order එකයි speed එකයි අනුව class එක තීරණය වෙනවා.
+676|මේ chapter එකෙන් Java Collections Framework (JCF) එක හඳුන්වලා දෙනවා: objects groups store කරලා manage කරන්න කලින්ම හදපු classes. Generics (type-safe containers සහ ඒවයේ සීමාවන්), Set, List, Map families, collection එකක් දිගේ යන ක්‍රම (iterators, for-each, streams), හරි collection එක තෝරගන්න හැටි මේකේ තියෙනවා. මේක ඉවර වුණාම ඔයාට හරි container එකේ data store කරන්න, safe විදිහට traverse කරන්න, stream pipeline එකකින් filter, transform, sort කරන්න පුළුවන්.
+677|Source එක slides 50 ක lecture deck එකක් (University of Jaffna එකේ Dr. (Mrs.) J. Jananie ගේ slides වලින් හදාගත්ත), ඒ නිසා මේ chapter එකේ pages 20 ක් තියෙනවා. හැම page එකකින්ම එක අදහසක් උගන්නනවා. Code ඔක්කොම Java.
