@@ -120,12 +120,20 @@ code, pre, .mono { font-family: var(--mono); }
 
 /* ---------- lesson layout ---------- */
 .lesson-grid { display: grid; grid-template-columns: 55fr 45fr; min-height: calc(100vh - 54px); }
-.reading { padding: 40px 48px 80px; }
+.reading { padding: 40px max(48px, calc((100% - 620px) / 2)) 80px; } /* keeps the 620px text column in the middle of its pane */
 .lesson-grid > * { min-width: 0; } /* wide code and maths scroll inside their box, not the page */
 .reading > * { max-width: 620px; }
 .practice { position: sticky; top: 54px; align-self: start; height: calc(100vh - 54px); overflow: auto; padding: 28px 32px;
   border-left: 1px solid var(--border); background-color: var(--panel);
   background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 18px 18px; }
+/* draggable divider between the lesson and practice panes (added by app.js, side-by-side layout only) */
+@media (min-width: 1101px) { .lesson-grid.split { grid-template-columns: clamp(360px, var(--split, 55%), calc(100% - 360px)) 0 minmax(0, 1fr); } }
+.splitter { position: relative; z-index: 5; width: 14px; margin-left: -7px; cursor: col-resize; touch-action: none; outline: none; }
+.splitter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 6px; width: 3px; background: transparent; transition: background .15s; }
+.splitter span { position: sticky; top: calc(50vh - 22px); display: block; width: 6px; height: 44px; margin: 40px auto; border-radius: 3px; background: var(--dim); transition: background .15s; }
+.splitter:hover::before, .splitter:focus-visible::before, .resizing .splitter::before,
+.splitter:hover span, .splitter:focus-visible span, .resizing .splitter span { background: var(--accent); }
+.resizing, .resizing * { cursor: col-resize !important; user-select: none; -webkit-user-select: none; }
 .meta { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .reading h1 { font-size: 34px; line-height: 1.2; margin: 10px 0 10px; font-weight: 700; }
 .reading h1 .num { color: var(--dim); margin-right: 6px; }
@@ -355,7 +363,8 @@ code:has(> .binom) { display: inline-block; vertical-align: middle; }
 @media (max-width: 1100px) {
   .lesson-grid { grid-template-columns: 1fr; }
   .practice { position: static; height: auto; border-left: 0; border-top: 1px solid var(--border); }
-  .reading { padding: 32px 24px; }
+  .reading { padding: 32px max(24px, calc((100% - 620px) / 2)); }
+  .splitter { display: none; }
 }
 @media (max-width: 700px) {
   .topbar { padding: 10px 14px; }

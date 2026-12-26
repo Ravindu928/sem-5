@@ -43,5 +43,7 @@ SI_ADD({
 "Your study dashboard": "ඔයාගේ study dashboard එක",
 "Short pages with quizzes and labs. Study one at a time and track your progress.": "Quizzes එක්ක labs තියෙන පොඩි pages. එකින් එක පාඩම් කරලා ඔයාගේ progress එක බලාගන්න.",
 "Modules": "Modules",
+"Drag to resize. Double-click to reset.": "පළල වෙනස් කරන්න අදින්න. මුල් විදිහට ගන්න double-click කරන්න.",
+"Resize the lesson and practice panes": "Lesson පැත්තෙයි practice පැත්තෙයි පළල වෙනස් කරන්න",
 "Chapters in this module. Pick one to see its pages.": "මේ module එකේ තියෙන chapters ටික. Pages බලන්න එකක් තෝරගන්න."
 });

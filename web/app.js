@@ -289,6 +289,38 @@
 
   /* ---------- quiz ---------- */
   var quizKeyHandler = null;
+  /* pane widths: drag the divider, use the arrow keys, or double-click to go back to the default */
+  function buildSplit() {
+    var grid = $(".lesson-grid"), side = $("#practice"); if (!grid || !side) return;
+    var DEF = 55, MIN = 360, now = DEF, bar = document.createElement("div");
+    bar.className = "splitter"; bar.tabIndex = 0; bar.innerHTML = "<span></span>"; bar.title = T("Drag to resize. Double-click to reset.");
+    bar.setAttribute("role", "separator"); bar.setAttribute("aria-orientation", "vertical"); bar.setAttribute("aria-label", T("Resize the lesson and practice panes"));
+    function set(p) {
+      var low = Math.min(50, MIN / grid.clientWidth * 100);
+      now = Math.max(low, Math.min(100 - low, p));
+      grid.style.setProperty("--split", now.toFixed(2) + "%");
+      bar.setAttribute("aria-valuemin", Math.round(low)); bar.setAttribute("aria-valuemax", Math.round(100 - low)); bar.setAttribute("aria-valuenow", Math.round(now));
+    }
+    function keep() { try { localStorage.setItem("split", now.toFixed(2)); } catch (e) {} }
+    var saved; try { saved = parseFloat(localStorage.getItem("split")); } catch (e) {}
+    grid.insertBefore(bar, side); grid.classList.add("split"); set(saved > 0 && saved < 100 ? saved : DEF);
+    var from = null;
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      from = e.clientX - side.getBoundingClientRect().left; bar.setPointerCapture(e.pointerId); document.body.classList.add("resizing");
+    });
+    bar.addEventListener("mousedown", function (e) { e.preventDefault(); }); /* dragging takes no focus, so the arrow keys still change page */
+    bar.addEventListener("pointermove", function (e) {
+      if (from !== null) set((e.clientX - from - grid.getBoundingClientRect().left) / grid.clientWidth * 100);
+    });
+    bar.addEventListener("lostpointercapture", function () { if (from === null) return; from = null; document.body.classList.remove("resizing"); keep(); });
+    bar.addEventListener("dblclick", function () { set(DEF); keep(); });
+    bar.addEventListener("keydown", function (e) {
+      var d = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (!d || e.ctrlKey || e.metaKey || e.altKey) return;
+      e.preventDefault(); e.stopPropagation(); set(now + d); keep(); /* the arrows also change page */
+    });
+  }
+
   function buildQuiz() {
     var box = $("#practice"), dataEl = $("#quiz-data"); if (!box || !dataEl) return;
     var Q = JSON.parse(dataEl.textContent), cur = 0, ans = [], LET = "ABCD";
@@ -894,6 +926,6 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     ctx(); buildLang(); renderTop(); buildHome(); buildModule(); buildLesson();
-    if (PG) { buildReading(); buildMath(); buildFigures(); buildQuiz(); buildLab(); }
+    if (PG) { buildSplit(); buildReading(); buildMath(); buildFigures(); buildQuiz(); buildLab(); }
   });
 })();
