@@ -1,6 +1,8 @@
 (function () {
   "use strict";
   var KEY = "studyProgress", XP_LEVEL = 250;
+  /* address of the progress API (api/ in this repo), without a slash at the end. Empty = no accounts, progress stays in this browser */
+  var API = "";
   var SITE = window.SITE || { modules: [] };
 
   /* ---------- storage ---------- */
@@ -105,7 +107,117 @@
   function award(xp) {
     var key = k(MOD, LES, PAGE);
     if (!P.done[key]) { P.done[key] = 1; P.xp += xp; }
-    save(); renderTop();
+    save(); queue(key); renderTop(); sync().catch(function () {});
+  }
+
+  /* ---------- account and sync ----------
+     localStorage stays the working copy. Finished pages wait in studyPending until the API has saved them. */
+  function getJson(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  function setJson(key, v) { try { if (v === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  var AUTH = API ? getJson("studyAuth") : null, syncNote = "", syncing = null;
+  function stamp() { return Date.now() + "-" + Math.random().toString(36).slice(2, 7); }
+  function queue(key) { var q = getJson("studyPending") || {}; q[key] = stamp(); setJson("studyPending", q); }
+  function call(path, body, token) {
+    var headers = { "Content-Type": "application/json" }; if (token) headers.Authorization = "Bearer " + token;
+    return fetch(API + path, { method: "POST", headers: headers, body: JSON.stringify(body || {}) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var e = new Error(d.error || "The server returned an error."); e.status = r.status; throw e; }
+        return d;
+      });
+    }, function () { throw new Error("Can't reach the server. Your progress is still saved in this browser."); });
+  }
+  function setAuth(a) { AUTH = a; setJson("studyAuth", a); }
+  function sync() {
+    if (!AUTH) return Promise.resolve();
+    if (syncing) return syncing.then(sync, sync); /* pages finished meanwhile go in the next round */
+    var sent = getJson("studyPending") || {}, token = AUTH.token;
+    var items = Object.keys(sent).filter(function (key) { return P.done[key]; }).map(function (key) {
+      var s = P.scores[key]; return s ? { page: key, correct: s.correct, total: s.total } : { page: key };
+    });
+    function free() { syncing = null; }
+    var run = call("/progress", { items: items }, token).then(function (d) {
+      if (!AUTH || AUTH.token !== token) return;
+      var q = getJson("studyPending") || {};
+      Object.keys(sent).forEach(function (key) { if (q[key] === sent[key]) delete q[key]; });
+      setJson("studyPending", q); syncNote = "Progress saved to your account."; applyServer(d.items, q);
+    }).catch(function (e) {
+      if (AUTH && AUTH.token === token) {
+        if (e.status === 401) { setAuth(null); renderTop(); }
+        syncNote = e.message;
+      }
+      throw e;
+    });
+    syncing = run; run.then(free, free);
+    run.catch(function () {}); /* callers that care handle it themselves */
+    return run;
+  }
+  function applyServer(items, waiting) {
+    var before = JSON.stringify(P), done = {}, xp = 0;
+    items.forEach(function (it) {
+      done[it.page] = 1;
+      if (it.total !== null && !waiting[it.page]) P.scores[it.page] = { correct: it.correct, total: it.total };
+    });
+    Object.keys(P.done).forEach(function (key) { done[key] = 1; });
+    P.done = done;
+    SITE.modules.forEach(function (m) { m.lessons.forEach(function (l) { l.pages.forEach(function (p) { if (done[k(m.slug, l.slug, p.slug)]) xp += p.xp; }); }); });
+    P.xp = Math.max(P.xp, xp);
+    if (JSON.stringify(P) !== before) { save(); refresh(); }
+  }
+  function refresh() { renderTop(); buildHome(); buildModule(); buildLesson(); }
+  function signedIn(a) {
+    var owner = getJson("studyOwner");
+    if (owner && owner !== a.username) { P = { done: {}, xp: 0, scores: {} }; setJson("studyPending", null); save(); } /* someone else's progress */
+    setJson("studyOwner", a.username); setAuth(a);
+    Object.keys(P.done).forEach(queue); refresh();
+    return sync();
+  }
+  function signOut() {
+    return sync().catch(function (e) { if (e.status !== 401) throw e; }).then(function () {
+      if (!AUTH) return; /* session had already ended: keep what is in this browser */
+      call("/logout", {}, AUTH.token).catch(function () {});
+      setAuth(null); setJson("studyOwner", null); setJson("studyPending", null);
+      P = { done: {}, xp: 0, scores: {} }; save(); refresh();
+    });
+  }
+  function accountBtn() {
+    var b = document.createElement("button"); b.type = "button"; b.className = "nbtn account";
+    b.textContent = AUTH ? AUTH.username : "Sign in"; b.setAttribute("aria-haspopup", "dialog");
+    b.addEventListener("click", accountDialog);
+    return b;
+  }
+  function accountDialog() {
+    var d = document.createElement("dialog"), creating = false; d.className = "acct"; document.body.appendChild(d);
+    d.addEventListener("close", function () { d.remove(); });
+    function msg(t) { $(".acct-msg", d).textContent = t; }
+    function render() {
+      if (AUTH) {
+        d.innerHTML = '<h2></h2><p class="acct-msg" role="status"></p><div class="acct-btns"><button type="button" class="btn" id="acct-out">Sign out</button><button type="button" class="btn primary" id="acct-close">Close</button></div>';
+        $("h2", d).textContent = AUTH.username; msg(syncNote);
+        $("#acct-out", d).addEventListener("click", function () {
+          var b = this; b.disabled = true;
+          signOut().then(function () { d.close(); location.reload(); }, function () { b.disabled = false; msg("Your latest progress couldn't be saved, so you're still signed in. Try again when you're online."); });
+        });
+      } else {
+        d.innerHTML = "<h2>" + (creating ? "Create account" : "Sign in") + '</h2><p class="acct-sub">Keeps your progress the same on every device.</p><form>' +
+          '<label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="30"></label>' +
+          '<label>Password<input name="password" type="password" autocomplete="' + (creating ? "new" : "current") + '-password" required minlength="8" maxlength="200"></label>' +
+          (creating ? '<label>Invite code<input name="code" autocomplete="off" required></label>' : "") +
+          '<p class="acct-msg" role="alert"></p><div class="acct-btns"><button type="button" class="btn" id="acct-close">Cancel</button><button class="btn primary">' + (creating ? "Create account" : "Sign in") + "</button></div></form>" +
+          '<button type="button" class="acct-swap">' + (creating ? "I already have an account" : "Create an account") + "</button>";
+        $(".acct-swap", d).addEventListener("click", function () { creating = !creating; render(); });
+        $("form", d).addEventListener("submit", function (e) {
+          e.preventDefault();
+          var f = this, b = $(".btn.primary", f), body = { username: f.elements.username.value, password: f.elements.password.value };
+          if (creating) body.code = f.elements.code.value;
+          b.disabled = true; msg("");
+          call(creating ? "/signup" : "/login", body).then(function (a) {
+            return signedIn(a).catch(function () {}).then(function () { if (AUTH) d.close(); else render(); });
+          }, function (err) { b.disabled = false; msg(err.message); });
+        });
+      }
+      $("#acct-close", d).addEventListener("click", function () { d.close(); });
+    }
+    render(); d.showModal();
   }
 
   /* ---------- top bar ---------- */
@@ -164,7 +276,7 @@
       if (title) { var t = document.createElement("span"); t.className = "bar-title"; t.textContent = title; bar.appendChild(t); }
       var sp = document.createElement("span"); sp.className = "spacer"; bar.appendChild(sp);
       if (L && !PAGE) { var up = document.createElement("a"); up.className = "nbtn"; up.href = "../index.html"; up.textContent = "Module"; bar.appendChild(up); }
-      bar.appendChild(themeBtn()); return;
+      if (API) bar.appendChild(accountBtn()); bar.appendChild(themeBtn()); return;
     }
     var done = 0, dots = '<div class="dots" aria-hidden="true">';
     L.pages.forEach(function (p, i) {
@@ -194,7 +306,7 @@
     if (IDX > 0) pv.href = pageUrl(L.pages[IDX - 1]); else { pv.className += " off"; pv.setAttribute("aria-disabled", "true"); pv.tabIndex = -1; };
     nx.href = nextUrl();
     var ng = document.createElement("div"); ng.className = "nav-group"; ng.appendChild(pv); ng.appendChild(nx);
-    bar.appendChild(ng); bar.appendChild(themeBtn());
+    bar.appendChild(ng); if (API) bar.appendChild(accountBtn()); bar.appendChild(themeBtn());
   }
   function nextUrl() { return IDX < L.pages.length - 1 ? pageUrl(L.pages[IDX + 1]) : "index.html"; }
 
@@ -823,7 +935,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
-    if (!PG) return;
+    if (!PG || $("dialog[open]")) return;
     if (e.key === "ArrowLeft" && IDX > 0) location.href = pageUrl(L.pages[IDX - 1]);
     else if (e.key === "ArrowRight") location.href = nextUrl();
     else if (quizKeyHandler) quizKeyHandler(e);
@@ -832,5 +944,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     ctx(); renderTop(); buildHome(); buildModule(); buildLesson();
     if (PG) { buildReading(); buildMath(); buildFigures(); buildQuiz(); buildLab(); }
+    sync().catch(function () {});
   });
 })();
