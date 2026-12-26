@@ -1,0 +1,373 @@
+1|ඔයාට transmitter එකක ඉඳන් receiver එකකට message එකක් යවන්න ඕන. Message එක `communication channel` එකක් හරහා යන්න ඕන. ඒ ගමන යන්න පුළුවන් වෙන්නේ modulation නිසා.
+2|අදහස
+3|`Modulation` කියන්නේ `information-bearing signal` එකක් අනුව `carrier wave` එකක ලක්ෂණයක් වෙනස් කරන එක.
+4|`carrier` එක සාමාන්‍යයෙන් sinusoidal wave එකක්.
+5|`information-bearing signal` එකේ තියෙන්නේ ඔයාට යවන්න ඕන message එක.
+6|Modulation නිසා message එකට communication channel එකක් හරහා transmitter එකේ ඉඳන් receiver එකට යන්න පුළුවන්.
+7|Message එකෙන් carrier එක වෙනස් කරනවා. Carrier එක channel එක හරහා යනවා.
+9|Analogue message එකකින් sinusoidal carrier එකක් වෙනස් කරනවා නම්, ඒකට `continuous-wave modulation` කියනවා.
+10|ඒකේ ප්‍රධාන වර්ග දෙකක් තියෙනවා. වෙනස තියෙන්නේ message එකෙන් carrier එකේ මොන කොටසද වෙනස් කරන්නේ කියන එකේ.
+11|Modulation වර්ගය
+12|වෙනස් වෙන carrier ලක්ෂණය
+16|Phase හරි frequency හරි
+17|මේ chapter එකේ ඉතුරු ටික amplitude modulation ගැන.
+19|Information-bearing signal එකක් අනුව carrier එකක ලක්ෂණයක් වෙනස් කරන එක
+21|වෙනස් වෙන wave එක, සාමාන්‍යයෙන් sinusoid එකක්
+23|Message එක තියෙන signal එක
+24|Analogue message එකකින් sinusoidal carrier එකක් වෙනස් කරන එක
+25q|Modulation කියන්නේ මොකක්ද?
+26q|Receiver එකේදී message එකකින් noise අයින් කරන එක
+27q|Information-bearing signal එකක් අනුව carrier wave එකක ලක්ෂණයක් වෙනස් කරන එක
+28q|Sinusoidal wave එකක් digital code එකකට හරවන එක
+29q|Carrier එකක් නැතුව message එකේ power එක වැඩි කරන එක
+30q|Modulation වලින් carrier එකේ property එකක් message එක අනුව වෙනස් කරනවා.
+31q|Carrier එකේ හැඩේ සාමාන්‍යයෙන් මොකක්ද?
+32q|Sinusoidal wave එකක්
+33q|තනි pulse එකක්
+34q|Constant voltage එකක්
+36q|Carrier එක සාමාන්‍යයෙන් sinusoidal wave එකක්.
+37q|Angle modulation වලදී message එකෙන් වෙනස් කරන්නේ මොකක්ද?
+38q|Amplitude එක විතරයි
+39q|Channel එක
+40q|Phase එක හරි frequency එක හරි
+41q|Receiver එකේ resistance එක
+42q|Angle modulation වලින් carrier එකේ phase එක හරි frequency එක හරි වෙනස් කරනවා.
+43q|Analogue message එකකින් sinusoidal carrier එකක amplitude එක වෙනස් කරනවා. මේ මොකක්ද?
+44q|Continuous-wave නොවෙන angle modulation
+47q|Amplitude modulation, continuous-wave modulation වර්ගයක්
+48q|Sinusoidal carrier එකක් උඩ analogue message එකක් කියන්නේ continuous-wave modulation. Amplitude එක වෙනස් කරන නිසා ඒක AM.
+49|AM පටන් ගන්නේ signals දෙකකින්. එකක් carrier එක. අනික message එක. එකතු කරන්න කලින් හැම කොටසකටම පැහැදිලි නමක් ඕන.
+50|Carrier wave එක
+51|Sinusoidal carrier wave එකක් ලියන්නේ මෙහෙමයි.
+52|`Ac` කියන්නේ carrier amplitude එක.
+53|`fc` කියන්නේ carrier frequency එක.
+54|ලේසි වෙන්න carrier එකේ initial phase එක zero කියලා ගන්නවා.
+55|<span class="tok"><b>c(t)</b><small>carrier signal</small></span> <span class="tok hl"><b>Ac</b><small>carrier amplitude</small></span> <span class="tok"><b>cos</b><small>sinusoidal හැඩේ</small></span> <span class="tok hl"><b>fc</b><small>carrier frequency</small></span> <span class="tok"><b>t</b><small>time</small></span>
+56|Message signal එක
+57|`m(t)` කියන්නේ `message signal` එක. ඔයාට යවන්න ඕන information එක තියෙන්නේ ඒකේ.
+61q|`c(t) = Ac cos(2πfc t)` වල `Ac` කියන්නේ මොකක්ද?
+62q|Carrier frequency එක
+63q|Carrier amplitude එක
+64q|Initial phase එක
+65q|Carrier එකේ peak එක කොච්චරද කියලා `Ac` වලින් කියනවා.
+66q|Information එක තියෙන signal එකට පාවිච්චි කරන symbol එක මොකක්ද?
+67q|`m(t)` කියන්නේ message signal එක.
+68q|මෙතන carrier එකේ initial phase එක ගැන හිතාගෙන ඉන්නේ මොකක්ද?
+69q|ඒක zero
+70q|ඒක message එකට සමානයි
+71q|ඒක කාලයත් එක්ක වෙනස් වෙනවා
+72q|Equation එක සරලව තියාගන්න phase එක zero කරනවා.
+73q|Carrier එකක් `c(t) = 5 cos(2π·2000t)` (අලුතෙන් දාපු example එකක්). `fc` කීයද?
+74q|`Ac cos(2πfc t)` එක්ක compare කරන්න: `2π` ට පස්සේ `t` ගුණ කරන number එක තමයි `fc`.
+75|දැන් message එකයි carrier එකයි එකතු කරමු. AM වලදී message එකෙන් control කරන්නේ එක දෙයයි: carrier එකේ ලොකු පොඩිකම.
+76|Principle එක
+77|`Amplitude modulation` (`AM`) කියන්නේ mean value එකක් වටේ, message signal එකත් එක්ක linear විදිහට carrier එකේ amplitude එක වෙනස් කරන එක.
+78|AM wave එක ලියන්නේ මෙහෙමයි.
+79|Carrier amplitude එක `m(t)` අනුව වෙනස් වෙනවා.
+80|Carrier frequency එක එහෙමම තියෙනවා.
+81|Carrier phase එක එහෙමම තියෙනවා.
+82|<span class="tok"><b>Ac</b><small>carrier amplitude</small></span> <span class="tok hl"><b>[1 + ka m(t)]</b><small>message එක අනුව යන amplitude factor</small></span> <span class="tok"><b>cos(2πfc t)</b><small>වෙනස් නොවෙන carrier oscillation</small></span>
+83|වෙනස් වෙන්නේ ලොකු පොඩිකම විතරයි. Frequency, phase එහෙමම තියෙනවා.
+85|`ka` කියන්නේ modulator එකේ `amplitude sensitivity` එක. Message එකෙන් carrier amplitude එක කොච්චර වෙනස් වෙනවද කියලා තීරණය කරන්නේ ඒක.
+86|`ka` ලොකු වෙද්දි, එකම message එකට amplitude වෙනස්කම් ලොකු වෙනවා.
+87|`Ac`, `m(t)` දෙක volts වලින් මනිනවා නම්, `ka` වල unit එක `V⁻¹` (per volt). ඒකෙන් `ka m(t)` එක unit එකක් නැති නිකන් number එකක් වෙනවා.
+88|Message එක off වෙද්දි
+89|Message එක off කරන්න, එතකොට `m(t) = 0`. Bracket එක 1 වෙනවා. ඉතුරු වෙන්නේ carrier එක විතරයි.
+90|Mean value එකක් වටේ, message එකත් එක්ක linear විදිහට carrier amplitude එක වෙනස් කරන එක
+91|AM wave එක
+92|Modulator එකේ amplitude sensitivity එක, unit එක `V⁻¹`
+94|Carrier එක ලොකු පොඩි කරන `1 + ka m(t)` කොටස
+95q|AM wave එකක් විස්තර කරන equation එක මොකක්ද?
+96q|Message එක තියෙන්නේ carrier amplitude එක ලොකු පොඩි කරන factor එක ඇතුළේ.
+97q|AM වලදී වෙනස් නොවී තියෙන්නේ මොකක්ද?
+98q|Carrier frequency එකයි phase එකයි
+99q|Carrier amplitude එක විතරයි
+100q|Message amplitude එකයි carrier amplitude එකයි
+101q|හැමදේම වෙනස් වෙනවා
+102q|AM වලින් වෙනස් කරන්නේ carrier amplitude එක විතරයි.
+103q|ඔයා එකම message එක තියාගෙන `ka` ලොකු කරනවා. මොකද වෙන්නේ?
+104q|Carrier frequency එක වැඩි වෙනවා
+105q|Amplitude වෙනස්කම් ලොකු වෙනවා
+106q|Amplitude වෙනස්කම් පොඩි වෙනවා
+107q|Message එක වෙනස් වෙනවා
+108q|`m(t)` වලින් carrier amplitude එක කොච්චර වෙනස් වෙනවද කියලා `ka` වලින් කියනවා.
+109q|`m(t) = 0`. `s(t)` මොකක්ද?
+111q|`1 + ka m(t)` factor එක 1 වෙනවා, ඒ නිසා ඉතුරු වෙන්නේ carrier එක විතරයි.
+112|මේ lab එකෙන් practise කරන්නේ L2 එකයි L3 එකයි.
+113|ඔයාට carrier එකක්, message එකක්, modulator එකක් දීලා තියෙනවා (අලුතෙන් දාපු example එකක්). AM wave එක හදලා, වෙනස් message values වලදී carrier එක කොච්චර ලොකු වෙනවද කියලා බලන්න.
+114|`s(t)` ට එක equation එකක්, volts වලින් amplitude values හතරක්, `100 kHz` frequency එකක්, පොඩි `ka` එකකින් පොඩි swing එකක් එනවා කියන පැහැදිලි වාක්‍යයක්.
+115q|`Ac`, `fc` ලියන්න.
+116q|සම්පූර්ණ AM wave `s(t)` ලියන්න.
+117q|`m(t)` එක `+3 V`, `0 V`, `+1.5 V`, `-3 V` වෙද්දි carrier amplitude `Ac[1 + ka m(t)]` හොයන්න.
+118q|`s(t)` ඇතුළේ තියෙන carrier එකේ frequency එක කියන්න.
+119q|`ka = 0.1` දාලා `m(t) = +3 V`, `m(t) = -3 V` වලට ආයෙ amplitude එක හොයන්න. වෙනස් වුණේ මොකක්ද කියන්න.
+120q|Carrier එක `Ac cos(2πfc t)` එක්ක match කරන්න. ඊට පස්සේ `ka`, `m(t)` bracket එකට දාන්න.
+121q|මුලින්ම `ka m(t)` හදලා, 1 එකතු කරලා, ඊට පස්සේ `Ac` වලින් ගුණ කරන්න.
+122q|Message එක උඩ පහළ යද්දි amplitude එක 10 V කියන mean value එකට උඩින් සහ පහළින් යනවා. Carrier frequency එක 100 kHz වලම තියෙනවා. `ka = 0.1` නම් swing එක 4 V ඉඳන් 16 V වෙනුවට 7 V ඉඳන් 13 V.
+123|AM wave එකක් බලලා ඒකේ peaks ටික smooth line එකකින් එකතු කරන්න. ඔයාගේ message එක තියෙන්නේ ඒ line එකේ.
+124|Envelope එක
+125|`envelope` එක කියන්නේ AM wave එකේ වෙනස් වෙන amplitude එකෙන් ඇඳෙන outline එක. Message information එක තියෙන්නේ ඒකේ.
+126|Amplitude factor එක positive වෙලා තියෙනකන්, උඩ envelope එක:
+127|සටහන: PDF page 7 එකේ මේ line එක ලියලා තියෙන්නේ `s(t) = Ac[1 + ka m(t)]` කියලා. ඒක envelope එක. සම්පූර්ණ `s(t)` එකේ `cos(2πfc t)` factor එකත් තියෙනවා.
+128|Condition 1, positive amplitude factor එකක්
+129|මේ condition එකෙන් factor එක positive වෙලා තියෙනවා කියලා සහතික වෙනවා:
+130|ඒකෙන් `1 + ka m(t) > 0` තියාගන්නවා. ඕන AM conditions හරි නම්, envelope එක message signal එකේ හැඩේටම යනවා.
+131|Condition 2, වේගවත් carrier එකක්
+132|Carrier frequency එක message bandwidth එකට වඩා ගොඩක් ලොකු වෙන්න ඕන.
+133|`W` කියන්නේ message එකේ ලොකුම frequency component එක. ඒකට `message bandwidth` කියනවා.
+134|Message එක වෙනස් වෙනවට වඩා ගොඩක් වේගෙන් carrier එක oscillate වෙන්න ඕන. එතකොට envelope එක පැහැදිලිව අඳුරගෙන ඒක දිගේ යන්න පුළුවන්.
+135|**මුල් message signal එක**
+136|**හරියට modulate කරපු AM wave එක: `|ka m(t)| < 1`**
+137|කඩ ඉරි envelope එකේ හැඩේ message එකේ හැඩේමයි.
+139|AM wave එකේ වෙනස් වෙන amplitude එකෙන් ඇඳෙන outline එක
+141|Message එකේ ලොකුම frequency component එක
+142|Carrier frequency එක message bandwidth එකට වඩා ගොඩක් ලොකුයි
+143q|AM wave එකක envelope එක කියන්නේ මොකක්ද?
+144q|වේගවත් carrier oscillation එකම
+145q|වෙනස් වෙන amplitude එකෙන් ඇඳෙන outline එක
+146q|Wave එකේ average power එක
+147q|Channel එක පාවිච්චි කරන frequencies පරාසය
+148q|Envelope එක කියන්නේ වෙනස් වෙන peaks වල outline එක, message එක තියෙන්නේ ඒකේ.
+149q|`1 + ka m(t)` positive වෙලා තියාගන්න condition එක මොකක්ද?
+150q|හැම `t` එකකටම `|ka m(t)| < 1`
+151q|හැම `t` එකකටම `|ka m(t)| > 1`
+152q|හැම `t` එකකටම `ka = 1`
+153q|`ka m(t)` හැමවෙලේම -1 ත් 1 ත් අතර නම්, 1 එකතු කරාම positive number එකක් එනවා.
+154q|`W` කියන්නේ මොකක්ද?
+155q|Wave එකේ මුළු power එක
+156q|`W` කියන්නේ message bandwidth එක.
+157q|`fc` එක `W` ට වඩා ගොඩක් ලොකු වෙන්න ඕන ඇයි?
+158q|Message එකේ amplitude එක ලොකු වෙන්න
+159q|Carrier එක power පාවිච්චි කරන්නේ නැති වෙන්න
+160q|`ka` ගණන් නොගෙන ඉන්න පුළුවන් වෙන්න
+161q|Envelope එක පැහැදිලිව අඳුරගෙන ඒක දිගේ යන්න පුළුවන් වෙන්න
+162q|Message එක වෙනස් වෙනවට වඩා ගොඩක් වේගෙන් oscillate වෙන carrier එකකින් envelope එක පැහැදිලිව ඇඳෙනවා.
+163|Message එකෙන් carrier එක ඕනවට වඩා වෙනස් වෙන්න පුළුවන්. එතකොට envelope එක message එක වගේ නෑ.
+164|වරදින්නේ මොකක්ද
+165|Amplitude sensitivity එක වැඩි වුණාම `overmodulation` වෙන්න පුළුවන්.
+166|`1 + ka m(t)` zero එක පහු කරන හැම පාරම, carrier එකේ 180° `phase reversal` එකක් වෙනවා.
+167|Envelope එක distort වෙනවා.
+168|`envelope detector` එකකට (envelope එකෙන් message එක ආපහු ගන්න, receiver එකේ තියෙන circuit එකක්) message එක හරියට ආපහු ගන්න බැරි වෙනවා.
+170|`modulation depth` එක define කරන්නේ මෙහෙමයි:
+171|ඒක තමයි `ka m(t)` කවදාහරි යන ලොකුම ගාණ.
+172|අවස්ථා තුනක්
+173|<span style="text-transform:none">µ</span> value එක
+174|100% ට අඩු modulation
+175|100% modulation, සීමාවේම තියෙන අවස්ථාව
+177|Amplitude වෙනස්වීම වැඩි වුණාම envelope distortion, phase reversals එනවා.
+178|`µ > 1` අවස්ථාව, envelope එක distort වෙලා
+180|`1 + ka m(t)` zero පහු කරද්දි carrier phase එකේ වෙන 180° පැනීමක්
+183|Envelope එකෙන් message එක ආපහු ගන්න receiver circuit එකක්
+184q|`1 + ka m(t)` zero පහු කරද්දි carrier එකට මොකද වෙන්නේ?
+185q|ඒකේ frequency එක දෙගුණ වෙනවා
+186q|ඒකේ 180° phase reversal එකක් වෙනවා
+187q|Signal එකේ ඉතුරු කාලෙටම ඒක නවතිනවා
+188q|ඒකේ phase එක 90° කින් shift වෙනවා
+189q|Amplitude factor එකේ sign එක මාරු වුණාම carrier එක 180° කින් පෙරළෙනවා.
+190q|Modulation depth එක define කරන්නේ කොහොමද?
+191q|ඒක `ka m(t)` වල ලොකුම absolute value එක.
+192q|100% modulation කියන සීමාව වෙන `µ` value එක මොකක්ද?
+193q|සාමාන්‍ය modulation එකයි overmodulation එකයි අතර මායිම `µ = 1`.
+194q|Overmodulation ප්‍රශ්නයක් වෙන්නේ ඇයි?
+195q|Spectrum එකෙන් carrier එක නැති වෙනවා
+196q|Message bandwidth එක zero වෙනවා
+197q|Transmitter එකට sinusoid එකක් හදන්න බෑ
+198q|Distort වුණු envelope එක නිසා envelope detector එකකට message එක හරියට ආපහු ගන්න බෑ
+199q|Envelope එකේ හැඩේ තවදුරටත් message එකේ හැඩේ නෙවෙයි.
+200|මේ lab එකෙන් practise කරන්නේ L5 එකයි L6 එකයි.
+201|Message එකක් `-4 V` ත් `+2 V` ත් අතර යනවා (අලුතෙන් දාපු example එකක්). ඔයා ඒකට modulators තුනක් try කරනවා. Envelope එක හොඳට තියාගන්නේ මොනවද කියලා හොයන්න.
+202|`µ` values තුනක්, එකින් එකට label එකක්, C ට phase reversals ගැන සටහනක්, ලොකුම `ka` එක per volt `0.25`.
+203q|හැම modulator එකකටම `µ = max|ka m(t)|` හොයන්න.
+204q|එකින් එක 100% ට අඩු ද, 100% ද, overmodulation ද කියලා classify කරන්න.
+205q|Modulator C ට, `m(t) = -4 V` වෙද්දි `1 + ka m(t)` value එක හොයන්න. Carrier එකට මොකද වෙන්නේ කියලා කියන්න.
+206q|Overmodulation වෙන්නේ නැති ලොකුම `ka` හොයන්න.
+207q|Sign එක බලන්නේ නැතුව `m(t)` යන ලොකුම ගාණ ගන්න. මෙතන ඒක positive peak එක නෙවෙයි.
+208q|ලොකුම `|m(t)|` එක 4 V. ඒක හැම `ka` එකෙන්ම ගුණ කරන්න. Task 4 ට `ka × 4 = 1` දාන්න.
+209q|Modulator C ට `1 + ka m(t)` factor එක zero ට පහළට යනවා. ඒක zero පහු කරන හැම පාරම carrier එකේ 180° phase reversal එකක් වෙනවා, envelope detector එකකට message එක හරියට ආපහු ගන්න බෑ. `ka = 0.25` වෙද්දි ඔයා ඉන්නේ හරියටම සීමාවේ; `|ka m(t)| < 1` වෙන්න `ka` ඊට අඩුවෙන් තියාගන්න.
+210|මෙච්චර වෙලා ඔයා AM එක time එකත් එක්ක බැලුවා. දැන් ඒක පාවිච්චි කරන frequencies මොනවද කියලා බලමු. මේ විදිහට බලන එකට `spectrum` කියනවා.
+211|Spectrum එක move වෙනවා
+212|`-W` ත් `W` ත් අතර frequencies විතරක් තියෙන message එකක් ගමු. Modulation වලින් message spectrum එක `+fc` ත් `-fc` ත් මැද වෙන විදිහට shift කරනවා.
+213|Conventional AM වල carrier එකයි `sidebands` දෙකකුයි තියෙනවා.
+214|Positive carrier frequency එක වටේ
+215|Message spectrum එකේ `-W` ඉඳන් `0` වෙනකන් කොටස `lower sideband` එක වෙනවා.
+216|Message spectrum එකේ `0` ඉඳන් `W` වෙනකන් කොටස `upper sideband` එක වෙනවා.
+218|Frequency එක හරි frequency පරාසය හරි
+221|`fc > W` condition එකෙන් `+fc` වල copy එකයි `-fc` වල copy එකයි වෙන් වෙලා තියාගන්නවා.
+225|Bandwidth එක යන්නේ අඩුම positive frequency එකේ ඉඳන් වැඩිම එකට.
+226|ඒ නිසා conventional AM වලට message bandwidth එක වගේ දෙගුණයක් ඕන.
+228|Signal එකක තියෙන frequencies
+229|`fc - W` ඉඳන් `fc` වෙනකන් කොටස
+230|`fc` ඉඳන් `fc + W` වෙනකන් කොටස
+231|AM signal එක ගන්න band එකේ පළල, `2W`
+232q|Positive frequencies වල upper sideband එක තියෙන්නේ කොහෙද?
+233q|Upper sideband එක තියෙන්නේ carrier frequency එකට ටිකක් උඩින්.
+234q|Message එකක `W = 5 kHz` (අලුතෙන් දාපු example එකක්). AM bandwidth එක කීයද?
+239q|Conventional AM වල තියෙන්නේ මොනවද?
+240q|Carrier එකයි sidebands දෙකමයි
+241q|Upper sideband එක විතරයි
+242q|Carrier එකක් නැතුව sidebands දෙකම
+243q|Carrier එක විතරයි
+244q|Spectrum එකේ carrier line එකයි sidebands දෙකයි තියෙනවා.
+245q|Message spectrum එකේ lower sideband එක වෙන්නේ මොන කොටසද?
+246q|`0` ඉඳන් `W`
+247q|`0` වල point එක විතරයි
+248q|`W` ඉඳන් `2W`
+249q|`-W` ඉඳන් `0`
+250q|`fc` වලින් shift කරාම, `-W` ඉඳන් `0` පරාසය වැටෙන්නේ carrier එකට ටිකක් පහළින්.
+251|සරලම message එක තමයි තනි pure tone එකක්. AM කරන දේ හරියටම බලන්න ඒක හොඳ ක්‍රමයක්.
+252|Single-tone message එක
+253|`single-tone` message එකක තියෙන්නේ එක sinusoidal frequency එකයි.
+254|ඒකට ගැළපෙන AM signal එක:
+255|`Am` කියන්නේ message amplitude එක.
+256|`fm` කියන්නේ message frequency එක.
+257|Modulation factor එක
+258|`µ` කියන්නේ `modulation factor` එක. ඒකට `modulation index` කියලත් කියනවා. Single tone එකකට ඒක modulation depth `max|ka m(t)|` එකට සමානයි.
+259|Time view එකයි frequency view එකයි
+261|Time domain එකේ පේන විදිහ
+262|Frequency domain එකේ components
+264|අඩු frequency sinusoid එකක්
+265|`+fm`, `-fm` වල lines
+267|Amplitude එක වෙනස් වෙන්නේ නැති, වැඩි frequency sinusoid එකක්
+268|`+fc`, `-fc` වල lines
+270|වෙනස් වෙන envelope එකක් තියෙන carrier එකක්
+271|Carrier එකයි side-frequency components යි
+272|Message එකෙන් carrier එකේ amplitude එක වෙනස් කරනවා. ඒකෙන් carrier එක වටේ අමතර frequency components හැදෙනවා.
+273|**Time domain (වම) සහ frequency domain (දකුණ)**
+275|එක sinusoidal frequency එකක් තියෙන message එකක්
+278|Modulation factor නැත්නම් modulation index, `ka Am`
+279q|Single-tone message එකක් කියන්නේ මොකක්ද?
+280q|හැමවෙලේම value එක 1 වෙන message එකක්
+281q|Modulation නැති carrier එකක්
+282q|`W` වෙනකන් හැම frequency එකක්ම තියෙන message එකක්
+283q|ඒක එක sinusoid එකයි, `Am cos(2πfm t)`.
+284q|`ka = 0.1` per volt, `Am = 4 V` (අලුතෙන් දාපු example එකක්). `µ` කීයද?
+285q|Message `m(t)` එකේ spectral lines තියෙන්නේ කොහෙද?
+286q|`+fc`, `-fc` වල
+287q|`+fm`, `-fm` වල
+288q|`0` වල විතරයි
+289q|`fc + fm` වල විතරයි
+290q|Single tone එකක lines තියෙන්නේ තමන්ගේම frequency එකේ, positive පැත්තෙයි negative පැත්තෙයි.
+291q|AM signal එක time domain එකේ පේන්නේ කොහොමද?
+292q|අඩු frequency sinusoid එකක් විදිහට
+293q|Amplitude එක වෙනස් වෙන්නේ නැති, වැඩි frequency sinusoid එකක් විදිහට
+294q|කෙලින් line එකක් විදිහට
+295q|වෙනස් වෙන envelope එකක් තියෙන carrier එකක් විදිහට
+296q|Message එක පේන්නේ carrier එකේ වෙනස් වෙන envelope එක විදිහට.
+297|Single-tone AM signal එකක් පේන්නේ ලොකු පොඩි වෙන එක wave එකක් වගේ. Equation එක expand කරාම වෙන වෙනම cosine waves තුනක් හම්බවෙනවා.
+298|Equation එක expand කරමු
+299|Components තුන
+304|Carrier amplitude එක `µ` මත රඳා පවතින්නේ නෑ. Side frequencies දෙක රඳා පවතිනවා.
+306|Band එක යන්නේ `fc - fm` ඉඳන් `fc + fm` ට. ඒ නිසා single-tone message එකකට:
+307|`fc + fm` වල තියෙන component එක
+308|`fc - fm` වල තියෙන component එක
+309|Transmission bandwidth, single tone එකකට `2 fm`
+310q|හැම side frequency එකකම peak amplitude එක කීයද?
+311q|Equation එක expand කරාම හැම side-frequency cosine එකක් ඉස්සරහම `µAc/2` එනවා.
+312q|`fc = 200 kHz`, `fm = 3 kHz` (අලුතෙන් දාපු example එකක්). Lower side frequency එක තියෙන්නේ කොහෙද?
+317q|Lower side frequency එක `fc - fm`.
+318q|ඒ signal එකටම `B_T` කීයද?
+322q|ඔයා `Ac` එහෙමම තියලා `µ` වැඩි කරනවා. වෙනස් වෙන්නේ නැති amplitude එක මොකක්ද?
+323q|Upper side frequency එක
+324q|Carrier එක
+325q|Lower side frequency එක
+326q|Side frequencies දෙකම
+327q|Carrier term එක `Ac cos(2πfc t)`, ඒකේ `µ` නෑ.
+328|මේ lab එකෙන් practise කරන්නේ L9, L10, L11.
+329|ඔයා screen එකක single-tone AM wave එකක් දකිනවා (අලුතෙන් දාපු example එකක්). Envelope values වලින් ඒක ගැන අනිත් හැමදේම හොයන්න.
+330|`µ = 0.6`, `Ac = 10 V`, `Am = 3 V`, 495, 500, 505 kHz වල lines, bandwidth එක 10 kHz.
+331q|`µ` එකයි percentage modulation එකයි හදන්න.
+332q|Carrier amplitude `Ac` හොයන්න.
+333q|Message amplitude `Am` හොයන්න.
+334q|`s(t)` ලියන්න.
+335q|Frequency components තුන, ඒවයේ peak amplitudes එක්ක ලියන්න.
+336q|Transmission bandwidth එක හදන්න.
+337q|`µ = (Amax - Amin) / (Amax + Amin)` පාවිච්චි කරන්න. ඊට පස්සේ `Amax = Ac(1 + µ)` පාවිච්චි කරන්න.
+338q|`µ = ka Am`, ඒ නිසා `Am = µ / ka`. හැම side frequency එකකම amplitude එක `µAc/2`.
+339q|`µ < 1` නිසා wave එක overmodulate වෙලා නෑ, ඒ නිසා envelope formula එක පාවිච්චි කරන්න පුළුවන්. `Amin = 10 × (1 - 0.6) = 4 V` කියලා check කරන්න පුළුවන්.
+340|Components තුනේම power එකක් තියෙනවා. ඒ කොච්චරද කියලා මෙතනදී හොයනවා.
+341|හැම component එකකම power එක
+342|Peak carrier amplitude එක `Ac` වෙන AM voltage එකක් resistance `R` එකක් හරහා ගමු.
+344|`R` හරහා peak amplitude `A` තියෙන sinusoid එකක average power එක `A² / (2R)`. හැම side-frequency එකකම power එක ගන්න මේකට `A = µAc/2` දාන්න (අලුතෙන් දාපු example එකක්).
+345|මුළු power එක
+346|Carrier amplitude එක එහෙමම තියෙද්දි, `µ` වැඩි කරාම sideband power එක වැඩි වෙනවා.
+347|Carrier block එක වෙනස් වෙන්නේ නෑ. හැම side frequency එකකම `µ²Pc/4` තියෙනවා, ඒක `P_(SB)` වලින් බාගයක්.
+349|Side frequencies දෙකේම power එක එකට
+350|Transmit කරන මුළු power එක
+351q|Resistance `R` හරහා carrier power එක කීයද?
+352q|Carrier එක peak එක `Ac` වෙන sinusoid එකක්, ඒ නිසා ඒකේ average power එක `Ac² / (2R)`.
+353q|Transmit කරන මුළු power එක දෙන formula එක මොකක්ද?
+354q|මුළු power එක කියන්නේ carrier power එකයි side frequencies වලින් එන `(µ²/2) Pc` එකයි එකතුව.
+355q|`Pc = 100 W`, `µ = 1` (අලුතෙන් දාපු example එකක්). මුළු power එක කීයද?
+356q|`Ac` එහෙමම තියෙනවා, `µ` වැඩි වෙනවා. මොකද වෙන්නේ?
+357q|Carrier power එක වැඩි වෙනවා
+358q|Sideband power එක අඩු වෙනවා
+359q|දෙකම එහෙමම තියෙනවා
+360q|Sideband power එක වැඩි වෙනවා
+361q|`P_(SB)` එක `µ²` එක්ක වැඩි වෙනවා, `Pc` රඳා පවතින්නේ `Ac`, `R` මත විතරයි.
+362|දැන් මුළු power එකෙන් කොටස් බෙදෙන විදිහ බලමු. Full modulation වලදීත් වැඩි හරියක් ගන්නේ carrier එක.
+363|ගණන් ටික
+365|Carrier power (මුළු එකෙන් %)
+366|Sidebands දෙකම (මුළු එකෙන් %)
+367|මේකෙන් කියන දේ
+368|Modulation එක වැඩි වෙද්දි power එකෙන් ලොකු කොටසක් sidebands වලට යනවා.
+369|20% ට අඩු modulation වලදී, හැම sideband එකකම තියෙන්නේ මුළු transmitted power එකෙන් 1% කටත් අඩුවෙන්.
+370|Modulation depth එක අඩු වෙද්දි, transmitted power වලින් වැඩි හරියක් carrier එකේම තියෙනවා.
+371|Percentages එන්නේ කොහෙන්ද
+372|Sideband power එක මුළු power එකෙන් බෙදන්න (අලුතෙන් දාපු example එකක්).
+373|`µ`, ගොඩක් වෙලාවට percentage එකක් විදිහට දෙනවා
+375|මුළු transmitted power එකෙන් එක component එකක තියෙන කොටස
+376q|100% modulation වලදී, මුළු power එකෙන් carrier එකේ තියෙන කොටස කීයද?
+377q|Carrier එක තුනෙන් දෙකක් තියාගන්නවා, sidebands දෙකම එකට තුනෙන් එකක් ගන්නවා.
+378q|50% modulation වලදී, sidebands දෙකේම එකට තියෙන කොටස කීයද?
+379q|Table එකේ 50% වලට sidebands දෙකටම 11.1% තියෙනවා.
+380q|20% ට අඩු modulation වලදී, හැම sideband එකකම මුළු power එකෙන් කීයක් තියෙනවද?
+381q|10% ට වැඩියි
+382q|හරියටම 2%
+383q|33% විතර
+384q|1% ට අඩුයි
+385q|දෙකම එකට 2% ට අඩුයි, ඒ නිසා එකකට 1% ට අඩුයි.
+386q|Modulation depth එක 0% ඉඳන් 100% ට වැඩි වෙද්දි, carrier එකේ කොටසට මොකද වෙන්නේ?
+387q|100% ට වැඩි වෙනවා
+388q|100% ඉඳන් 66.7% ට අඩු වෙනවා
+389q|100% වලම තියෙනවා
+390q|0% ට අඩු වෙනවා
+391q|මුළු එකෙන් sidebands වලට යන කොටස වැඩි වෙනවා, ඒ නිසා carrier එකේ කොටස අඩු වෙනවා.
+392|මේ lab එකෙන් practise කරන්නේ L13 එකයි L14 එකයි.
+393|AM voltage එකකින් resistor එකක් drive කරනවා (අලුතෙන් දාපු example එකක්). Power එක යන්නේ කොහෙටද කියලා හොයලා, full modulation වලින් වෙනස් වෙන්නේ මොකක්ද බලන්න.
+394|`µ = 0.6` වෙද්දි: `Pc = 1 W`, `P_(SB) = 0.18 W`, `P_T = 1.18 W`, carrier 84.7%, sidebands 15.3%. `µ = 1` වෙද්දි: `P_(SB) = 0.5 W`, `P_T = 1.5 W`, sidebands 33.3%.
+395q|Carrier power `Pc` හදන්න.
+396q|හැම side frequency එකකම power එකයි දෙකේම එකතුවයි හදන්න.
+397q|මුළු power `P_T` හදන්න.
+398q|Carrier එකටයි sidebands වලටයි මුළු power එකෙන් යන කොටස percent වලින් හොයන්න.
+399q|`µ = 1` ට sideband power එක, මුළු power එක, sideband කොටස ආයෙ හදන්න.
+400q|`Pc = Ac² / (2R)` වලින් පටන් ගන්න. අනිත් හැමදේම ඒකෙන් හදන්න පුළුවන්.
+401q|`P_(SB) = (µ²/2) Pc`, හැම side frequency එකක්ම `P_(SB)` වලින් බාගයක්.
+402q|`Ac`, `R` වෙනස් වුණේ නැති නිසා අවස්ථා දෙකේදීම carrier power එක එකමයි. වැඩි වුණේ sideband power එක විතරයි. Full modulation වලදීත් මුළු එකෙන් තුනෙන් දෙකක් ගන්නේ carrier එක.
+403|`µ` හොයන්න `ka` දැනගන්න ඕන නෑ. Wave එකේ picture එකෙන් කෙලින්ම කියවන්න පුළුවන්.
+404|Envelope එකේ ලොකුම සහ පොඩිම තැන්
+405|Overmodulation නැති single-tone AM wave එකකට:
+406|µ වලට formula එක
+407|Equations දෙක එකතු කරන්න.
+408|100% modulation වලදී `µ = 1`, `Amin = 0`.
+409|වෙනස් values පේන විදිහ
+410|ඔයාට පේන දේ
+411|Carrier amplitude එක වෙනස් වෙන්නේ නෑ
+412|50% modulation, envelope එක සාමාන්‍ය ගාණකට වෙනස් වෙනවා
+413|100% modulation, envelope එකේ පහළම තැන zero එකේ වදිනවා
+414|Overmodulation, envelope detection එක distort වෙනවා
+415|`Amax`, `Amin` formula එක පාවිච්චි කරන්න පුළුවන් overmodulate වෙලා නැති waves වලට විතරයි.
+416|`Ac[1 + µ cos(2πfm t)] cos(2πfc t)` අඳින්න slider එක move කරන්න.
+417|Envelope එකේ ලොකුම amplitude එක
+418|Envelope එකේ පොඩිම amplitude එක
+419q|`µ` දෙන formula එක මොකක්ද?
+420q|Envelope values දෙකේ වෙනස, ඒවයේ එකතුවෙන් බෙදුවම `µ` එනවා.
+421q|`Amax = 6 V`, `Amin = 2 V` (අලුතෙන් දාපු example එකක්). Percentage modulation එක කීයද?
+422q|`µ = (6 - 2) / (6 + 2) = 0.5`, ඒක 50%.
+423q|100% modulation වලදී `Amin` කීයද?
+424q|`µ = 0` වෙන wave එකක් පේන්නේ කොහොමද?
+425q|ඒකේ envelope එක zero එකේ වදිනවා
+426q|ඒකේ envelope lines එකිනෙක කැපෙනවා
+427q|ඒකේ carrier amplitude එක වෙනස් වෙන්නේ නෑ
+428q|ඒකේ carrier එකක් නෑ
+429q|`µ = 0` නම් message එකෙන් බලපෑමක් නෑ, ඒ නිසා amplitude එක එහෙමම තියෙනවා.
+432|මේ chapter එකෙන් message එකක් carrier wave එකක් උඩ යන්නේ කොහොමද කියලා පැහැදිලි කරනවා, අවධානය තියෙන්නේ amplitude modulation (AM) ගැන. මේක ඉවර වුණාම ඔයාට AM equation එක ලියන්න, wave එකක් overmodulate වෙලාද කියලා කියන්න, ඒකේ frequencies, bandwidth හොයන්න, power එක බෙදෙන විදිහ හදන්න පුළුවන්.
