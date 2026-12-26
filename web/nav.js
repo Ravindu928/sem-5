@@ -438,6 +438,39 @@ window.SITE = {
             { n: 19, title: "List, Set or Map",                  slug: "19-list-set-or-map",                 type: "LESSON", min: 5,  xp: 12 },
             { n: 20, title: "Choose a Collection",               slug: "20-choose-a-collection",             type: "LAB",    min: 6,  xp: 25 }
           ]
+        },
+        {
+          ch: 3, title: "Input/Output, Error Handling and Parsing Textual Formats", slug: "chapter03",
+          pages: [
+            { n: 1,  title: "Command-Line Arguments",    slug: "01-command-line-arguments",    type: "LESSON", min: 6,  xp: 15 },
+            { n: 2,  title: "Argument Conventions",      slug: "02-argument-conventions",      type: "LESSON", min: 5,  xp: 12 },
+            { n: 3,  title: "Read Your Arguments",       slug: "03-read-your-arguments",       type: "LAB",    min: 6,  xp: 22 },
+            { n: 4,  title: "Files and Streams",         slug: "04-files-and-streams",         type: "LESSON", min: 5,  xp: 12 },
+            { n: 5,  title: "Text and Binary Files",     slug: "05-text-and-binary-files",     type: "LESSON", min: 5,  xp: 12 },
+            { n: 6,  title: "The File Class and Paths",  slug: "06-the-file-class-and-paths",  type: "LESSON", min: 6,  xp: 15 },
+            { n: 7,  title: "Byte Streams",              slug: "07-byte-streams",              type: "LESSON", min: 6,  xp: 15 },
+            { n: 8,  title: "Character Streams",         slug: "08-character-streams",         type: "LESSON", min: 5,  xp: 12 },
+            { n: 9,  title: "Buffered Streams",          slug: "09-buffered-streams",          type: "LESSON", min: 6,  xp: 15 },
+            { n: 10, title: "Pick the Right Stream",     slug: "10-pick-the-right-stream",     type: "LAB",    min: 7,  xp: 25 },
+            { n: 11, title: "Types of Errors",           slug: "11-types-of-errors",           type: "LESSON", min: 6,  xp: 15 },
+            { n: 12, title: "Compile-Time and Run-Time", slug: "12-compile-time-and-run-time", type: "LESSON", min: 5,  xp: 12 },
+            { n: 13, title: "Try and Catch",             slug: "13-try-and-catch",             type: "LESSON", min: 7,  xp: 15 },
+            { n: 14, title: "The Exception Hierarchy",   slug: "14-the-exception-hierarchy",   type: "LESSON", min: 5,  xp: 12 },
+            { n: 15, title: "Many Catches and Finally",  slug: "15-many-catches-and-finally",  type: "LESSON", min: 6,  xp: 15 },
+            { n: 16, title: "The throws Clause",         slug: "16-the-throws-clause",         type: "LESSON", min: 6,  xp: 15 },
+            { n: 17, title: "Throw Your Own Exception",  slug: "17-throw-your-own-exception",  type: "LESSON", min: 7,  xp: 15 },
+            { n: 18, title: "Handle Bad Input",          slug: "18-handle-bad-input",          type: "LAB",    min: 8,  xp: 28 },
+            { n: 19, title: "What Is a Regex",           slug: "19-what-is-a-regex",           type: "LESSON", min: 5,  xp: 12 },
+            { n: 20, title: "Pattern and Matcher",       slug: "20-pattern-and-matcher",       type: "LESSON", min: 7,  xp: 15 },
+            { n: 21, title: "Regex Building Blocks",     slug: "21-regex-building-blocks",     type: "LESSON", min: 6,  xp: 15 },
+            { n: 22, title: "Quantifiers",               slug: "22-quantifiers",               type: "LESSON", min: 6,  xp: 15 },
+            { n: 23, title: "Write Your Own Regex",      slug: "23-write-your-own-regex",      type: "LAB",    min: 8,  xp: 28 },
+            { n: 24, title: "Capturing Groups",          slug: "24-capturing-groups",          type: "LESSON", min: 7,  xp: 15 },
+            { n: 25, title: "Structured Data and XML",   slug: "25-structured-data-and-xml",   type: "LESSON", min: 6,  xp: 15 },
+            { n: 26, title: "SAX Events",                slug: "26-sax-events",                type: "LESSON", min: 5,  xp: 12 },
+            { n: 27, title: "The DOM Tree",              slug: "27-the-dom-tree",              type: "LESSON", min: 7,  xp: 15 },
+            { n: 28, title: "Read an XML Tree",          slug: "28-read-an-xml-tree",          type: "LAB",    min: 7,  xp: 25 }
+          ]
         }
       ]
     }
