@@ -365,6 +365,7 @@ sup, sub { line-height: 0; }
   .level-wrap { flex: none; }
   .xpbar { width: 40px; }
 }
+@media (min-width: 481px) and (max-width: 1100px) { :lang(si) .nav-group { flex-basis: 230px; min-width: max-content; } } /* Sinhala labels are longer */
 @media (max-width: 480px) {
   .topbar { padding: 8px 10px; }
   .dd-group { flex-basis: 100%; }
