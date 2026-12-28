@@ -169,6 +169,7 @@
   function pageUrl(p) { return ROOT + M.slug + "/" + L.slug + "/" + p.slug + ".html"; }
 
   function award(xp) {
+    if (accountChanged()) { location.reload(); return; }
     var key = k(MOD, LES, PAGE);
     if (!P.done[key]) { P.done[key] = 1; P.xp += xp; }
     save(); queue(key); renderTop(); sync().catch(function () {});
@@ -191,6 +192,11 @@
     }, function () { throw new Error("Can't reach the server. Your progress is still saved in this browser."); });
   }
   function setAuth(a) { AUTH = a; setJson("studyAuth", a); }
+  /* another tab signed in or out: this tab still holds the old account's progress, so start again from what is stored */
+  function accountChanged() { var a = API ? getJson("studyAuth") : null; return (a && a.token) !== (AUTH && AUTH.token); }
+  function syncAccount() { if (accountChanged()) location.reload(); }
+  window.addEventListener("storage", syncAccount);
+  window.addEventListener("pageshow", syncAccount); /* page restored by Back / Forward */
   function sync() {
     if (!AUTH) return Promise.resolve();
     if (syncing) return syncing.then(sync, sync); /* pages finished meanwhile go in the next round */
@@ -200,12 +206,12 @@
     });
     function free() { syncing = null; }
     var run = call("/progress", { items: items }, token).then(function (d) {
-      if (!AUTH || AUTH.token !== token) return;
+      if (!AUTH || AUTH.token !== token || accountChanged()) return;
       var q = getJson("studyPending") || {};
       Object.keys(sent).forEach(function (key) { if (q[key] === sent[key]) delete q[key]; });
       setJson("studyPending", q); syncNote = "Progress saved to your account."; applyServer(d.items, q);
     }).catch(function (e) {
-      if (AUTH && AUTH.token === token) {
+      if (AUTH && AUTH.token === token && !accountChanged()) {
         if (e.status === 401) { setAuth(null); renderTop(); }
         syncNote = e.message;
       }
@@ -235,13 +241,30 @@
     Object.keys(P.done).forEach(queue); refresh();
     return sync();
   }
+  var leaving = null; /* token a sign-out was already sent for */
+  /* waits for the server to end the session, because leaving the page earlier cancels the request */
+  function endSession(token) {
+    leaving = token;
+    return new Promise(function (ok, fail) {
+      setTimeout(function () { fail(new Error("The server took too long.")); }, 8000);
+      call("/logout", {}, token).then(ok, fail);
+    }).catch(function () { throw new Error("The server didn't confirm the sign-out, so you're still signed in. Try again."); });
+  }
   function signOut() {
-    return sync().catch(function (e) { if (e.status !== 401) throw e; }).then(function () {
-      if (!AUTH) return; /* session had already ended: keep what is in this browser */
-      call("/logout", {}, AUTH.token).catch(function () {});
-      setAuth(null); setJson("studyOwner", null); setJson("studyPending", null);
-      P = { done: {}, xp: 0, scores: {} }; save(); refresh();
+    var token = AUTH && AUTH.token;
+    return sync().catch(function (e) {
+      if (e.status !== 401) throw new Error("Your latest progress couldn't be saved, so you're still signed in. Try again when you're online.");
+    }).then(function () {
+      if (accountChanged()) return; /* another tab got there first */
+      if (AUTH) return endSession(token).then(clearLocal);
+      if (leaving === token) clearLocal(); /* an earlier try did reach the server */
+      /* otherwise the session had already ended: keep what is in this browser */
     });
+  }
+  function clearLocal() {
+    if (accountChanged()) return;
+    P = { done: {}, xp: 0, scores: {} }; save();
+    setJson("studyOwner", null); setJson("studyPending", null); setAuth(null); refresh(); /* studyAuth last: other tabs reload on it */
   }
   function accountBtn() {
     var b = document.createElement("button"); b.type = "button"; b.className = "nbtn account";
@@ -263,7 +286,7 @@
         $("h2", d).textContent = AUTH.username; msg(syncNote);
         $("#acct-out", d).addEventListener("click", function () {
           var b = this; b.disabled = true;
-          signOut().then(function () { d.close(); location.reload(); }, function () { b.disabled = false; msg("Your latest progress couldn't be saved, so you're still signed in. Try again when you're online."); });
+          signOut().then(function () { d.close(); location.reload(); }, function (e) { b.disabled = false; msg(e.message); });
         });
       } else {
         d.innerHTML = "<h2>" + T(creating ? "Create account" : "Sign in") + '</h2><p class="acct-sub">' + T("Keeps your progress the same on every device.") + '</p><form>' +

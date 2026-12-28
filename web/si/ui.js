@@ -56,6 +56,7 @@ SI_ADD({
 "Invite code": "Invite code එක",
 "Progress saved to your account.": "Progress එක ඔයාගේ account එකට save වුණා.",
 "Can't reach the server. Your progress is still saved in this browser.": "Server එකට connect වෙන්න බෑ. ඒත් ඔයාගේ progress එක මේ browser එකේ save වෙලා තියෙනවා.",
+"The server didn't confirm the sign-out, so you're still signed in. Try again.": "Sign out වුණා කියලා server එකෙන් confirm වුණේ නෑ, ඒ නිසා තාම sign in වෙලා ඉන්නේ. ආයෙ try කරන්න.",
 "Your latest progress couldn't be saved, so you're still signed in. Try again when you're online.": "අන්තිම progress එක save කරන්න බැරි වුණා, ඒ නිසා තාම sign in වෙලා ඉන්නේ. Online ආවම ආයෙ try කරන්න.",
 "Wrong username or password.": "Username එක හරි password එක හරි වැරදියි.",
 "That invite code isn't right.": "ඒ invite code එක හරි නෑ.",
