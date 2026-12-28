@@ -75,8 +75,9 @@ function limit(key, max) {
   if (++t.n > max) throw new Fail(429, "Too many attempts. Try again in 15 minutes.");
 }
 
+const text = (v) => typeof v === "string" ? v : ""; /* other JSON types count as empty */
 function credentials(body) {
-  const username = String(body.username ?? "").trim().toLowerCase(), password = String(body.password ?? "");
+  const username = text(body.username).trim().toLowerCase(), password = text(body.password);
   if (!/^[a-z0-9_.-]{3,30}$/.test(username)) throw new Fail(400, "Username: 3 to 30 letters, numbers, dots, dashes or underscores.");
   if (password.length < 8 || password.length > 200) throw new Fail(400, "Password: at least 8 characters.");
   return { username, password };
@@ -98,7 +99,7 @@ const routes = {
 
   async "POST /signup"(req, body) {
     limit("signup", 60);
-    if (!timingSafeEqual(sha(String(body.code ?? "")), sha(SIGNUP_CODE))) throw new Fail(403, "That invite code isn't right.");
+    if (!timingSafeEqual(sha(text(body.code)), sha(SIGNUP_CODE))) throw new Fail(403, "That invite code isn't right.");
     const { username, password } = credentials(body);
     const r = await db.query("INSERT INTO study.users (username, password_hash) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING id", [username, await hashPassword(password)]);
     if (!r.rowCount) throw new Fail(409, "That username is taken.");
