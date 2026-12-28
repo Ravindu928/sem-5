@@ -33,6 +33,7 @@ probability q = 0.10. Let Y = number of proxy signatures among the present stude
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["State the distribution of `Y` and write its pmf.","Find `E(Y)` and `Var(Y)`.","Find the probability of exactly 15 proxy signatures.","Find the probability of at least 15 proxy signatures.","Using task 4, say whether 15 proxy signatures suggest that the rate is higher than 10%."],
+"answers":[[{"q":"Distribution","pick":["Bernoulli","Binomial","Poisson","Hypergeometric"],"a":1},{"q":"`n`","a":156},{"q":"`p`","a":0.1}],[{"q":"`E(Y)`","a":15.6},{"q":"`Var(Y)`","a":14.04,"tol":0.005}],[{"a":0.106352}],[{"a":0.602677}],[{"q":"Higher than 10%?","pick":["Yes","No"],"a":1}]],
 "hints":["Only the present students can sign for a friend, so `n` is 156, not 191.","`P(Y ≥ 15) = 1 - P(Y ≤ 14)`. In a spreadsheet, `=1-BINOM.DIST(14, 156, 0.1, TRUE)`. (added example)","Compare 15 with the expected value."],
 "solution":{"math":"Y ~ Binomial(156, 0.10)\nP(Y = y) = {156¦y} (0.1)^y (0.9)^(156 − y),   y = 0, 1, …, 156\n\nE(Y)   = 156 × 0.1 = 15.6\nVar(Y) = 156 × 0.1 × 0.9 = 14.04\n\nP(Y = 15) ≈ 0.1064\nP(Y ≥ 15) = 1 − P(Y ≤ 14) ≈ 0.6027","note":"No. A result of 15 or more happens about 60% of the time when the rate is 10%. Also, 15 is a little below the expected 15.6. The data give no sign that the rate is higher than 10%."}
 }</script>

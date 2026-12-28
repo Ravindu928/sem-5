@@ -34,6 +34,7 @@ P(0) = 0.4, P(1) = 0.3, P(2) = 0.2, P(3) = 0.1</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["For problem 1, find `E(X)`.","Find the expected weekly repair cost.","Find the standard deviation of `X`.","For problem 2, find `E(X)` and `Var(X)`."],
+"answers":[[{"q":"`E(X)`","a":1.75}],[{"q":"Cost ($)","a":875}],[{"q":"`σ`","a":1.17792}],[{"q":"`E(X)`","a":1},{"q":"`Var(X)`","a":1}]],
 "hints":["The expected cost is the cost of one breakdown times the expected number of breakdowns. (added note)","Find `E(X²)` before you find the variance."],
 "solution":{"math":"Problem 1\nE(X)  = 0(0.15) + 1(0.30) + 2(0.30) + 3(0.15) + 4(0.10) = 1.75\nCost  = 500 × 1.75 = $875 per week\nE(X²) = 0 + 0.30 + 4(0.30) + 9(0.15) + 16(0.10) = 4.45\nVar   = 4.45 − 1.75² = 4.45 − 3.0625 = 1.3875\nσ     = √1.3875 ≈ 1.1779\n\nProblem 2\nE(X)  = 0(0.4) + 1(0.3) + 2(0.2) + 3(0.1) = 1.0\nE(X²) = 0 + 0.3 + 4(0.2) + 9(0.1) = 2.0\nVar   = 2.0 − 1.0² = 1.0","note":"The machine averages 1.75 breakdowns a week, so plan for about $875 of repairs a week. There is on average 1 power surge a day."}
 }</script>

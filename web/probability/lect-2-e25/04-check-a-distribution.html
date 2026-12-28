@@ -31,6 +31,7 @@ Experiment: a fair coin is tossed twice. Y = number of tails.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Say whether tables A, B and C are valid. Give the reason.","Find `k` so that table D is valid.","Write the probability distribution of `Y`."],
+"answers":[[{"q":"Table A","pick":["Valid","Not valid: the sum is not 1","Not valid: a value is outside 0 to 1"],"a":0},{"q":"Table B","pick":["Valid","Not valid: the sum is not 1","Not valid: a value is outside 0 to 1"],"a":1},{"q":"Table C","pick":["Valid","Not valid: the sum is not 1","Not valid: a value is outside 0 to 1"],"a":2}],[{"q":"`k`","a":0.4}],[{"q":"`P(Y = 0)`","a":0.25},{"q":"`P(Y = 1)`","a":0.5},{"q":"`P(Y = 2)`","a":0.25}]],
 "hints":["Check two things for each table: every value is from 0 to 1, and the sum is 1.","For `Y`, list `HH, HT, TH, TT` and count the tails in each."],
 "solution":{"math":"A: valid. All values are between 0 and 1, and the sum is 1.0.\nB: not valid. The sum is 1.1.\nC: not valid. The sum is 1.0, but −0.1 is negative.\nD: k = 1 − (0.15 + 0.25 + 0.20) = 0.40\n\ny          0     1     2\nP(Y = y)   1/4   1/2   1/4","note":"Table C shows that a sum of 1 is not enough. Every single probability must also be between 0 and 1."}
 }</script>

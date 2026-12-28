@@ -31,6 +31,7 @@ probability of 0.02 of failing under extreme wind.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Find the probability that a packet is acceptable.","If 100 packets are sent, find the expected number of acceptable packets.","For the bridge, find the probability that exactly one cable fails.","Find the probability that at least two cables fail.","Find the mean and variance of the number of failing cables."],
+"answers":[[{"a":0.995734}],[{"a":99.5734,"tol":0.05}],[{"a":0.1389}],[{"a":0.0103369,"tol":0.0001}],[{"q":"Mean","a":0.16},{"q":"Variance","a":0.1568}]],
 "hints":["\"No more than 1 error\" means `X = 0` or `X = 1`.","For task 2, each packet is a new trial with success probability equal to your answer to task 1.","\"At least two\" is one minus the chance of zero or one."],
 "solution":{"math":"Problem 1.  X = number of bit errors ~ Binomial(10, 0.01)\nP(X = 0) = 0.99^10 ≈ 0.9044\nP(X = 1) = 10 (0.01)(0.99)^9 ≈ 0.0914\nP(acceptable) = P(X ≤ 1) ≈ 0.9957\nExpected acceptable packets = 100 × 0.9957 ≈ 99.57\n\nProblem 2.  Y = number of failing cables ~ Binomial(8, 0.02)\nP(Y = 0) = 0.98^8 ≈ 0.8508\nP(Y = 1) = 8 (0.02)(0.98)^7 ≈ 0.1389\nP(Y ≥ 2) = 1 − 0.8508 − 0.1389 ≈ 0.0103\nE(Y)   = 8 × 0.02 = 0.16\nVar(Y) = 8 × 0.02 × 0.98 = 0.1568","note":"Task 2 uses the binomial mean twice: once inside a packet, and once across the 100 packets."}
 }</script>

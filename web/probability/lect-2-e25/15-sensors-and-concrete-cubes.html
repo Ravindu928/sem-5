@@ -34,6 +34,7 @@ cubes meet the specification.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["State the distribution of `X`, the number of sensors that detect the condition.","Find the probability that the system alarms.","Find `E(X)` and `Var(X)`.","For the cubes, define a binomial variable and state its parameters.","Find the probability that the batch is accepted.","Find the probability that exactly 9 cubes meet the specification."],
+"answers":[[{"q":"Distribution","pick":["Bernoulli","Binomial","Poisson","Hypergeometric"],"a":1},{"q":"`n`","a":6},{"q":"`p`","a":0.9}],[{"a":0.98415}],[{"q":"`E(X)`","a":5.4},{"q":"`Var(X)`","a":0.54}],[{"q":"Distribution","pick":["Bernoulli","Binomial","Poisson","Hypergeometric"],"a":1},{"q":"`n`","a":12},{"q":"`p`","a":0.85}],[{"a":0.735818}],[{"a":0.171976}]],
 "hints":["\"At least 4 of 6\" means 4, 5 or 6.","\"At least 10 of 12\" means 10, 11 or 12."],
 "solution":{"math":"Problem 1.  X ~ Binomial(6, 0.90)\nP(X = 4) ≈ 0.0984\nP(X = 5) ≈ 0.3543\nP(X = 6) ≈ 0.5314\nP(alarm) = P(X ≥ 4) ≈ 0.9842\nE(X) = 6 × 0.9 = 5.4      Var(X) = 6 × 0.9 × 0.1 = 0.54\n\nProblem 2.  W = number of cubes that meet the strength ~ Binomial(12, 0.85)\nP(W = 10) ≈ 0.2924\nP(W = 11) ≈ 0.3012\nP(W = 12) ≈ 0.1422\nP(accepted) = P(W ≥ 10) ≈ 0.7358\nP(W = 9) ≈ 0.1720","note":"Six sensors with 90% detection each give a system that alarms about 98% of the time. That is why engineers add redundancy."}
 }</script>

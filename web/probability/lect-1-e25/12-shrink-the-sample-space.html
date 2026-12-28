@@ -27,6 +27,7 @@
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Write `P(cracks)` and `P(cracks ∩ corrosion)`.","A beam has cracks. Find the probability that it also has corrosion.","A beam has corrosion. Find the probability that it also has cracks. (added example)","Three coins are tossed and you know at least one head occurred. Find the probability of three heads. (added example)"],
+"answers":[[{"q":"`P(cracks)`","a":0.15},{"q":"`P(cracks ∩ corrosion)`","a":0.05}],[{"a":0.333333}],[{"a":0.5}],[{"a":0.142857}]],
 "hints":["\"Given\" tells you which group becomes your new sample space.","In task 2, look only at the 30 cracked beams. How many of them are corroded?"],
 "solution":{"code":"1. P(cracks) = 30/200 = 0.15,   P(cracks ∩ corrosion) = 10/200 = 0.05\n2. P(corrosion | cracks) = 0.05 / 0.15 = 1/3\n3. P(cracks | corrosion) = 0.05 / 0.10 = 1/2\n4. Reduced space has 7 outcomes (all except TTT).  P(HHH | at least one head) = 1/7","note":"The order matters: `P(B | A)` and `P(A | B)` divide by different numbers."}
 }</script>

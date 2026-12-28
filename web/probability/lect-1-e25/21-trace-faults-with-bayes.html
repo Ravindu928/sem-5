@@ -33,6 +33,7 @@ Problem 3:  Machine A makes 60% of products (2% defective).
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["For problem 1, find the overall defect rate.","A component is defective. Find the probability that it came from each supplier.","For problem 2, find the probability that a fault is present given a positive test.","For problem 3, a randomly selected item is defective. Find the probability it was made by Machine A."],
+"answers":[[{"a":0.019}],[{"q":"Supplier 1","a":0.263158},{"q":"Supplier 2","a":0.315789},{"q":"Supplier 3","a":0.421053}],[{"a":0.268657}],[{"a":0.375}]],
 "hints":["Multiply each share by its rate, then add.","Each posterior is one of those products divided by the total. In problem 2, \"no fault\" has probability 0.98."],
 "solution":{"code":"1. P(D) = (0.01)(0.50) + (0.02)(0.30) + (0.04)(0.20)\n        = 0.005 + 0.006 + 0.008 = 0.019\n\n2. P(S1 | D) = 0.005 / 0.019 ≈ 0.263\n   P(S2 | D) = 0.006 / 0.019 ≈ 0.316\n   P(S3 | D) = 0.008 / 0.019 ≈ 0.421\n\n3. P(fault | positive) = (0.90)(0.02) / [(0.90)(0.02) + (0.05)(0.98)]\n                       = 0.018 / (0.018 + 0.049) = 0.018 / 0.067 ≈ 0.269\n\n4. P(D) = (0.02)(0.60) + (0.05)(0.40) = 0.032\n   P(A | D) = 0.012 / 0.032 = 0.375","note":"Supplier 3 delivers the fewest components but is the most likely source of a defective one. In problem 2, a positive test still means the fault is present only about 27% of the time."}
 }</script>

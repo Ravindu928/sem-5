@@ -314,7 +314,7 @@
   /* ---------- top bar ---------- */
   function levelHtml() {
     var lv = 1 + Math.floor(P.xp / XP_LEVEL), inLv = P.xp % XP_LEVEL;
-    return '<div class="level-wrap"><span class="level" title="Level">' + lv + '</span><span class="xpbar"><i style="width:' + (inLv / XP_LEVEL * 100) + '%"></i></span><span class="xptext">' + inLv + " / " + XP_LEVEL + " XP</span></div>";
+    return '<div class="level-wrap"><span class="level" title="Level"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/></svg><span>' + lv + '</span></span><span class="xpbar"><i style="width:' + (inLv / XP_LEVEL * 100) + '%"></i></span><span class="xptext">' + inLv + " / " + XP_LEVEL + " XP</span></div>";
   }
 
   function dropdown(btnHtml, items, label) {
@@ -377,14 +377,15 @@
       if (L && !PAGE) { var up = document.createElement("a"); up.className = "nbtn"; up.href = "../index.html"; up.textContent = T("Module"); bar.appendChild(up); }
       bar.appendChild(toolBtns()); return;
     }
-    var done = 0, dots = '<div class="dots" aria-hidden="true">';
+    /* one SVG with a whole-pixel step: separate boxes land between pixels and get rounded into uneven shapes */
+    var done = 0, STEP = 17, R = 12, dw0 = (L.pages.length - 1) * STEP + 2 * R + 1, dots = "";
     L.pages.forEach(function (p, i) {
       var d = isDone(M.slug, L.slug, p.slug); if (d) done++;
-      if (i) dots += '<span class="line"></span>';
-      dots += '<span class="dot' + (i === IDX ? " cur" : d ? " done" : "") + '" title="L' + p.n + " " + esc(p.title) + '"></span>';
+      dots += '<circle class="dot' + (i === IDX ? " cur" : d ? " done" : "") + '" cx="' + (R + 0.5 + i * STEP) + '" cy="' + (R + 0.5) + '" r="' + (i === IDX ? 6.5 : 4.5) + '"><title>L' + p.n + " " + esc(p.title) + "</title></circle>";
     });
+    dots = '<svg class="dots" aria-hidden="true" width="' + dw0 + '" height="' + (2 * R + 1) + '"><path class="line" d="M' + R + " " + (R + 0.5) + "H" + (dw0 - R) + '"/>' + dots + "</svg>";
     var dw = document.createElement("div"); dw.style.display = "contents";
-    dw.innerHTML = dots + '</div><span class="left-count">' + T("{0} left", L.pages.length - done) + "</span>";
+    dw.innerHTML = dots + '<span class="left-count">' + T("{0} left", L.pages.length - done) + "</span>";
     while (dw.firstChild) bar.appendChild(dw.firstChild);
 
     var sp2 = document.createElement("span"); sp2.className = "spacer"; bar.appendChild(sp2);
@@ -479,13 +480,67 @@
   }
 
   /* ---------- lab ---------- */
+  /* "0.25", "1/4", "25%", "1,000", "$875", "1.6e-16" or "1.6 × 10^-16" as a number, NaN for anything else */
+  function parseNum(s) {
+    s = s.trim().replace(/[−–]/g, "-").replace(/^\$\s*/, "").replace(/\s*[×x*]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?/i, "e$1");
+    if (/^[+-]?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");
+    var pct = /%$/.test(s), parts = s.replace(/\s*%$/, "").split("/").map(function (x) {
+      x = x.trim(); return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(x) ? Number(x) : NaN;
+    });
+    var v = parts.length === 1 ? parts[0] : parts.length === 2 && parts[1] !== 0 ? parts[0] / parts[1] : NaN;
+    return pct ? v / 100 : v;
+  }
+  /* "ok", "no", "near", "bad" (not a number) or "" (empty). Whole numbers must match exactly, the rest allow rounding to 3 or more figures */
+  function grade(a, s) {
+    if (!s.trim()) return "";
+    if (a.pick) return +s === a.a ? "ok" : "no";
+    var x = parseNum(s), v = Math.abs(a.a); if (isNaN(x)) return "bad";
+    var whole = a.a % 1 === 0, tol = a.tol || (whole ? 0 : v < 1 ? Math.min(v * 0.005, 0.0006) : v * 0.005), off = Math.abs(x - a.a);
+    return off <= tol + v * 1e-9 ? "ok" : !whole && off <= v * 0.05 ? "near" : "no";
+  }
+  function answerForm(fields, i) {
+    return '<form class="ans" data-i="' + i + '" novalidate>' + fields.map(function (a) {
+      return '<label class="fld"><span>' + fmt(TR(a.q || "Answer")) + "</span>" + (a.pick
+        ? '<select><option value="">' + T("Choose…") + "</option>" + a.pick.map(function (o, n) { return '<option value="' + n + '">' + esc(TR(o)) + "</option>"; }).join("") + "</select>"
+        : '<input type="text" autocomplete="off" autocapitalize="none" spellcheck="false">') + '<i class="mark" aria-hidden="true"></i></label>';
+    }).join("") + '<button class="btn">' + T("Check") + '</button><p class="ans-msg" role="status"></p></form>';
+  }
+  /* saved keeps what was typed and the last result, because the lab is redrawn when a hint or the solution opens */
+  function wireAnswers(box, answers, saved) {
+    Array.prototype.forEach.call(box.querySelectorAll(".ans"), function (f) {
+      var i = +f.getAttribute("data-i"), fields = answers[i], st = saved[i] = saved[i] || { val: fields.map(function () { return ""; }), res: [], msg: "" };
+      var inputs = f.querySelectorAll("input, select"), marks = f.querySelectorAll(".mark"), msg = $(".ans-msg", f);
+      function paint() {
+        Array.prototype.forEach.call(inputs, function (e, n) {
+          var r = st.res[n], wrong = r === "no" || r === "near" || r === "bad";
+          e.className = r === "ok" ? "ok" : wrong ? "no" : ""; marks[n].textContent = r === "ok" ? "✓" : wrong ? "✗" : "";
+          if (wrong) e.setAttribute("aria-invalid", "true"); else e.removeAttribute("aria-invalid");
+        });
+        msg.textContent = st.msg && T(st.msg); msg.className = "ans-msg" + (st.msg === "Correct." ? " ok" : "");
+      }
+      Array.prototype.forEach.call(inputs, function (e, n) {
+        e.value = st.val[n];
+        e.addEventListener(e.tagName === "SELECT" ? "change" : "input", function () { st.val[n] = e.value; st.res[n] = ""; st.msg = ""; paint(); });
+      });
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        st.res = fields.map(function (a, n) { return grade(a, st.val[n]); });
+        function has(r) { return st.res.indexOf(r) >= 0; }
+        st.msg = has("bad") ? "Type a number, fraction or percentage, like 0.25, 1/4 or 25%." : has("no") ? "Not quite. Check the boxes marked ✗." :
+          has("near") ? "Close. Check your method and keep more decimal places." : has("") ? "Fill in every box." : "Correct.";
+        if (st.msg === "Correct.") $("#t" + i, box).checked = true;
+        paint();
+      });
+      paint();
+    });
+  }
   function buildLab() {
     var box = $("#practice"), dataEl = $("#lab-data"); if (!box || !dataEl) return;
-    var D = JSON.parse(dataEl.textContent), shown = 0, solState = 0;
+    var D = JSON.parse(dataEl.textContent), shown = 0, solState = 0, answers = D.answers || [], saved = [];
     function render() {
       var finished = isDone(MOD, LES, PAGE);
       var h = '<div class="tabs"><span class="tab">🧪 Lab</span><span class="info">' + T("{0} tasks", D.tasks.length) + " · +" + PG.xp + ' XP</span></div>';
-      h += '<div class="lab-sec"><h3>' + T("Tasks") + '</h3><ul class="tasks">' + D.tasks.map(function (t, i) { return '<li><input type="checkbox" id="t' + i + '"><span><label for="t' + i + '">' + fmt(TR(t)) + "</label></span></li>"; }).join("") + "</ul></div>";
+      h += '<div class="lab-sec"><h3>' + T("Tasks") + '</h3><ul class="tasks">' + D.tasks.map(function (t, i) { return '<li><input type="checkbox" id="t' + i + '"><div class="task"><label for="t' + i + '">' + fmt(TR(t)) + "</label>" + (answers[i] ? answerForm(answers[i], i) : "") + "</div></li>"; }).join("") + "</ul></div>";
       h += '<div class="lab-sec"><h3>' + T("Hints") + "</h3>";
       for (var i = 0; i < shown; i++) h += '<div class="hint"><strong>' + T("Hint {0}.", i + 1) + "</strong> " + fmt(TR(D.hints[i])) + "</div>";
       h += shown < D.hints.length ? '<button type="button" class="btn" id="hint" style="margin-top:10px">' + T("Show hint ({0} of {1})", shown + 1, D.hints.length) + "</button>" : '<p class="sol-note" style="margin:10px 0 0">' + T("No more hints.") + "</p>";
@@ -496,9 +551,10 @@
       else h += '<div class="sol-wrap">' + (D.solution.math ? '<div class="math">' + (D.solution.math === true ? D.solution.code : D.solution.math).split("\n").map(mathLine).join("") + "</div>" : '<pre data-lang="text"><code>' + esc(D.solution.code) + "</code></pre>") + '<p class="sol-note">' + fmt(TR(D.solution.note)) + '</p><button type="button" class="btn" id="solhide">' + T("Hide solution") + '</button></div>';
       h += "</div>";
       h += '<div style="text-align:center"><button type="button" class="btn primary" id="done"' + (finished ? " disabled" : "") + ">" + T(finished ? "Lab done ✓" : "Mark lab done") + "</button></div>";
-      var checks = Array.prototype.map.call(box.querySelectorAll(".tasks input"), function (c) { return c.checked; });
+      var checks = Array.prototype.map.call(box.querySelectorAll(".tasks > li > input"), function (c) { return c.checked; });
       box.innerHTML = h;
-      Array.prototype.forEach.call(box.querySelectorAll(".tasks input"), function (c, i) { c.checked = !!checks[i]; });
+      Array.prototype.forEach.call(box.querySelectorAll(".tasks > li > input"), function (c, i) { c.checked = !!checks[i]; });
+      wireAnswers(box, answers, saved);
       var note = $(".sol-wrap .sol-note", box);
       if (note) (D.solution.figs || []).forEach(function (cfg) { var f = document.createElement("div"); f.className = "fig"; f.innerHTML = figSvg(cfg); note.parentNode.insertBefore(f, note); });
       var pre = $("pre", box);

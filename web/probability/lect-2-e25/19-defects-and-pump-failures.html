@@ -32,6 +32,7 @@ Assume a Poisson process.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Find the probability that a 1 m² sheet has no defects.","Find the probability that a 3 m² sheet has exactly 2 defects.","Find the mean and variance of the number of defects on a 3 m² sheet.","Find the probability of exactly 1 failure in 2000 operating hours.","Find the probability of at least 2 failures in 4000 operating hours.","Find the expected number of failures in 10,000 operating hours."],
+"answers":[[{"a":0.449329}],[{"a":0.261268}],[{"q":"Mean","a":2.4},{"q":"Variance","a":2.4}],[{"a":0.303265}],[{"a":0.264241}],[{"a":2.5}]],
 "hints":["The unit interval for the pump is 1000 hours, so 2000 hours means `t = 2`.","\"At least 2\" is `1 - P(0) - P(1)`."],
 "solution":{"math":"Problem 1\nP(no defects, 1 m²) = e^(−0.8) ≈ 0.4493\n3 m²: λt = 2.4\nP(X = 2) = {e^(−2.4) (2.4)²//2} ≈ 0.2613\nE(X) = Var(X) = 2.4\n\nProblem 2\n2000 h:  λt = 0.25 × 2 = 0.5,   P(X = 1) = 0.5 e^(−0.5) ≈ 0.3033\n4000 h:  λt = 0.25 × 4 = 1,     P(X ≥ 2) = 1 − 2 e^(−1) ≈ 0.2642\n10,000 h: E(X) = 0.25 × 10 = 2.5","note":"The rate never changes. Only the length of the interval changes, and `λt` changes with it."}
 }</script>

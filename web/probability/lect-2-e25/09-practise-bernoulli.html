@@ -29,6 +29,7 @@ Problem 2. A sensor detects an intruder with probability 0.95.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Write the pmf of `X` for problem 1.","Find `E(X)` and `Var(X)`.","Say what the expected value means for this process.","For problem 2, define a Bernoulli random variable for detection and find its mean and variance."],
+"answers":[[{"q":"`P(X = 0)`","a":0.92},{"q":"`P(X = 1)`","a":0.08}],[{"q":"`E(X)`","a":0.08},{"q":"`Var(X)`","a":0.0736}],null,[{"q":"Mean","a":0.95},{"q":"Variance","a":0.0475}]],
 "hints":["The two probabilities in the pmf must add to 1.","In problem 2, let `Y = 1` mean \"the intruder is detected\"."],
 "solution":{"math":"Problem 1\nP(X = 0) = 0.92      P(X = 1) = 0.08\nE(X)   = 0.08\nVar(X) = 0.08 × 0.92 = 0.0736\nMeaning: over many items, about 8% are defective.\n\nProblem 2\nY = 1 if the intruder is detected, 0 if not.\nE(Y)   = 0.95\nVar(Y) = 0.95 × 0.05 = 0.0475","note":"Here \"success\" means the event you count. In problem 1 it is a defective item, even though a defect is a bad thing."}
 }</script>

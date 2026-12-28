@@ -29,6 +29,7 @@ d) 8-bit strings with exactly 3 ones.</code></pre>
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["How many distinct 5-bit codes are possible?","In how many ways can the team be selected?","In how many ways can the tasks be arranged?","How many distinct 8-bit strings contain exactly 3 ones?"],
+"answers":[[{"a":32}],[{"a":495}],[{"a":720}],[{"a":56}]],
 "hints":["The tools are: multiplication rule, `nCr`, factorial, and permutations with repetition.","A team has no order. An 8-bit string with 3 ones has 3 alike ones and 5 alike zeros."],
 "solution":{"code":"1. 2^5 = 32                                   (multiplication rule)\n2. 12C4 = 12! / (4! 8!) = 495                 (combination)\n3. 6! = 720                                   (permutation of all 6)\n4. 8! / (3! 5!) = 56                          (permutations with repetition)","note":"Task 4 also equals `8C3`: you choose which 3 positions hold the ones."}
 }</script>

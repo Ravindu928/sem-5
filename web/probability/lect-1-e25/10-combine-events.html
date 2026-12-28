@@ -31,6 +31,7 @@ Problem 2:  A system has two components.
 </main>
 <script type="application/json" id="lab-data">{
 "tasks":["Find `P(A ∪ B)`.","Find `P(Ā)`.","Find `P(A ∪ B)` if `A` and `B` were mutually exclusive.","For the system, find the probability that at least one component fails."],
+"answers":[[{"a":0.7}],[{"a":0.6}],[{"a":0.9}],[{"a":0.07}]],
 "hints":["\"At least one fails\" means component 1 fails or component 2 fails.","That is a union, so use `P(A ∪ B) = P(A) + P(B) − P(A ∩ B)`."],
 "solution":{"code":"1. P(A ∪ B) = 0.4 + 0.5 − 0.2 = 0.7\n2. P(Ā)     = 1 − 0.4 = 0.6\n3. P(A ∪ B) = 0.4 + 0.5 = 0.9\n4. P(at least one fails) = 0.05 + 0.03 − 0.01 = 0.07","note":"The overlap is subtracted once in tasks 1 and 4. In task 3 there is no overlap."}
 }</script>
